@@ -297,6 +297,7 @@
   function renderStageDetail(stage) {
     if (!stageDetail || !stageTitle || !difficultyControls || !difficultySelect) return;
     state.currentStage = stage;
+    if (mapControls) mapControls.hidden = true;
     const requestedDifficulty = Number(new URLSearchParams(window.location.search).get("difficulty"));
     state.currentDifficulty = stage.difficultyNames.find((name) => difficultyNo(name) === requestedDifficulty)
       || stage.difficultyNames[0] || "";
@@ -480,11 +481,11 @@
 
       const requestedKey = getRequestedStageKey();
       const stage = state.stages.find((item) => item.key === requestedKey);
-      selectMap(stage?.mapId);
       if (stage) {
         renderStageDetail(stage);
         return;
       }
+      selectMap();
       renderStageGrid();
       if (requestedKey && stageNotice) {
         stageNotice.hidden = false;
