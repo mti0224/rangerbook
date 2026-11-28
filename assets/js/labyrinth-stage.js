@@ -14,6 +14,7 @@
   const stageGrid = $("labyrinthStageGrid");
   const mapControls = $("labyrinthMapControls");
   const mapSelect = $("labyrinthMapSelect");
+  const mapPreview = $("labyrinthMapPreview");
   const stageNotice = $("labyrinthStageNotice");
   const backLink = $("labyrinthStageBack");
   let modalTrigger;
@@ -118,6 +119,28 @@
     }).filter(Boolean).sort((a, b) => a.row - b.row || a.col - b.col);
   }
 
+  function renderMapPreview(mapId) {
+    if (!mapPreview) return;
+    mapPreview.hidden = true;
+    mapPreview.replaceChildren();
+    if (!/^la\d+$/.test(mapId || "")) return;
+
+    const image = document.createElement("img");
+    image.alt = mapLabel(mapId);
+    image.decoding = "async";
+    image.addEventListener("load", () => {
+      if (mapPreview.firstElementChild === image) mapPreview.hidden = false;
+    }, { once: true });
+    image.addEventListener("error", () => {
+      if (mapPreview.firstElementChild === image) {
+        mapPreview.hidden = true;
+        mapPreview.replaceChildren();
+      }
+    }, { once: true });
+    mapPreview.replaceChildren(image);
+    image.src = `${ROOT}assets/labyrinth_maps/${mapId}.png`;
+  }
+
   function selectMap(activeMapId) {
     if (!mapSelect || !mapControls) return;
     const mapIds = [...new Set(state.stages.map((stage) => stage.mapId).filter(Boolean))].sort();
@@ -127,6 +150,7 @@
     const preferred = activeMapId || queryMap;
     mapSelect.value = mapIds.includes(preferred) ? preferred : mapIds[0];
     mapControls.hidden = false;
+    renderMapPreview(mapSelect.value);
   }
 
   function getEnemyId(row) {
@@ -484,6 +508,7 @@
       return;
     }
     window.history.replaceState(null, "", url);
+    renderMapPreview(mapSelect.value);
     if (stageNotice) stageNotice.hidden = true;
     renderStageGrid();
   });
