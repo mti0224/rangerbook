@@ -16164,6 +16164,10 @@
         "ENEMY_FIELD_LABEL_movingSpeed": "movingSpeed",
         "SKILLEFF_BUFF-CUT_DEBUFF": "負面效果維持時間縮短",
         "SKILLEFF_BUFF-CHANGE_SPLASH_ATK": "普通攻擊變為範圍攻擊",
-        "SKILLEFF_BUFF-HP_PER_DMG_NORMAL": "依目前體力追加普通攻擊傷害"
+        "SKILLEFF_BUFF-HP_PER_DMG_NORMAL": "依目前體力追加普通攻擊傷害",
+        "V2_ABILITY_STAGE_OTHER": "其他場合",
+        "V2_ABILITY_STAGE_EXTREME": "極限關卡",
+        "ABILITY_TALENT_TYPE_COLOSSUS": "狀態異常無效等超重量級效果",
+        "BUFF_FACTOR_TYPE_HP": "體力"
     }
 }
