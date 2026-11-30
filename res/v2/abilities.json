@@ -4889,7 +4889,7 @@
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
                     "additionalConditionKey": null,
                     "conditions": [],
-                    "effectKey": null,
+                    "effectKey": "CUSTOM:ABILITY_TALENT_TYPE_COLOSSUS",
                     "effectCode": "NONE",
                     "aptitudeCode": "COLOSSUS",
                     "effectFactor": 0,
@@ -4898,7 +4898,7 @@
                 {
                     "chancePercent": 100,
                     "triggerPhaseKey": null,
-                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_OTHER",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
                     "additionalConditionKey": null,
                     "conditions": [],
@@ -4920,7 +4920,91 @@
                 {
                     "chancePercent": 100,
                     "triggerPhaseKey": null,
-                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_PVP",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            20,
+                            3
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.2,
+                    "effectSubFactor": 3,
+                    "stageMultiplier": {
+                        "stageType": "P",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 2,
+                        "subBuffFactorRate": 0.3
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            8.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.08,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "S",
+                        "stageDifficulty": "EXTREME",
+                        "buffFactorRate": 0.8,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_GUILD_WAR",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            1.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.01,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "W",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 0.1,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_OTHER",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
                     "additionalConditionKey": null,
                     "conditions": [],
@@ -4942,7 +5026,91 @@
                 {
                     "chancePercent": 100,
                     "triggerPhaseKey": null,
-                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_PVP",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            20,
+                            3
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.2,
+                    "effectSubFactor": 3,
+                    "stageMultiplier": {
+                        "stageType": "P",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 2,
+                        "subBuffFactorRate": 0.3
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            8.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.08,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "S",
+                        "stageDifficulty": "EXTREME",
+                        "buffFactorRate": 0.8,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_GUILD_WAR",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            1.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.01,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "W",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 0.1,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_OTHER",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
                     "additionalConditionKey": null,
                     "conditions": [],
@@ -4960,6 +5128,90 @@
                     "aptitudeCode": "COLOSSUS",
                     "effectFactor": 0.1,
                     "effectSubFactor": 10
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_PVP",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            20,
+                            3
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.2,
+                    "effectSubFactor": 3,
+                    "stageMultiplier": {
+                        "stageType": "P",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 2,
+                        "subBuffFactorRate": 0.3
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            8.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.08,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "S",
+                        "stageDifficulty": "EXTREME",
+                        "buffFactorRate": 0.8,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_GUILD_WAR",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            1.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.01,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "W",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 0.1,
+                        "subBuffFactorRate": 1
+                    }
                 }
             ]
         },

@@ -1,7 +1,7 @@
 {
     "schemaVersion": 2,
     "datasetLineage": {
-        "abilities": "raw/ability.json; direct V2 code-based compiler",
+        "abilities": "raw/ability.json + raw/ability_stage_multiple_info.json; direct V2 code-based compiler",
         "equipment": "official game_item_equip, unit_eqip_attr, Spec+ and Skill+ tables",
         "equipment-effects": "raw/game_item_equip + eqip_rand_opt + unit_eqip_attr",
         "resources": "official V2 resource manifest state",
@@ -14,7 +14,7 @@
         "stages/labyrinth": "raw/labyrinth_map, labyrinth_battle_stage, labyrinth_ai, labyrinth_prdn_line, unit and reinforcement; map-aware stage compiler",
         "others": "V2-owned private compatibility processors; raw API inputs"
     },
-    "sourceFingerprint": "d09bcca7bd70010d4806eb74688ea7b66ce7edc1bef9d3096ef8c8dbbbe8a349",
+    "sourceFingerprint": "f05984b97053d746d6c91dbf002d8d62e2d51b254d08fb7a2c9cc389b2254dc5",
     "status": "standalone_v2",
     "datasets": {
         "rangers": 2340,
@@ -58,10 +58,10 @@
             "withJapanese": 16945
         },
         "custom": {
-            "total": 476,
-            "withEnglish": 476,
-            "withThai": 476,
-            "withJapanese": 476
+            "total": 479,
+            "withEnglish": 479,
+            "withThai": 479,
+            "withJapanese": 479
         },
         "ui": {
             "total": 986,
@@ -73,7 +73,7 @@
     "translationAudit": {
         "missingOfficialApiKeys": 750,
         "unresolvedGeneratedTextKeys": 0,
-        "userAuthoredCustomKeys": 476,
+        "userAuthoredCustomKeys": 479,
         "allPublicDisplayKeysArePresent": true,
         "allReferencedTranslationsComplete": false,
         "officialApiRowsMissingEnglish": 9

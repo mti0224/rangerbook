@@ -3330,5 +3330,26 @@
         "en": "HP",
         "th": "HP",
         "jp": "体力"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_STAGE_OTHER",
+        "zh_TW": "其他場合",
+        "en": "Other game modes",
+        "th": "โหมดเกมอื่น ๆ",
+        "jp": "その他のゲームモード"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+        "zh_TW": "極限關卡",
+        "en": "Extreme stages",
+        "th": "สเตจเอ็กซ์ตรีม",
+        "jp": "エクストリームステージ"
+    },
+    {
+        "key": "CUSTOM:ABILITY_TALENT_TYPE_COLOSSUS",
+        "zh_TW": "狀態異常無效等超重量級效果",
+        "en": "Super Giant status resistance and other effects",
+        "th": "ต้านทานสถานะผิดปกติและเอฟเฟกต์อื่นของซูเปอร์ไจแอนท์",
+        "jp": "状態異常無効などの超重量級効果"
     }
 ]
