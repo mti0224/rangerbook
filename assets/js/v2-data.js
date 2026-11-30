@@ -250,7 +250,8 @@
     if (!t) return "無";
     const out={};
     for (const [index,m] of [t.major,...(t.additionalMajors||[])].filter(Boolean).entries()) {
-      const title=index===0?"主要才能":"主要才能"+(index+1);
+      const step=m.talentStep || index+1;
+      const title=step===1?"主要才能":"主要才能"+step;
       out[title]={"敘述":text(m.descriptionKey),__v2:{descriptionKey:m.descriptionKey},"觸發機率":percent(m.activationChancePercent),
         "條件":text(m.activationConditionKey),"條件搜尋分類":talentCategory(m.activationConditionKey),
         "增益效果":m.effects.map(x=>({"觸發機率":percent(x.activationChancePercent),

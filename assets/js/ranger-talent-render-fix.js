@@ -251,7 +251,7 @@
     const titleText = text(title).replace(/\d+$/g, "");
     const isMain = text(title).includes("主要才能");
     const icon = withIcon && isMain
-      ? `<img class="talent-icon" src="${TLT_ICON(1)}" alt="" onerror="this.remove();">`
+      ? `<img class="talent-icon" src="${TLT_ICON(Number(text(title).match(/\d+$/)?.[0]) || 1)}" alt="" onerror="this.remove();">`
       : "";
     return `<h4 class="talent-title-with-icon">${icon}<span>${html(titleText || title)}</span></h4>`;
   }
@@ -298,7 +298,7 @@
     return text(value);
   }
 
-  function renderBoostTalent(title, content) {
+  function renderBoostTalent(title, content, firstStep = 2) {
     const values = Array.isArray(content)
       ? content
       : (content && typeof content === "object" ? Object.values(content) : [content]);
@@ -314,7 +314,7 @@
           <table class="skill-effect-table talent-boost-table">
             ${colgroup(["33.3333%", "33.3333%", "33.3333%"])}
             <thead>
-              <tr>${items.map((_, index) => `<th><img class="talent-icon talent-inline-icon" src="${TLT_ICON(index + 2)}" alt="" onerror="this.remove();"></th>`).join("")}</tr>
+              <tr>${items.map((_, index) => `<th><img class="talent-icon talent-inline-icon" src="${TLT_ICON(index + firstStep)}" alt="" onerror="this.remove();"></th>`).join("")}</tr>
             </thead>
             <tbody>
               <tr>${items.map((item) => `<td>${html(boostText(item) || "-")}</td>`).join("")}</tr>
@@ -331,7 +331,7 @@
       return `<article class="ranger-talent-card">${talentTitle("主要才能")}<p>${html(value)}</p></article>`;
     }
     return `<div class="ranger-talent-list">${Object.entries(value).map(([title, content]) => {
-      return text(title).includes("強化才能") ? renderBoostTalent(title, content) : renderMainTalent(title, content);
+      return text(title).includes("強化才能") ? renderBoostTalent(title, content, value["主要才能2"] ? 3 : 2) : renderMainTalent(title, content);
     }).join("")}</div>`;
   }
 

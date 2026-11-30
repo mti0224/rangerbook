@@ -224,7 +224,7 @@
   function talentTitle(title, withIcon = true, tag = "h4") {
     const t = text(title).replace(/\d+$/g, "");
     const isMain = text(title).includes("主要才能");
-    const icon = withIcon && isMain ? `<img class="talent-icon" src="${TLT_ICON(1)}" alt="" onerror="this.remove();">` : "";
+    const icon = withIcon && isMain ? `<img class="talent-icon" src="${TLT_ICON(Number(text(title).match(/\d+$/)?.[0]) || 1)}" alt="" onerror="this.remove();">` : "";
     return `<${tag} class="talent-title-with-icon">${icon}<span>${html(t || title)}</span></${tag}>`;
   }
   function renderMainTalent(title, content, ranger) {
@@ -238,11 +238,11 @@
     const effectTable = effects.length ? `<div class="table-scroll talent-main-effect-wrap"><table class="talent-main-effect-table"><colgroup><col class="talent-main-prob-col"><col class="talent-main-condition-col"></colgroup><thead><tr><th>機率</th><th>增益效果</th></tr></thead><tbody>${effects.map((effect) => `<tr><td class="talent-prob-cell">${html(effect.probability || "-")}</td><td>${html(effect.effect || "-")}</td></tr>`).join("")}</tbody></table></div>` : "";
     return `<article class="ranger-talent-card">${talentTitle(title, true)}${description(display(content,"descriptionKey",talentDesc), "ranger-talent-description")}${conditionTable}${effectTable}</article>`;
   }
-  function renderBoostTalent(title, content) {
+  function renderBoostTalent(title, content, firstStep = 2) {
     if (isNone(content)) return "";
     const rows = typeof content === "object" && content !== null ? Object.entries(content).filter(([, value]) => !isNone(value)) : [["0", content]];
     if (!rows.length) return "";
-    return `<article class="ranger-talent-card">${talentTitle(title, false)}<div class="table-scroll talent-boost-table-wrap"><table class="talent-boost-table"><tbody><tr class="talent-boost-icon-row">${rows.map(([,], index) => `<td><img class="talent-icon talent-inline-icon" src="${TLT_ICON(index + 2)}" alt="" onerror="this.remove();"></td>`).join("")}</tr><tr class="talent-boost-text-row">${rows.map(([key, value]) => { const k = text(key); const display = /^\d+$/.test(k) ? valueText(value) : `${k}${valueText(value)}`; return `<td>${html(display)}</td>`; }).join("")}</tr></tbody></table></div></article>`;
+    return `<article class="ranger-talent-card">${talentTitle(title, false)}<div class="table-scroll talent-boost-table-wrap"><table class="talent-boost-table"><tbody><tr class="talent-boost-icon-row">${rows.map(([,], index) => `<td><img class="talent-icon talent-inline-icon" src="${TLT_ICON(index + firstStep)}" alt="" onerror="this.remove();"></td>`).join("")}</tr><tr class="talent-boost-text-row">${rows.map(([key, value]) => { const k = text(key); const display = /^\d+$/.test(k) ? valueText(value) : `${k}${valueText(value)}`; return `<td>${html(display)}</td>`; }).join("")}</tr></tbody></table></div></article>`;
   }
   function renderNormalTalent(title, content, ranger) {
     if (text(title).includes("主要才能")) return renderMainTalent(title, content, ranger);
@@ -255,7 +255,7 @@
   function renderTalent(value, ranger) {
     if (isNone(value)) return "";
     if (typeof value !== "object" || value === null) return renderMainTalent("主要才能", value, ranger);
-    const content = Object.entries(value).map(([title, data]) => text(title).includes("強化才能") ? renderBoostTalent(title, data) : renderNormalTalent(title, data, ranger)).join("");
+    const content = Object.entries(value).map(([title, data]) => text(title).includes("強化才能") ? renderBoostTalent(title, data, value["主要才能2"] ? 3 : 2) : renderNormalTalent(title, data, ranger)).join("");
     return content ? `<div class="ranger-talent-list">${content}</div>` : "";
   }
   function detail(r, animationMeta) {
