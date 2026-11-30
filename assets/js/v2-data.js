@@ -249,12 +249,13 @@
   function talent(t) {
     if (!t) return "無";
     const out={};
-    if(t.major) {const m=t.major;
-      out["主要才能"]={"敘述":text(m.descriptionKey),__v2:{descriptionKey:m.descriptionKey},"觸發機率":percent(m.activationChancePercent),
+    for (const [index,m] of [t.major,...(t.additionalMajors||[])].filter(Boolean).entries()) {
+      const title=index===0?"主要才能":"主要才能"+(index+1);
+      out[title]={"敘述":text(m.descriptionKey),__v2:{descriptionKey:m.descriptionKey},"觸發機率":percent(m.activationChancePercent),
         "條件":text(m.activationConditionKey),"條件搜尋分類":talentCategory(m.activationConditionKey),
         "增益效果":m.effects.map(x=>({"觸發機率":percent(x.activationChancePercent),
           "效果":text(x.localizedEffect),"效果搜尋分類":talentCategory(x.localizedEffect)}))};
-      (m.additionalConditions||[]).forEach((x,i)=>out["主要才能"]["條件"+(i+2)]=text(x.text || x.textKey || x));
+      (m.additionalConditions||[]).forEach((x,i)=>out[title]["條件"+(i+2)]=text(x.text || x.textKey || x));
     }
     out["強化才能"]=(t.enhancements||[]).map(x=>text(x.localizedEffect));
     return out;
@@ -331,7 +332,7 @@
         const sp=x.specPlus, special={};
         sp.specialOptions.forEach((s,i)=>{
           const ref=s.descriptionBindings?{key:s.descriptionKey,bindings:s.descriptionBindings}:s.descriptionKey;
-          special["敘述"]=(special["敘述"]?special["敘述"]+"\n":"")+text(ref);
+          if(s.descriptionKey) special["敘述"]=(special["敘述"]?special["敘述"]+"\n":"")+text(ref);
           special["觸發機率"]=range(s.triggerChance);
           s.conditionKeys.forEach((c,j)=>special["條件"+(i?""+(i+1)+""+(j+1):j?j+1:"")]=text(c));
           const e=s.effect;
