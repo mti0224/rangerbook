@@ -12187,11 +12187,144 @@
         "element": "木"
     },
     {
+        "id": "u1649e-mi",
+        "name": "綠谷出久",
+        "star": "8星",
+        "type": "敏捷型",
+        "element": "木"
+    },
+    {
+        "id": "u1649h-mi",
+        "name": "笨久 綠谷出久",
+        "star": "超進化8星",
+        "type": "敏捷型",
+        "element": "木"
+    },
+    {
+        "id": "u1649u-mi",
+        "name": "雄英高中一年A班 綠谷出久",
+        "star": "終極進化8星",
+        "type": "敏捷型",
+        "element": "木"
+    },
+    {
         "id": "u164e-alex",
         "name": "傳奇打者艾力克斯",
         "star": "6星",
         "type": "力量型",
         "element": "無"
+    },
+    {
+        "id": "u1650e-mi",
+        "name": "我為人人 綠谷出久",
+        "star": "9星",
+        "type": "敏捷型",
+        "element": "木"
+    },
+    {
+        "id": "u1651e-al",
+        "name": "歐爾麥特",
+        "star": "8星",
+        "type": "力量型",
+        "element": "火"
+    },
+    {
+        "id": "u1651h-al",
+        "name": "和平的象徵 歐爾麥特",
+        "star": "超進化8星",
+        "type": "力量型",
+        "element": "火"
+    },
+    {
+        "id": "u1651u-al",
+        "name": "No.1英雄 歐爾麥特",
+        "star": "終極進化8星",
+        "type": "力量型",
+        "element": "火"
+    },
+    {
+        "id": "u1652e-al",
+        "name": "我為人人 歐爾麥特",
+        "star": "9星",
+        "type": "力量型",
+        "element": "火"
+    },
+    {
+        "id": "u1653e-ba",
+        "name": "爆豪勝己",
+        "star": "8星",
+        "type": "智慧型",
+        "element": "火"
+    },
+    {
+        "id": "u1653h-ba",
+        "name": "大爆殺神DYNAMIGHT 爆豪勝己",
+        "star": "超進化8星",
+        "type": "智慧型",
+        "element": "火"
+    },
+    {
+        "id": "u1653u-ba",
+        "name": "雄英高中一年A班 爆豪勝己",
+        "star": "終極進化8星",
+        "type": "智慧型",
+        "element": "火"
+    },
+    {
+        "id": "u1654e-ba",
+        "name": "爆破 爆豪勝己",
+        "star": "9星",
+        "type": "智慧型",
+        "element": "火"
+    },
+    {
+        "id": "u1655e-to",
+        "name": "轟焦凍",
+        "star": "8星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1655h-to",
+        "name": "「焦凍」 轟焦凍",
+        "star": "超進化8星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1655u-to",
+        "name": "雄英高中一年A班 轟焦凍",
+        "star": "終極進化8星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1656e-to",
+        "name": "半凍半燃 轟焦凍",
+        "star": "9星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1657e-sh",
+        "name": "死柄木弔",
+        "star": "8星",
+        "type": "智慧型",
+        "element": "水"
+    },
+    {
+        "id": "u1657h-sh",
+        "name": "崩壞 死柄木弔",
+        "star": "超進化8星",
+        "type": "智慧型",
+        "element": "水"
+    },
+    {
+        "id": "u1657u-sh",
+        "name": "史上最惡敵人 死柄木弔",
+        "star": "終極進化8星",
+        "type": "智慧型",
+        "element": "水"
     },
     {
         "id": "u165e-jessica",
