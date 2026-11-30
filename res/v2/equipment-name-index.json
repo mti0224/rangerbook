@@ -886,6 +886,30 @@
             "nameKey": "EQUIP:eq_2611_wpn_09_nm"
         },
         {
+            "equipCode": "eq_2612_acc_09",
+            "nameKey": "EQUIP:eq_2612_acc_09_nm"
+        },
+        {
+            "equipCode": "eq_2612_acc_19",
+            "nameKey": "EQUIP:eq_2612_acc_19_nm"
+        },
+        {
+            "equipCode": "eq_2612_acc_29",
+            "nameKey": "EQUIP:eq_2612_acc_29_nm"
+        },
+        {
+            "equipCode": "eq_2612_amr_08",
+            "nameKey": "EQUIP:eq_2612_amr_08_nm"
+        },
+        {
+            "equipCode": "eq_2612_amr_18",
+            "nameKey": "EQUIP:eq_2612_amr_18_nm"
+        },
+        {
+            "equipCode": "eq_2612_wpn_07",
+            "nameKey": "EQUIP:eq_2612_wpn_07_nm"
+        },
+        {
             "equipCode": "eq_7s_acc_06",
             "nameKey": "EQUIP:eq_7s_acc_06_nm"
         },

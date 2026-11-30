@@ -2,6 +2,14 @@
     "schemaVersion": 2,
     "officialReferencedButAbsentFromApi": [
         {
+            "key": "ABILITY:aab238_repeatCooltimeAdd_desc",
+            "zh_TW": ""
+        },
+        {
+            "key": "ABILITY:aab238_repeatCooltimeAdd_nm",
+            "zh_TW": ""
+        },
+        {
             "key": "ABILITY:ab001_sleep_desc",
             "zh_TW": ""
         },
@@ -67,6 +75,22 @@
         },
         {
             "key": "ABILITY:ab227_st_kback2str_nm",
+            "zh_TW": ""
+        },
+        {
+            "key": "ABILITY:ab237_repeatMineralAdd_desc",
+            "zh_TW": ""
+        },
+        {
+            "key": "ABILITY:ab237_repeatMineralAdd_nm",
+            "zh_TW": ""
+        },
+        {
+            "key": "ABILITY:ab238_repeatCooltimeAdd_desc",
+            "zh_TW": ""
+        },
+        {
+            "key": "ABILITY:ab238_repeatCooltimeAdd_nm",
             "zh_TW": ""
         },
         {
@@ -3019,6 +3043,8 @@
     "generatedDescriptionKeysNotStructured": [],
     "officialGapClassification": {
         "absentFromCurrentApi": [
+            "ABILITY:aab238_repeatCooltimeAdd_desc",
+            "ABILITY:aab238_repeatCooltimeAdd_nm",
             "ABILITY:ab001_sleep_desc",
             "ABILITY:ab002_poison_desc",
             "ABILITY:ab003_reaper_desc",
@@ -3036,6 +3062,10 @@
             "ABILITY:ab225_aMirror_nm",
             "ABILITY:ab227_st_kback2str_desc",
             "ABILITY:ab227_st_kback2str_nm",
+            "ABILITY:ab237_repeatMineralAdd_desc",
+            "ABILITY:ab237_repeatMineralAdd_nm",
+            "ABILITY:ab238_repeatCooltimeAdd_desc",
+            "ABILITY:ab238_repeatCooltimeAdd_nm",
             "ABILITY:ab302_fortune_fir_desc",
             "ABILITY:ab302_fortune_fir_nm",
             "ABILITY:ab601_def_missile_desc",

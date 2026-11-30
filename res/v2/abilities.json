@@ -481,7 +481,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 80,
+                    "chancePercent": 85,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -499,7 +499,7 @@
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
                     "effectFactor": 300,
-                    "effectSubFactor": 10
+                    "effectSubFactor": 6
                 }
             ]
         },
@@ -1060,6 +1060,72 @@
             ]
         },
         {
+            "abilityCode": "aab237_repeatMineralAdd",
+            "nameKey": "ABILITY:aab237_repeatMineralAdd_nm",
+            "descriptionKey": "ABILITY:aab237_repeatMineralAdd_desc",
+            "icon": "ab219_mineraladd_icon.png",
+            "tags": {
+                "awakening": true,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_MINERAL_ADD",
+                        "args": [
+                            1000,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_MINERAL_ADD",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 1000,
+                    "effectSubFactor": 3
+                }
+            ]
+        },
+        {
+            "abilityCode": "aab238_repeatCooltimeAdd",
+            "nameKey": "ABILITY:aab238_repeatCooltimeAdd_nm",
+            "descriptionKey": "ABILITY:aab238_repeatCooltimeAdd_desc",
+            "icon": "ab224_cooltimeadd_icon.png",
+            "tags": {
+                "awakening": true,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_FREEZE_COOLTIME",
+                        "args": [
+                            6,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_FREEZE_COOLTIME",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 6,
+                    "effectSubFactor": 3
+                }
+            ]
+        },
+        {
             "abilityCode": "aab501_anti_tor",
             "nameKey": "ABILITY:aab501_anti_tor_nm",
             "descriptionKey": "ABILITY:aab501_anti_tor_desc",
@@ -1161,6 +1227,33 @@
                     "conditions": [],
                     "effectKey": "CUSTOM:ABILITY_ACTION_TYPE_CLONE",
                     "effectCode": "CLONE",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                }
+            ]
+        },
+        {
+            "abilityCode": "aab604_copyally",
+            "nameKey": "ABILITY:aab604_copyally_nm",
+            "descriptionKey": "ABILITY:aab604_copyally_desc",
+            "icon": "ab604_copyally_icon.png",
+            "tags": {
+                "awakening": true,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 30,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": "CUSTOM:ABILITY_ACTION_TYPE_COPY_ALLY",
+                    "effectCode": "COPY_ALLY",
                     "aptitudeCode": "NONE",
                     "effectFactor": 0,
                     "effectSubFactor": 0
@@ -2966,7 +3059,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 90,
+                    "chancePercent": 95,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -2984,7 +3077,7 @@
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
                     "effectFactor": 300,
-                    "effectSubFactor": 10
+                    "effectSubFactor": 6
                 }
             ]
         },
@@ -3001,7 +3094,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 52,
+                    "chancePercent": 55,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -3019,7 +3112,7 @@
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
                     "effectFactor": 1000,
-                    "effectSubFactor": 10
+                    "effectSubFactor": 6
                 }
             ]
         },
@@ -4774,6 +4867,165 @@
                     "aptitudeCode": "PASS_UNBEATABLE",
                     "effectFactor": 1,
                     "effectSubFactor": 0
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab236_colossus",
+            "nameKey": "ABILITY:ab236_colossus_nm",
+            "descriptionKey": "ABILITY:ab236_colossus_desc",
+            "icon": "ab236_colossus_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": null,
+                    "effectCode": "NONE",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            10,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.1,
+                    "effectSubFactor": 10
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            10,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.1,
+                    "effectSubFactor": 10
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            10,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.1,
+                    "effectSubFactor": 10
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab237_repeatMineralAdd",
+            "nameKey": "ABILITY:ab237_repeatMineralAdd_nm",
+            "descriptionKey": "ABILITY:ab237_repeatMineralAdd_desc",
+            "icon": "ab219_mineraladd_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_MINERAL_ADD",
+                        "args": [
+                            1000,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_MINERAL_ADD",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 1000,
+                    "effectSubFactor": 3
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab238_repeatCooltimeAdd",
+            "nameKey": "ABILITY:ab238_repeatCooltimeAdd_nm",
+            "descriptionKey": "ABILITY:ab238_repeatCooltimeAdd_desc",
+            "icon": "ab224_cooltimeadd_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_FREEZE_COOLTIME",
+                        "args": [
+                            6,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_FREEZE_COOLTIME",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 6,
+                    "effectSubFactor": 3
                 }
             ]
         },
@@ -8266,6 +8518,33 @@
             "nameKey": "ABILITY:ab701_team_2610_nm",
             "descriptionKey": "ABILITY:ab701_team_2610_desc",
             "icon": "ab701_team_2610_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": true
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_BATTLE",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": "CUSTOM:ABILITY_ACTION_TYPE_BUFF",
+                    "effectCode": "BUFF",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab701_team_2612",
+            "nameKey": "ABILITY:ab701_team_2612_nm",
+            "descriptionKey": "ABILITY:ab701_team_2612_desc",
+            "icon": "ab701_team_2612_icon.png",
             "tags": {
                 "awakening": false,
                 "enemy": false,

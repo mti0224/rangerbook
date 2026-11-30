@@ -680,17 +680,17 @@
     },
     {
         "key": "ABILITY:aab219_mineraladd_desc",
-        "zh_TW": "出動擁有此能力的Ranger時，能以高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始10秒後發動。",
-        "en": "Gives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 10 seconds after the battle starts.",
-        "th": "มีโอกาสสูงที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 10 วินาทีหลังเริ่มการต่อสู้",
-        "jp": "アビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を高確率で増加させます。このアビリティは戦闘開始から10秒後以降に発動します。"
+        "zh_TW": "出動擁有此能力的Ranger時，能以超高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始6秒後發動。",
+        "en": "Gives a very high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 6 seconds after the battle starts.",
+        "th": "มีโอกาสสูงมากที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 6 วินาทีหลังเริ่มการต่อสู้",
+        "jp": "アビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を超高確率で増加させます。このアビリティは戦闘開始から6秒後以降に発動します。"
     },
     {
         "key": "ABILITY:aab219_mineraladd_na_desc",
-        "zh_TW": "（未獲得的能力）\\n出動擁有此能力的Ranger時，能以高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始10秒後發動。",
-        "en": "(Abilities not yet received)\\nGives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 10 seconds after the battle starts.",
-        "th": "(ความสามารถที่ยังไม่ได้รับ)\\nมีโอกาสสูงที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 10 วินาทีหลังเริ่มการต่อสู้",
-        "jp": "(未獲得アビリティ)\\nアビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を高確率で増加させます。このアビリティは戦闘開始から10秒後以降に発動します。"
+        "zh_TW": "（未獲得的能力）\\n出動擁有此能力的Ranger時，能以超高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始6秒後發動。",
+        "en": "(Abilities not yet received)\\nGives a very high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 6 seconds after the battle starts.",
+        "th": "(ความสามารถที่ยังไม่ได้รับ)\\nมีโอกาสสูงมากที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 6 วินาทีหลังเริ่มการต่อสู้",
+        "jp": "(未獲得アビリティ)\\nアビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を超高確率で増加させます。このアビリティは戦闘開始から6秒後以降に発動します。"
     },
     {
         "key": "ABILITY:aab219_mineraladd_nm",
@@ -897,17 +897,17 @@
     },
     {
         "key": "ABILITY:aab232_antiminadd_desc",
-        "zh_TW": "持有此能力的Ranger能抵擋對方的「增加礦物成本」能力。\n\n*對象能力：增加敵方礦物成本、增加敵方礦物成本2",
-        "en": "Rangers with this Ability block enemies' Cost Increase Abilities.\n\n- Affected Abilities: Enemy Cost Increase, Enemy Cost Increase 2",
-        "th": "เรนเจอร์ที่มีความสามารถนี้จะป้องกันความสามารถ \"ศัตรูใช้แร่ธาตุเพิ่มขึ้น\" ของฝ่ายตรงข้ามได้\n\n*ความสามารถที่เข้าข่าย: ศัตรูใช้แร่ธาตุเพิ่มขึ้น, ศัตรูใช้แร่ธาตุเพิ่มขึ้น 2",
-        "jp": "該当アビリティを持つレンジャーは、相手の[ミネラル増加]アビリティを防御します。\n\n* 対象アビリティ:敵ミネラル増加、敵ミネラル増加2"
+        "zh_TW": "持有此能力的Ranger能抵擋對方的「增加礦物成本」能力。\n\n*對象能力：增加敵方礦物成本、增加敵方礦物成本2、反覆增加敵方礦物成本",
+        "en": "Rangers with this Ability block enemies' Cost Increase Abilities.\n\n- Affected Abilities: Enemy Cost Increase, Enemy Cost Increase 2, Enemy Repeat Mineral Cost Increase",
+        "th": "เรนเจอร์ที่มีความสามารถนี้จะป้องกันความสามารถ \"ศัตรูใช้แร่ธาตุเพิ่มขึ้น\" ของฝ่ายตรงข้ามได้\n\n*ความสามารถที่เข้าข่าย: ศัตรูใช้แร่ธาตุเพิ่มขึ้น, ศัตรูใช้แร่ธาตุเพิ่มขึ้น 2, ศัตรูใช้แร่ธาตุเพิ่มขึ้นซ้ำ",
+        "jp": "該当アビリティを持つレンジャーは、相手の[ミネラル増加]アビリティを防御します。\n\n＊対象アビリティ：敵ミネラル増加、敵ミネラル増加2、敵反復ミネラル増加"
     },
     {
         "key": "ABILITY:aab232_antiminadd_na_desc",
-        "zh_TW": "（未獲得的能力）\\n\\n持有此能力的Ranger能抵擋對方的「增加礦物成本」能力。\n\n*對象能力：增加敵方礦物成本、增加敵方礦物成本2",
-        "en": "(Abilities not yet received)\\n\\nRangers with this Ability block enemies' Cost Increase Abilities.\n\n- Affected Abilities: Enemy Cost Increase, Enemy Cost Increase 2",
-        "th": "(ความสามารถที่ยังไม่ได้รับ)\\n\\nเรนเจอร์ที่มีความสามารถนี้จะป้องกันความสามารถ \"ศัตรูใช้แร่ธาตุเพิ่มขึ้น\" ของฝ่ายตรงข้ามได้\n\n*ความสามารถที่เข้าข่าย: ศัตรูใช้แร่ธาตุเพิ่มขึ้น, ศัตรูใช้แร่ธาตุเพิ่มขึ้น 2",
-        "jp": "(未獲得アビリティ)\\n\\n該当アビリティを持つレンジャーは、相手の[ミネラル増加]アビリティを防御します。\n\n* 対象アビリティ:敵ミネラル増加、敵ミネラル増加2"
+        "zh_TW": "（未獲得的能力）\\n\\n持有此能力的Ranger能抵擋對方的「增加礦物成本」能力。\n\n*對象能力：增加敵方礦物成本、增加敵方礦物成本2、反覆增加敵方礦物成本",
+        "en": "(Abilities not yet received)\\n\\nRangers with this Ability block enemies' Cost Increase Abilities.\n\n- Affected Abilities: Enemy Cost Increase, Enemy Cost Increase 2, Enemy Repeat Mineral Cost Increase",
+        "th": "(ความสามารถที่ยังไม่ได้รับ)\\n\\nเรนเจอร์ที่มีความสามารถนี้จะป้องกันความสามารถ \"ศัตรูใช้แร่ธาตุเพิ่มขึ้น\" ของฝ่ายตรงข้ามได้\n\n*ความสามารถที่เข้าข่าย: ศัตรูใช้แร่ธาตุเพิ่มขึ้น, ศัตรูใช้แร่ธาตุเพิ่มขึ้น 2, ศัตรูใช้แร่ธาตุเพิ่มขึ้นซ้ำ",
+        "jp": "(未獲得アビリティ)\\n\\n該当アビリティを持つレンジャーは、相手の[ミネラル増加]アビリティを防御します。\n\n＊対象アビリティ：敵ミネラル増加、敵ミネラル増加2、敵反復ミネラル増加"
     },
     {
         "key": "ABILITY:aab232_antiminadd_nm",
@@ -936,6 +936,34 @@
         "en": "Resistance: Deployment Freeze",
         "th": "ต่อต้าน:หยุดศัตรูออกปฏิบัติการชั่วคราว",
         "jp": "抵抗 : 出動一時停止"
+    },
+    {
+        "key": "ABILITY:aab237_repeatMineralAdd_X_desc",
+        "zh_TW": "（未獲得的能力）\\n\\n出動擁有此能力的Ranger後，每3秒以高機率增加敵方隊伍1隻等待出動中Ranger的礦物成本。",
+        "en": "(Abilities not yet received)\\n\\nGives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers every 3 seconds starting immediately after Rangers with this Ability are deployed.",
+        "th": "(ความสามารถที่ยังไม่ได้รับ)\\n\\nทุก 3 วินาทีหลังจากเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ มีโอกาสสูงที่จะเพิ่มแร่ธาตุที่ใช้สร้างให้เรนเจอร์รอออกปฏิบัติการในทีมศัตรู 1 ตัว",
+        "jp": "(未獲得アビリティ)\\n\\nアビリティを所持するレンジャーの出撃直後から、3秒ごとに相手チームの出撃待機中のレンジャー1体のミネラルを高確率で増加させます。"
+    },
+    {
+        "key": "ABILITY:aab237_repeatMineralAdd_desc",
+        "zh_TW": "出動擁有此能力的Ranger後，每3秒以高機率增加敵方隊伍1隻等待出動中Ranger的礦物成本。",
+        "en": "Gives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers every 3 seconds starting immediately after Rangers with this Ability are deployed.",
+        "th": "ทุก 3 วินาทีหลังจากเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ มีโอกาสสูงที่จะเพิ่มแร่ธาตุที่ใช้สร้างให้เรนเจอร์รอออกปฏิบัติการในทีมศัตรู 1 ตัว",
+        "jp": "アビリティを所持するレンジャーの出撃直後から、3秒ごとに相手チームの出撃待機中のレンジャー1体のミネラルを高確率で増加させます。"
+    },
+    {
+        "key": "ABILITY:aab237_repeatMineralAdd_na_desc",
+        "zh_TW": "（未獲得的能力）\\n\\n出動擁有此能力的Ranger後，每3秒以高機率增加敵方隊伍1隻等待出動中Ranger的礦物成本。",
+        "en": "(Abilities not yet received)\\n\\nGives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers every 3 seconds starting immediately after Rangers with this Ability are deployed.",
+        "th": "(ความสามารถที่ยังไม่ได้รับ)\\n\\nทุก 3 วินาทีหลังจากเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ มีโอกาสสูงที่จะเพิ่มแร่ธาตุที่ใช้สร้างให้เรนเจอร์รอออกปฏิบัติการในทีมศัตรู 1 ตัว",
+        "jp": "(未獲得アビリティ)\\n\\nアビリティを所持するレンジャーの出撃直後から、3秒ごとに相手チームの出撃待機中のレンジャー1体のミネラルを高確率で増加させます。"
+    },
+    {
+        "key": "ABILITY:aab237_repeatMineralAdd_nm",
+        "zh_TW": "反覆增加敵方礦物成本",
+        "en": "Enemy Repeat Mineral Cost Increase",
+        "th": "ศัตรูใช้แร่ธาตุเพิ่มขึ้นซ้ำ",
+        "jp": "敵反復ミネラル増加"
     },
     {
         "key": "ABILITY:aab501_anti_tor_desc",
@@ -1020,6 +1048,27 @@
         "en": "Spawn Clone",
         "th": "สร้างร่างโคลน",
         "jp": "クローン生成"
+    },
+    {
+        "key": "ABILITY:aab604_copyally_desc",
+        "zh_TW": "出動時能以一定機率召喚1隻同隊伍的Ranger。\n\n※對象不包含飛翔／對空迎擊Ranger以及超重量級Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
+        "en": "Has a set chance of summoning 1 allied team Ranger when Rangers deploy.　 \n- Flyer, Air Ambush, and Super Giant Rangers are not eligible to be summoned in this way.\n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
+        "th": "เมื่อออกปฏิบัติการมีโอกาสเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n\n*เรนเจอร์บิน เรนเจอร์สกัดกั้นยูนิตบิน และเรนเจอร์ไซส์ยักษ์จะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
+        "jp": "出動時、一定確率で同じチームのレンジャー1体を召喚します。\n\n※飛行・飛行迎撃レンジャー、及び超ド級レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
+    },
+    {
+        "key": "ABILITY:aab604_copyally_na_desc",
+        "zh_TW": "（未獲得的能力）\\n\\n出動時能以一定機率召喚1隻同隊伍的Ranger。\n※對象不包含飛翔／對空迎擊Ranger以及超重量級Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
+        "en": "(Abilities not yet received)\\Has a set chance of summoning 1 allied team Ranger when Rangers deploy.　 \n- Flyer, Air Ambush, and Super Giant Rangers are not eligible to be summoned in this way.\n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
+        "th": "(ความสามารถที่ยังไม่ได้รับ)\\n\\nเมื่อออกปฏิบัติการมีโอกาสเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n*เรนเจอร์บิน เรนเจอร์สกัดกั้นยูนิตบิน และเรนเจอร์ไซส์ยักษ์จะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
+        "jp": "(未獲得アビリティ)\\n\\n出動時、一定確率で同じチームのレンジャー1体を召喚します。\n※飛行・飛行迎撃レンジャー、及び超ド級レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
+    },
+    {
+        "key": "ABILITY:aab604_copyally_nm",
+        "zh_TW": "夥伴分身",
+        "en": "Ally Clone",
+        "th": "โคลนนิ่งพรรคพวก",
+        "jp": "味方クローン"
     },
     {
         "key": "ABILITY:ab001_sleep",
@@ -2353,10 +2402,10 @@
     },
     {
         "key": "ABILITY:ab219_mineraladd2_X_na_desc",
-        "zh_TW": "（超進化、★9進化限定能力）\\n\\n出動擁有此能力的Ranger時，能以一定機率大幅增加敵方隊伍1隻Ranger的生產礦物成本​​。\\n此能力可於戰鬥開始10秒後發動。",
-        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nGives a set chance of greatly increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. \\nThis Ability can activate from 10 seconds after the battle starts.",
-        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nมีโอกาสในระดับหนึ่งที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู 1 ตัวอย่างมากเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ \\nความสามารถนี้จะแสดงผลเมื่อผ่านไป 10 วินาทีหลังเริ่มการต่อสู้",
-        "jp": "(超進化、★9進化限定アビリティ)\\n\\nアビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を一定確率で大幅に増加させます。\\nこのアビリティは戦闘開始から10秒後以降に発動します。"
+        "zh_TW": "（超進化、★9進化限定能力）\\n\\n出動擁有此能力的Ranger時，能以高機率大幅增加敵方隊伍1隻Ranger的生產礦物成本​​。\\n此能力可於戰鬥開始6秒後發動。",
+        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nGives a high chance of greatly increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. \\nThis Ability can activate from 6 seconds after the battle starts.",
+        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nมีโอกาสสูงที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู 1 ตัวอย่างมากเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ \\nความสามารถนี้จะแสดงผลเมื่อผ่านไป 6 วินาทีหลังเริ่มการต่อสู้",
+        "jp": "(超進化、★9進化限定アビリティ)\\n\\nアビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を高確率で大幅に増加させます。\\nこのアビリティは戦闘開始から6秒後以降に発動します。"
     },
     {
         "key": "ABILITY:ab219_mineraladd2_X_nm",
@@ -2367,10 +2416,10 @@
     },
     {
         "key": "ABILITY:ab219_mineraladd2_desc",
-        "zh_TW": "出動擁有此能力的Ranger時，能以一定機率大幅增加敵方隊伍1隻Ranger的生產礦物成本​​。\\n此能力可於戰鬥開始10秒後發動。",
-        "en": "Gives a set chance of greatly increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. \\nThis Ability can activate from 10 seconds after the battle starts.",
-        "th": "มีโอกาสในระดับหนึ่งที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู 1 ตัวอย่างมากเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ \\nความสามารถนี้จะแสดงผลเมื่อผ่านไป 10 วินาทีหลังเริ่มการต่อสู้",
-        "jp": "アビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を一定確率で大幅に増加させます。\\nこのアビリティは戦闘開始から10秒後以降に発動します。"
+        "zh_TW": "出動擁有此能力的Ranger時，能以高機率大幅增加敵方隊伍1隻Ranger的生產礦物成本​​。\\n此能力可於戰鬥開始6秒後發動。",
+        "en": "Gives a high chance of greatly increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. \\nThis Ability can activate from 6 seconds after the battle starts.",
+        "th": "มีโอกาสสูงที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู 1 ตัวอย่างมากเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ \\nความสามารถนี้จะแสดงผลเมื่อผ่านไป 6 วินาทีหลังเริ่มการต่อสู้",
+        "jp": "アビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を高確率で大幅に増加させます。\\nこのアビリティは戦闘開始から6秒後以降に発動します。"
     },
     {
         "key": "ABILITY:ab219_mineraladd2_nm",
@@ -2381,10 +2430,10 @@
     },
     {
         "key": "ABILITY:ab219_mineraladd_X_na_desc",
-        "zh_TW": "超進化後就可以另外獲得1項能力！\\n出動擁有此能力的Ranger時，能以高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始10秒後發動。",
-        "en": "Hyper evolve to get 1 more Ability!\\nGives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 10 seconds after the battle starts.",
-        "th": "หากอัพเกรดขั้นไฮเปอร์ จะทำให้ได้รับความสามารถเพิ่มขึ้นอีก 1 อย่าง!\\nมีโอกาสสูงที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 10 วินาทีหลังเริ่มการต่อสู้",
-        "jp": "超進化するとアビリティをもう1つ獲得できます！\\nアビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を高確率で増加させます。このアビリティは戦闘開始から10秒後以降に発動します。"
+        "zh_TW": "超進化後就可以另外獲得1項能力！\\n出動擁有此能力的Ranger時，能以超高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始6秒後發動。",
+        "en": "Hyper evolve to get 1 more Ability!\\nGives a very high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 6 seconds after the battle starts.",
+        "th": "หากอัพเกรดขั้นไฮเปอร์ จะทำให้ได้รับความสามารถเพิ่มขึ้นอีก 1 อย่าง!\\nมีโอกาสสูงมากที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 6 วินาทีหลังเริ่มการต่อสู้",
+        "jp": "超進化するとアビリティをもう1つ獲得できます！\\nアビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を超高確率で増加させます。このアビリティは戦闘開始から6秒後以降に発動します。"
     },
     {
         "key": "ABILITY:ab219_mineraladd_X_nm",
@@ -2395,10 +2444,10 @@
     },
     {
         "key": "ABILITY:ab219_mineraladd_desc",
-        "zh_TW": "出動擁有此能力的Ranger時，能以高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始10秒後發動。",
-        "en": "Gives a high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 10 seconds after the battle starts.",
-        "th": "มีโอกาสสูงที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู1ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 10 วินาทีหลังเริ่มการต่อสู้",
-        "jp": "アビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を高確率で増加させます。このアビリティは戦闘開始から10秒後以降に発動します。"
+        "zh_TW": "出動擁有此能力的Ranger時，能以超高機率增加敵方隊伍1隻Ranger的生產礦物成本。此能力可於戰鬥開始6秒後發動。",
+        "en": "Gives a very high chance of increasing the Mineral Cost for one of the opposing team's Rangers when Rangers with this Ability are deployed. This Ability can activate from 6 seconds after the battle starts.",
+        "th": "มีโอกาสสูงมากที่จะเพิ่มค่าแร่ธาตุเรนเจอร์ซึ่งจะออกปฏิบัติการของทีมศัตรู 1 ตัวเมื่อเรนเจอร์ที่มีความสามารถนี้ออกปฏิบัติการ ความสามารถนี้จะแสดงผลเมื่อผ่านไป 6 วินาทีหลังเริ่มการต่อสู้",
+        "jp": "アビリティを保有しているレンジャーが出動する時、相手チームの出動レンジャー1体のミネラル費用を超高確率で増加させます。このアビリティは戦闘開始から6秒後以降に発動します。"
     },
     {
         "key": "ABILITY:ab219_mineraladd_nm",
@@ -3277,10 +3326,10 @@
     },
     {
         "key": "ABILITY:ab232_antiminadd_desc",
-        "zh_TW": "持有此能力的Ranger能抵擋對方的「增加礦物成本」能力。\n\n*對象能力：增加敵方礦物成本、增加敵方礦物成本2",
-        "en": "Rangers with this Ability block enemies' Cost Increase Abilities.\n\n- Affected Abilities: Enemy Cost Increase, Enemy Cost Increase 2",
-        "th": "เรนเจอร์ที่มีความสามารถนี้จะป้องกันความสามารถ \"ศัตรูใช้แร่ธาตุเพิ่มขึ้น\" ของฝ่ายตรงข้ามได้\n\n*ความสามารถที่เข้าข่าย: ศัตรูใช้แร่ธาตุเพิ่มขึ้น, ศัตรูใช้แร่ธาตุเพิ่มขึ้น 2",
-        "jp": "該当アビリティを持つレンジャーは、相手の[ミネラル増加]アビリティを防御します。\n\n* 対象アビリティ:敵ミネラル増加、敵ミネラル増加2"
+        "zh_TW": "持有此能力的Ranger能抵擋對方的「增加礦物成本」能力。\n\n*對象能力：增加敵方礦物成本、增加敵方礦物成本2、反覆增加敵方礦物成本",
+        "en": "Rangers with this Ability block enemies' Cost Increase Abilities.\n\n- Affected Abilities: Enemy Cost Increase, Enemy Cost Increase 2, Enemy Repeat Mineral Cost Increase",
+        "th": "เรนเจอร์ที่มีความสามารถนี้จะป้องกันความสามารถ \"ศัตรูใช้แร่ธาตุเพิ่มขึ้น\" ของฝ่ายตรงข้ามได้\n\n*ความสามารถที่เข้าข่าย: ศัตรูใช้แร่ธาตุเพิ่มขึ้น, ศัตรูใช้แร่ธาตุเพิ่มขึ้น 2, ศัตรูใช้แร่ธาตุเพิ่มขึ้นซ้ำ",
+        "jp": "該当アビリティを持つレンジャーは、相手の[ミネラル増加]アビリティを防御します。\n\n＊対象アビリティ：敵ミネラル増加、敵ミネラル増加2、敵反復ミネラル増加"
     },
     {
         "key": "ABILITY:ab232_antiminadd_nm",
@@ -3379,6 +3428,27 @@
         "en": "Shield Pierce",
         "th": "เจาะโล่ป้องกัน",
         "jp": "シールド貫通"
+    },
+    {
+        "key": "ABILITY:ab236_colossus",
+        "zh_TW": "超重量級",
+        "en": "Super Giant",
+        "th": "ไซส์ยักษ์",
+        "jp": "超ド級"
+    },
+    {
+        "key": "ABILITY:ab236_colossus_desc",
+        "zh_TW": "狀態異常無效：不會受到大部分狀態異常、強制移動技能、部分能力和所有降臨機關的影響。\n能力值持續增加：不論出動的時機，將依戰鬥的經過時間來持續提升攻擊力和體力。（※增加量將依關卡而有所不同）\n※若已在戰場出動中，無法重複出動。",
+        "en": "Nullify status ailments: Blocks effects of most status ailments, forced movement Skills, some Abilities, and all Advent gimmicks.\nContinuous stat increase: Continuously increases ATK and HP as the battle progresses, regardless of when it is deployed. (- Increase amounts vary by stage)\n - Rangers can't be deployed again if they are already on the battlefield.",
+        "th": "ต้านสถานะผิดปกติ: จะไม่ได้รับผลจากทักษะสถานะผิดปกติแทบทุกชนิด ทักษะบังคับเคลื่อนย้าย ความสามารถบางส่วน รวมถึงกลไกจุติทั้งหมด\nเพิ่มค่าสถานะต่อเนื่อง: พลังโจมตีและพลังชีวิตจะเพิ่มขึ้นอย่างต่อเนื่องตามระยะเวลาการต่อสู้ที่ผ่านไปโดยไม่คำนึงว่าจะออกปฏิบัติการเมื่อใด (*ปริมาณที่เพิ่มขึ้นจะแตกต่างกันไปตามแต่ละสเตจ)\n*หากออกปฏิบัติการในสนามรบอยู่แล้ว จะไม่สามารถส่งเข้าร่วมการรบซ้ำซ้อนกันได้",
+        "jp": "状態異常無効：ほとんどの状態異常および強制移動スキルと一部のアビリティ、すべての降臨ギミックの影響を受けません。\nステータス持続増加：出撃したタイミングに関わらず、バトルの経過時間に比例して攻撃力と体力が継続的に上昇します。（※増加量はステージごとに異なります）\n※すでに戦場に出撃中の場合、重複して出撃させることはできません。"
+    },
+    {
+        "key": "ABILITY:ab236_colossus_nm",
+        "zh_TW": "超重量級",
+        "en": "Super Giant",
+        "th": "ไซส์ยักษ์",
+        "jp": "超ド級"
     },
     {
         "key": "ABILITY:ab301_absorb",
@@ -4103,10 +4173,10 @@
     },
     {
         "key": "ABILITY:ab604_copyally2_X_na_desc",
-        "zh_TW": "（超進化、★9進化限定能力）\\n\\n出動時能以高機率召喚1隻同隊伍的Ranger。\n※對象不包含飛翔／對空迎擊Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
-        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nHas a high chance of summoning 1 allied team Ranger when Rangers deploy.\n- Flyer and Air Ambush Rangers are not eligible to be summoned in this way. \n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
-        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nเมื่อออกปฏิบัติการมีโอกาสสูงที่จะเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n*เรนเจอร์บินและเรนเจอร์สกัดกั้นยูนิตบินจะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
-        "jp": "(超進化、★9進化限定アビリティ)\\n\\n出動時、高確率で同じチームのレンジャー1体を召喚します。\n※飛行・飛行迎撃レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
+        "zh_TW": "（超進化、★9進化限定能力）\\n\\n出動時能以高機率召喚1隻同隊伍的Ranger。\n※對象不包含飛翔／對空迎擊Ranger以及超重量級Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
+        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nHas a high chance of summoning 1 allied team Ranger when Rangers deploy.\n- Flyer, Air Ambush, and Super Giant Rangers are not eligible to be summoned in this way.\n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
+        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nเมื่อออกปฏิบัติการมีโอกาสสูงที่จะเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n*เรนเจอร์บิน เรนเจอร์สกัดกั้นยูนิตบิน และเรนเจอร์ไซส์ยักษ์จะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
+        "jp": "(超進化、★9進化限定アビリティ)\\n\\n出動時、高確率で同じチームのレンジャー1体を召喚します。\n※飛行・飛行迎撃レンジャー、及び超ド級レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
     },
     {
         "key": "ABILITY:ab604_copyally2_X_nm",
@@ -4117,10 +4187,10 @@
     },
     {
         "key": "ABILITY:ab604_copyally2_desc",
-        "zh_TW": "出動時能以高機率召喚1隻同隊伍的Ranger。\n※對象不包含飛翔／對空迎擊Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
-        "en": "Has a high chance of summoning 1 allied team Ranger when Rangers deploy.\n- Flyer and Air Ambush Rangers are not eligible to be summoned in this way. \n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
-        "th": "เมื่อออกปฏิบัติการมีโอกาสสูงที่จะเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n*เรนเจอร์บินและเรนเจอร์สกัดกั้นยูนิตบินจะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
-        "jp": "出動時、高確率で同じチームのレンジャー1体を召喚します。\n※飛行・飛行迎撃レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
+        "zh_TW": "出動時能以高機率召喚1隻同隊伍的Ranger。\n※對象不包含飛翔／對空迎擊Ranger以及超重量級Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
+        "en": "Has a high chance of summoning 1 allied team Ranger when Rangers deploy.\n- Flyer, Air Ambush, and Super Giant Rangers are not eligible to be summoned in this way.\n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
+        "th": "เมื่อออกปฏิบัติการมีโอกาสสูงที่จะเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n*เรนเจอร์บิน เรนเจอร์สกัดกั้นยูนิตบิน และเรนเจอร์ไซส์ยักษ์จะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
+        "jp": "出動時、高確率で同じチームのレンジャー1体を召喚します。\n※飛行・飛行迎撃レンジャー、及び超ド級レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
     },
     {
         "key": "ABILITY:ab604_copyally2_nm",
@@ -4131,10 +4201,10 @@
     },
     {
         "key": "ABILITY:ab604_copyally_X_na_desc",
-        "zh_TW": "（超進化、★9進化限定能力）\\n\\n出動時能以一定機率召喚1隻同隊伍的Ranger。\n\n※對象不包含飛翔／對空迎擊Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
-        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nHas a set chance of summoning 1 allied team Ranger when Rangers deploy.　 \n- Flyer and Air Ambush Rangers are not eligible to be summoned in this way. \n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
-        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nเมื่อออกปฏิบัติการมีโอกาสเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n\n*เรนเจอร์บินและเรนเจอร์สกัดกั้นยูนิตบินจะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
-        "jp": "(超進化、★9進化限定アビリティ)\\n\\n出動時、一定確率で同じチームのレンジャー1体を召喚します。\n\n※飛行・飛行迎撃レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
+        "zh_TW": "（超進化、★9進化限定能力）\\n\\n出動時能以一定機率召喚1隻同隊伍的Ranger。\n\n※對象不包含飛翔／對空迎擊Ranger以及超重量級Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
+        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nHas a set chance of summoning 1 allied team Ranger when Rangers deploy.　 \n- Flyer, Air Ambush, and Super Giant Rangers are not eligible to be summoned in this way.\n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
+        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nเมื่อออกปฏิบัติการมีโอกาสเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n\n*เรนเจอร์บิน เรนเจอร์สกัดกั้นยูนิตบิน และเรนเจอร์ไซส์ยักษ์จะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
+        "jp": "(超進化、★9進化限定アビリティ)\\n\\n出動時、一定確率で同じチームのレンジャー1体を召喚します。\n\n※飛行・飛行迎撃レンジャー、及び超ド級レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
     },
     {
         "key": "ABILITY:ab604_copyally_X_nm",
@@ -4145,10 +4215,10 @@
     },
     {
         "key": "ABILITY:ab604_copyally_desc",
-        "zh_TW": "出動時能以一定機率召喚1隻同隊伍的Ranger。\n\n※對象不包含飛翔／對空迎擊Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
-        "en": "Has a set chance of summoning 1 allied team Ranger when Rangers deploy.　 \n- Flyer and Air Ambush Rangers are not eligible to be summoned in this way. \n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
-        "th": "เมื่อออกปฏิบัติการมีโอกาสเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n\n*เรนเจอร์บินและเรนเจอร์สกัดกั้นยูนิตบินจะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
-        "jp": "出動時、一定確率で同じチームのレンジャー1体を召喚します。\n\n※飛行・飛行迎撃レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
+        "zh_TW": "出動時能以一定機率召喚1隻同隊伍的Ranger。\n\n※對象不包含飛翔／對空迎擊Ranger以及超重量級Ranger。\n※透過此能力召喚出來的我方Ranger，將無法發動其能力。\n※召喚出來的我方Ranger無須消耗礦物，亦不會對重新產生時間有所影響。",
+        "en": "Has a set chance of summoning 1 allied team Ranger when Rangers deploy.　 \n- Flyer, Air Ambush, and Super Giant Rangers are not eligible to be summoned in this way.\n- The Abilities of allied Rangers summoned by this Ability won't activate.\n- Summoned Rangers won't consume any Mineral and will have no effects on redeploy times.",
+        "th": "เมื่อออกปฏิบัติการมีโอกาสเรียกเรนเจอร์ในทีมเดียวกันออกมา 1 ตัว\n\n*เรนเจอร์บิน เรนเจอร์สกัดกั้นยูนิตบิน และเรนเจอร์ไซส์ยักษ์จะไม่เข้าข่าย\n*ความสามารถของเรนเจอร์พรรคพวกที่เรียกด้วยความสามารถนี้จะไม่แสดงผล\n*เรนเจอร์พรรคพวกที่ถูกเรียกจะไม่ใช้แร่ธาตุ และไม่มีผลกระทบต่อเวลารอสร้าง",
+        "jp": "出動時、一定確率で同じチームのレンジャー1体を召喚します。\n\n※飛行・飛行迎撃レンジャー、及び超ド級レンジャーは対象外になります。\n※このアビリティで召喚された味方レンジャーのアビリティは発動しません。\n※召喚された味方レンジャーではミネラルは消費されず、再生成時間に影響はありません。"
     },
     {
         "key": "ABILITY:ab604_copyally_nm",
@@ -4471,6 +4541,34 @@
         "en": "Group: CODE GEASS\\nLelouch of the Rebellion",
         "th": "[กลุ่ม] โค้ดกีอัส ภาคการปฏิวัติของลูลูช",
         "jp": "[グループ] コードギアス\\n反逆のルルーシュ"
+    },
+    {
+        "key": "ABILITY:ab701_team_2612_X_na_desc",
+        "zh_TW": "（超進化、★9進化限定能力）\\n\\n將持有[我的英雄學院合作]能力的Ranger配置到隊伍後，在戰鬥中就可以獲得「體力」的增益效果。\n\n玩家至少需配置2隻以上同一小隊的Ranger才可獲得效果。隊伍中同一小隊的Ranger越多，增益效果就會越強，效果最多可上升到第5階段。",
+        "en": "(Limited Hyper Evolution and 9-Star Abilities)\\n\\nPut Rangers with [My Hero Academia Collab] Abilities into a Team to get [HP] buffs in battle.\n\nYou must have a Team that has at least 2 Rangers from the same group in order to get group buffs. The more Rangers you have in a Team from the same group, the stronger the buffs will be. (There are 5 buff levels.)",
+        "th": "(ความสามารถเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nจะได้รับผลลัพธ์บัฟ 'พลังชีวิต' ในการต่อสู้เมื่อติดตั้งเรนเจอร์ที่มีความสามารถ 'โคลาโบ มายฮีโร่ อคาเดเมีย' ลงในทีม\n\nจำเป็นต้องติดตั้งอย่างน้อย 2 ตัว และสามารถอัพเกรดผลลัพธ์บัฟได้สูงสุด 5 ขั้นหากติดตั้งเรนเจอร์หลายตัวจากกลุ่มเดียวกัน",
+        "jp": "(超進化、★9進化限定アビリティ)\\n\\n[僕のヒーローアカデミアコラボ] アビリティを保有するレンジャーをチームに配置時、バトルで[体力] バフ効果が適用されます。\n\n少なくとも2体以上配置すると適用され、同一グループのレンジャーを多く配置するほど、バフ効果を最大5段階まで強化することができます。"
+    },
+    {
+        "key": "ABILITY:ab701_team_2612_X_nm",
+        "zh_TW": "[小隊]我的英雄學院",
+        "en": "Group: My Hero Academia",
+        "th": "[กลุ่ม] มายฮีโร่ อคาเดเมีย",
+        "jp": "[グループ] 僕のヒーローアカデミア"
+    },
+    {
+        "key": "ABILITY:ab701_team_2612_desc",
+        "zh_TW": "將持有[我的英雄學院合作]能力的Ranger配置到隊伍後，在戰鬥中就可以獲得「體力」的增益效果。\n\n玩家至少需配置2隻以上同一小隊的Ranger才可獲得效果。隊伍中同一小隊的Ranger越多，增益效果就會越強，效果最多可上升到第5階段。",
+        "en": "Put Rangers with [My Hero Academia Collab] Abilities into a Team to get [HP] buffs in battle.\n\nYou must have a Team that has at least 2 Rangers from the same group in order to get group buffs. The more Rangers you have in a Team from the same group, the stronger the buffs will be. (There are 5 buff levels.)",
+        "th": "จะได้รับผลลัพธ์บัฟ 'พลังชีวิต' ในการต่อสู้เมื่อติดตั้งเรนเจอร์ที่มีความสามารถ 'โคลาโบ มายฮีโร่ อคาเดเมีย' ลงในทีม\n\nจำเป็นต้องติดตั้งอย่างน้อย 2 ตัว และสามารถอัพเกรดผลลัพธ์บัฟได้สูงสุด 5 ขั้นหากติดตั้งเรนเจอร์หลายตัวจากกลุ่มเดียวกัน",
+        "jp": "[僕のヒーローアカデミアコラボ] アビリティを保有するレンジャーをチームに配置時、バトルで[体力] バフ効果が適用されます。\n\n少なくとも2体以上配置すると適用され、同一グループのレンジャーを多く配置するほど、バフ効果を最大5段階まで強化することができます。"
+    },
+    {
+        "key": "ABILITY:ab701_team_2612_nm",
+        "zh_TW": "[小隊]我的英雄學院",
+        "en": "Group: My Hero Academia",
+        "th": "[กลุ่ม] มายฮีโร่ อคาเดเมีย",
+        "jp": "[グループ] 僕のヒーローアカデミア"
     },
     {
         "key": "ABILITY:ab701_team_aot_desc",
@@ -5318,6 +5416,48 @@
         "en": "In battle, has a low chance of restoring 100% of HP every time an enemy is defeated using a Skill.",
         "th": "ระหว่างการต่อสู้มีโอกาสเล็กน้อยที่จะฟื้นฟูพลังชีวิต 100% ทุกครั้งที่เอาชนะศัตรูด้วยทักษะ",
         "jp": "戦闘中、スキルで敵を倒すたびに低確率で体力を100%回復します。"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1649_desc",
+        "zh_TW": "戰鬥中受到水屬性敵人的技能攻擊時，將獲得以下效果。\\n*以超高機率使該技能攻擊只對自己無效",
+        "en": "In battle, has the following effects being applied when Water enemies' Skill attacks hit the Ranger.\\n* Has a very high chance of canceling corresponding Skill attacks only for the Ranger itself",
+        "th": "ระหว่างการต่อสู้จะเกิดผลลัพธ์ดังต่อไปนี้เมื่อรับการโจมตีด้วยทักษะจากศัตรูธาตุน้ำ\\n*มีโอกาสสูงมากที่การโจมตีด้วยทักษะที่เข้าข่ายจะไม่มีผลเฉพาะกับตนเองเท่านั้น",
+        "jp": "戦闘中、 水属性の敵に スキル攻撃を受けた際、以下の効果が適用されます。\\n*超高確率で自分自身に限り、該当スキル攻撃を無効化"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1651_1_desc",
+        "zh_TW": "戰鬥中每發動1次普通攻擊時，將以高機率回復體力30%。",
+        "en": "In battle, gets a high chance of restoring 30% of HP on every normal attack.",
+        "th": "ระหว่างการต่อสู้มีโอกาสสูงที่จะฟื้นฟู\\nพลังชีวิต 30%\\nทุกครั้งที่โจมตีปกติครบ 1 ครั้ง",
+        "jp": "戦闘中に通常攻撃を1回するたびに高確率で体力を30%回復します。"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1651_2_desc",
+        "zh_TW": "戰鬥中對於體力尚有50%以上的敵人造成的技能電暈效果額外增加+8秒。",
+        "en": "In battle, Skill Stun effects last +8s longer against enemies with more than 50% HP left.",
+        "th": "ระหว่างการต่อสู้จะเพิ่มผลลัพธ์\\nทำให้ชะงักของทักษะอีก 8 วินาที\\nต่อศัตรูที่มีพลังชีวิต 50% ขึ้นไป",
+        "jp": "戦闘中に体力が50%以上の敵にスキルのスタン効果が追加で+8秒増加します。"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1653_desc",
+        "zh_TW": "戰鬥中每發動2次技能攻擊時，將以高機率獲得以下效果。\n * 僅限該技能，額外提升範圍傷害1000%",
+        "en": "In battle, has a high chance of the following effect being applied every 2 Skill attacks\n * Has a Area Damage increasing by an additional +1000% for the corresponding Skill only",
+        "th": "ระหว่างการต่อสู้มีโอกาสสูงที่จะเกิดผลลัพธ์ดังต่อไปนี้ทุกครั้งที่โจมตีด้วยทักษะครบ 2 ครั้ง\n * จะเพิ่มความเสียหายในพื้นที่ให้เฉพาะทักษะที่เข้าข่ายอีก +1000%",
+        "jp": "戦闘中、スキル攻撃を2回する毎に、高確率で以下の効果が適用されます。\n * 該当スキルに限り、範囲ダメージが追加で+1000%増加"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1655_desc",
+        "zh_TW": "戰鬥中技能命中體力尚有80%以上的敵人時，將獲得以下效果。\\n*提升體力500%（3秒）",
+        "en": "In battle, has a the following effect being applied when Skills hit enemies that have over 80% HP\\n* Has a increasing HP +500% (3 sec)",
+        "th": "ระหว่างการต่อสู้จะเกิดผลลัพธ์ดังต่อไปนี้เมื่อทักษะโดนศัตรูที่มีพลังชีวิตมากกว่า 80%\\n*จะเพิ่มพลังชีวิต +500% (3 วินาที)",
+        "jp": "戦闘中に体力が80%以上の敵にスキル命中時以下の効果が適用されます。\\n*体力+500%（3秒）"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1657_desc",
+        "zh_TW": "戰鬥中技能冷卻時間縮短1秒。",
+        "en": "In battle, Skill cooldowns are reduced by 1 second.",
+        "th": "ระหว่างการต่อสู้จะลดเวลารอของ\\nทักษะ 1 วินาที",
+        "jp": "戦闘中に、スキルのクールタイムが1秒減少します。"
     },
     {
         "key": "EQUIP:ENHANCE_TITLE",
@@ -7481,6 +7621,69 @@
         "en": "Life Force Expansion",
         "th": "เพิ่มพูนพลังชีวิต",
         "jp": "生命力の膨張"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0010_desc1",
+        "zh_TW": "血紗 <#78ff00>%s",
+        "en": "Blood Veil <#78ff00>%s",
+        "th": "ม่านโลหิต <#78ff00>%s",
+        "jp": "ブラッドヴェイル <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0010_desc2",
+        "zh_TW": "戰鬥中將普通攻擊轉換為範圍攻擊，造成目前體力×<#78ff00>{$5p}<->的額外傷害",
+        "en": "In battle, normal attacks become area attacks dealing extra damage equal to current HP x<#78ff00>{$5p}<->",
+        "th": "ระหว่างการต่อสู้ การโจมตีปกติจะกลายเป็นการโจมตีพื้นที่ และสร้างความเสียหายเพิ่มเติมในปริมาณเทียบเท่าพลังชีวิตปัจจุบันคูณด้วย <#78ff00>{$5p}<->",
+        "jp": "戦闘中、通常攻撃が範囲攻撃になり、現在の体力×<#78ff00>{$5p}<-> 分の追加ダメージを与える。"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0010_nm",
+        "zh_TW": "巨人的一擊",
+        "en": "Titan Strike",
+        "th": "จู่โจมสะท้านปฐพี",
+        "jp": "巨人の一撃"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0011_desc1",
+        "zh_TW": "技能命中率 <#78ff00>%s",
+        "en": "Skill Hit Rate <#78ff00>%s",
+        "th": "อัตราความแม่นยำของทักษะ <#78ff00>%s",
+        "jp": "スキル命中率 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0011_desc2",
+        "zh_TW": "每10秒在5秒內體力增加<#78ff00>{$3p}<->",
+        "en": "Every 10s, increases HP by <#78ff00>{$3p}<-> for 5s",
+        "th": "ทุกๆ 10 วินาทีจะเพิ่มพลังชีวิต <#78ff00>{$3p}<-> เป็นเวลา 5 วินาที",
+        "jp": "10秒ごとに、5秒間体力が <#78ff00>{$3p}<-> 増加"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0011_nm",
+        "zh_TW": "循環防護罩",
+        "en": "Cyclic Barrier",
+        "th": "บาเรียหมุนวน",
+        "jp": "循環バリア"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0012_desc1",
+        "zh_TW": "攻擊速度 <#78ff00>%s",
+        "en": "Attack Speed <#78ff00>%s",
+        "th": "ความเร็วในการโจมตี <#78ff00>%s",
+        "jp": "攻撃スピード <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0012_desc2",
+        "zh_TW": "出動後，15秒內技能抗性增加<#78ff00>{$3p}<->",
+        "en": "Increases Skill Resistance by <#78ff00>{$3p}<-> for 15 sec after deployment",
+        "th": "หลังออกปฏิบัติการจะเพิ่มการต้านทักษะ <#78ff00>{$3p}<-> เป็นเวลา 15 วินาที",
+        "jp": "出撃後、15秒間スキル抵抗が<#78ff00>{$3p}<->増加"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0012_nm",
+        "zh_TW": "抗魔氣勢",
+        "en": "Anti-Magic Aura",
+        "th": "ออร่าต้านเวทย์",
+        "jp": "抗魔のオーラ"
     },
     {
         "key": "EQUIP:SPC_acc_9998_desc1",
@@ -9665,6 +9868,48 @@
         "en": "Cake Hammer",
         "th": "ค้อนขนมเค้ก",
         "jp": "ケーキハンマー"
+    },
+    {
+        "key": "EQUIP:eq_2612_acc_09_nm",
+        "zh_TW": "[MHA]多功能腰帶",
+        "en": "[MHA]Utility \\nBelt",
+        "th": "[MHA]เข็มขัด\\nอเนกประสงค์",
+        "jp": "[MHA]ﾕｰﾃｨﾘﾃｨ\\nベルト"
+    },
+    {
+        "key": "EQUIP:eq_2612_acc_19_nm",
+        "zh_TW": "[MHA]麗的頭飾",
+        "en": "[MHA]Urara \\nHeadgear",
+        "th": "[MHA]ที่คาดผม\\nอุราระ",
+        "jp": "[MHA]うらら\\nカチューシャ"
+    },
+    {
+        "key": "EQUIP:eq_2612_acc_29_nm",
+        "zh_TW": "[MHA]死柄木的\\n披風",
+        "en": "[MHA]Shigaraki \\nCape",
+        "th": "[MHA]เสื้อคลุมของ\\nชิการากิ",
+        "jp": "[MHA]死柄木の\\nマント"
+    },
+    {
+        "key": "EQUIP:eq_2612_amr_08_nm",
+        "zh_TW": "[MHA]鋼鐵鞋底",
+        "en": "[MHA]Iron Sole",
+        "th": "[MHA]ไอรอนโซล",
+        "jp": "[MHA]アイアン\\nソール"
+    },
+    {
+        "key": "EQUIP:eq_2612_amr_18_nm",
+        "zh_TW": "[MHA]空氣壓縮\\n手套β",
+        "en": "[MHA]Air Force \\nGlove Beta",
+        "th": "[MHA]ถุงมือ\\nแอร์ฟอร์ซรุ่นเบต้า",
+        "jp": "[MHA]エアフォース\\nグローブβ"
+    },
+    {
+        "key": "EQUIP:eq_2612_wpn_07_nm",
+        "zh_TW": "[MHA]手榴彈艙",
+        "en": "[MHA]Grenade \\nBracer",
+        "th": "[MHA]เกรเนด เบย์",
+        "jp": "[MHA]グレネード\\n・ベイ"
     },
     {
         "key": "EQUIP:eq_7s_acc_06_nm",
@@ -15640,7 +15885,7 @@
     {
         "key": "LABYRINTH:LABYRINTH_RESET_DESC_1",
         "zh_TW": "初始化正在進行中的迷宮，\n並返回主畫面。",
-        "en": "The current labyrinth will be reset \nand you'll return to the main screen.",
+        "en": "The current labyrinth\nwill be reset and you'll \nreturn to the main screen.",
         "th": "จะรีเซ็ตเขาวงกตที่ดำเนินอยู่และกลับไปหน้าจอหลัก",
         "jp": "進行中の迷宮を初期化し、\nメイン画面に戻ります。"
     },
@@ -33229,6 +33474,111 @@
         "jp": "お祝いミサイル"
     },
     {
+        "key": "SKILL:hsk1649_mi_desc",
+        "zh_TW": "迅速朝敵人飛跳，\n 使勁地揮出拳頭。\n 對敵人產生負面效果。\\n\\n*解除敵人的持續無敵狀態 （5秒）\\n*使敵人的技能閃避機率減少70% （7秒）\\n*對部分敵人產生恐怖效果 （7秒）\\n*攻擊力×4600%的範圍傷害",
+        "en": "Jumps swiftly toward enemies and\n strikes with a powerful punch.\n Bad effects on enemies.\\n\\n*Continuously cancels enemy invincibility (7 sec)\\n*Enemy Skill Evade Rate -70% (7 sec)\\n* Fear effect on some enemies (7 sec)\\n*ATK x 4600% Area Damage",
+        "th": "กระโดดพุ่งเข้าใส่ศัตรูอย่างรวดเร็ว\n แล้วฟาดกำปั้นลงไปสุดแรง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกภาวะอมตะของศัตรู อย่างต่อเนื่อง (7 วินาที)\\n*ลดอัตราการหลบทักษะของศัตรู 70% (7 วินาที)\\n*มอบผลลัพธ์สะพรึงกลัวให้ศัตรูบางส่วน (7 วินาที)\\n*สร้างความเสียหาย 4600% ของพลังโจมตีลงในพื้นที่",
+        "jp": "敵に向かって素早くジャンプし、\n 思いっきり拳を叩きつける。\n 敵に悪い効果を与える。\\n\\n*敵の無敵持続解除 (7秒)\\n*敵のスキル回避率 70% ダウン (7秒)\\n* 一部の敵に恐怖効果 (7秒)\\n*攻撃力×4600%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1649_mi_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n迅速朝敵人飛跳，\n 使勁地揮出拳頭。\n 對敵人產生負面效果。\\n\\n*解除敵人的持續無敵狀態 （5秒）\\n*使敵人的技能閃避機率減少70% （7秒）\\n*對部分敵人產生恐怖效果 （7秒）\\n*攻擊力×4600%的範圍傷害",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nJumps swiftly toward enemies and\n strikes with a powerful punch.\n Bad effects on enemies.\\n\\n*Continuously cancels enemy invincibility (7 sec)\\n*Enemy Skill Evade Rate -70% (7 sec)\\n* Fear effect on some enemies (7 sec)\\n*ATK x 4600% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nกระโดดพุ่งเข้าใส่ศัตรูอย่างรวดเร็ว\n แล้วฟาดกำปั้นลงไปสุดแรง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกภาวะอมตะของศัตรู อย่างต่อเนื่อง (7 วินาที)\\n*ลดอัตราการหลบทักษะของศัตรู 70% (7 วินาที)\\n*มอบผลลัพธ์สะพรึงกลัวให้ศัตรูบางส่วน (7 วินาที)\\n*สร้างความเสียหาย 4600% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n敵に向かって素早くジャンプし、\n 思いっきり拳を叩きつける。\n 敵に悪い効果を与える。\\n\\n*敵の無敵持続解除 (7秒)\\n*敵のスキル回避率 70% ダウン (7秒)\\n* 一部の敵に恐怖効果 (7秒)\\n*攻撃力×4600%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1649_mi_nm",
+        "zh_TW": "底特律爆碎風五重",
+        "en": "Detroit Smash Quintuple",
+        "th": "ดีทรอยต์สแมช ควินทูเพิล",
+        "jp": "デトロイトスマッシュ 五重"
+    },
+    {
+        "key": "SKILL:hsk1651_al_desc",
+        "zh_TW": "緊握光輝，\n使出強力的重擊。\n對敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*電暈敵人 （7秒）\\n*將敵人Ranger移動到後方 \\n*絕對命中（※對於技能無效機率、特定的技能、能力、才能和特化效果有可能不會發動）",
+        "en": "Tightly grips the light and\nunleashes a powerful smash.\nBad effects on enemies.\\n\\n*Cancels enemy invincibility skills \\n*Stuns enemies (7 sec)\\n*Moves enemies to the back \\n*Absolute Accuracy (- May not activate for Skill Cancel Rate and certain Skills, Abilities, Talents, or specialized effects)",
+        "th": "กำแสงเอาไว้แน่นแล้วซัดหมัดสแมชอันทรงพลังออกไป\nสร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*ทำให้ศัตรูชะงัก (7 วินาที)\\n*เคลื่อนย้ายเรนเจอร์ศัตรูลงไปแนวหลัง \\n*แม่นดั่งจับวาง(อาจไม่แสดงผลต่ออัตราต้านทักษะ รวมถึงทักษะ, ความสามารถ, พรสวรรค์, ผลลัพธ์เฉพาะทางที่กำหนด)",
+        "jp": "光を強く握りしめ、\n力強いスマッシュを放つ。\n敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍スタン (7秒)\\n*敵軍のレンジャーを後方に移動させる \\n*絶対命中（※スキル無効率や特定のスキル、アビリティ、才能、特化効果には発動しない場合があります）"
+    },
+    {
+        "key": "SKILL:hsk1651_al_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n緊握光輝，\n使出強力的重擊。\n對敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*電暈敵人 （7秒）\\n*將敵人Ranger移動到後方 \\n*絕對命中（※對於技能無效機率、特定的技能、能力、才能和特化效果有可能不會發動）",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nTightly grips the light and\nunleashes a powerful smash.\nBad effects on enemies.\\n\\n*Cancels enemy invincibility skills \\n*Stuns enemies (7 sec)\\n*Moves enemies to the back \\n*Absolute Accuracy (- May not activate for Skill Cancel Rate and certain Skills, Abilities, Talents, or specialized effects)",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nกำแสงเอาไว้แน่นแล้วซัดหมัดสแมชอันทรงพลังออกไป\nสร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*ทำให้ศัตรูชะงัก (7 วินาที)\\n*เคลื่อนย้ายเรนเจอร์ศัตรูลงไปแนวหลัง \\n*แม่นดั่งจับวาง(อาจไม่แสดงผลต่ออัตราต้านทักษะ รวมถึงทักษะ, ความสามารถ, พรสวรรค์, ผลลัพธ์เฉพาะทางที่กำหนด)",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n光を強く握りしめ、\n力強いスマッシュを放つ。\n敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍スタン (7秒)\\n*敵軍のレンジャーを後方に移動させる \\n*絶対命中（※スキル無効率や特定のスキル、アビリティ、才能、特化効果には発動しない場合があります）"
+    },
+    {
+        "key": "SKILL:hsk1651_al_nm",
+        "zh_TW": "超越極限",
+        "en": "Plus Ultra",
+        "th": "พลัส อัลตร้า",
+        "jp": "プルスウルトラ"
+    },
+    {
+        "key": "SKILL:hsk1653_ba_desc",
+        "zh_TW": "使用如硝化甘油般的汗水引出爆破的熱度。 \n讓夥伴獲得正面效果。\\n\\n*提升技能命中率40% （7秒）\\n*提升技能閃避機率60% （7秒）\\n*體力×150%的範圍體力回復（每秒） （7秒）",
+        "en": "Uses sweat like nitroglycerin to generate explosive heat. Good effects on allies.\\n\\n*Skill Hit Rate +40% (7 sec)\\n*Skill Evade Rate +60% (7 sec)\\n*HP x 150% Area Recovery (per sec) (7 sec)",
+        "th": "ใช้เหงื่อที่มีคุณสมบัติคล้ายไนโตร\n สร้างความร้อนจากการระเบิดขึ้นมา\n สร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราความแม่นยำของทักษะ 40% (7 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 60% (7 วินาที)\\n*ฟื้นฟูพลังชีวิตในพื้นที่ 150% ของพลังชีวิต (ต่อ 1 วินาที) (7 วินาที)",
+        "jp": "ニトロのような汗を使い、爆破の熱を出す。\n 味方に良い効果を与える。\\n\\n*スキル命中率40%アップ (7秒)\\n*スキル回避率60%アップ (7秒)\\n*体力×150%範囲回復(1秒あたり) (7秒)"
+    },
+    {
+        "key": "SKILL:hsk1653_ba_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n使用如硝化甘油般的汗水引出爆破的熱度。\n讓夥伴獲得正面效果。\\n\\n*提升技能命中率40% （7秒）\\n*提升技能閃避機率60% （7秒）\\n*體力×150%的範圍體力回復（每秒） （7秒）",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nUses sweat like nitroglycerin to generate explosive heat. Good effects on allies.\\n\\n*Skill Hit Rate +40% (7 sec)\\n*Skill Evade Rate +60% (7 sec)\\n*HP x 150% Area Recovery (per sec) (7 sec)",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nใช้เหงื่อที่มีคุณสมบัติคล้ายไนโตร\n สร้างความร้อนจากการระเบิดขึ้นมา\n สร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราความแม่นยำของทักษะ 40% (7 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 60% (7 วินาที)\\n*ฟื้นฟูพลังชีวิตในพื้นที่ 150% ของพลังชีวิต (ต่อ 1 วินาที) (7 วินาที)",
+        "jp": "(超進化、★9進化限定スキル)\\n\\nニトロのような汗を使い、\n 爆破の熱を出す。 味方に良い効果を与える。\n\\n\\n*スキル命中率40%アップ (7秒)\\n*スキル回避率60%アップ (7秒)\\n*体力×150%範囲回復(1秒あたり) (7秒)"
+    },
+    {
+        "key": "SKILL:hsk1653_ba_nm",
+        "zh_TW": "爆破",
+        "en": "Explosion",
+        "th": "เอ็กโพลชัน",
+        "jp": "爆破"
+    },
+    {
+        "key": "SKILL:hsk1655_to_desc",
+        "zh_TW": "迅速接近敵人，用蓄力進行攻擊。\n 將敵人封在冰裡。\n 對敵人產生負面效果。\\n\\n*妨礙敵人持續回復 （7秒）\\n*將木屬性敵人變為無屬性 （7秒）\\n*將水屬性敵人變為無屬性 （7秒）\\n*攻擊力×4400%的範圍傷害",
+        "en": "Quickly closes in on enemies, attacks with charged-up power and traps them in ice. \n Bad effects on enemies.\\n\\n*Negates enemies' regen (7 sec)\\n*Changes Wood elemental enemies to None (7 sec)\\n*Changes Water elemental enemies to None (7 sec)\\n*ATK x 4400% Area Damage",
+        "th": "ประชิดศัตรูอย่างรวดเร็วแล้วโจมตีด้วยพลังที่สะสมไว้จากนั้นจึงผนึกศัตรูไว้ด้วยน้ำแข็ง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ขัดขวางการฟื้นฟูพลังชีวิตต่อเนื่องของศัตรู (7 วินาที)\\n*เปลี่ยนศัตรูธาตุไม้เป็นธาตุไร้ธาตุ (7 วินาที)\\n*เปลี่ยนศัตรูธาตุน้ำเป็นธาตุไร้ธาตุ (7 วินาที)\\n*สร้างความเสียหาย 4400% ของพลังโจมตีลงในพื้นที่",
+        "jp": "素早く敵に近づき、ためた力で攻撃する。敵を氷で閉じ込める。\n 敵に悪い効果を与える。\\n\\n*敵の持続回復妨害 (7秒)\\n*敵の木属性を無属性に変更 (7秒)\\n*敵の水属性を無属性に変更 (7秒)\\n*攻撃力×4400%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1655_to_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n迅速接近敵人，用蓄力進行攻擊。\n 將敵人封在冰裡。\n 對敵人產生負面效果。\\n\\n*妨礙敵人持續回復 （7秒）\\n*將木屬性敵人變為無屬性 （7秒）\\n*將水屬性敵人變為無屬性 （7秒）\\n*攻擊力×4400%的範圍傷害",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nQuickly closes in on enemies, attacks with charged-up power and traps them in ice. \n Bad effects on enemies.\\n\\n*Negates enemies' regen (7 sec)\\n*Changes Wood elemental enemies to None (7 sec)\\n*Changes Water elemental enemies to None (7 sec)\\n*ATK x 4400% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nประชิดศัตรูอย่างรวดเร็วแล้วโจมตีด้วยพลังที่สะสมไว้จากนั้นจึงผนึกศัตรูไว้ด้วยน้ำแข็ง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ขัดขวางการฟื้นฟูพลังชีวิตต่อเนื่องของศัตรู (7 วินาที)\\n*เปลี่ยนศัตรูธาตุไม้เป็นธาตุไร้ธาตุ (7 วินาที)\\n*เปลี่ยนศัตรูธาตุน้ำเป็นธาตุไร้ธาตุ (7 วินาที)\\n*สร้างความเสียหาย 4400% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n素早く敵に近づき、ためた力で攻撃する。敵を氷で閉じ込める。\n 敵に悪い効果を与える。\\n\\n*敵の持続回復妨害 (7秒)\\n*敵の木属性を無属性に変更 (7秒)\\n*敵の水属性を無属性に変更 (7秒)\\n*攻撃力×4400%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1655_to_nm",
+        "zh_TW": "大冰海嘯",
+        "en": "Great Glacial Aegir",
+        "th": "คลื่นยักษ์น้ำแข็ง",
+        "jp": "大氷海嘯(だいひょうかいしょう)"
+    },
+    {
+        "key": "SKILL:hsk1657_sh_desc",
+        "zh_TW": "伸出巨大化的手臂來攻擊敵人。\n 對敵人產生負面效果。\\n\\n*使敵人的攻擊力減少40% （5秒）\\n*使敵人的攻擊速度減少40% （5秒）\\n*攻擊力×2400%的範圍傷害",
+        "en": "Stretches out a super-sized arm\n and attacks enemies.\n Bad effects on enemies.\\n\\n*Enemy ATK -40% (5 sec)\\n*Enemy ATK Speed -40% (5 sec)\\n*ATK x 2400% Area Damage",
+        "th": "ยืดแขนที่ขยายขนาดมหึมาออกไปโจมตีศัตรู\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ลดพลังโจมตีของศัตรู 40% (5 วินาที)\\n*ลดความเร็วในการโจมตีของศัตรู 40% (5 วินาที)\\n*สร้างความเสียหาย 2400% ของพลังโจมตีลงในพื้นที่",
+        "jp": "巨大化した腕を伸ばし\n 敵を攻撃する。\n 敵に悪い効果を与える。\\n\\n*敵の攻撃力 40%ダウン (5秒)\\n*敵の攻撃速度40%ダウン (5秒)\\n*攻撃力×2400%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1657_sh_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n伸出巨大化的手臂來攻擊敵人。\n 對敵人產生負面效果。\\n\\n*使敵人的攻擊力減少40% （5秒）\\n*使敵人的攻擊速度減少40% （5秒）\\n*攻擊力×2400%的範圍傷害",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nStretches out a super-sized arm\n and attacks enemies.\n Bad effects on enemies.\\n\\n*Enemy ATK -40% (5 sec)\\n*Enemy ATK Speed -40% (5 sec)\\n*ATK x 2400% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nยืดแขนที่ขยายขนาดมหึมาออกไปโจมตีศัตรู\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ลดพลังโจมตีของศัตรู 40% (5 วินาที)\\n*ลดความเร็วในการโจมตีของศัตรู 40% (5 วินาที)\\n*สร้างความเสียหาย 2400% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n巨大化した腕を伸ばし\n 敵を攻撃する。\n 敵に悪い効果を与える。\\n\\n*敵の攻撃力 40%ダウン (5秒)\\n*敵の攻撃速度40%ダウン (5秒)\\n*攻撃力×2400%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1657_sh_nm",
+        "zh_TW": "破壞殆盡",
+        "en": "Destroy Everything",
+        "th": "ทำลายล้างทุกสิ่งทุกอย่าง",
+        "jp": "全てを壊す"
+    },
+    {
         "key": "SKILL:hsk2001_lia_desc",
         "zh_TW": "送出能把對方化為石頭般的恐怖目光，對敵人產生負面效果。\\n\\n*攻擊力×2000%的範圍傷害 \\n*降低敵人的爆擊機率50% （10秒）\\n*使敵人爆擊傷害減少50% （10秒）",
         "en": "Glares so menacingly as to turn an enemy to stone. Casts debilitating effects on enemies.\\n\\n* ATK x 2000% Area Damage \\n* Enemy Critical Hit Rate -50% (10 sec)\\n* Decreases enemy Critical Damage by 50% (10 sec)",
@@ -42504,6 +42854,76 @@
         "jp": "祝砲"
     },
     {
+        "key": "SKILL:sk1649_mi_desc",
+        "zh_TW": "背後顯現8人的氣勢，\n 黑鞭延伸而出。\n 讓夥伴獲得正面效果。\\n\\n*提升技能發動率40% （7秒）\\n*提升移動速度140% （7秒）",
+        "en": "Auras of 8 people appear behind,\n and Blackwhip extends.\n Good effects on allies.\\n\\n*Skill Use Rate +40% (7 sec)\\n*Move Speed +140% (7 sec)",
+        "th": "ออร่าของทั้ง 8 คนปรากฏขึ้นด้านหลัง\n พร้อมกับแส้ดำที่ยืดขยายออกไป\n สร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราการใช้ทักษะ 40% (7 วินาที)\\n*เพิ่มความเร็วการเคลื่อนที่ 140% (7 วินาที)",
+        "jp": "背後に8人のオーラが出て、黒鞭が伸びる。\n 味方に良い効果を与える。\\n\\n*スキル発動率40%アップ (7秒)\\n*移動速度140%アップ (7秒)"
+    },
+    {
+        "key": "SKILL:sk1649_mi_nm",
+        "zh_TW": "一連串歲月",
+        "en": "Across the Ages",
+        "th": "ช่วงเวลาต่อเนื่อง",
+        "jp": "連なる星霜"
+    },
+    {
+        "key": "SKILL:sk1651_al_desc",
+        "zh_TW": "舉起拳頭擺出動作。\n 讓夥伴獲得正面效果。\\n\\n*為範圍內夥伴形成防護罩 （10秒）\\n*提升體力300% （10秒）\\n*解除夥伴的持續負面狀態 （10秒）\\n*將所受技能傷害的300%反射為物理傷害 （10秒）",
+        "en": "Poses with a fist in the air.\n Good effects on allies.\\n\\n*Creates a shield over an area (10 sec)\\n*HP +300% (10 sec)\\n*Removes allies' debuffs (10 sec)\\n*Reflects 300% of incoming skill damage as physical damage (10 sec)",
+        "th": "โพสท่าโดยชูกำปั้นขึ้นค้างไว้\n สร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*สร้างบาเรียในพื้นที่ (10 วินาที)\\n*เพิ่มพลังชีวิต 300% (10 วินาที)\\n*ยกเลิกผลลัพธ์ด้านลบแบบต่อเนื่องของพรรคพวก (10 วินาที)\\n*สะท้อนความเสียหายทักษะที่ได้รับ 300% ด้วยความเสียหายทางกายภาพ (10 วินาที)",
+        "jp": "拳を上げた状態でポーズを取る。\n 味方に良い効果を与える。\\n\\n*範囲バリア形成 (10秒)\\n*体力300%アップ (10秒)\\n*味方の持続デバフ解除 (10秒)\\n*スキルダメージの300%を物理ダメージで反射 (10秒)"
+    },
+    {
+        "key": "SKILL:sk1651_al_nm",
+        "zh_TW": "勝利站姿",
+        "en": "Victory Pose",
+        "th": "ท่ายืนแห่งชัยชนะ",
+        "jp": "勝利のスタンディング"
+    },
+    {
+        "key": "SKILL:sk1653_ba_desc",
+        "zh_TW": "利用雙手爆炸翻轉身體並衝向敵人，手掌引發強力爆炸。\n對敵人產生負面效果。\\n\\n*解除敵人的增益效果 \\n*使範圍內敵人的技能抗性減少40% （3秒）\\n*攻擊力×4200%的範圍傷害",
+        "en": "Uses explosions from the palms of both hands to spin toward enemies, releasing a powerful blast. \nBad effects on enemies.\\n\\n*Cancels enemy buffs \\n*Enemy Skill Resistance -40% (3 sec)\\n*ATK x 4200% Area Damage",
+        "th": "อาศัยแรงระเบิดจากสองมือหมุนตัวพุ่งเข้าหาศัตรูแล้วจุดระเบิดรุนแรงขึ้นจากฝ่ามือ\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกผลลัพธ์บัฟของศัตรู \\n*ลดการต้านทักษะของศัตรูในพื้นที่ 40% (3 วินาที)\\n*สร้างความเสียหาย 4200% ของพลังโจมตีลงในพื้นที่",
+        "jp": "両手の爆発を利用して回転し、敵に向かう。\n 掌から強力な爆発が起こる。\n 敵に悪い効果を与える。\\n\\n*敵のバフ効果解除 \\n*範囲内の敵のスキル抵抗 40%ダウン (3秒)\\n*攻撃力×4200%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:sk1653_ba_nm",
+        "zh_TW": "榴彈砲著彈群集",
+        "en": "Howitzer Impact Cluster",
+        "th": "ระเบิดฮาวิตเซอร์ คลัสเตอร์",
+        "jp": "ハウザーインパクト クラスター"
+    },
+    {
+        "key": "SKILL:sk1655_to_desc",
+        "zh_TW": "同時用冰火發動赫灼的奧義，\n 施展極限的力量。\n 讓夥伴獲得正面效果。\\n\\n*提升爆擊機率30% （7秒）\\n*提升閃避機率30% （7秒）",
+        "en": "Unleashes ultimate power, simultaneously activating the secrets of Flashfire using ice and fire. \n Good effects on allies.\\n\\n*Critical Rate +30% (7 sec)\\n*Evade Rate +30% (7 sec)",
+        "th": "ปลดปล่อยเคล็ดวิชาแฟลชไฟร์ด้วยน้ำแข็งและ\n เปลวเพลิงพร้อมกันเพื่อเค้นพลังระดับขีดสุดออกมา\n สร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราการติดคริติคอล 30% (7 วินาที)\\n*เพิ่มอัตราการหลบหลีก 30% (7 วินาที)",
+        "jp": "赫灼の極意を氷と炎で同時に発動し、極限の力を出す。\n 味方に良い効果を与える。\\n\\n*決定打の確率30%アップ (7秒)\\n*回避率30%アップ (7秒)"
+    },
+    {
+        "key": "SKILL:sk1655_to_nm",
+        "zh_TW": "赫灼熱拳「燐」",
+        "en": "Flashfire Fist: Phosphor",
+        "th": "หมัดแฟลชไฟร์ \"ฟอสเฟอร์\"",
+        "jp": "赫灼熱拳 “燐(りん)”"
+    },
+    {
+        "key": "SKILL:sk1657_sh_desc",
+        "zh_TW": "五指碰觸地面，引發地面崩塌，藉由衝擊來衝擊敵人。\\n\\n*解除敵人的增益效果 \\n*使敵人的閃避機率減少30% （5秒）\\n*每秒攻擊力×300%的範圍傷害 （5秒）",
+        "en": "Touching the ground with five fingers causes it to shatter, blasting enemies with the shockwave.\\n\\n*Cancels enemy buffs \\n*Enemy Evade Rate -30% (5 sec)\\n*ATK per sec x 300% Area Damage (5 sec)",
+        "th": "เมื่อแตะนิ้วทั้งห้าลงบนพื้นดินจะพังทลายลง\n และแรงกระแทกนั้นจะโจมตีศัตรู\\n\\n*ยกเลิกผลลัพธ์บัฟของศัตรู \\n*ลดอัตราการหลบหลีกของศัตรู 30% (5 วินาที)\\n*สร้างความเสียหาย 300% ของพลังโจมตีลงในพื้นที่ทุกวินาที (5 วินาที)",
+        "jp": "五指で地面に触れると、地面が崩壊し、その衝撃が敵を攻撃する。\\n\\n*敵のバフ効果解除 \\n*敵の回避率30%ダウン (5秒)\\n*毎秒の攻撃力×300%の範囲ダメージ (5秒)"
+    },
+    {
+        "key": "SKILL:sk1657_sh_nm",
+        "zh_TW": "崩壞",
+        "en": "Decay",
+        "th": "ดีเคย์",
+        "jp": "崩壊"
+    },
+    {
         "key": "SKILL:sk16_desc",
         "zh_TW": "奮力將自己拋向敵方造成強力一擊。\\n\\n*攻擊力× 880%傷害",
         "en": "Strikes a heavy blow by throwing the whole body into enemy. \\n\\n* ATK × 880% Damage",
@@ -45368,17 +45788,17 @@
     },
     {
         "key": "SKILL:sk66_awl_desc",
-        "zh_TW": "丟出水果讓敵人失去意識並受到傷害\\n\\n* 攻擊力 × 450% 範圍傷害\\n* 範圍電暈 (12秒）",
-        "en": "Throws fruits to enemies, damaging and stunning them\\n\\n* ATK × 450% Area Damage\\n* Area Stun (12 sec)",
-        "th": "ขว้างผลไม้เพื่อสร้างความเสียหายแก่ศัตรูและทำให้ศัตรูหมดสติ\\n\\n* พลังโจมตี x 450% ทำลายพื้นที่\\n* หยุดการเคลี่อนที่ (12 วิ)",
-        "jp": "フルーツを投げて敵にダメージを与え、気絶させます\\n\\n* 攻撃力×450％の範囲ダメージ\\n* 範囲スタン (12秒）"
+        "zh_TW": "丟出水果讓敵人失去意識並受到傷害\\n\\n* 攻擊力 × 450% 範圍傷害\\n* 範圍電暈 (12秒）\\n* 對1隻敵人產生恐怖效果 （13秒）",
+        "en": "Throws fruits to enemies, damaging and stunning them\\n\\n* ATK × 450% Area Damage\\n* Area Stun (12 sec)\\n* Fear effect on 1 enemy (13 sec)",
+        "th": "ขว้างผลไม้เพื่อสร้างความเสียหายแก่ศัตรูและทำให้ศัตรูหมดสติ\\n\\n* พลังโจมตี x 450% ทำลายพื้นที่\\n* หยุดการเคลี่อนที่ (12 วิ)\\n* มอบผลลัพธ์สะพรึงกลัวให้ศัตรู 1 ตัว (13 วินาที)",
+        "jp": "フルーツを投げて敵にダメージを与え、気絶させます\\n\\n* 攻撃力×450％の範囲ダメージ\\n* 範囲スタン (12秒）\\n* 敵1体に恐怖効果 (13秒)"
     },
     {
         "key": "SKILL:sk66_awl_na_desc",
-        "zh_TW": "達到最大進化等級就可以獲得技能！\\n\\n丟出水果讓敵人失去意識並受到傷害\\n\\n* 攻擊力 × 450% 範圍傷害\\n* 範圍電暈 (12秒）",
-        "en": "You can acquire a skill when reaching the MAX evolution grade!\\n\\nThrows fruits to enemies, damaging and stunning them\\n\\n* ATK × 450% Area Damage\\n* Area Stun (12 sec)",
-        "th": "รับสกิลเพิ่ม เมื่อวิวัฒน์จนถึงระดับสูงสุด\\n\\nขว้างผลไม้เพื่อสร้างความเสียหายแก่ศัตรูและทำให้ศัตรูหมดสติ\\n\\n* พลังโจมตี x 450% ทำลายพื้นที่\\n* หยุดการเคลี่อนที่ (12 วิ)",
-        "jp": "最大グレードまで進化するとスキルを獲得できます！\\n\\nフルーツを投げて敵にダメージを与え、気絶させます\\n\\n* 攻撃力×450％の範囲ダメージ\\n* 範囲スタン (12秒）"
+        "zh_TW": "達到最大進化等級就可以獲得技能！\\n\\n丟出水果讓敵人失去意識並受到傷害\\n\\n* 攻擊力 × 450% 範圍傷害\\n* 範圍電暈 (12秒）\\n* 對1隻敵人產生恐怖效果 （13秒）",
+        "en": "You can acquire a skill when reaching the MAX evolution grade!\\n\\nThrows fruits to enemies, damaging and stunning them\\n\\n* ATK × 450% Area Damage\\n* Area Stun (12 sec)\\n* Fear effect on 1 enemy (13 sec)",
+        "th": "รับสกิลเพิ่ม เมื่อวิวัฒน์จนถึงระดับสูงสุด\\n\\nขว้างผลไม้เพื่อสร้างความเสียหายแก่ศัตรูและทำให้ศัตรูหมดสติ\\n\\n* พลังโจมตี x 450% ทำลายพื้นที่\\n* หยุดการเคลี่อนที่ (12 วิ)\\n* มอบผลลัพธ์สะพรึงกลัวให้ศัตรู 1 ตัว (13 วินาที)",
+        "jp": "最大グレードまで進化するとスキルを獲得できます！\\n\\nフルーツを投げて敵にダメージを与え、気絶させます\\n\\n* 攻撃力×450％の範囲ダメージ\\n* 範囲スタン (12秒）\\n* 敵1体に恐怖効果 (13秒)"
     },
     {
         "key": "SKILL:sk66_awl_nm",
@@ -47808,6 +48228,90 @@
         "en": "Pact of Everlasting Harmony",
         "th": "ถวายสัตย์ภักดีไม่เปลี่ยนแปร",
         "jp": "永続調和の契り"
+    },
+    {
+        "key": "SKILL:sk945_guardian2_desc",
+        "zh_TW": "伸出巨大化的手臂來攻擊敵人。\n對敵人產生負面效果。",
+        "en": "Stretches out a super-sized arm\nand attacks enemies.\nBad effects on enemies.",
+        "th": "ยืดแขนที่ขยายขนาดมหึมาออกไปโจมตีศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรู",
+        "jp": "巨大化した腕を伸ばし\n敵を攻撃する。\n敵に悪い効果を与える。"
+    },
+    {
+        "key": "SKILL:sk945_guardian2_nm",
+        "zh_TW": "破壞殆盡",
+        "en": "Destroy Everything",
+        "th": "ทำลายล้างทุกสิ่งทุกอย่าง",
+        "jp": "全てを壊す"
+    },
+    {
+        "key": "SKILL:sk945_guardian3_desc",
+        "zh_TW": "造成的效果可持續降低周圍\\n敵人的技能發動率。",
+        "en": "Casts an effect that continuously\\n decreases Skill Activation Chance\\n for surrounding enemies.",
+        "th": "สร้างเอฟเฟ็กต์ที่ลดอัตราการใช้สกิล\\n ของศัตรูที่อยู่รอบตัวอย่างต่อเนื่อง",
+        "jp": "周りにいる敵にスキル発動率減少の\\n持続効果を与えます。"
+    },
+    {
+        "key": "SKILL:sk945_guardian3_nm",
+        "zh_TW": "狂速",
+        "en": "Madness",
+        "th": "บ้าคลั่ง",
+        "jp": "マッドネス"
+    },
+    {
+        "key": "SKILL:sk945_guardian_desc",
+        "zh_TW": "五指碰觸地面，引發地面崩塌，\n藉由衝擊來衝擊敵人。",
+        "en": "Touching the ground with five fingers\ncauses it to shatter, blasting\nenemies with the shockwave.",
+        "th": "เมื่อแตะนิ้วทั้งห้าลงบนพื้นดินจะพังทลายลง\nและแรงกระแทกนั้นจะโจมตีศัตรู",
+        "jp": "五指で地面に触れると、\n地面が崩壊し、その衝撃が敵を攻撃する。"
+    },
+    {
+        "key": "SKILL:sk945_guardian_nm",
+        "zh_TW": "崩壞",
+        "en": "Decay",
+        "th": "ดีเคย์",
+        "jp": "崩壊"
+    },
+    {
+        "key": "SKILL:sk946_guardian2_desc",
+        "zh_TW": "伸出巨大化的手臂來攻擊敵人。\n對敵人產生負面效果。",
+        "en": "Stretches out a super-sized arm\nand attacks enemies.\nBad effects on enemies.",
+        "th": "ยืดแขนที่ขยายขนาดมหึมาออกไปโจมตีศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรู",
+        "jp": "巨大化した腕を伸ばし\n敵を攻撃する。\n敵に悪い効果を与える。"
+    },
+    {
+        "key": "SKILL:sk946_guardian2_nm",
+        "zh_TW": "破壞殆盡",
+        "en": "Destroy Everything",
+        "th": "ทำลายล้างทุกสิ่งทุกอย่าง",
+        "jp": "全てを壊す"
+    },
+    {
+        "key": "SKILL:sk946_guardian3_desc",
+        "zh_TW": "造成的效果可持續降低周圍\\n敵人的技能發動率。",
+        "en": "Casts an effect that continuously\\n decreases Skill Activation Chance\\n for surrounding enemies.",
+        "th": "สร้างเอฟเฟ็กต์ที่ลดอัตราการใช้สกิล\\n ของศัตรูที่อยู่รอบตัวอย่างต่อเนื่อง",
+        "jp": "周りにいる敵にスキル発動率減少の\\n持続効果を与えます。"
+    },
+    {
+        "key": "SKILL:sk946_guardian3_nm",
+        "zh_TW": "狂速",
+        "en": "Madness",
+        "th": "บ้าคลั่ง",
+        "jp": "マッドネス"
+    },
+    {
+        "key": "SKILL:sk946_guardian_desc",
+        "zh_TW": "五指碰觸地面，引發地面崩塌，\n藉由衝擊來衝擊敵人。",
+        "en": "Touching the ground with five fingers\ncauses it to shatter, blasting\nenemies with the shockwave.",
+        "th": "เมื่อแตะนิ้วทั้งห้าลงบนพื้นดินจะพังทลายลง\nและแรงกระแทกนั้นจะโจมตีศัตรู",
+        "jp": "五指で地面に触れると、\n地面が崩壊し、その衝撃が敵を攻撃する。"
+    },
+    {
+        "key": "SKILL:sk946_guardian_nm",
+        "zh_TW": "崩壞",
+        "en": "Decay",
+        "th": "ดีเคย์",
+        "jp": "崩壊"
     },
     {
         "key": "SKILL:sk94_brown_desc",
@@ -58261,6 +58765,111 @@
         "jp": "お祝いロケット"
     },
     {
+        "key": "SKILL:usk1649_mi_desc",
+        "zh_TW": "迅速朝敵人飛跳，\n 使勁地揮出拳頭。\n 對敵人產生負面效果。\\n\\n*解除敵人的持續無敵狀態 （9秒）\\n*使敵人的技能閃避機率減少50% （9秒）\\n*對部分敵人產生恐怖效果 （9秒）\\n*攻擊力×4200%的範圍傷害",
+        "en": "Jumps swiftly toward enemies and\n strikes with a powerful punch.\n Bad effects on enemies.\\n\\n*Continuously cancels enemy invincibility (9 sec)\\n*Enemy Skill Evade Rate -50% (9 sec)\\n* Fear effect on some enemies (9 sec)\\n*ATK x 4200% Area Damage",
+        "th": "กระโดดพุ่งเข้าใส่ศัตรูอย่างรวดเร็ว\n แล้วฟาดกำปั้นลงไปสุดแรง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกภาวะอมตะของศัตรู อย่างต่อเนื่อง (9 วินาที)\\n*ลดอัตราการหลบทักษะของศัตรู 50% (9 วินาที)\\n*มอบผลลัพธ์สะพรึงกลัวให้ศัตรูบางส่วน (9 วินาที)\\n*สร้างความเสียหาย 4200% ของพลังโจมตีลงในพื้นที่",
+        "jp": "敵に向かって素早くジャンプし、\n 思いっきり拳を叩きつける。\n 敵に悪い効果を与える。\\n\\n*敵の無敵持続解除 (9秒)\\n*敵のスキル回避率 50% ダウン (9秒)\\n* 一部の敵に恐怖効果 (9秒)\\n*攻撃力×4200%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1649_mi_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n迅速朝敵人飛跳，\n 使勁地揮出拳頭。\n 對敵人產生負面效果。\\n\\n*解除敵人的持續無敵狀態 （9秒）\\n*使敵人的技能閃避機率減少50% （9秒）\\n*對部分敵人產生恐怖效果 （9秒）\\n*攻擊力×4200%的範圍傷害",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nJumps swiftly toward enemies and\n strikes with a powerful punch.\n Bad effects on enemies.\\n\\n*Continuously cancels enemy invincibility (9 sec)\\n*Enemy Skill Evade Rate -50% (9 sec)\\n* Fear effect on some enemies (9 sec)\\n*ATK x 4200% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nกระโดดพุ่งเข้าใส่ศัตรูอย่างรวดเร็ว\n แล้วฟาดกำปั้นลงไปสุดแรง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกภาวะอมตะของศัตรู อย่างต่อเนื่อง (9 วินาที)\\n*ลดอัตราการหลบทักษะของศัตรู 50% (9 วินาที)\\n*มอบผลลัพธ์สะพรึงกลัวให้ศัตรูบางส่วน (9 วินาที)\\n*สร้างความเสียหาย 4200% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(究極進化限定スキル)\\n\\n敵に向かって素早くジャンプし、\n 思いっきり拳を叩きつける。\n 敵に悪い効果を与える。\\n\\n*敵の無敵持続解除 (9秒)\\n*敵のスキル回避率 50% ダウン (9秒)\\n* 一部の敵に恐怖効果 (9秒)\\n*攻撃力×4200%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1649_mi_nm",
+        "zh_TW": "底特律爆碎風五重",
+        "en": "Detroit Smash Quintuple",
+        "th": "ดีทรอยต์สแมช ควินทูเพิล",
+        "jp": "デトロイトスマッシュ 五重"
+    },
+    {
+        "key": "SKILL:usk1651_al_desc",
+        "zh_TW": "緊握光輝，\n使出強力的重擊。\n對敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*電暈敵人 （9秒）\\n*將敵人Ranger移動到後方 \\n*絕對命中（※對於技能無效機率、特定的技能、能力、才能和特化效果有可能不會發動）",
+        "en": "Tightly grips the light and\nunleashes a powerful smash.\nBad effects on enemies.\\n\\n*Cancels enemy invincibility skills \\n*Stuns enemies (9 sec)\\n*Moves enemies to the back \\n*Absolute Accuracy (- May not activate for Skill Cancel Rate and certain Skills, Abilities, Talents, or specialized effects)",
+        "th": "กำแสงเอาไว้แน่นแล้วซัดหมัดสแมชอันทรงพลังออกไป\nสร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*ทำให้ศัตรูชะงัก (9 วินาที)\\n*เคลื่อนย้ายเรนเจอร์ศัตรูลงไปแนวหลัง \\n*แม่นดั่งจับวาง(อาจไม่แสดงผลต่ออัตราต้านทักษะ รวมถึงทักษะ, ความสามารถ, พรสวรรค์, ผลลัพธ์เฉพาะทางที่กำหนด)",
+        "jp": "光を強く握りしめ、\n力強いスマッシュを放つ。\n敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍スタン (9秒)\\n*敵軍のレンジャーを後方に移動させる \\n*絶対命中（※スキル無効率や特定のスキル、アビリティ、才能、特化効果には発動しない場合があります）"
+    },
+    {
+        "key": "SKILL:usk1651_al_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n緊握光輝，\n使出強力的重擊。\n對敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*電暈敵人 （9秒）\\n*將敵人Ranger移動到後方 \\n*絕對命中（※對於技能無效機率、特定的技能、能力、才能和特化效果有可能不會發動）",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nTightly grips the light and\nunleashes a powerful smash.\nBad effects on enemies.\\n\\n*Cancels enemy invincibility skills \\n*Stuns enemies (9 sec)\\n*Moves enemies to the back \\n*Absolute Accuracy (- May not activate for Skill Cancel Rate and certain Skills, Abilities, Talents, or specialized effects)",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nกำแสงเอาไว้แน่นแล้วซัดหมัดสแมชอันทรงพลังออกไป\nสร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*ทำให้ศัตรูชะงัก (9 วินาที)\\n*เคลื่อนย้ายเรนเจอร์ศัตรูลงไปแนวหลัง \\n*แม่นดั่งจับวาง(อาจไม่แสดงผลต่ออัตราต้านทักษะ รวมถึงทักษะ, ความสามารถ, พรสวรรค์, ผลลัพธ์เฉพาะทางที่กำหนด)",
+        "jp": "(究極進化限定スキル)\\n\\n光を強く握りしめ、\n力強いスマッシュを放つ。\n敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍スタン (9秒)\\n*敵軍のレンジャーを後方に移動させる \\n*絶対命中（※スキル無効率や特定のスキル、アビリティ、才能、特化効果には発動しない場合があります）"
+    },
+    {
+        "key": "SKILL:usk1651_al_nm",
+        "zh_TW": "超越極限",
+        "en": "Plus Ultra",
+        "th": "พลัส อัลตร้า",
+        "jp": "プルスウルトラ"
+    },
+    {
+        "key": "SKILL:usk1653_ba_desc",
+        "zh_TW": "使用如硝化甘油般的汗水引出爆破的熱度。\n 讓夥伴獲得正面效果。\\n\\n*提升技能命中率30% （10秒）\\n*提升技能閃避機率40% （10秒）\\n*體力×120%的範圍體力回復（每秒） （10秒）",
+        "en": "Uses sweat like nitroglycerin to generate explosive heat.\nGood effects on allies.\\n\\n*Skill Hit Rate +30% (10 sec)\\n*Skill Evade Rate +40% (10 sec)\\n*HP x 120% Area Recovery (per sec) (10 sec)",
+        "th": "ใช้เหงื่อที่มีคุณสมบัติคล้ายไนโตร\n สร้างความร้อนจากการระเบิดขึ้นมา\n สร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราความแม่นยำของทักษะ 30% (10 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 40% (10 วินาที)\\n*ฟื้นฟูพลังชีวิตในพื้นที่ 120% ของพลังชีวิต (ต่อ 1 วินาที) (10 วินาที)",
+        "jp": "ニトロのような汗を使い、爆破の熱を出す。\n味方に良い効果を与える。\\n\\n*スキル命中率30%アップ (10秒)\\n*スキル回避率40%アップ (10秒)\\n*体力×120%範囲回復(1秒あたり) (10秒)"
+    },
+    {
+        "key": "SKILL:usk1653_ba_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n使用如硝化甘油般的汗水引出爆破的熱度。\n 讓夥伴獲得正面效果。\\n\\n*提升技能命中率30% （10秒）\\n*提升技能閃避機率40% （10秒）\\n*體力×120%的範圍體力回復（每秒） （10秒）",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nUses sweat like nitroglycerin to generate explosive heat.\nGood effects on allies.\\n\\n*Skill Hit Rate +30% (10 sec)\\n*Skill Evade Rate +40% (10 sec)\\n*HP x 120% Area Recovery (per sec) (10 sec)",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nใช้เหงื่อที่มีคุณสมบัติคล้ายไนโตร\nสร้างความร้อนจากการระเบิดขึ้นมา\nสร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราความแม่นยำของทักษะ 30% (10 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 40% (10 วินาที)\\n*ฟื้นฟูพลังชีวิตในพื้นที่ 120% ของพลังชีวิต (ต่อ 1 วินาที) (10 วินาที)",
+        "jp": "(究極進化限定スキル)\\n\\nニトロのような汗を使い、爆破の熱を出す。\n味方に良い効果を与える。\\n\\n*スキル命中率30%アップ (10秒)\\n*スキル回避率40%アップ (10秒)\\n*体力×120%範囲回復(1秒あたり) (10秒)"
+    },
+    {
+        "key": "SKILL:usk1653_ba_nm",
+        "zh_TW": "爆破",
+        "en": "Explosion",
+        "th": "เอ็กโพลชัน",
+        "jp": "爆破"
+    },
+    {
+        "key": "SKILL:usk1655_to_desc",
+        "zh_TW": "迅速接近敵人，用蓄力進行攻擊。\n 將敵人封在冰裡。\n 對敵人產生負面效果。\\n\\n*妨礙敵人持續回復 （9秒）\\n*將木屬性敵人變為無屬性 （9秒）\\n*將水屬性敵人變為無屬性 （9秒）\\n*攻擊力×4000%的範圍傷害",
+        "en": "Quickly closes in on enemies, attacks with charged-up power and traps them in ice. \n Bad effects on enemies.\\n\\n*Negates enemies' regen (9 sec)\\n*Changes Wood elemental enemies to None (9 sec)\\n*Changes Water elemental enemies to None (9 sec)\\n*ATK x 4000% Area Damage",
+        "th": "ประชิดศัตรูอย่างรวดเร็วแล้วโจมตีด้วยพลังที่สะสมไว้จากนั้นจึงผนึกศัตรูไว้ด้วยน้ำแข็ง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ขัดขวางการฟื้นฟูพลังชีวิตต่อเนื่องของศัตรู (9 วินาที)\\n*เปลี่ยนศัตรูธาตุไม้เป็นธาตุไร้ธาตุ (9 วินาที)\\n*เปลี่ยนศัตรูธาตุน้ำเป็นธาตุไร้ธาตุ (9 วินาที)\\n*สร้างความเสียหาย 4000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "素早く敵に近づき、ためた力で攻撃する。敵を氷で閉じ込める。\n 敵に悪い効果を与える。\\n\\n*敵の持続回復妨害 (9秒)\\n*敵の木属性を無属性に変更 (9秒)\\n*敵の水属性を無属性に変更 (9秒)\\n*攻撃力×4000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1655_to_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n迅速接近敵人，用蓄力進行攻擊。\n 將敵人封在冰裡。\n 對敵人產生負面效果。\\n\\n*妨礙敵人持續回復 （9秒）\\n*將木屬性敵人變為無屬性 （9秒）\\n*將水屬性敵人變為無屬性 （9秒）\\n*攻擊力×4000%的範圍傷害",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nQuickly closes in on enemies, attacks with charged-up power and traps them in ice. \n Bad effects on enemies.\\n\\n*Negates enemies' regen (9 sec)\\n*Changes Wood elemental enemies to None (9 sec)\\n*Changes Water elemental enemies to None (9 sec)\\n*ATK x 4000% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nประชิดศัตรูอย่างรวดเร็วแล้วโจมตีด้วยพลังที่สะสมไว้จากนั้นจึงผนึกศัตรูไว้ด้วยน้ำแข็ง\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ขัดขวางการฟื้นฟูพลังชีวิตต่อเนื่องของศัตรู (9 วินาที)\\n*เปลี่ยนศัตรูธาตุไม้เป็นธาตุไร้ธาตุ (9 วินาที)\\n*เปลี่ยนศัตรูธาตุน้ำเป็นธาตุไร้ธาตุ (9 วินาที)\\n*สร้างความเสียหาย 4000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(究極進化限定スキル)\\n\\n素早く敵に近づき、ためた力で攻撃する。敵を氷で閉じ込める。\n 敵に悪い効果を与える。\\n\\n*敵の持続回復妨害 (9秒)\\n*敵の木属性を無属性に変更 (9秒)\\n*敵の水属性を無属性に変更 (9秒)\\n*攻撃力×4000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1655_to_nm",
+        "zh_TW": "大冰海嘯",
+        "en": "Great Glacial Aegir",
+        "th": "คลื่นยักษ์น้ำแข็ง",
+        "jp": "大氷海嘯(だいひょうかいしょう)"
+    },
+    {
+        "key": "SKILL:usk1657_sh_desc",
+        "zh_TW": "伸出巨大化的手臂來攻擊敵人。\n 對敵人產生負面效果。\\n\\n*使敵人的攻擊力減少30% （7秒）\\n*使敵人的攻擊速度減少30% （7秒）\\n*攻擊力×2000%的範圍傷害",
+        "en": "Stretches out a super-sized arm\n and attacks enemies.\n Bad effects on enemies.\\n\\n*Enemy ATK -30% (7 sec)\\n*Enemy ATK Speed -30% (7 sec)\\n*ATK x 2000% Area Damage",
+        "th": "ยืดแขนที่ขยายขนาดมหึมาออกไปโจมตีศัตรู\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ลดพลังโจมตีของศัตรู 30% (7 วินาที)\\n*ลดความเร็วในการโจมตีของศัตรู 30% (7 วินาที)\\n*สร้างความเสียหาย 2000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "巨大化した腕を伸ばし\n 敵を攻撃する。\n 敵に悪い効果を与える。\\n\\n*敵の攻撃力 30%ダウン (7秒)\\n*敵の攻撃速度30%ダウン (7秒)\\n*攻撃力×2000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1657_sh_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n伸出巨大化的手臂來攻擊敵人。\n 對敵人產生負面效果。\\n\\n*使敵人的攻擊力減少30% （7秒）\\n*使敵人的攻擊速度減少30% （7秒）\\n*攻擊力×2000%的範圍傷害",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nStretches out a super-sized arm\n and attacks enemies.\n Bad effects on enemies.\\n\\n*Enemy ATK -30% (7 sec)\\n*Enemy ATK Speed -30% (7 sec)\\n*ATK x 2000% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nยืดแขนที่ขยายขนาดมหึมาออกไปโจมตีศัตรู\n สร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ลดพลังโจมตีของศัตรู 30% (7 วินาที)\\n*ลดความเร็วในการโจมตีของศัตรู 30% (7 วินาที)\\n*สร้างความเสียหาย 2000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(究極進化限定スキル)\\n\\n巨大化した腕を伸ばし\n 敵を攻撃する。\n 敵に悪い効果を与える。\\n\\n*敵の攻撃力 30%ダウン (7秒)\\n*敵の攻撃速度30%ダウン (7秒)\\n*攻撃力×2000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1657_sh_nm",
+        "zh_TW": "破壞殆盡",
+        "en": "Destroy Everything",
+        "th": "ทำลายล้างทุกสิ่งทุกอย่าง",
+        "jp": "全てを壊す"
+    },
+    {
         "key": "SKILL:usk2013_ben_desc",
         "zh_TW": "將充滿新年好運的巨大豆腐丟向敵人。\\n\\n*每秒攻擊力×300%的範圍傷害 （6秒）\\n*電暈 （6秒）",
         "en": "Throws large chunks of tofu full of that jolly New Year spirit.\\n\\n*ATK per sec x 300% Area Damage (6 sec)\\n*Stuns enemies (6 sec)",
@@ -62613,6 +63222,118 @@
         "en": "Xingke",
         "th": "หลี ซิงเค่อ",
         "jp": "黎 星刻"
+    },
+    {
+        "key": "UNIT:g129-guardian2_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g129-guardian2_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g129-guardian3_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g129-guardian3_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g129-guardian4_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g129-guardian4_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g129-guardian_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g129-guardian_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g130-guardian2_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g130-guardian2_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g130-guardian3_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g130-guardian3_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g130-guardian4_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g130-guardian4_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:g130-guardian_desc",
+        "zh_TW": "* 守護者簡介：死柄木弔 *\n\n執著於「破壞一切」的男人。",
+        "en": "Guardian Description: Tomura \n\nA man who believes in\ndestroying everything.",
+        "th": "*แนะนำผู้พิทักษ์: ชิการากิ *\n\nชายผู้ยึดมั่นในความเชื่อที่จะ\n\"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "*ガーディアン紹介：死柄木 弔 *\n\n「全てを壊す」という\n信念を持つ男。"
+    },
+    {
+        "key": "UNIT:g130-guardian_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
     },
     {
         "key": "UNIT:hsk1615_brown_nm",
@@ -99085,6 +99806,69 @@
         "jp": "サリー"
     },
     {
+        "key": "UNIT:u1649e-mi_desc",
+        "zh_TW": "從歐爾麥特繼承了\n 我為人人的「個性」。想要拯救\n 他人的決心比誰都更強烈。",
+        "en": "Inherited One For All\n from All Might. His will\n to save others is huge!",
+        "th": "สืบทอด \"อัตลักษณ์\" วันฟอร์ออล\n จากออลไมท์ มีความตั้งใจที่จะ\n ช่วยเหลือผู้คนแรงกล้ากว่าใคร",
+        "jp": "オールマイトから“個性”\n ワン・フォー・オールを受け継いだ。\n 人を救けようとする意志は人一倍強い。"
+    },
+    {
+        "key": "UNIT:u1649e-mi_nm",
+        "zh_TW": "綠谷出久",
+        "en": "Izuku",
+        "th": "มิโดริยะ",
+        "jp": "緑谷出久"
+    },
+    {
+        "key": "UNIT:u1649e-mi_snm",
+        "zh_TW": "綠谷出久",
+        "en": "Izuku",
+        "th": "มิโดริยะ",
+        "jp": "緑谷出久"
+    },
+    {
+        "key": "UNIT:u1649h-mi_desc",
+        "zh_TW": "從歐爾麥特繼承了\n 我為人人的「個性」。想要拯救\n 他人的決心比誰都更強烈。",
+        "en": "Inherited One For All\n from All Might. His will\n to save others is huge!",
+        "th": "สืบทอด \"อัตลักษณ์\" วันฟอร์ออล\n จากออลไมท์ มีความตั้งใจที่จะ\n ช่วยเหลือผู้คนแรงกล้ากว่าใคร",
+        "jp": "オールマイトから“個性”\n ワン・フォー・オールを受け継いだ。\n 人を救けようとする意志は人一倍強い。"
+    },
+    {
+        "key": "UNIT:u1649h-mi_nm",
+        "zh_TW": "笨久 綠谷出久",
+        "en": "Deku Izuku",
+        "th": "เดกุ มิโดริยะ",
+        "jp": "デク 緑谷出久"
+    },
+    {
+        "key": "UNIT:u1649h-mi_snm",
+        "zh_TW": "綠谷出久",
+        "en": "Izuku",
+        "th": "มิโดริยะ",
+        "jp": "緑谷出久"
+    },
+    {
+        "key": "UNIT:u1649u-mi_desc",
+        "zh_TW": "從歐爾麥特繼承了\n 我為人人的「個性」。想要拯救\n 他人的決心比誰都更強烈。",
+        "en": "Inherited One For All\n from All Might. His will\n to save others is huge!",
+        "th": "สืบทอด \"อัตลักษณ์\" วันฟอร์ออล\n จากออลไมท์ มีความตั้งใจที่จะ\n ช่วยเหลือผู้คนแรงกล้ากว่าใคร",
+        "jp": "オールマイトから“個性”\n ワン・フォー・オールを受け継いだ。\n 人を救けようとする意志は人一倍強い。"
+    },
+    {
+        "key": "UNIT:u1649u-mi_nm",
+        "zh_TW": "雄英高中一年A班 綠谷出久",
+        "en": "UA High 1-A Izuku",
+        "th": "มัธยมยูเอห้อง 1-A มิโดริยะ",
+        "jp": "雄英高校1-A 緑谷出久"
+    },
+    {
+        "key": "UNIT:u1649u-mi_snm",
+        "zh_TW": "綠谷出久",
+        "en": "Izuku",
+        "th": "มิโดริยะ",
+        "jp": "緑谷出久"
+    },
+    {
         "key": "UNIT:u164e-alex_desc",
         "zh_TW": "力大無窮無可匹敵的傳奇棒球明星",
         "en": "This legendary baseball star remains unbeatable",
@@ -99104,6 +99888,342 @@
         "en": "ALEX",
         "th": "อเล็กซ์",
         "jp": "アレックス"
+    },
+    {
+        "key": "UNIT:u1650e-mi_desc",
+        "zh_TW": "從歐爾麥特繼承了\n 我為人人的「個性」。想要拯救\n 他人的決心比誰都更強烈。",
+        "en": "Inherited One For All\n from All Might. His will\n to save others is huge!",
+        "th": "สืบทอด \"อัตลักษณ์\" วันฟอร์ออล\n จากออลไมท์ มีความตั้งใจที่จะ\n ช่วยเหลือผู้คนแรงกล้ากว่าใคร",
+        "jp": "オールマイトから“個性”\n ワン・フォー・オールを受け継いだ。\n 人を救けようとする意志は人一倍強い。"
+    },
+    {
+        "key": "UNIT:u1650e-mi_nm",
+        "zh_TW": "我為人人 綠谷出久",
+        "en": "One For All Izuku",
+        "th": "วันฟอร์ออล มิโดริยะ",
+        "jp": "ワン・フォー・オール 緑谷出久"
+    },
+    {
+        "key": "UNIT:u1650e-mi_snm",
+        "zh_TW": "綠谷出久",
+        "en": "Izuku",
+        "th": "มิโดริยะ",
+        "jp": "緑谷出久"
+    },
+    {
+        "key": "UNIT:u1651e-al_desc",
+        "zh_TW": "被譽為「和平的象徵」的英雄。",
+        "en": "The Hero known as the\n Symbol of Peace.",
+        "th": "ฮีโร่ผู้ได้รับการขนานนามว่า\n \"สัญลักษณ์แห่งสันติภาพ\"",
+        "jp": "“平和の象徴”と\n 称されるヒーロー。"
+    },
+    {
+        "key": "UNIT:u1651e-al_nm",
+        "zh_TW": "歐爾麥特",
+        "en": "All Might",
+        "th": "ออลไมท์",
+        "jp": "オールマイト"
+    },
+    {
+        "key": "UNIT:u1651e-al_snm",
+        "zh_TW": "歐爾麥特",
+        "en": "All Might",
+        "th": "ออลไมท์",
+        "jp": "オールマイト"
+    },
+    {
+        "key": "UNIT:u1651h-al_desc",
+        "zh_TW": "被譽為「和平的象徵」的英雄。",
+        "en": "The Hero known as the\n Symbol of Peace.",
+        "th": "ฮีโร่ผู้ได้รับการขนานนามว่า\n \"สัญลักษณ์แห่งสันติภาพ\"",
+        "jp": "“平和の象徴”と\n 称されるヒーロー。"
+    },
+    {
+        "key": "UNIT:u1651h-al_nm",
+        "zh_TW": "和平的象徵 歐爾麥特",
+        "en": "Symbol of Peace All Might",
+        "th": "สัญลักษณ์แห่งสันติภาพ ออลไมท์",
+        "jp": "平和の象徴 オールマイト"
+    },
+    {
+        "key": "UNIT:u1651h-al_snm",
+        "zh_TW": "歐爾麥特",
+        "en": "All Might",
+        "th": "ออลไมท์",
+        "jp": "オールマイト"
+    },
+    {
+        "key": "UNIT:u1651u-al_desc",
+        "zh_TW": "被譽為「和平的象徵」的英雄。",
+        "en": "The Hero known as the\n Symbol of Peace.",
+        "th": "ฮีโร่ผู้ได้รับการขนานนามว่า\n \"สัญลักษณ์แห่งสันติภาพ\"",
+        "jp": "“平和の象徴”と\n 称されるヒーロー。"
+    },
+    {
+        "key": "UNIT:u1651u-al_nm",
+        "zh_TW": "No.1英雄 歐爾麥特",
+        "en": "No.1 Hero All Might",
+        "th": "ฮีโร่อันดับ 1 ออลไมท์",
+        "jp": "No.1ヒーロー オールマイト"
+    },
+    {
+        "key": "UNIT:u1651u-al_snm",
+        "zh_TW": "歐爾麥特",
+        "en": "All Might",
+        "th": "ออลไมท์",
+        "jp": "オールマイト"
+    },
+    {
+        "key": "UNIT:u1652e-al_desc",
+        "zh_TW": "被譽為「和平的象徵」的英雄。",
+        "en": "The Hero known as the\n Symbol of Peace.",
+        "th": "ฮีโร่ผู้ได้รับการขนานนามว่า\n \"สัญลักษณ์แห่งสันติภาพ\"",
+        "jp": "“平和の象徴”と\n 称されるヒーロー。"
+    },
+    {
+        "key": "UNIT:u1652e-al_nm",
+        "zh_TW": "我為人人 歐爾麥特",
+        "en": "One For All All Might",
+        "th": "วันฟอร์ออล ออลไมท์",
+        "jp": "ワン・フォー・オール オールマイト"
+    },
+    {
+        "key": "UNIT:u1652e-al_snm",
+        "zh_TW": "歐爾麥特",
+        "en": "All Might",
+        "th": "ออลไมท์",
+        "jp": "オールマイト"
+    },
+    {
+        "key": "UNIT:u1653e-ba_desc",
+        "zh_TW": "出久的兒時玩伴，也是勁敵。\n 有著過人的智力、\n 體力和戰鬥敏銳度。",
+        "en": "Deku's childhood friend\n & rival. Top smarts,\n stamina, & combat skills!",
+        "th": "เพื่อนสมัยเด็กและคู่ปรับของเดกุ\n สติปัญญา พละกำลัง และเซนส์\n การต่อสู้โดดเด่นเหนือใคร",
+        "jp": "出久の幼馴染みでライバル。\n 知力、体力、戦闘センス抜群。"
+    },
+    {
+        "key": "UNIT:u1653e-ba_nm",
+        "zh_TW": "爆豪勝己",
+        "en": "Katsuki",
+        "th": "บาคุโก",
+        "jp": "爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1653e-ba_snm",
+        "zh_TW": "爆豪勝己",
+        "en": "Katsuki",
+        "th": "บาคุโก",
+        "jp": "爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1653h-ba_desc",
+        "zh_TW": "出久的兒時玩伴，也是勁敵。\n 有著過人的智力、\n 體力和戰鬥敏銳度。",
+        "en": "Deku's childhood friend\n & rival. Top smarts,\n stamina, & combat skills!",
+        "th": "เพื่อนสมัยเด็กและคู่ปรับของเดกุ\n สติปัญญา พละกำลัง และเซนส์\n การต่อสู้โดดเด่นเหนือใคร",
+        "jp": "出久の幼馴染みでライバル。\n 知力、体力、戦闘センス抜群。"
+    },
+    {
+        "key": "UNIT:u1653h-ba_nm",
+        "zh_TW": "大爆殺神DYNAMIGHT 爆豪勝己",
+        "en": "GEMG Dynamight Katsuki",
+        "th": "ไดนาไมท์ บาคุโก",
+        "jp": "大・爆・殺・神ダイナマイト 爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1653h-ba_snm",
+        "zh_TW": "爆豪勝己",
+        "en": "Katsuki",
+        "th": "บาคุโก",
+        "jp": "爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1653u-ba_desc",
+        "zh_TW": "出久的兒時玩伴，也是勁敵。\n 有著過人的智力、\n 體力和戰鬥敏銳度。",
+        "en": "Deku's childhood friend\n & rival. Top smarts,\n stamina, & combat skills!",
+        "th": "เพื่อนสมัยเด็กและคู่ปรับของเดกุ\n สติปัญญา พละกำลัง และเซนส์\n การต่อสู้โดดเด่นเหนือใคร",
+        "jp": "出久の幼馴染みでライバル。\n 知力、体力、戦闘センス抜群。"
+    },
+    {
+        "key": "UNIT:u1653u-ba_nm",
+        "zh_TW": "雄英高中一年A班 爆豪勝己",
+        "en": "UA High 1-A Katsuki",
+        "th": "มัธยมยูเอห้อง 1-A บาคุโก",
+        "jp": "雄英高校1-A 爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1653u-ba_snm",
+        "zh_TW": "爆豪勝己",
+        "en": "Katsuki",
+        "th": "บาคุโก",
+        "jp": "爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1654e-ba_desc",
+        "zh_TW": "出久的兒時玩伴，也是勁敵。\n 有著過人的智力、\n 體力和戰鬥敏銳度。",
+        "en": "Deku's childhood friend\n & rival. Top smarts,\n stamina, & combat skills!",
+        "th": "เพื่อนสมัยเด็กและคู่ปรับของเดกุ\n สติปัญญา พละกำลัง และเซนส์\n การต่อสู้โดดเด่นเหนือใคร",
+        "jp": "出久の幼馴染みでライバル。\n 知力、体力、戦闘センス抜群。"
+    },
+    {
+        "key": "UNIT:u1654e-ba_nm",
+        "zh_TW": "爆破 爆豪勝己",
+        "en": "Explosion Katsuki",
+        "th": "เอ็กโพลชัน บาคุโก",
+        "jp": "爆破 爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1654e-ba_snm",
+        "zh_TW": "爆豪勝己",
+        "en": "Katsuki",
+        "th": "บาคุโก",
+        "jp": "爆豪勝己"
+    },
+    {
+        "key": "UNIT:u1655e-to_desc",
+        "zh_TW": "透過推薦入學進入雄英高中。\n 智力和體力都是\n 頂尖水準的實力派。",
+        "en": "Entered UA via referral!\n Top-tier smarts and\n physical strength!",
+        "th": "มีสติปัญญาและพละกำลังขั้นหัวกะทิ\n เข้ามัธยมยูเอด้วยโควตาพิเศษ",
+        "jp": "雄英高校に推薦入学した、\n 知力・体力共にトップクラスの実力者。"
+    },
+    {
+        "key": "UNIT:u1655e-to_nm",
+        "zh_TW": "轟焦凍",
+        "en": "Shoto",
+        "th": "โทโดโรกิ",
+        "jp": "轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1655e-to_snm",
+        "zh_TW": "轟焦凍",
+        "en": "Shoto",
+        "th": "โทโดโรกิ",
+        "jp": "轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1655h-to_desc",
+        "zh_TW": "透過推薦入學進入雄英高中。\n 智力和體力都是\n 頂尖水準的實力派。",
+        "en": "Entered UA via referral!\n Top-tier smarts and\n physical strength!",
+        "th": "มีสติปัญญาและพละกำลังขั้นหัวกะทิ\n เข้ามัธยมยูเอด้วยโควตาพิเศษ",
+        "jp": "雄英高校に推薦入学した、\n 知力・体力共にトップクラスの実力者。"
+    },
+    {
+        "key": "UNIT:u1655h-to_nm",
+        "zh_TW": "「焦凍」 轟焦凍",
+        "en": "”SHOTO” ​Shoto",
+        "th": "“โชโตะ” โทโดโรกิ",
+        "jp": "”ショート” 轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1655h-to_snm",
+        "zh_TW": "轟焦凍",
+        "en": "​Shoto",
+        "th": "โทโดโรกิ",
+        "jp": "轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1655u-to_desc",
+        "zh_TW": "透過推薦入學進入雄英高中。\n 智力和體力都是\n 頂尖水準的實力派。",
+        "en": "Entered UA via referral!\n Top-tier smarts and\n physical strength!",
+        "th": "มีสติปัญญาและพละกำลังขั้นหัวกะทิ\n เข้ามัธยมยูเอด้วยโควตาพิเศษ",
+        "jp": "雄英高校に推薦入学した、\n 知力・体力共にトップクラスの実力者。"
+    },
+    {
+        "key": "UNIT:u1655u-to_nm",
+        "zh_TW": "雄英高中一年A班 轟焦凍",
+        "en": "UA High 1-A Shoto",
+        "th": "มัธยมยูเอห้อง 1-A โทโดโรกิ",
+        "jp": "雄英高校1-A 轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1655u-to_snm",
+        "zh_TW": "轟焦凍",
+        "en": "Shoto",
+        "th": "โทโดโรกิ",
+        "jp": "轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1656e-to_desc",
+        "zh_TW": "透過推薦入學進入雄英高中。\n 智力和體力都是\n 頂尖水準的實力派。",
+        "en": "Entered UA via referral!\n Top-tier smarts and\n physical strength!",
+        "th": "มีสติปัญญาและพละกำลังขั้นหัวกะทิ\n เข้ามัธยมยูเอด้วยโควตาพิเศษ",
+        "jp": "雄英高校に推薦入学した、\n 知力・体力共にトップクラスの実力者。"
+    },
+    {
+        "key": "UNIT:u1656e-to_nm",
+        "zh_TW": "半凍半燃 轟焦凍",
+        "en": "Half-Cold Half-Hot Shoto",
+        "th": "กึ่งร้อนกึ่งเย็น โทโดโรกิ",
+        "jp": "半冷半燃 轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1656e-to_snm",
+        "zh_TW": "轟焦凍",
+        "en": "Shoto",
+        "th": "โทโดโรกิ",
+        "jp": "轟 焦凍"
+    },
+    {
+        "key": "UNIT:u1657e-sh_desc",
+        "zh_TW": "執著於「破壞一切」的男人。",
+        "en": "A man who believes in\n destroying everything.",
+        "th": "ชายผู้ยึดมั่นในความเชื่อที่จะ\n \"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "「全てを壊す」という\n 信念を持つ男。"
+    },
+    {
+        "key": "UNIT:u1657e-sh_nm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:u1657e-sh_snm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:u1657h-sh_desc",
+        "zh_TW": "執著於「破壞一切」的男人。",
+        "en": "A man who believes in\n destroying everything.",
+        "th": "ชายผู้ยึดมั่นในความเชื่อที่จะ\n \"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "「全てを壊す」という\n 信念を持つ男。"
+    },
+    {
+        "key": "UNIT:u1657h-sh_nm",
+        "zh_TW": "崩壞 死柄木弔",
+        "en": "Decay Tomura",
+        "th": "ดีเคย์ ชิการากิ",
+        "jp": "崩壊 死柄木 弔"
+    },
+    {
+        "key": "UNIT:u1657h-sh_snm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
+    },
+    {
+        "key": "UNIT:u1657u-sh_desc",
+        "zh_TW": "執著於「破壞一切」的男人。",
+        "en": "A man who believes in\n destroying everything.",
+        "th": "ชายผู้ยึดมั่นในความเชื่อที่จะ\n \"ทำลายล้างทุกสิ่งทุกอย่าง\"",
+        "jp": "「全てを壊す」という\n 信念を持つ男。"
+    },
+    {
+        "key": "UNIT:u1657u-sh_nm",
+        "zh_TW": "史上最惡敵人 死柄木弔",
+        "en": "History's Greatest Villain Tomura",
+        "th": "วิลเลินผู้ร้ายกาจที่สุด ชิการากิ",
+        "jp": "史上最悪の敵<ヴィラン> 死柄木 弔"
+    },
+    {
+        "key": "UNIT:u1657u-sh_snm",
+        "zh_TW": "死柄木弔",
+        "en": "Tomura",
+        "th": "ชิการากิ",
+        "jp": "死柄木 弔"
     },
     {
         "key": "UNIT:u165e-jessica_desc",
@@ -117558,6 +118678,20 @@
         "jp": "ハウリング"
     },
     {
+        "key": "ABILITY:aab238_repeatCooltimeAdd_desc",
+        "zh_TW": "",
+        "en": "",
+        "th": "",
+        "jp": ""
+    },
+    {
+        "key": "ABILITY:aab238_repeatCooltimeAdd_nm",
+        "zh_TW": "",
+        "en": "",
+        "th": "",
+        "jp": ""
+    },
+    {
         "key": "ABILITY:ab001_sleep_desc",
         "zh_TW": "",
         "en": "",
@@ -117671,6 +118805,34 @@
     },
     {
         "key": "ABILITY:ab227_st_kback2str_nm",
+        "zh_TW": "",
+        "en": "",
+        "th": "",
+        "jp": ""
+    },
+    {
+        "key": "ABILITY:ab237_repeatMineralAdd_desc",
+        "zh_TW": "",
+        "en": "",
+        "th": "",
+        "jp": ""
+    },
+    {
+        "key": "ABILITY:ab237_repeatMineralAdd_nm",
+        "zh_TW": "",
+        "en": "",
+        "th": "",
+        "jp": ""
+    },
+    {
+        "key": "ABILITY:ab238_repeatCooltimeAdd_desc",
+        "zh_TW": "",
+        "en": "",
+        "th": "",
+        "jp": ""
+    },
+    {
+        "key": "ABILITY:ab238_repeatCooltimeAdd_nm",
         "zh_TW": "",
         "en": "",
         "th": "",

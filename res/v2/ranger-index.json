@@ -13930,12 +13930,164 @@
             "elementType": "TREE"
         },
         {
+            "rangerCode": "u1649e-mi",
+            "nameKey": "UNIT:u1649e-mi_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1649h-mi",
+            "nameKey": "UNIT:u1649h-mi_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "AGI",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1649u-mi",
+            "nameKey": "UNIT:u1649u-mi_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "AGI",
+            "elementType": "TREE"
+        },
+        {
             "rangerCode": "u164e-alex",
             "nameKey": "UNIT:u164e-alex_nm",
             "starGrade": 6,
             "evolution": "NORMAL",
             "roleType": "STR",
             "elementType": "NONE"
+        },
+        {
+            "rangerCode": "u1650e-mi",
+            "nameKey": "UNIT:u1650e-mi_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1651e-al",
+            "nameKey": "UNIT:u1651e-al_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "STR",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1651h-al",
+            "nameKey": "UNIT:u1651h-al_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "STR",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1651u-al",
+            "nameKey": "UNIT:u1651u-al_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "STR",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1652e-al",
+            "nameKey": "UNIT:u1652e-al_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "STR",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1653e-ba",
+            "nameKey": "UNIT:u1653e-ba_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1653h-ba",
+            "nameKey": "UNIT:u1653h-ba_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "INT",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1653u-ba",
+            "nameKey": "UNIT:u1653u-ba_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "INT",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1654e-ba",
+            "nameKey": "UNIT:u1654e-ba_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "FIRE"
+        },
+        {
+            "rangerCode": "u1655e-to",
+            "nameKey": "UNIT:u1655e-to_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1655h-to",
+            "nameKey": "UNIT:u1655h-to_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1655u-to",
+            "nameKey": "UNIT:u1655u-to_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1656e-to",
+            "nameKey": "UNIT:u1656e-to_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1657e-sh",
+            "nameKey": "UNIT:u1657e-sh_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1657h-sh",
+            "nameKey": "UNIT:u1657h-sh_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "INT",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1657u-sh",
+            "nameKey": "UNIT:u1657u-sh_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "INT",
+            "elementType": "WATER"
         },
         {
             "rangerCode": "u165e-jessica",

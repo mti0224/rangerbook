@@ -14,17 +14,17 @@
         "stages/labyrinth": "raw/labyrinth_map, labyrinth_battle_stage, labyrinth_ai, labyrinth_prdn_line, unit and reinforcement; map-aware stage compiler",
         "others": "V2-owned private compatibility processors; raw API inputs"
     },
-    "sourceFingerprint": "ba9246ead09f8c0fa2049a73293244962036a96a9494400e755fed548c737649",
+    "sourceFingerprint": "d09bcca7bd70010d4806eb74688ea7b66ce7edc1bef9d3096ef8c8dbbbe8a349",
     "status": "standalone_v2",
     "datasets": {
-        "rangers": 2321,
-        "equipment": 953,
-        "abilities": 203,
-        "ranger-index": 2321,
-        "equipment-name-index": 953,
+        "rangers": 2340,
+        "equipment": 959,
+        "abilities": 210,
+        "ranger-index": 2340,
+        "equipment-name-index": 959,
         "equipment-effects": 149,
         "labyrinth-artifacts": 86,
-        "projectiles": 3158,
+        "projectiles": 3181,
         "resources": 33,
         "enemies/hard": 130,
         "enemies/extreme": 24,
@@ -52,16 +52,16 @@
     },
     "languageCatalogs": {
         "official": {
-            "total": 17538,
-            "withEnglish": 16785,
-            "withThai": 16785,
-            "withJapanese": 16785
+            "total": 17704,
+            "withEnglish": 16945,
+            "withThai": 16945,
+            "withJapanese": 16945
         },
         "custom": {
-            "total": 470,
-            "withEnglish": 470,
-            "withThai": 470,
-            "withJapanese": 470
+            "total": 476,
+            "withEnglish": 476,
+            "withThai": 476,
+            "withJapanese": 476
         },
         "ui": {
             "total": 986,
@@ -71,9 +71,9 @@
         }
     },
     "translationAudit": {
-        "missingOfficialApiKeys": 744,
+        "missingOfficialApiKeys": 750,
         "unresolvedGeneratedTextKeys": 0,
-        "userAuthoredCustomKeys": 470,
+        "userAuthoredCustomKeys": 476,
         "allPublicDisplayKeysArePresent": true,
         "allReferencedTranslationsComplete": false,
         "officialApiRowsMissingEnglish": 9
