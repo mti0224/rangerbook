@@ -16162,6 +16162,8 @@
         "ENEMY_FIELD_LABEL_moveSpeedType": "移動速度",
         "ENEMY_FIELD_LABEL_attackDelay": "attackDelay",
         "ENEMY_FIELD_LABEL_movingSpeed": "movingSpeed",
-        "SKILLEFF_BUFF-CUT_DEBUFF": "負面效果維持時間縮短"
+        "SKILLEFF_BUFF-CUT_DEBUFF": "負面效果維持時間縮短",
+        "SKILLEFF_BUFF-CHANGE_SPLASH_ATK": "普通攻擊變為範圍攻擊",
+        "SKILLEFF_BUFF-HP_PER_DMG_NORMAL": "依目前體力追加普通攻擊傷害"
     }
 }
