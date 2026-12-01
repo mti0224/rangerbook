@@ -140,10 +140,10 @@
     if (!auth.isAdmin()) return;
     const requestId = ++trafficRequestId;
     const status = $("trafficStatus");
-    const days = Number($("trafficDays").value);
+    const days = $("trafficDays").value;
     status.textContent = "載入中…";
     try {
-      const data = await auth.api("/admin/traffic?days=" + days);
+      const data = await auth.api("/admin/traffic?days=" + encodeURIComponent(days));
       // Switching ranges or logging out must not display stale private data.
       if (requestId !== trafficRequestId || !auth.isAdmin()) return;
       if (data.status !== "ready") {
