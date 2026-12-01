@@ -371,11 +371,18 @@
     "jp": "閲覧データのキャッシュが無効です"
   },
   {
+    "key": "UI:copy.traffic.since.launch",
+    "zh_TW": "發布至今",
+    "en": "Since Launch",
+    "th": "ตั้งแต่เปิดตัวจนถึงปัจจุบัน",
+    "jp": "公開開始から現在まで"
+  },
+  {
     "key": "UI:site.traffic.days",
-    "zh_TW": "只支援 7、30、90 天",
-    "en": "Only 7, 30 or 90 days are supported",
-    "th": "รองรับเฉพาะ 7, 30 หรือ 90 วัน",
-    "jp": "7日・30日・90日のみ対応しています"
+    "zh_TW": "只支援 7、30、90 天或發布至今",
+    "en": "Only 7, 30, 90 days or since launch are supported",
+    "th": "รองรับเฉพาะ 7, 30, 90 วัน หรือตั้งแต่เปิดตัว",
+    "jp": "7日・30日・90日または公開開始から現在までに対応しています"
   },
   {
     "key": "UI:site.resources.invalid",
