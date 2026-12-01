@@ -2247,6 +2247,27 @@
     "jp": "ラビリンスの遺物情報を追加・更新しました。"
   },
   {
+    "key": "UI:update.log.2026-11-30.1",
+    "zh_TW": "新增12月份「我的英雄學院」合作角色資訊",
+    "en": "Added December My Hero Academia collaboration Ranger information.",
+    "th": "เพิ่มข้อมูลตัวละครคอลแลบ My Hero Academia ประจำเดือนธันวาคม",
+    "jp": "12月の「僕のヒーローアカデミア」コラボレンジャー情報を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-30.2",
+    "zh_TW": "新增12月份「我的英雄學院」合作裝備資訊",
+    "en": "Added December My Hero Academia collaboration gear information.",
+    "th": "เพิ่มข้อมูลอุปกรณ์คอลแลบ My Hero Academia ประจำเดือนธันวาคม",
+    "jp": "12月の「僕のヒーローアカデミア」コラボ装備情報を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-30.3",
+    "zh_TW": "新增第二主要才能的欄位",
+    "en": "Added a field for the second main talent.",
+    "th": "เพิ่มช่องพรสวรรค์หลักที่สอง",
+    "jp": "2つ目の主な才能の項目を追加しました。"
+  },
+  {
     "key": "UI:site.admin.directory0",
     "zh_TW": "搜尋帳號",
     "en": "Search accounts",
