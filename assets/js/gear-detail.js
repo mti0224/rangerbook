@@ -103,6 +103,11 @@
         const precision = Math.max(decimals(token), decimals(stepToken));
         return String(Number(result.toFixed(precision)));
       }
+      if (display === "signed-duration") {
+        const precision = Math.max(decimals(token), decimals(stepToken));
+        const rounded = Math.abs(result) < 1e-10 ? 0 : result;
+        return `${rounded > 0 ? "+" : ""}${rounded.toFixed(precision)}`;
+      }
       return formatNumber(result, token, /[%％]/.test(source));
     });
   }
@@ -233,7 +238,7 @@
   }
 
   function skillTable(rows, level) {
-    return `<div class="table-scroll gear-effect-table-wrap"><table class="gear-effect-table gear-skillplus-table"><thead><tr><th data-i18n="table.skillEffect">技能效果</th><th data-i18n="table.coefficient">係數</th><th data-i18n="table.effectiveDuration">有效時間</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.effect)}</td><td>${escapeHtml(transformValue(row.factor, level, "increment", row.factorIncrement))}</td><td>${escapeHtml(transformValue(row.duration, level, "increment", row.durationIncrement))}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<div class="table-scroll gear-effect-table-wrap"><table class="gear-effect-table gear-skillplus-table"><thead><tr><th data-i18n="table.skillEffect">技能效果</th><th data-i18n="table.coefficient">係數</th><th data-i18n="table.effectiveDuration">有效時間</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.effect)}</td><td>${escapeHtml(transformValue(row.factor, level, "increment", row.factorIncrement))}</td><td>${escapeHtml(transformValue(row.duration, level, "increment", row.durationIncrement, "signed-duration"))}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
   function rangerValue(ranger, keys) {

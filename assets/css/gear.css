@@ -153,3 +153,33 @@ html[data-theme="dark"] body .gear-mode-switch button.active {
 @media (max-width: 720px) {
   .gear-controls .gear-checkbox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Gear detail lists contain their own rounded cards. Do not paint the
+   rectangular shared list background behind them (including bottom margins). */
+body.gt-app #gearModalContent .ranger-talent-list {
+  background: transparent !important;
+  border-color: transparent !important;
+  min-width: 0;
+}
+body.gt-app #gearModalContent .ranger-talent-list > .ranger-talent-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 0;
+  overflow: hidden;
+}
+/* Keep the scroll wrapper transparent; the table owns its rounded border. */
+#gearModalContent :is(.gear-effect-table-wrap, .talent-main-table-wrap, .talent-main-effect-wrap) {
+  background: transparent;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#gearModalContent :is(.gear-effect-table, .talent-main-table, .talent-main-effect-table) {
+  border-color: var(--line);
+  background-clip: padding-box;
+}
+#gearModalContent .gear-effect-table thead th {
+  border-bottom: 1px solid var(--line);
+}

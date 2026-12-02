@@ -13,9 +13,9 @@ function renderer(window) {
   const element = {innerHTML: "", dataset: {}, querySelector: () => section};
   vm.runInNewContext(source, {window, document: {addEventListener: (name, fn) => handlers[name] = fn},
     CSS: {escape: x => x}, HTMLImageElement: class {}});
-  return async (gear, level, returnHtml = false) => {
+  return async (gear, level, returnHtml = false, sectionName = "Spec+") => {
     await window.RangerbookGearDetail.render({root: element, gear, id: gear.id});
-    const target = {value: String(level), dataset: {gearId: gear.id, gearLevelSection: "Spec+"},
+    const target = {value: String(level), dataset: {gearId: gear.id, gearLevelSection: sectionName},
       closest: () => target};
     handlers.change({target});
     if (returnHtml) return section.outerHTML;
@@ -41,6 +41,17 @@ async function main() {
   assert.deepEqual(await render({id: "numeric-strings", "Spec+": {"基本效果": {
     "移動速度 (+)": {"係數": "5", "每次升級增加": "10"}}}}, 1), ["+15"],
     "numeric strings must be added numerically");
+
+  const fear = {id: "skill-fear-duration", "Skill+": [{
+    "技能效果": "使敵人陷入恐懼", "係數": "-", "有效時間": "1.5秒 ~ 2秒",
+    "每次升級時間增加": "0.3秒"
+  }]};
+  for (let level = 0; level <= 5; level++) {
+    const html = await render(fear, level, true, "Skill+");
+    const actual = html.match(/gear-skillplus-table.*?<tbody>.*?<tr><td>.*?<\/td><td>.*?<\/td><td>(.*?)<\/td>/s)[1];
+    assert.equal(actual, `+${(1.5 + level * 0.3).toFixed(1)}秒 ~ +${(2 + level * 0.3).toFixed(1)}秒`);
+  }
+  console.log("PASS Skill+ fractional duration bounds +0..+Max");
 
   const special = {id: "spec-special-format", "Spec+": {
     "基本效果": {"攻擊力": {"係數": "10%", "每次升級增加": "1%"}},
