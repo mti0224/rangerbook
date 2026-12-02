@@ -13,11 +13,12 @@ function renderer(window) {
   const element = {innerHTML: "", dataset: {}, querySelector: () => section};
   vm.runInNewContext(source, {window, document: {addEventListener: (name, fn) => handlers[name] = fn},
     CSS: {escape: x => x}, HTMLImageElement: class {}});
-  return async (gear, level) => {
+  return async (gear, level, returnHtml = false) => {
     await window.RangerbookGearDetail.render({root: element, gear, id: gear.id});
     const target = {value: String(level), dataset: {gearId: gear.id, gearLevelSection: "Spec+"},
       closest: () => target};
     handlers.change({target});
+    if (returnHtml) return section.outerHTML;
     const table = section.outerHTML.match(/gear-specplus-basic-table.*?<tbody>(.*?)<\/tbody>/s);
     assert.ok(table, gear.id + " must render a Spec+ basic table");
     return [...table[1].matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map(m => m[2]);
@@ -40,6 +41,30 @@ async function main() {
   assert.deepEqual(await render({id: "numeric-strings", "Spec+": {"基本效果": {
     "移動速度 (+)": {"係數": "5", "每次升級增加": "10"}}}}, 1), ["+15"],
     "numeric strings must be added numerically");
+
+  const special = {id: "spec-special-format", "Spec+": {
+    "基本效果": {"攻擊力": {"係數": "10%", "每次升級增加": "1%"}},
+    "特殊效果": {
+      "觸發機率": "100.0%", "條件": "測試",
+      "觸發效果": {"觸發機率": "12.5% ~ 20.0%", "每次升級觸發機率增加": "0.25%",
+        "效果": "測試", "係數": "20%", "每次升級係數增加": "2%",
+        "時間": "10秒", "每次升級時間增加": "0.5秒"},
+      "觸發效果2": {"效果": "fallback", "時間": "-"}
+    }
+  }};
+  for (let level = 0; level <= 5; level++) {
+    const html = await render(special, level, true);
+    assert.equal(html.match(/talent-prob-cell">([^<]*)/)[1], "100%");
+    const body = html.match(/gear-specplus-effect-table.*?<tbody>(.*?)<\/tbody>/s)[1];
+    const rows = [...body.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map(m => m.slice(1));
+    assert.deepEqual(rows, [
+      [`${12.5 + level * 0.25}% ~ ${20 + level * 0.25}%`, "測試",
+        `+${(20 + 2 * level).toFixed(1)}%`, `${10 + level * 0.5}秒`],
+      ["100%", "fallback", "-", "-"]
+    ]);
+    assert.deepEqual(await render(special, level), [`+${(10 + level).toFixed(1)}%`]);
+  }
+  console.log("PASS Spec+ probability/duration format +0..+Max; signed coefficients unchanged");
 
   for (const locale of ["zh-Hant", "en", "th", "jp"]) {
     const window = {location: {pathname: "/gear/"}, fetch: async url => {
