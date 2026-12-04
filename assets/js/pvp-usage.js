@@ -97,7 +97,7 @@
     });
 
     if (!filtered.length) {
-      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="5">找不到符合條件的角色。</td></tr>`;
+      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="4">找不到符合條件的角色。</td></tr>`;
       return;
     }
 
@@ -115,7 +115,6 @@
               </span>
             </button>
           </td>
-          <td><span class="pvp-usage-stat-label" aria-hidden="true">使用玩家數</span>${escapeHtml(formatNumber(row.playerCount))}</td>
           <td class="pvp-usage-cell">
             <span class="pvp-usage-stat-label" aria-hidden="true">使用率</span>
             <div class="pvp-usage-number"><strong>${escapeHtml(formatNumber(usageRate))}%</strong><span>${escapeHtml(formatNumber(row.playerCount))} 人</span></div>
