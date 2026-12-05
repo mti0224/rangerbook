@@ -29,6 +29,7 @@
     topN: document.getElementById("pvpUsageTopN"),
     type: document.getElementById("pvpUsageType"),
     element: document.getElementById("pvpUsageElement"),
+    deltaMode: document.getElementById("pvpUsageDeltaMode"),
     modal: document.getElementById("pvpUsageModal"),
     modalContent: document.getElementById("pvpUsageModalContent"),
     modalClose: document.getElementById("pvpUsageModalClose"),
@@ -110,21 +111,49 @@
     return null;
   }
 
-  function weeklyChange(current, previous) {
+  const deltaLabels = {
+    zh: ["顯示差異", "無", "顯示差異數量", "顯示差異百分比", "次"],
+    en: ["Show difference", "None", "Show count difference", "Show percentage difference", " times"],
+    th: ["แสดงความแตกต่าง", "ไม่แสดง", "แสดงผลต่างจำนวนครั้ง", "แสดงผลต่างเป็นเปอร์เซ็นต์", " ครั้ง"],
+    jp: ["差分表示", "なし", "回数の差分を表示", "変動率を表示", "回"],
+  };
+
+  function currentDeltaLabels() {
+    const locale = String(window.RangerbookI18n?.locale || "").toLowerCase().split(/[-_]/)[0];
+    return deltaLabels[locale === "ja" ? "jp" : locale] || deltaLabels.zh;
+  }
+
+  function localizeDeltaMode() {
+    const labels = currentDeltaLabels();
+    const label = document.getElementById("pvpUsageDeltaLabel");
+    if (label) label.textContent = labels[0];
+    const options = elements.deltaMode?.options;
+    if (options) for (let i = 0; i < options.length; i++) options[i].textContent = labels[i + 1];
+    if (rows.length) renderRows();
+  }
+
+  function weeklyChange(current, previous, mode = "percent", countUnit = "次") {
+    if (mode !== "count" && mode !== "percent") return null;
     if (current == null || previous == null || current === "" || previous === "") return null;
     const a = Number(current), b = Number(previous);
-    if (!Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b <= 0) return null;
-    const percent = (a - b) / b * 100;
-    if (!Number.isFinite(percent)) return null;
-    const amount = Math.abs(percent).toFixed(1);
-    if (amount === "0.0") return { direction: "flat", label: "(0.0%)" };
-    return { direction: percent > 0 ? "up" : "down", label: "(" + (percent > 0 ? "▲" : "▼") + amount + "%)" };
+    if (!Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b < 0) return null;
+    const difference = a - b;
+    if (mode === "percent" && b === 0) return null;
+    const value = mode === "count" ? difference : difference / b * 100;
+    if (!Number.isFinite(value)) return null;
+    const amount = mode === "count" ? formatNumber(Math.abs(value)) : Math.abs(value).toFixed(1);
+    const unit = mode === "count" ? countUnit : "%";
+    const direction = Number(amount.replaceAll(",", "")) === 0 ? "flat" : value > 0 ? "up" : "down";
+    const arrow = direction === "up" ? "▲" : direction === "down" ? "▼" : "";
+    return { direction, label: "(" + arrow + amount + unit + ")" };
   }
 
   function renderWeeklyChange(row) {
+    const mode = elements.deltaMode?.value || "percent";
+    if (mode === "none") return "";
     const scopeKey = elements.topN?.value || "all";
     const previous = weeklySnapshot?.scopes?.[scopeKey]?.rangers?.[String(row.rangerId)];
-    const change = weeklyChange(row.appearanceCount, previous?.appearanceCount);
+    const change = weeklyChange(row.appearanceCount, previous?.appearanceCount, mode, currentDeltaLabels()[4]);
     if (!change) return "";
     return `<span class="pvp-appearance-delta pvp-appearance-delta--${change.direction}" title="${escapeHtml(weeklyDate)}">${escapeHtml(change.label)}</span>`;
   }
@@ -439,6 +468,9 @@
   });
 
   elements.topN?.addEventListener("change", applyScope);
+  elements.deltaMode?.addEventListener("change", renderRows);
+  window.addEventListener("rangerbook:locale-ready", localizeDeltaMode);
+  localizeDeltaMode();
 
   elements.body?.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-ranger-id]");
