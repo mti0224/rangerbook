@@ -1,5 +1,6 @@
 (() => {
   const DATA_URL = "https://pvp-data.warmycat.com/usage.json";
+  const HISTORY_BASE_URL = "https://pvp-data.warmycat.com/history/";
   const ID_DICT_URL = "../../res/id_dict.json";
   const ABILITY_DATA_URL = "../../res/%E8%83%BD%E5%8A%9B.json";
   const REFRESH_MS = 60 * 60 * 1000;
@@ -35,6 +36,8 @@
 
   let dataSet = {};
   let rows = [];
+  let weeklySnapshot = null;
+  let weeklyDate = "";
   let gearNameByCode = {};
   let abilityMap = {};
   let rangerByCode = {};
@@ -82,6 +85,50 @@
     if (unique.includes(previous)) select.value = previous;
   }
 
+  // The comparison uses the previous Saturday, strictly before the current Taiwan date.
+  function previousSaturday(now = new Date()) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(now).map(({ type, value }) => [type, value]));
+    const date = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+    const days = (date.getUTCDay() + 1) % 7 || 7;
+    date.setUTCDate(date.getUTCDate() - days);
+    return date.toISOString().slice(0, 10);
+  }
+
+  async function loadWeeklySnapshot(date, league) {
+    // The published history archive is documented as LEGEND-only.
+    if (league !== "LEGEND") return null;
+    const index = await optionalJson(HISTORY_BASE_URL + "index.json?t=" + Date.now());
+    const files = Array.isArray(index.files) ? index.files.filter(file => typeof file === "string") : [];
+    const monthFiles = files.filter(file => file.includes(date.slice(0, 7)));
+    for (const file of monthFiles.length ? monthFiles : files) {
+      const monthly = await optionalJson(HISTORY_BASE_URL + encodeURIComponent(file) + "?t=" + Date.now());
+      const snapshot = Array.isArray(monthly.snapshots) ? monthly.snapshots.find(item => item.date === date) : null;
+      if (snapshot) return snapshot;
+    }
+    return null;
+  }
+
+  function weeklyChange(current, previous) {
+    if (current == null || previous == null || current === "" || previous === "") return null;
+    const a = Number(current), b = Number(previous);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b <= 0) return null;
+    const percent = (a - b) / b * 100;
+    if (!Number.isFinite(percent)) return null;
+    const amount = Math.abs(percent).toFixed(1);
+    if (amount === "0.0") return { direction: "flat", label: "(0.0%)" };
+    return { direction: percent > 0 ? "up" : "down", label: "(" + (percent > 0 ? "▲" : "▼") + amount + "%)" };
+  }
+
+  function renderWeeklyChange(row) {
+    const scopeKey = elements.topN?.value || "all";
+    const previous = weeklySnapshot?.scopes?.[scopeKey]?.rangers?.[String(row.rangerId)];
+    const change = weeklyChange(row.appearanceCount, previous?.appearanceCount);
+    if (!change) return "";
+    return `<span class="pvp-appearance-delta pvp-appearance-delta--${change.direction}" title="${escapeHtml(weeklyDate)}">${escapeHtml(change.label)}</span>`;
+  }
+
   function renderRows() {
     if (!elements.body) return;
     const query = elements.search?.value.trim().toLowerCase() || "";
@@ -120,7 +167,7 @@
             <div class="pvp-usage-number"><strong>${escapeHtml(formatNumber(usageRate))}%</strong><span>${escapeHtml(formatNumber(row.playerCount))} 人</span></div>
             <div class="pvp-usage-bar" aria-hidden="true"><span style="--usage-rate:${usageRate}%"></span></div>
           </td>
-          <td><span class="pvp-usage-stat-label" aria-hidden="true">出場次數</span>${escapeHtml(formatNumber(row.appearanceCount))}</td>
+          <td><span class="pvp-usage-stat-label" aria-hidden="true">出場次數</span>${escapeHtml(formatNumber(row.appearanceCount))}${renderWeeklyChange(row)}</td>
         </tr>`;
     }).join("");
   }
@@ -364,12 +411,21 @@
       ]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       dataSet = await response.json();
+      weeklyDate = previousSaturday();
+      const league = window.RANGERBOOK_PVP_LEAGUE || dataSet.metadata?.league || "LEGEND";
+      weeklySnapshot = null;
+      const weeklyRequest = loadWeeklySnapshot(weeklyDate, league);
       rangerByCode = Object.fromEntries((rangerCatalog.rangers || []).map(row => [row.rangerCode, row]));
       gearNameByCode = Object.fromEntries(
         Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)])
       );
       abilityMap = abilities && typeof abilities === "object" ? abilities : {};
       applyScope();
+      const snapshot = await weeklyRequest;
+      if (weeklyDate === previousSaturday()) {
+        weeklySnapshot = snapshot;
+        renderRows();
+      }
     } catch (error) {
       console.error("PvP usage load failed", error);
       setStatus("角色使用率資料尚未產生或目前無法載入。", true);
