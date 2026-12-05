@@ -38,12 +38,42 @@
   <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261014-toggle1">
   <link rel="stylesheet" href="../../assets/css/ranger-unit-icons.css?v=20261108-3">
   <style>
-    .pvp-appearance-delta { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pvp-appearance-delta { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .78em; }
     .pvp-appearance-delta--up { color: #15803d; }
     .pvp-appearance-delta--down { color: #b91c1c; }
     .pvp-appearance-delta--flat { color: var(--muted); }
     html[data-theme="dark"] .pvp-appearance-delta--up { color: #4ade80; }
     html[data-theme="dark"] .pvp-appearance-delta--down { color: #f87171; }
+    .pvp-delta-controls { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+    body.gt-app button.pvp-delta-help {
+      display: inline-grid; place-items: center; flex: 0 0 auto;
+      width: 1rem; height: 1rem; padding: 0;
+      border: 1px solid currentColor; border-radius: 50%;
+      background: transparent; color: var(--muted); font: 700 .72rem/1 system-ui, sans-serif;
+      cursor: pointer; box-shadow: none;
+    }
+    body.gt-app button.pvp-delta-help:hover { color: var(--text); background: transparent; }
+    .pvp-delta-controls input[type="checkbox"] { width: 1rem; height: 1rem; padding: 0; margin: 0; cursor: pointer; flex: 0 0 auto; }
+    .pvp-delta-mobile { display: none; }
+    #pvpDeltaHelpTooltip {
+      position: fixed; z-index: 10000; pointer-events: none;
+      width: max-content; max-width: min(18rem, calc(100vw - 16px)); box-sizing: border-box;
+      padding: .6rem .8rem; border-radius: .5rem; border: 1px solid var(--line);
+      background: var(--panel); color: var(--text); box-shadow: 0 3px 14px rgba(0,0,0,.18);
+      font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere;
+    }
+    #pvpDeltaHelpTooltip[hidden] { display: none !important; }
+    @container (min-width: 52.01rem) {
+      body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(2) { width: 38%; }
+      body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(3) { width: 27%; }
+      body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(4) { width: 24%; }
+    }
+    @container (max-width: 52rem) {
+      .pvp-delta-mobile { display: flex; justify-content: flex-end; align-items: center;
+        padding: .65rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted);
+        font-size: .85rem; font-weight: 700; order: 0; }
+      .pvp-delta-desktop { display: none; }
+    }
   </style>
 </head>
 <body class="gt-app" data-pvp-page="usage">
@@ -76,8 +106,9 @@
     </div>
 
     <section class="pvp-data-panel pvp-usage-panel">
+      <div class="pvp-delta-mobile"><span class="pvp-delta-controls pvp-delta-mobile-control"><button type="button" class="pvp-delta-help" data-pvp-delta-help aria-label="勾選時，可以顯示與上週結算使用率的浮動百分比" aria-describedby="pvpDeltaHelpTooltip" aria-expanded="false">!</button><span>出場次數</span><input type="checkbox" data-pvp-delta-toggle aria-label="勾選時，可以顯示與上週結算使用率的浮動百分比" checked></span></div>
       <div id="pvpUsageStatus" class="pvp-status">角色使用率資料載入中…</div>
-      <div class="pvp-table-scroll"><table class="pvp-table pvp-usage-stable-table"><thead><tr><th>排名</th><th>角色</th><th>使用率</th><th>出場次數</th></tr></thead><tbody id="pvpUsageBody"></tbody></table></div>
+      <div class="pvp-table-scroll"><table class="pvp-table pvp-usage-stable-table"><thead><tr><th>排名</th><th>角色</th><th>使用率</th><th><span class="pvp-delta-desktop"><span class="pvp-delta-controls pvp-delta-desktop-control"><button type="button" class="pvp-delta-help" data-pvp-delta-help aria-label="勾選時，可以顯示與上週結算使用率的浮動百分比" aria-describedby="pvpDeltaHelpTooltip" aria-expanded="false">!</button><span>出場次數</span><input type="checkbox" data-pvp-delta-toggle aria-label="勾選時，可以顯示與上週結算使用率的浮動百分比" checked></span></span><span class="pvp-delta-mobile-header" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">出場次數</span></th></tr></thead><tbody id="pvpUsageBody"></tbody></table></div>
     </section>
   </main>
 
@@ -89,13 +120,15 @@
     </section>
   </div>
 
+  <div id="pvpDeltaHelpTooltip" role="tooltip" hidden>勾選時，可以顯示與上週結算使用率的浮動百分比</div>
+
   <script src="../../assets/js/v2-data.js?v=20261130-stage-talent1"></script>
   <script src="../../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
   <script src="../../assets/js/site.js?v=20261014-toggle1"></script>
   <script src="../../assets/js/pvp-ranger-name-resolver.js?v=20260801-1"></script>
   <script src="../../assets/js/pvp-usage-rank-fix.js?v=20260727-1"></script>
   <script src="../../assets/js/pvp-league-switcher.js?v=20261013-v2.5" defer></script>
-  <script src="../../assets/js/pvp-usage.js?v=20261205-weekly-delta1" defer></script>
+  <script src="../../assets/js/pvp-usage.js?v=20261205-weekly-delta2" defer></script>
   <script src="../../assets/js/usage-modal-cleanup.js?v=20260720-1" defer></script>
   <script src="../../assets/js/equipment-combination-ranking.js?v=20261013-v2.5" defer></script>
   <script src="../../assets/js/pvp-top20-image-export.js?v=20260721-3" defer></script>
