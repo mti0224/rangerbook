@@ -180,6 +180,7 @@
     elements.body.innerHTML = filtered.map((row) => {
       const usageRate = Math.max(0, Math.min(100, Number(row.usageRate) || 0));
       const rank = Number(row.rank) || "-";
+      const weeklyChangeHtml = renderWeeklyChange(row);
       return `
         <tr>
           <td class="pvp-rank-cell"><span class="pvp-rank-medal">${rank}</span></td>
@@ -196,7 +197,7 @@
             <div class="pvp-usage-number"><strong>${escapeHtml(formatNumber(usageRate))}%</strong><span>${escapeHtml(formatNumber(row.playerCount))} 人</span></div>
             <div class="pvp-usage-bar" aria-hidden="true"><span style="--usage-rate:${usageRate}%"></span></div>
           </td>
-          <td><span class="pvp-usage-stat-label" aria-hidden="true">出場次數</span>${escapeHtml(formatNumber(row.appearanceCount))}${renderWeeklyChange(row)}</td>
+          <td><span class="pvp-usage-stat-label" aria-hidden="true">出場次數</span>${escapeHtml(formatNumber(row.appearanceCount))}${weeklyChangeHtml ? " " + weeklyChangeHtml : ""}</td>
         </tr>`;
     }).join("");
   }
