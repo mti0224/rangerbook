@@ -38,7 +38,6 @@
   let rows = [];
   let weeklySnapshot = null;
   let weeklyDate = "";
-  let showWeeklyChange = true;
   let gearNameByCode = {};
   let abilityMap = {};
   let rangerByCode = {};
@@ -123,7 +122,6 @@
   }
 
   function renderWeeklyChange(row) {
-    if (!showWeeklyChange) return "";
     const scopeKey = elements.topN?.value || "all";
     const previous = weeklySnapshot?.scopes?.[scopeKey]?.rangers?.[String(row.rangerId)];
     const change = weeklyChange(row.appearanceCount, previous?.appearanceCount);
@@ -441,81 +439,6 @@
   });
 
   elements.topN?.addEventListener("change", applyScope);
-
-  // The table header is visually hidden in the compact layout; mirror the
-  // same control in its mobile toolbar without duplicating the setting.
-  const deltaToggles = [...document.querySelectorAll("[data-pvp-delta-toggle]")];
-  for (const toggle of deltaToggles) {
-    toggle.checked = showWeeklyChange;
-    toggle.addEventListener("change", () => {
-      showWeeklyChange = toggle.checked;
-      for (const other of deltaToggles) other.checked = showWeeklyChange;
-      renderRows();
-    });
-  }
-
-  const helpButtons = [...document.querySelectorAll("[data-pvp-delta-help]")];
-  const helpTooltip = document.getElementById("pvpDeltaHelpTooltip");
-  const helpMessages = {
-    en: "When checked, shows the percentage change from last week's final usage figures.",
-    th: "เมื่อเลือก จะแสดงเปอร์เซ็นต์การเปลี่ยนแปลงเทียบกับสถิติการใช้งานเมื่อสิ้นสุดสัปดาห์ที่แล้ว",
-    jp: "チェックすると、先週の集計時点からの使用率の変動割合が表示されます。",
-    ja: "チェックすると、先週の集計時点からの使用率の変動割合が表示されます。",
-  };
-  let activeHelp = null;
-  let pinnedHelp = false;
-  function localizeDeltaHelp() {
-    const locale = String(window.RangerbookI18n?.locale || "").toLowerCase().split(/[-_]/)[0];
-    const message = helpMessages[locale] || "勾選時，可以顯示與上週結算使用率的浮動百分比";
-    if (helpTooltip) helpTooltip.textContent = message;
-    for (const button of helpButtons) button.setAttribute("aria-label", message);
-    for (const toggle of deltaToggles) toggle.setAttribute("aria-label", message);
-  }
-  function closeDeltaHelp() {
-    activeHelp = null;
-    pinnedHelp = false;
-    if (helpTooltip) helpTooltip.hidden = true;
-    for (const button of helpButtons) button.setAttribute("aria-expanded", "false");
-  }
-  function openDeltaHelp(button, pinned = false) {
-    if (!helpTooltip) return;
-    activeHelp = button;
-    pinnedHelp = pinned;
-    for (const item of helpButtons) item.setAttribute("aria-expanded", String(item === button));
-    helpTooltip.hidden = false;
-    const rect = button.getBoundingClientRect();
-    const width = helpTooltip.offsetWidth;
-    const height = helpTooltip.offsetHeight;
-    helpTooltip.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)) + "px";
-    helpTooltip.style.top = (rect.bottom + height + 8 <= window.innerHeight
-      ? rect.bottom + 6 : Math.max(8, rect.top - height - 6)) + "px";
-  }
-  for (const button of helpButtons) {
-    button.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse" && !pinnedHelp) openDeltaHelp(button);
-    });
-    button.addEventListener("pointerleave", () => {
-      if (activeHelp === button && !pinnedHelp) closeDeltaHelp();
-    });
-    button.addEventListener("focus", () => openDeltaHelp(button, activeHelp === button && pinnedHelp));
-    button.addEventListener("blur", () => {
-      if (activeHelp === button) closeDeltaHelp();
-    });
-    button.addEventListener("click", () => {
-      if (activeHelp === button && pinnedHelp) closeDeltaHelp();
-      else openDeltaHelp(button, true);
-    });
-  }
-  document.addEventListener("pointerdown", event => {
-    if (activeHelp && !event.target.closest("[data-pvp-delta-help]")) closeDeltaHelp();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && activeHelp) closeDeltaHelp();
-  });
-  window.addEventListener("resize", closeDeltaHelp);
-  window.addEventListener("scroll", closeDeltaHelp, true);
-  window.addEventListener("rangerbook:locale-ready", localizeDeltaHelp);
-  localizeDeltaHelp();
 
   elements.body?.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-ranger-id]");
