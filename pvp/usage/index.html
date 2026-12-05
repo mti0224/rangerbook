@@ -46,7 +46,8 @@
     html[data-theme="dark"] .pvp-appearance-delta--down { color: #f87171; }
     /* Paint the whole row, not individual grid cells. Dark-theme table
        backgrounds otherwise appear as rectangles between compact-row gaps. */
-    body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr > td {
+    body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr > td,
+    html[data-theme="dark"] body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr:hover > td {
       background: transparent !important;
     }
     body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr {
