@@ -2268,6 +2268,34 @@
     "jp": "2つ目の主な才能の項目を追加しました。"
   },
   {
+    "key": "UI:update.log.2026-12-05.1",
+    "zh_TW": "PvP使用率頁面新增增幅/跌幅的文字（僅限傳奇段位，比較對象為前一次PvP結算時的使用率數據）",
+    "en": "Added increases and decreases to the PvP usage rate page (Legend tier only, compared with usage data at the previous PvP season settlement).",
+    "th": "เพิ่มการแสดงผลการเพิ่มขึ้น/ลดลงในหน้าอัตราการใช้งาน PvP (เฉพาะระดับ Legend โดยเปรียบเทียบกับข้อมูลอัตราการใช้งาน ณ สิ้นรอบ PvP ครั้งก่อน)",
+    "jp": "PvP使用率ページに増減表示を追加しました（レジェンドランクのみ、前回のPvP集計時の使用率データと比較）。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.2",
+    "zh_TW": "修正部分頁面的UI呈現",
+    "en": "Fixed UI display issues on some pages.",
+    "th": "แก้ไขการแสดงผล UI ในบางหน้า",
+    "jp": "一部ページのUI表示を修正しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.3",
+    "zh_TW": "修正裝備頁面Skill+效果係數顯示錯誤的問題",
+    "en": "Fixed incorrect display of Skill+ effect coefficients on the equipment page.",
+    "th": "แก้ไขการแสดงค่าตัวคูณเอฟเฟกต์ Skill+ ที่ไม่ถูกต้องในหน้าอุปกรณ์",
+    "jp": "装備ページでSkill+の効果係数が正しく表示されない問題を修正しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.4",
+    "zh_TW": "迷宮頁面新增地圖全圖，方便使用者直觀地找尋關卡",
+    "en": "Added full maps to the labyrinth page to make it easier to locate stages visually.",
+    "th": "เพิ่มแผนที่ฉบับเต็มในหน้าเขาวงกตเพื่อให้ค้นหาด่านได้ง่ายขึ้น",
+    "jp": "ラビリンスページにマップ全体図を追加し、ステージを直感的に探せるようにしました。"
+  },
+  {
     "key": "UI:site.admin.directory0",
     "zh_TW": "搜尋帳號",
     "en": "Search accounts",
