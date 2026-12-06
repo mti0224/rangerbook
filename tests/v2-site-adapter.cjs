@@ -41,7 +41,7 @@ const load=n=>JSON.parse(fs.readFileSync(path.join(root,'res/v2',n+'.json'),'utf
        }
        if(['SKILLEFF_CLEANING_UNBEAT','CLEANING_UNBEAT'].includes(effect.effectCode) &&
           typeof effect.duration?.seconds==='number') {
-        assert.equal(shown,Number(effect.duration.seconds.toFixed(6))+'秒','timed CLEANING_UNBEAT: '+source[i].rangerCode);
+        assert.equal(shown,String(Math.round(Number(effect.duration.seconds)*1000)/1000)+'秒','timed CLEANING_UNBEAT: '+source[i].rangerCode);
        }
       }
      }
