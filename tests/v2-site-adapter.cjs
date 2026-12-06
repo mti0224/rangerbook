@@ -5,6 +5,42 @@ const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const load=n=>JSON.parse(fs.readFileSync(path.join(root,'res/v2',n+'.json'),'utf8'));
 (async()=>{
+ // Validate this regression in every locale before unrelated legacy contracts.
+ for(const locale of ['zh-Hant','en','th','jp']) {
+  const requested=[];
+  const win={fetch:async url=>{
+   requested.push(url);const p=new URL(url,'https://test.invalid').pathname;
+   assert.ok(p.startsWith('/res/v2/') || ['/assets/locales/personal-analysis-overrides.json','/assets/locales/sitewide-overrides.json'].includes(p),'Unsupported V2 adapter request: '+p);
+   return new Response(fs.readFileSync(path.join(root,p),'utf8'),{headers:{'Content-Type':'application/json'}});
+  }};
+  const ctx={window:win,location:{pathname:'/ranger/ranger/',origin:'https://test.invalid',href:'https://test.invalid/ranger/ranger/'},
+   localStorage:{getItem:()=>locale},Response,URL,console};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/v2-data.js'),'utf8'),ctx);
+  await win.RangerbookV2.ready;
+  const response=await win.fetch('https://test.invalid/res/Rangers_data.json');
+  assert.equal(response.status,200);assert.equal(response.headers.get('X-Rangerbook-Source'),'v2');
+  const result=await response.json();
+    const source=load('rangers').rangers;
+    let instantCount=0, timedCount=0;
+    for(let i=0;i<source.length;i++) {
+     for(const [skillIndex,skill] of source[i].skillSet.entries()) {
+      for(const [effectIndex,effect] of skill.effects.entries()) {
+       const shown=result[i]['技能'+(skillIndex+1)]['技能組'][effectIndex]['有效時間'];
+       if(['SKILLEFF_CLEAN_UNBEAT','CLEAN_UNBEAT'].includes(effect.effectCode)) {
+        assert.equal(shown,'-','instant CLEAN_UNBEAT: '+source[i].rangerCode);
+        instantCount++;
+       }
+       if(['SKILLEFF_CLEANING_UNBEAT','CLEANING_UNBEAT'].includes(effect.effectCode) &&
+          typeof effect.duration?.seconds==='number') {
+        assert.equal(shown,String(Math.round(Number(effect.duration.seconds)*1000)/1000)+'秒','timed CLEANING_UNBEAT: '+source[i].rangerCode);
+         timedCount++;
+       }
+      }
+     }
+    }
+    assert.ok(instantCount>0,'V2 ranger fixtures must exercise CLEAN_UNBEAT');
+  console.log('CLEAN_UNBEAT_OK '+locale+' instant='+instantCount+' timed='+timedCount);
+ }
  for(const locale of ['zh-Hant','en','th','jp']) {
   const requested=[];
   const win={fetch:async url=>{
