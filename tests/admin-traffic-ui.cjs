@@ -21,13 +21,15 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
           if (pathname === "/auth/me") {
             body = {logged_in:true,role,account:"traffic_test",admin_application_status:"approved"};
           } else if (pathname === "/admin/traffic") {
-            const days = Number(url.searchParams.get("days"));
+            const range = url.searchParams.get("days");
+            const days = range === "all" ? "all" : Number(range);
             ranges.push(days);
             if(mode === "unconfigured") {
               body={status:"unconfigured",days,message:"GA4 尚未設定"};
             } else {
-              const dates = Array.from({length:days},(_,i)=>{
-                const date = new Date(Date.UTC(2026,9,11-days+1+i));
+              const count = days === "all" ? 500 : days;
+              const dates = Array.from({length:count},(_,i)=>{
+                const date = new Date(Date.UTC(2026,9,11-count+1+i));
                 return {date:date.toISOString().slice(0,10),views:1000+i*17,users:100+i};
               });
               const labels = ["直接", "自然搜尋", "社群", "推薦連結", "電子郵件", "付費搜尋", "影片", "其他社群", "其他合作"];
@@ -105,19 +107,20 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
         assert.ok(dimensions.sameRow,JSON.stringify({theme,width,dimensions}));
         assert.ok(dimensions.scrollGap>=14);
         assert.ok(dimensions.chartWidth>500);
-        for(const days of [7,90]) {
+        for(const days of [7,90,"all"]) {
+          const expectedCount = days === "all" ? 500 : days;
           await page.locator("#trafficDays").selectOption(String(days));
           await page.waitForFunction(expected=>
             document.querySelectorAll("#trafficDaily .traffic-chart-point").length === expected,
-          days,{timeout:15000});
+          expectedCount,{timeout:15000});
           assert.match(await page.locator("#trafficDaily svg").getAttribute("aria-label"),
-            new RegExp(days+" 天"));
+            new RegExp(expectedCount+" 天"));
           assert.equal(await page.locator("#trafficPages .traffic-row").count(),2);
         assert.equal(await page.locator("#trafficCountries tbody tr").count(),3);
         assert.match(await page.locator("#trafficCountries tbody tr").first().innerText(),/300.*75.0%/s);
         assert.match(await page.locator("#trafficCountries").innerText(),/未識別地區/);
         }
-        assert.deepEqual(ranges.slice(0,3),[30,7,90]);
+        assert.deepEqual(ranges.slice(0,4),[30,7,90,"all"]);
         // API unconfigured status must clear earlier chart data rather than show stale values.
         mode = "unconfigured";
         await page.locator("#trafficRefresh").click();

@@ -220,8 +220,8 @@
     return parseAbilityEntries(value, fallback);
   }
 
-  function getMainTalent(ranger) {
-    const main = ranger?.["才能"]?.["主要才能"];
+  function getMainTalent(ranger, step=1) {
+    const main = ranger?.["才能"]?.[step===1?"主要才能":"主要才能"+step];
     return main && typeof main === "object" ? main : null;
   }
 
@@ -242,8 +242,8 @@
     return html(min.value);
   }
 
-  function mainTalentValue(ranger, field) {
-    const main = getMainTalent(ranger);
+  function mainTalentValue(ranger, field, step=1) {
+    const main = getMainTalent(ranger, step);
     if (!main) return "-";
     if (field === "條件") return fmt(main["條件"] || "無特定條件");
     if (field === "條件觸發機率") return fmt(main["觸發機率"] || main["發動機率"] || main["機率"]);
@@ -258,7 +258,8 @@
   function boostTalentValue(ranger, index) {
     const boost = ranger?.["才能"]?.["強化才能"];
     if (!Array.isArray(boost)) return "-";
-    return fmt(boost[index] || "-");
+    const shift = ranger?.["才能"]?.["主要才能2"] ? 1 : 0;
+    return index < shift ? "-" : fmt(boost[index-shift] || "-");
   }
 
   function selectedCard(ranger, side) {
@@ -405,6 +406,12 @@
         row("效果", mainTalentValue(state.left, "效果"), mainTalentValue(state.right, "效果")),
         row("效果觸發機率", mainTalentValue(state.left, "效果觸發機率"), mainTalentValue(state.right, "效果觸發機率"))
       ]),
+      ...((getMainTalent(state.left,2)||getMainTalent(state.right,2)) ? [section("主要才能", [
+        row(iconLabel(2), mainTalentValue(state.left,"條件",2), mainTalentValue(state.right,"條件",2)),
+        row("條件觸發機率", mainTalentValue(state.left,"條件觸發機率",2), mainTalentValue(state.right,"條件觸發機率",2)),
+        row("效果", mainTalentValue(state.left,"效果",2), mainTalentValue(state.right,"效果",2)),
+        row("效果觸發機率", mainTalentValue(state.left,"效果觸發機率",2), mainTalentValue(state.right,"效果觸發機率",2))
+      ])] : []),
       section("強化才能", [
         row(iconLabel(2), boostTalentValue(state.left, 0), boostTalentValue(state.right, 0)),
         row(iconLabel(3), boostTalentValue(state.left, 1), boostTalentValue(state.right, 1)),

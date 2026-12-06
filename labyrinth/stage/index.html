@@ -30,31 +30,37 @@
   <link rel="stylesheet" href="../../assets/css/card-tag-colors.css">
   <link rel="stylesheet" href="../../assets/css/endless.css">
   <link rel="stylesheet" href="../../assets/css/hs-stage.css">
-  <link rel="stylesheet" href="../../assets/css/labyrinth.css?v=20261013-v2.5">
+  <link rel="stylesheet" href="../../assets/css/labyrinth.css?v=20261128-map-preview">
   <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20260429c">
   <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20260430c">
   <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20260525a">
-  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261013-v2.5">
+  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261117-map">
   <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261010a">
   <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261014-toggle1">
 </head>
 <body class="gt-app">
   <div id="site-header"></div>
 
-  <main class="page ranger-page">
+  <main class="page ranger-page labyrinth-stage-page">
     <section class="page-title">
       <p class="eyebrow">LINE Rangers Database</p>
       <h1>迷宮關卡資訊</h1>
-      <p>選擇關卡後查看該關卡各難度的敵人生產線資訊。</p>
+      <p>先選擇地圖與關卡，再查看各難度的敵人生產線。</p>
       <p class="labyrinth-stage-help-link-wrap"><a class="labyrinth-stage-help-link" href="./how_to_find_stage/">如何查詢關卡</a></p>
     </section>
 
+    <p id="labyrinthStageNotice" role="status" hidden></p>
+    <div id="labyrinthMapControls" class="labyrinth-map-controls" hidden>
+      <label for="labyrinthMapSelect">選擇地圖</label>
+      <select id="labyrinthMapSelect"></select>
+      <div id="labyrinthMapPreview" class="labyrinth-map-preview" hidden></div>
+    </div>
     <section id="labyrinthStageGrid" class="labyrinth-stage-grid" aria-label="迷宮關卡選擇"></section>
 
     <section id="labyrinthStageDetail" hidden>
       <div class="endless-stage-head labyrinth-stage-head">
         <h1 id="labyrinthStageTitle" class="endless-stage-title"></h1>
-        <a class="endless-back-link" href="../stage/">返回關卡選擇</a>
+        <a id="labyrinthStageBack" class="endless-back-link" href="../stage/">返回關卡選擇</a>
       </div>
 
       <section id="labyrinthDifficultyControls" class="labyrinth-difficulty-controls" hidden>
@@ -75,9 +81,10 @@
     </div>
   </div>
 
-  <script src="../../assets/js/v2-data.js?v=20261013-thai1"></script>
+  <script src="../../assets/js/v2-data.js?v=20261130-stage-talent1"></script>
+  <script src="../../assets/js/i18n.js?v=20261021-sitewide1"></script>
   <script src="../../assets/js/site.js?v=20261014-toggle1"></script>
-  <script src="../../assets/js/labyrinth-stage.js"></script>
+  <script src="../../assets/js/labyrinth-stage.js?v=20261128-map-list-only"></script>
   <script src="../../assets/js/card-tag-colors.js"></script>
 </body>
 </html>

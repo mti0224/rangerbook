@@ -3288,5 +3288,68 @@
         "en": "When own HP is %N1% or lower",
         "th": "เมื่อ HP ของตนเองเหลือ %N1% หรือต่ำกว่า",
         "jp": "自身のHPが%N1%以下の時"
+    },
+    {
+        "key": "CUSTOM:SKILLEFF_BUFF-CHANGE_SPLASH_ATK",
+        "zh_TW": "普通攻擊變為範圍攻擊",
+        "en": "Normal attacks become area attacks",
+        "th": "การโจมตีปกติกลายเป็นการโจมตีแบบพื้นที่",
+        "jp": "通常攻撃が範囲攻撃になる"
+    },
+    {
+        "key": "CUSTOM:SKILLEFF_BUFF-HP_PER_DMG_NORMAL",
+        "zh_TW": "依目前體力追加普通攻擊傷害",
+        "en": "Extra normal attack damage based on current HP",
+        "th": "เพิ่มความเสียหายจากการโจมตีปกติตาม HP ปัจจุบัน",
+        "jp": "現在のHPに応じた通常攻撃の追加ダメージ"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_R_MINERAL_ADD",
+        "zh_TW": "每%N2秒增加敵方1隻Ranger的礦物成本%N1",
+        "en": "Increase one enemy Ranger's Mineral Cost by %N1 every %N2 seconds",
+        "th": "เพิ่มค่าแร่ของเรนเจอร์ฝ่ายตรงข้าม 1 ตัว %N1 ทุก %N2 วินาที",
+        "jp": "%N2秒ごとに敵レンジャー1体の生産ミネラル費用を%N1増加"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_R_FREEZE_COOLTIME",
+        "zh_TW": "每%N2秒凍結敵方1隻Ranger的再生產時間%N1秒",
+        "en": "Freeze one enemy Ranger's regeneration for %N1 seconds every %N2 seconds",
+        "th": "หยุดเวลาเกิดใหม่ของเรนเจอร์ฝ่ายตรงข้าม 1 ตัวเป็นเวลา %N1 วินาที ทุก %N2 วินาที",
+        "jp": "%N2秒ごとに敵レンジャー1体の再出動時間を%N1秒停止"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_TIME_STACK",
+        "zh_TW": "每%N3秒提升%N1 %N2%",
+        "en": "Increase %N1 by %N2% every %N3 seconds",
+        "th": "เพิ่ม%N1 %N2% ทุก %N3 วินาที",
+        "jp": "%N3秒ごとに%N1を%N2%増加"
+    },
+    {
+        "key": "CUSTOM:BUFF_FACTOR_TYPE_HP",
+        "zh_TW": "體力",
+        "en": "HP",
+        "th": "HP",
+        "jp": "体力"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_STAGE_OTHER",
+        "zh_TW": "其他場合",
+        "en": "Other game modes",
+        "th": "โหมดเกมอื่น ๆ",
+        "jp": "その他のゲームモード"
+    },
+    {
+        "key": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+        "zh_TW": "極限關卡",
+        "en": "Extreme stages",
+        "th": "สเตจเอ็กซ์ตรีม",
+        "jp": "エクストリームステージ"
+    },
+    {
+        "key": "CUSTOM:ABILITY_TALENT_TYPE_COLOSSUS",
+        "zh_TW": "狀態異常無效等超重量級效果",
+        "en": "Super Giant status resistance and other effects",
+        "th": "ต้านทานสถานะผิดปกติและเอฟเฟกต์อื่นของซูเปอร์ไจแอนท์",
+        "jp": "状態異常無効などの超重量級効果"
     }
 ]

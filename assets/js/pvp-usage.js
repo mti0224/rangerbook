@@ -1,5 +1,6 @@
 (() => {
   const DATA_URL = "https://pvp-data.warmycat.com/usage.json";
+  const HISTORY_BASE_URL = "https://pvp-data.warmycat.com/history/";
   const ID_DICT_URL = "../../res/id_dict.json";
   const ABILITY_DATA_URL = "../../res/%E8%83%BD%E5%8A%9B.json";
   const REFRESH_MS = 60 * 60 * 1000;
@@ -28,6 +29,7 @@
     topN: document.getElementById("pvpUsageTopN"),
     type: document.getElementById("pvpUsageType"),
     element: document.getElementById("pvpUsageElement"),
+    deltaMode: document.getElementById("pvpUsageDeltaMode"),
     modal: document.getElementById("pvpUsageModal"),
     modalContent: document.getElementById("pvpUsageModalContent"),
     modalClose: document.getElementById("pvpUsageModalClose"),
@@ -35,14 +37,12 @@
 
   let dataSet = {};
   let rows = [];
+  let weeklySnapshot = null;
+  let weeklyDate = "";
   let gearNameByCode = {};
   let abilityMap = {};
   let rangerByCode = {};
   let rangerCatalogPromise;
-  function combatStats(row) {
-    const stats = rangerByCode[row.rangerId]?.stats;
-    return window.RangerbookUnitIcons.stats(stats ? Number(stats.attack?.physical || 0) + Number(stats.attack?.magical || 0) : undefined, stats?.hp, stats?.mineralCost);
-  }
   const modalState = {
     rangerId: "",
     gearPages: { WEAPON: 0, ARMOR: 0, ACC: 0 },
@@ -86,6 +86,78 @@
     if (unique.includes(previous)) select.value = previous;
   }
 
+  // The comparison uses the previous Saturday, strictly before the current Taiwan date.
+  function previousSaturday(now = new Date()) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(now).map(({ type, value }) => [type, value]));
+    const date = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+    const days = (date.getUTCDay() + 1) % 7 || 7;
+    date.setUTCDate(date.getUTCDate() - days);
+    return date.toISOString().slice(0, 10);
+  }
+
+  async function loadWeeklySnapshot(date, league) {
+    // The published history archive is documented as LEGEND-only.
+    if (league !== "LEGEND") return null;
+    const index = await optionalJson(HISTORY_BASE_URL + "index.json?t=" + Date.now());
+    const files = Array.isArray(index.files) ? index.files.filter(file => typeof file === "string") : [];
+    const monthFiles = files.filter(file => file.includes(date.slice(0, 7)));
+    for (const file of monthFiles.length ? monthFiles : files) {
+      const monthly = await optionalJson(HISTORY_BASE_URL + encodeURIComponent(file) + "?t=" + Date.now());
+      const snapshot = Array.isArray(monthly.snapshots) ? monthly.snapshots.find(item => item.date === date) : null;
+      if (snapshot) return snapshot;
+    }
+    return null;
+  }
+
+  const deltaLabels = {
+    zh: ["顯示差異", "無", "顯示差異數量", "顯示差異百分比", "次"],
+    en: ["Show difference", "None", "Show count difference", "Show percentage difference", " times"],
+    th: ["แสดงความแตกต่าง", "ไม่แสดง", "แสดงผลต่างจำนวนครั้ง", "แสดงผลต่างเป็นเปอร์เซ็นต์", " ครั้ง"],
+    jp: ["差分表示", "なし", "回数の差分を表示", "変動率を表示", "回"],
+  };
+
+  function currentDeltaLabels() {
+    const locale = String(window.RangerbookI18n?.locale || "").toLowerCase().split(/[-_]/)[0];
+    return deltaLabels[locale === "ja" ? "jp" : locale] || deltaLabels.zh;
+  }
+
+  function localizeDeltaMode() {
+    const labels = currentDeltaLabels();
+    const label = document.getElementById("pvpUsageDeltaLabel");
+    if (label) label.textContent = labels[0];
+    const options = elements.deltaMode?.options;
+    if (options) for (let i = 0; i < options.length; i++) options[i].textContent = labels[i + 1];
+    if (rows.length) renderRows();
+  }
+
+  function weeklyChange(current, previous, mode = "percent", countUnit = "次") {
+    if (mode !== "count" && mode !== "percent") return null;
+    if (current == null || previous == null || current === "" || previous === "") return null;
+    const a = Number(current), b = Number(previous);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b < 0) return null;
+    const difference = a - b;
+    if (mode === "percent" && b === 0) return null;
+    const value = mode === "count" ? difference : difference / b * 100;
+    if (!Number.isFinite(value)) return null;
+    const amount = mode === "count" ? formatNumber(Math.abs(value)) : Math.abs(value).toFixed(1);
+    const unit = mode === "count" ? countUnit : "%";
+    const direction = Number(amount.replaceAll(",", "")) === 0 ? "flat" : value > 0 ? "up" : "down";
+    const arrow = direction === "up" ? "▲" : direction === "down" ? "▼" : "";
+    return { direction, label: "(" + arrow + amount + unit + ")" };
+  }
+
+  function renderWeeklyChange(row) {
+    const mode = elements.deltaMode?.value || "percent";
+    if (mode === "none") return "";
+    const scopeKey = elements.topN?.value || "all";
+    const previous = weeklySnapshot?.scopes?.[scopeKey]?.rangers?.[String(row.rangerId)];
+    const change = weeklyChange(row.appearanceCount, previous?.appearanceCount, mode, currentDeltaLabels()[4]);
+    if (!change) return "";
+    return `<span class="pvp-appearance-delta pvp-appearance-delta--${change.direction}" title="${escapeHtml(weeklyDate)}">${escapeHtml(change.label)}</span>`;
+  }
+
   function renderRows() {
     if (!elements.body) return;
     const query = elements.search?.value.trim().toLowerCase() || "";
@@ -101,13 +173,14 @@
     });
 
     if (!filtered.length) {
-      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="5">找不到符合條件的角色。</td></tr>`;
+      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="4">找不到符合條件的角色。</td></tr>`;
       return;
     }
 
     elements.body.innerHTML = filtered.map((row) => {
       const usageRate = Math.max(0, Math.min(100, Number(row.usageRate) || 0));
       const rank = Number(row.rank) || "-";
+      const weeklyChangeHtml = renderWeeklyChange(row);
       return `
         <tr>
           <td class="pvp-rank-cell"><span class="pvp-rank-medal">${rank}</span></td>
@@ -116,17 +189,15 @@
               <span class="pvp-ranger-portrait ranger-icon-portrait"><img class="pvp-ranger-thumb" src="${RANGER_IMAGE(row.rangerId)}" alt="" loading="lazy" onerror="this.remove();">${window.RangerbookUnitIcons.element(rangerByCode[row.rangerId] || row)}</span>
               <span>
                 <span class="pvp-ranger-name">${window.RangerbookUnitIcons.type(rangerByCode[row.rangerId] || row)}${escapeHtml(row.name || row.rangerId)}</span>
-                ${combatStats(row)}
               </span>
             </button>
           </td>
-          <td><span class="pvp-usage-stat-label" aria-hidden="true">使用玩家數</span>${escapeHtml(formatNumber(row.playerCount))}</td>
           <td class="pvp-usage-cell">
             <span class="pvp-usage-stat-label" aria-hidden="true">使用率</span>
             <div class="pvp-usage-number"><strong>${escapeHtml(formatNumber(usageRate))}%</strong><span>${escapeHtml(formatNumber(row.playerCount))} 人</span></div>
             <div class="pvp-usage-bar" aria-hidden="true"><span style="--usage-rate:${usageRate}%"></span></div>
           </td>
-          <td><span class="pvp-usage-stat-label" aria-hidden="true">出場次數</span>${escapeHtml(formatNumber(row.appearanceCount))}</td>
+          <td><span class="pvp-usage-stat-label" aria-hidden="true">出場次數</span>${escapeHtml(formatNumber(row.appearanceCount))}${weeklyChangeHtml ? " " + weeklyChangeHtml : ""}</td>
         </tr>`;
     }).join("");
   }
@@ -306,7 +377,6 @@
         <div class="pvp-modal-ranger-copy">
           <p class="eyebrow">PvP 角色分析</p>
           <h2 id="pvpUsageModalTitle">${window.RangerbookUnitIcons.type(rangerByCode[row.rangerId] || row)}${escapeHtml(row.name || row.rangerId)}</h2>
-          ${combatStats(row)}
           <div class="pvp-modal-summary">
             <span><strong>${escapeHtml(formatNumber(row.usageRate))}%</strong> 使用率</span>
             <span><strong>${escapeHtml(formatNumber(row.playerCount))}</strong> 名玩家</span>
@@ -367,16 +437,25 @@
         fetch(`${DATA_URL}`),
         optionalJson(ID_DICT_URL),
         optionalJson(ABILITY_DATA_URL),
-        rangerCatalogPromise ||= window.RangerbookV2.data("fast/ranger-list").catch(error => { rangerCatalogPromise = null; console.warn("Ranger combat stats unavailable", error); return {}; }),
+        rangerCatalogPromise ||= window.RangerbookV2.data("fast/ranger-list").catch(error => { rangerCatalogPromise = null; console.warn("Ranger catalog unavailable", error); return {}; }),
       ]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       dataSet = await response.json();
+      weeklyDate = previousSaturday();
+      const league = window.RANGERBOOK_PVP_LEAGUE || dataSet.metadata?.league || "LEGEND";
+      weeklySnapshot = null;
+      const weeklyRequest = loadWeeklySnapshot(weeklyDate, league);
       rangerByCode = Object.fromEntries((rangerCatalog.rangers || []).map(row => [row.rangerCode, row]));
       gearNameByCode = Object.fromEntries(
         Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)])
       );
       abilityMap = abilities && typeof abilities === "object" ? abilities : {};
       applyScope();
+      const snapshot = await weeklyRequest;
+      if (weeklyDate === previousSaturday()) {
+        weeklySnapshot = snapshot;
+        renderRows();
+      }
     } catch (error) {
       console.error("PvP usage load failed", error);
       setStatus("角色使用率資料尚未產生或目前無法載入。", true);
@@ -390,6 +469,9 @@
   });
 
   elements.topN?.addEventListener("change", applyScope);
+  elements.deltaMode?.addEventListener("change", renderRows);
+  window.addEventListener("rangerbook:locale-ready", localizeDeltaMode);
+  localizeDeltaMode();
 
   elements.body?.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-ranger-id]");

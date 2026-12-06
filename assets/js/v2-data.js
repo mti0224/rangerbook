@@ -255,12 +255,14 @@
   function talent(t) {
     if (!t) return "無";
     const out={};
-    if(t.major) {const m=t.major;
-      out["主要才能"]={"敘述":text(m.descriptionKey),__v2:{descriptionKey:m.descriptionKey},"觸發機率":percent(m.activationChancePercent),
+    for (const [index,m] of [t.major,...(t.additionalMajors||[])].filter(Boolean).entries()) {
+      const step=m.talentStep || index+1;
+      const title=step===1?"主要才能":"主要才能"+step;
+      out[title]={"敘述":text(m.descriptionKey),__v2:{descriptionKey:m.descriptionKey},"觸發機率":percent(m.activationChancePercent),
         "條件":text(m.activationConditionKey),"條件搜尋分類":talentCategory(m.activationConditionKey),
         "增益效果":m.effects.map(x=>({"觸發機率":percent(x.activationChancePercent),
           "效果":text(x.localizedEffect),"效果搜尋分類":talentCategory(x.localizedEffect)}))};
-      (m.additionalConditions||[]).forEach((x,i)=>out["主要才能"]["條件"+(i+2)]=text(x.text || x.textKey || x));
+      (m.additionalConditions||[]).forEach((x,i)=>out[title]["條件"+(i+2)]=text(x.text || x.textKey || x));
     }
     out["強化才能"]=(t.enhancements||[]).map(x=>text(x.localizedEffect));
     return out;
@@ -337,7 +339,7 @@
         const sp=x.specPlus, special={};
         sp.specialOptions.forEach((s,i)=>{
           const ref=s.descriptionBindings?{key:s.descriptionKey,bindings:s.descriptionBindings}:s.descriptionKey;
-          special["敘述"]=(special["敘述"]?special["敘述"]+"\n":"")+text(ref);
+          if(s.descriptionKey) special["敘述"]=(special["敘述"]?special["敘述"]+"\n":"")+text(ref);
           special["觸發機率"]=range(s.triggerChance);
           s.conditionKeys.forEach((c,j)=>special["條件"+(i?""+(i+1)+""+(j+1):j?j+1:"")]=text(c));
           const e=s.effect;
@@ -353,7 +355,14 @@
   function spawn(u) {return {"敵人id":u.unitCode,"初登場時間":u.initialDelaySeconds===null?"-":seconds(u.initialDelaySeconds),
     "再生產間距":u.repeatInterval?range({min:u.repeatInterval.minSeconds,max:u.repeatInterval.maxSeconds,unit:"SECOND"}):"-",
     "生產上限":u.maxUnits===null?"-":number(u.maxUnits)+"隻","詳細資訊":stats(u.combatStats)};}
-  function when(w) {
+  function when(w,mode) {
+    if (mode==="labyrinth") {
+      if (w.kind==="AFTER_START" || w.kind==="STAGE_START")
+        return text({templateKey:"CUSTOM:LABYRINTH_BATTLE_CONDITION_START",args:[w.seconds ?? 0]});
+      if (w.kind==="BOSS") return text("UI:site.labyrinth.boss");
+      if (w.kind==="BOSS_HP_BELOW")
+        return text({templateKey:"CUSTOM:LABYRINTH_BATTLE_CONDITION_BOSS_HP_1",args:[w.percent]});
+    }
     switch(w.kind) {
       case "AFTER_START": case "STAGE_START": return "遊戲開始後"+number(w.seconds||0)+"秒";
       case "ALLY_FRONTLINE_OVER": return "我方前線位置超過"+number(w.percent)+"%";
@@ -365,8 +374,10 @@
     }
   }
   async function stages(mode) {
+    const dataset=await data("stages/"+mode);
     const out={};
-    for(const x of (await data("stages/"+mode)).stages) {
+    if(mode==="labyrinth" && Array.isArray(dataset.maps)) out._maps=dataset.maps;
+    for(const x of dataset.stages) {
       const e=x.environment, v={};
       const map={unitExp:"角色EXP",playerExp:"玩家EXP",coins:"金幣",towerHp:"塔城體力",allyTowerHp:"我方塔城體力",enemyTowerHp:"敵方塔城體力",cageHp:"牢籠體力"};
       for(const [k,label] of Object.entries(map)) if(e[k]!==undefined)v[label]=e[k];
@@ -376,7 +387,7 @@
       v["時間限制"]=e.timeLimitSeconds?seconds(e.timeLimitSeconds):"無";
       if(x.battleTypeKey)v[mode==="endless"?"樓層類型":"關卡類型"]=text(x.battleTypeKey);
       v["敵人生產線"]=mode==="endless"?x.spawnWaves.flatMap(w=>w.units.map(spawn)):
-        Object.fromEntries(x.spawnWaves.map(w=>[when(w.when),w.units.map(spawn)]));
+        Object.fromEntries(x.spawnWaves.map(w=>[when(w.when,mode),w.units.map(spawn)]));
       if(mode==="extreme") {
         for(const [from,to] of [["passiveGimmicks","被動機關"],["activeGimmicks","主動機關"]])
           v[to]=x[from].map(g=>({"資料名稱":g.gimmickCode,"名稱":text(g.nameKey),
@@ -385,14 +396,24 @@
         v["主動機關冷卻時間"]=seconds(x.activeGimmickTiming.cooldownSeconds);
       }
       (x.gimmicks||[]).forEach((g,i)=>{v["機關"+(i+1)]=text({templateKey:g.descriptionKey,args:g.descriptionArgs||[]});v["機關"+(i+1)+"_icon"]=g.icon;});
-      if(mode==="labyrinth") {out[x.tile] ||= {};out[x.tile]["等級"+x.difficulty]=v;}
+      if(mode==="labyrinth") {
+        const tile=x.tileCode || x.tile;
+        out[tile] ||= {};
+        out[tile]["等級"+x.difficulty]=v;
+      }
       else out[(mode==="hard"?"困難關卡":mode==="extreme"?"極限關卡":"第")+(x.stageNumber||x.stageId.match(/\d+$/)[0])+(mode==="endless"?"層":"關")]=v;
     }return out;
   }
   async function artifacts() {
-    return Object.fromEntries((await data("labyrinth-artifacts")).artifacts.map(x=>[text(x.nameKey)+"["+x.grade+"]",{
-      "分類":x.effect.direction==="INCREASE"?"增益":"減益","效果":text({templateKey:x.effect.effectKey,args:x.effect.effectArgs}),
-      "分數":Object.fromEntries(Object.entries(x.pointsByTarget).map(([k,v])=>[types[k]||(elements[k]+"屬性"),v])),icon_path:x.iconPath}]));
+    return Object.fromEntries((await data("labyrinth-artifacts")).artifacts.map(x=>{
+      const withoutGrade=value=>value.replace(/^\s*\[[ABC]\]\s*/,"");
+      const name=withoutGrade(render(x.nameKey));
+      pair(name,withoutGrade(render(x.nameKey,locale)),2);
+      const scoreLabel=target=>target==="ALL" ? text("UI:site.labyrinth.allTargets") : types[target] || (elements[target] ? elements[target]+"屬性" : target);
+      return [name+"["+x.grade+"]",{
+        "分類":x.effect.direction==="INCREASE"?"增益":"減益","效果":text({templateKey:x.effect.effectKey,args:x.effect.effectArgs}),
+        "分數":Object.fromEntries(Object.entries(x.pointsByTarget).map(([target,value])=>[scoreLabel(target),value])),icon_path:x.iconPath}];
+    }));
   }
   async function projectiles() {
     const raw=(await data("projectiles")).units;

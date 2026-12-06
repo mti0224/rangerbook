@@ -35,13 +35,13 @@ const load=n=>JSON.parse(fs.readFileSync(path.join(root,'res/v2',n+'.json'),'utf
      for(const [skillIndex,skill] of source[i].skillSet.entries()) {
       for(const [effectIndex,effect] of skill.effects.entries()) {
        const shown=result[i]['技能'+(skillIndex+1)]['技能組'][effectIndex]['有效時間'];
-       if(['SKILLEFF_CLEAN_UNBEAT','CLEAN_UNBEAT'].includes(e.effectCode)) {
+       if(['SKILLEFF_CLEAN_UNBEAT','CLEAN_UNBEAT'].includes(effect.effectCode)) {
         assert.equal(shown,'-','instant CLEAN_UNBEAT: '+source[i].rangerCode);
         instantCount++;
        }
-       if(['SKILLEFF_CLEANING_UNBEAT','CLEANING_UNBEAT'].includes(e.effectCode) &&
-          typeof e.duration?.seconds==='number') {
-        assert.equal(shown,e.duration.seconds+'秒','timed CLEANING_UNBEAT: '+source[i].rangerCode);
+       if(['SKILLEFF_CLEANING_UNBEAT','CLEANING_UNBEAT'].includes(effect.effectCode) &&
+          typeof effect.duration?.seconds==='number') {
+        assert.equal(shown,Number(effect.duration.seconds.toFixed(6))+'秒','timed CLEANING_UNBEAT: '+source[i].rangerCode);
        }
       }
      }

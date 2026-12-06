@@ -281,3 +281,14 @@ html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
     background: transparent !important;
   }
 }
+
+/* PvP has two metrics; guild-war retains its original five-column layout. */
+body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(1) { width: 11%; }
+body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(2) { width: 42%; }
+body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(3) { width: 31%; }
+body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(4) { width: 16%; }
+@container (max-width: 52rem) {
+  body[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr > td { width: auto; }
+  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span { display: inline; }
+}

@@ -481,7 +481,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 80,
+                    "chancePercent": 85,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -499,7 +499,7 @@
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
                     "effectFactor": 300,
-                    "effectSubFactor": 10
+                    "effectSubFactor": 6
                 }
             ]
         },
@@ -1060,6 +1060,72 @@
             ]
         },
         {
+            "abilityCode": "aab237_repeatMineralAdd",
+            "nameKey": "ABILITY:aab237_repeatMineralAdd_nm",
+            "descriptionKey": "ABILITY:aab237_repeatMineralAdd_desc",
+            "icon": "ab219_mineraladd_icon.png",
+            "tags": {
+                "awakening": true,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_MINERAL_ADD",
+                        "args": [
+                            1000,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_MINERAL_ADD",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 1000,
+                    "effectSubFactor": 3
+                }
+            ]
+        },
+        {
+            "abilityCode": "aab238_repeatCooltimeAdd",
+            "nameKey": "ABILITY:aab238_repeatCooltimeAdd_nm",
+            "descriptionKey": "ABILITY:aab238_repeatCooltimeAdd_desc",
+            "icon": "ab224_cooltimeadd_icon.png",
+            "tags": {
+                "awakening": true,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_FREEZE_COOLTIME",
+                        "args": [
+                            6,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_FREEZE_COOLTIME",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 6,
+                    "effectSubFactor": 3
+                }
+            ]
+        },
+        {
             "abilityCode": "aab501_anti_tor",
             "nameKey": "ABILITY:aab501_anti_tor_nm",
             "descriptionKey": "ABILITY:aab501_anti_tor_desc",
@@ -1161,6 +1227,33 @@
                     "conditions": [],
                     "effectKey": "CUSTOM:ABILITY_ACTION_TYPE_CLONE",
                     "effectCode": "CLONE",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                }
+            ]
+        },
+        {
+            "abilityCode": "aab604_copyally",
+            "nameKey": "ABILITY:aab604_copyally_nm",
+            "descriptionKey": "ABILITY:aab604_copyally_desc",
+            "icon": "ab604_copyally_icon.png",
+            "tags": {
+                "awakening": true,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 30,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": "CUSTOM:ABILITY_ACTION_TYPE_COPY_ALLY",
+                    "effectCode": "COPY_ALLY",
                     "aptitudeCode": "NONE",
                     "effectFactor": 0,
                     "effectSubFactor": 0
@@ -2966,7 +3059,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 90,
+                    "chancePercent": 95,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -2984,7 +3077,7 @@
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
                     "effectFactor": 300,
-                    "effectSubFactor": 10
+                    "effectSubFactor": 6
                 }
             ]
         },
@@ -3001,7 +3094,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 52,
+                    "chancePercent": 55,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -3019,7 +3112,7 @@
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
                     "effectFactor": 1000,
-                    "effectSubFactor": 10
+                    "effectSubFactor": 6
                 }
             ]
         },
@@ -4774,6 +4867,417 @@
                     "aptitudeCode": "PASS_UNBEATABLE",
                     "effectFactor": 1,
                     "effectSubFactor": 0
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab236_colossus",
+            "nameKey": "ABILITY:ab236_colossus_nm",
+            "descriptionKey": "ABILITY:ab236_colossus_desc",
+            "icon": "ab236_colossus_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": "CUSTOM:ABILITY_TALENT_TYPE_COLOSSUS",
+                    "effectCode": "NONE",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_OTHER",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            10,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.1,
+                    "effectSubFactor": 10
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_OTHER",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            10,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.1,
+                    "effectSubFactor": 10
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_OTHER",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            10,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.1,
+                    "effectSubFactor": 10
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_PVP",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            20,
+                            3
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.2,
+                    "effectSubFactor": 3,
+                    "stageMultiplier": {
+                        "stageType": "P",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 2,
+                        "subBuffFactorRate": 0.3
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_PVP",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            20,
+                            3
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.2,
+                    "effectSubFactor": 3,
+                    "stageMultiplier": {
+                        "stageType": "P",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 2,
+                        "subBuffFactorRate": 0.3
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_PVP",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            20,
+                            3
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.2,
+                    "effectSubFactor": 3,
+                    "stageMultiplier": {
+                        "stageType": "P",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 2,
+                        "subBuffFactorRate": 0.3
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            8.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.08,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "S",
+                        "stageDifficulty": "EXTREME",
+                        "buffFactorRate": 0.8,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            8.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.08,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "S",
+                        "stageDifficulty": "EXTREME",
+                        "buffFactorRate": 0.8,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:V2_ABILITY_STAGE_EXTREME",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            8.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.08,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "S",
+                        "stageDifficulty": "EXTREME",
+                        "buffFactorRate": 0.8,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_GUILD_WAR",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK"
+                            },
+                            1.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.01,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "W",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 0.1,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_GUILD_WAR",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_SP_ATK"
+                            },
+                            1.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.01,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "W",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 0.1,
+                        "subBuffFactorRate": 1
+                    }
+                },
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": null,
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_GUILD_WAR",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_TIME_STACK",
+                        "args": [
+                            {
+                                "key": "CUSTOM:BUFF_FACTOR_TYPE_HP"
+                            },
+                            1.0,
+                            10
+                        ]
+                    },
+                    "effectCode": "TIME_STACK",
+                    "aptitudeCode": "COLOSSUS",
+                    "effectFactor": 0.01,
+                    "effectSubFactor": 10,
+                    "stageMultiplier": {
+                        "stageType": "W",
+                        "stageDifficulty": "",
+                        "buffFactorRate": 0.1,
+                        "subBuffFactorRate": 1
+                    }
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab237_repeatMineralAdd",
+            "nameKey": "ABILITY:ab237_repeatMineralAdd_nm",
+            "descriptionKey": "ABILITY:ab237_repeatMineralAdd_desc",
+            "icon": "ab219_mineraladd_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_MINERAL_ADD",
+                        "args": [
+                            1000,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_MINERAL_ADD",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 1000,
+                    "effectSubFactor": 3
+                }
+            ]
+        },
+        {
+            "abilityCode": "ab238_repeatCooltimeAdd",
+            "nameKey": "ABILITY:ab238_repeatCooltimeAdd_nm",
+            "descriptionKey": "ABILITY:ab238_repeatCooltimeAdd_desc",
+            "icon": "ab224_cooltimeadd_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 65,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_R_FREEZE_COOLTIME",
+                        "args": [
+                            6,
+                            3
+                        ]
+                    },
+                    "effectCode": "R_FREEZE_COOLTIME",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 6,
+                    "effectSubFactor": 3
                 }
             ]
         },
@@ -8289,6 +8793,33 @@
             ]
         },
         {
+            "abilityCode": "ab701_team_2612",
+            "nameKey": "ABILITY:ab701_team_2612_nm",
+            "descriptionKey": "ABILITY:ab701_team_2612_desc",
+            "icon": "ab701_team_2612_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": false,
+                "team": true
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 100,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_BATTLE",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                    "additionalConditionKey": null,
+                    "conditions": [],
+                    "effectKey": "CUSTOM:ABILITY_ACTION_TYPE_BUFF",
+                    "effectCode": "BUFF",
+                    "aptitudeCode": "NONE",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                }
+            ]
+        },
+        {
             "abilityCode": "ab701_team_aot",
             "nameKey": "ABILITY:ab701_team_aot_nm",
             "descriptionKey": "ABILITY:ab701_team_aot_desc",
@@ -8964,7 +9495,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 30,
+                    "chancePercent": 100,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_DIE",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -9003,12 +9534,12 @@
                             {
                                 "key": "CUSTOM:ABILITY_ACTION_TYPE_MINERAL_ADD"
                             },
-                            500
+                            800
                         ]
                     },
                     "effectCode": "MINERAL_ADD",
                     "aptitudeCode": "NONE",
-                    "effectFactor": 500,
+                    "effectFactor": 800,
                     "effectSubFactor": 3
                 }
             ]
@@ -9093,7 +9624,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 33,
+                    "chancePercent": 50,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": {
@@ -9118,7 +9649,7 @@
                     "effectCode": "STRIKE_KBACK",
                     "aptitudeCode": "NONE",
                     "effectFactor": 0,
-                    "effectSubFactor": 3
+                    "effectSubFactor": 1
                 }
             ]
         },
@@ -9135,7 +9666,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 33,
+                    "chancePercent": 50,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": {
@@ -9160,7 +9691,7 @@
                     "effectCode": "STRIKE_KBACK",
                     "aptitudeCode": "NONE",
                     "effectFactor": 0,
-                    "effectSubFactor": 3
+                    "effectSubFactor": 1
                 }
             ]
         },
@@ -9177,7 +9708,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 33,
+                    "chancePercent": 50,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": {
@@ -9202,7 +9733,7 @@
                     "effectCode": "STRIKE_KBACK",
                     "aptitudeCode": "NONE",
                     "effectFactor": 0,
-                    "effectSubFactor": 3
+                    "effectSubFactor": 1
                 }
             ]
         },
@@ -9219,7 +9750,7 @@
             },
             "triggerEffects": [
                 {
-                    "chancePercent": 20,
+                    "chancePercent": 50,
                     "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_INSTANT",
                     "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
                     "conditionKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
@@ -9281,6 +9812,48 @@
             ]
         },
         {
+            "abilityCode": "ab911_passres_int",
+            "nameKey": "ABILITY:ab211_passres_int_nm",
+            "descriptionKey": "ABILITY:ab211_passres_int_desc",
+            "icon": "ab211_passres_icon.png",
+            "tags": {
+                "awakening": false,
+                "enemy": false,
+                "labyrinthEnemy": true,
+                "team": false
+            },
+            "triggerEffects": [
+                {
+                    "chancePercent": 15,
+                    "triggerPhaseKey": "CUSTOM:ABILITY_ACTIVE_WHEN_TYPE_BATTLE",
+                    "battleModeKey": "CUSTOM:ABILITY_ACTIVE_ON_TYPE_ALL",
+                    "conditionKey": {
+                        "templateKey": "CUSTOM:V2_ABILITY_CONDITION_JOIN",
+                        "args": [
+                            {
+                                "key": "CUSTOM:ABILITY_CONDITION_TYPE_CATEGORY"
+                            },
+                            {
+                                "key": "CUSTOM:CATEGORY_INT"
+                            }
+                        ]
+                    },
+                    "additionalConditionKey": null,
+                    "conditions": [
+                        {
+                            "kind": "CATEGORY",
+                            "value": "INT"
+                        }
+                    ],
+                    "effectKey": "CUSTOM:ABILITY_TALENT_TYPE_PASS_SKILLRES",
+                    "effectCode": "NONE",
+                    "aptitudeCode": "PASS_SKILLRES",
+                    "effectFactor": 0,
+                    "effectSubFactor": 0
+                }
+            ]
+        },
+        {
             "abilityCode": "ab998_barrier_labi1",
             "nameKey": "ABILITY:ab229_st_shield2_nm",
             "descriptionKey": "ABILITY:ab230_barrier2_desc",
@@ -9317,14 +9890,14 @@
                     "effectKey": {
                         "templateKey": "CUSTOM:ABILITY_TALENT_TYPE_BARRIER",
                         "args": [
-                            50,
-                            0
+                            80,
+                            0.1
                         ]
                     },
                     "effectCode": "NONE",
                     "aptitudeCode": "BARRIER",
-                    "effectFactor": 0.5,
-                    "effectSubFactor": 0
+                    "effectFactor": 0.8,
+                    "effectSubFactor": 0.1
                 }
             ]
         },
@@ -9365,14 +9938,14 @@
                     "effectKey": {
                         "templateKey": "CUSTOM:ABILITY_TALENT_TYPE_BARRIER",
                         "args": [
-                            60,
-                            0
+                            90,
+                            0.1
                         ]
                     },
                     "effectCode": "NONE",
                     "aptitudeCode": "BARRIER",
-                    "effectFactor": 0.6,
-                    "effectSubFactor": 0
+                    "effectFactor": 0.9,
+                    "effectSubFactor": 0.1
                 }
             ]
         },
@@ -9413,14 +9986,14 @@
                     "effectKey": {
                         "templateKey": "CUSTOM:ABILITY_TALENT_TYPE_BARRIER",
                         "args": [
-                            70,
-                            0
+                            95,
+                            0.1
                         ]
                     },
                     "effectCode": "NONE",
                     "aptitudeCode": "BARRIER",
-                    "effectFactor": 0.7,
-                    "effectSubFactor": 0
+                    "effectFactor": 0.95,
+                    "effectSubFactor": 0.1
                 }
             ]
         },

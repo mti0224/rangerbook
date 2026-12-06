@@ -80,10 +80,11 @@
     return rounded > 0 ? `+${output}` : output;
   }
 
-  function transformValue(baseValue, level, mode, incrementValue = "") {
+  function transformValue(baseValue, level, mode, incrementValue = "", display = "signed") {
     const source = scalarText(baseValue);
     if (!source || source === "-") return source || "-";
-    const increments = numericTokens(incrementValue).map(Number);
+    const incrementTokens = numericTokens(incrementValue);
+    const increments = incrementTokens.map(Number);
     let index = 0;
     return source.replace(/[+-]?\d+(?:\.\d+)?/g, (token) => {
       const base = Number(token);
@@ -95,7 +96,18 @@
           : increments[Math.min(index, increments.length - 1)];
         result = base + level * increment;
       }
+      const stepToken = incrementTokens[Math.min(index, incrementTokens.length - 1)] || "";
       index += 1;
+      if (display === "absolute") {
+        // Probabilities and durations are values, not signed stat modifiers.
+        const precision = Math.max(decimals(token), decimals(stepToken));
+        return String(Number(result.toFixed(precision)));
+      }
+      if (display === "signed-duration") {
+        const precision = Math.max(decimals(token), decimals(stepToken));
+        const rounded = Math.abs(result) < 1e-10 ? 0 : result;
+        return `${rounded > 0 ? "+" : ""}${rounded.toFixed(precision)}`;
+      }
       return formatNumber(result, token, /[%％]/.test(source));
     });
   }
@@ -226,7 +238,7 @@
   }
 
   function skillTable(rows, level) {
-    return `<div class="table-scroll gear-effect-table-wrap"><table class="gear-effect-table gear-skillplus-table"><thead><tr><th data-i18n="table.skillEffect">技能效果</th><th data-i18n="table.coefficient">係數</th><th data-i18n="table.effectiveDuration">有效時間</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.effect)}</td><td>${escapeHtml(transformValue(row.factor, level, "increment", row.factorIncrement))}</td><td>${escapeHtml(transformValue(row.duration, level, "increment", row.durationIncrement))}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<div class="table-scroll gear-effect-table-wrap"><table class="gear-effect-table gear-skillplus-table"><thead><tr><th data-i18n="table.skillEffect">技能效果</th><th data-i18n="table.coefficient">係數</th><th data-i18n="table.effectiveDuration">有效時間</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.effect)}</td><td>${escapeHtml(transformValue(row.factor, level, "increment", row.factorIncrement))}</td><td>${escapeHtml(transformValue(row.duration, level, "increment", row.durationIncrement, "signed-duration"))}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
   function rangerValue(ranger, keys) {
@@ -332,10 +344,10 @@
       .flatMap(([, value]) => Array.isArray(value) ? value : [value])
       .filter(isObject)
       .map((trigger) => ({
-        probability: transformValue(trigger["觸發機率"] ?? fallbackProbability, level, "increment", trigger["每次升級觸發機率增加"] ?? ""),
+        probability: transformValue(trigger["觸發機率"] ?? fallbackProbability, level, "increment", trigger["每次升級觸發機率增加"] ?? "", "absolute"),
         effect: scalarText(trigger["效果"] ?? trigger["技能效果"] ?? "-") || "-",
         factor: transformValue(trigger["係數"] ?? "-", level, "increment", trigger["每次升級係數增加"] ?? trigger["每次升級增加"] ?? ""),
-        time: transformValue(trigger["時間"] ?? "-", level, "increment", trigger["每次升級時間增加"] ?? "")
+        time: transformValue(trigger["時間"] ?? "-", level, "increment", trigger["每次升級時間增加"] ?? "", "absolute")
       }));
   }
 
@@ -349,7 +361,7 @@
     const special = isObject(spec["特殊效果"]) ? spec["特殊效果"] : {};
     const name = scalarText(spec["名稱"] ?? "Spec+") || "Spec+";
     const description = scalarText(special["敘述"] ?? special["描述"] ?? "");
-    const probability = transformValue(special["觸發機率"] ?? "-", level, "increment", special["每次升級觸發機率增加"] ?? "");
+    const probability = transformValue(special["觸發機率"] ?? "-", level, "increment", special["每次升級觸發機率增加"] ?? "", "absolute");
     const conditions = Object.entries(special)
       .filter(([key, value]) => /^(?:觸發)?條件\d*$/.test(key) && scalarText(value))
       .map(([, value]) => scalarText(value));

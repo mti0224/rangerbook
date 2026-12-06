@@ -7,6 +7,8 @@ on:
     paths:
       - "assets/js/ranger.js"
       - "assets/js/ranger-animation-viewer.js"
+      - "scripts/build_animation_data.py"
+      - "tests/test_animation_plist.py"
       - "assets/js/ranger-animation-gif*.js"
       - "assets/css/ranger-animation-viewer.css"
       - "assets/vendor/gifenc/**"
@@ -26,6 +28,7 @@ on:
       - "assets/hit_effect/**"
       - "tests/ranger-animation-projectile-*.test.js"
       - "tests/ranger-animation-native-playback.test.js"
+      - "tests/ranger-animation-plist-recovery.test.js"
       - "tests/ranger-animation-horizontal-projectile-rule.test.js"
       - "tests/ranger-animation-simulation-bridge.test.js"
       - "tests/ranger-animation-hit-effect-timing.test.js"
@@ -66,9 +69,12 @@ jobs:
           node --check assets/js/ranger-animation-debug-overlay.js
           node --check assets/js/ranger-animation-target.js
           node --check assets/js/ranger-animation-hit-effect.js
+      - name: Validate plist decimal rectangles and atlas aliases
+        run: python3 -m unittest discover -s tests -p 'test_animation_plist.py'
       - name: Validate projectile engine regressions
         run: |
           node --test tests/ranger-animation-native-playback.test.js
+          node --test tests/ranger-animation-plist-recovery.test.js
           node --test tests/ranger-animation-identity.test.js
           node --test tests/ranger-animation-projectile-*.test.js
           node --test tests/ranger-animation-horizontal-projectile-rule.test.js
