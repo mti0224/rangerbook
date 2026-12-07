@@ -105,7 +105,7 @@
     };
     async function updateSurvey() {
       const region = await countryReady;
-      const survey = surveys[region];
+      const survey = surveys[["TW", "HK", "MO"].includes(region) ? "TW" : region];
       const banner = document.querySelector("[data-region-survey]");
       if (!banner || !survey) return;
       banner.lang = survey.lang;

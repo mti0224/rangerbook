@@ -5,7 +5,8 @@ const vm = require("node:vm");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "assets/js/visitor-region.js"), "utf8");
-const urls = {TW:"https://forms.gle/bmnE6nQPh4q5uS8z8",TH:"https://forms.gle/vLMRUZzNaCHXog886"};
+const zhUrl = "https://forms.gle/bmnE6nQPh4q5uS8z8";
+const urls = {TW:zhUrl,HK:zhUrl,MO:zhUrl,TH:"https://forms.gle/vLMRUZzNaCHXog886"};
 
 async function simulate(country, saved, surveyPage = true, fail = false) {
   const children = { h2: {}, p: {}, a: {} };
@@ -34,7 +35,7 @@ async function simulate(country, saved, surveyPage = true, fail = false) {
   return {banner, children, requests};
 }
 
-test("only TW and TH receive the regional form, including saved languages", async () => {
+test("only TW, HK, MO and TH receive the regional form, including saved languages", async () => {
   for (const country of ["TW","TH","HK","MO","JP","US","CN","invalid",null]) {
     for (const saved of [null,"en","zh-Hant","th","jp"]) {
       const {banner, children, requests} = await simulate(country,saved);
@@ -42,7 +43,7 @@ test("only TW and TH receive the regional form, including saved languages", asyn
       assert.equal(banner.hidden,!urls[country]);
       assert.equal(children.a.href,urls[country]);
       if (urls[country]) {
-        assert.equal(banner.lang,country==="TW"?"zh-Hant":"th");
+        assert.equal(banner.lang,country==="TH"?"th":"zh-Hant");
         assert.ok(children.h2.textContent && children.p.textContent && children.a.textContent);
       }
     }
@@ -64,7 +65,7 @@ test("both target pages have a hidden announcement before all main content", () 
     assert.match(html,/<html[^>]*data-rb-survey/);
     assert.match(html,/<main[^>]*>\s*<section class="region-survey" data-region-survey hidden data-i18n-ignore/);
     assert.match(html,/region-survey\.css\?v=20261207-survey1/);
-    assert.match(html,/visitor-region\.js\?v=20261207-survey1/);
+    assert.match(html,/visitor-region\.js\?v=20261207-survey2/);
     assert.match(html,/target="_blank" rel="noopener noreferrer"/);
   }
 });
