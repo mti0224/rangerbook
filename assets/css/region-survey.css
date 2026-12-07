@@ -1,0 +1,37 @@
+/* The survey is opt-in on the two target pages and hidden until IP country is known. */
+.region-survey[hidden] { display: none !important; }
+.region-survey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1rem;
+  margin: 0 0 1rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+}
+.region-survey-copy { flex: 1 1 16rem; min-width: 0; }
+.region-survey h2 { margin: 0 0 .2rem; font-size: 1.05rem; color: var(--gt-accent-ink, var(--text)); }
+.region-survey p { margin: 0; font-size: .92rem; overflow-wrap: anywhere; }
+.region-survey-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  color: var(--gt-accent-ink, var(--primary-dark));
+  background: var(--gt-inset, var(--soft));
+  font-weight: 700;
+  text-align: center;
+}
+.region-survey-link:hover { background: var(--gt-row-hover, var(--soft)); text-decoration: underline; }
+.region-survey-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .region-survey-link { width: 100%; }
+}

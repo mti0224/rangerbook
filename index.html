@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-rb-survey>
 <head>
   <meta charset="utf-8">
   <script src="./assets/js/pwa-head.js"></script>
@@ -7,7 +7,7 @@
   <script>
     (() => {
       const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
-      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261207-survey1"><\/script>');
     })();
   </script>
   <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
@@ -42,11 +42,19 @@
   <link rel="stylesheet" href="./assets/css/game-tech-controls.css?v=20261010a">
   <link rel="stylesheet" href="./assets/css/sidebar-drawer.css?v=20261014-toggle1">
   <link rel="stylesheet" href="./assets/css/home-popular.css?v=20261014-headings1">
+  <link rel="stylesheet" href="./assets/css/region-survey.css?v=20261207-survey1">
 </head>
 <body class="gt-app">
   <div id="site-header"></div>
 
   <main class="page home-page">
+    <section class="region-survey" data-region-survey hidden data-i18n-ignore aria-labelledby="regionSurveyTitle">
+      <div class="region-survey-copy">
+        <h2 id="regionSurveyTitle"></h2>
+        <p></p>
+      </div>
+      <a class="region-survey-link" target="_blank" rel="noopener noreferrer"></a>
+    </section>
     <section class="hero">
       <p class="eyebrow">LINE Rangers Database</p>
       <h1 data-i18n="home.title">LINE Rangers 資料站</h1>

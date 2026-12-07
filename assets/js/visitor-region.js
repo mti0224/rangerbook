@@ -7,6 +7,7 @@
   const aliases = { zh_TW: "zh-Hant", ja: "jp" };
   const PAYPAL_URL = "https://www.paypal.com/ncp/payment/SPHZE8H6CQYXW";
   const ECPAY_URL = "https://payment.ecpay.com.tw/QuickCollect/PayData?Fd%2bEMYTkwnRiExHKdQxQGH9fNPwDXXGr5xI6v5pYOuo%3d";
+  const surveyPage = document.documentElement.hasAttribute("data-rb-survey");
   const sponsorPage = /(?:^|\/)sponsor(?:\/|$)/.test(location.pathname);
 
   function readLanguage() {
@@ -66,7 +67,7 @@
     }
     if (countryResolved && links.length) sponsorObserver?.disconnect();
   }
-  const countryReady = (!saved || sponsorPage ? lookupCountry() : Promise.resolve(null)).then(value => {
+  const countryReady = (!saved || sponsorPage || surveyPage ? lookupCountry() : Promise.resolve(null)).then(value => {
     country = value;
     countryResolved = true;
     updateSponsorLinks();
@@ -84,6 +85,43 @@
     ready, countryReady, hasSavedLanguage: Boolean(saved),
     get locale() { return locale; }, get country() { return country; }
   };
+
+  if (surveyPage) {
+    const surveys = {
+      TW: {
+        lang: "zh-Hant",
+        title: "LINE Rangers 玩家問卷調查",
+        description: "邀請各位玩家撥空填寫問卷，分享您的想法與意見。感謝您的協助！",
+        label: "立即填寫問卷",
+        url: "https://forms.gle/bmnE6nQPh4q5uS8z8"
+      },
+      TH: {
+        lang: "th",
+        title: "แบบสอบถามสำหรับผู้เล่น LINE Rangers",
+        description: "ขอเชิญผู้เล่นทุกท่านร่วมตอบแบบสอบถามเพื่อแบ่งปันความคิดเห็นของคุณ ขอบคุณสำหรับความร่วมมือ!",
+        label: "ตอบแบบสอบถาม",
+        url: "https://forms.gle/vLMRUZzNaCHXog886"
+      }
+    };
+    async function updateSurvey() {
+      const region = await countryReady;
+      const survey = surveys[region];
+      const banner = document.querySelector("[data-region-survey]");
+      if (!banner || !survey) return;
+      banner.lang = survey.lang;
+      banner.querySelector("h2").textContent = survey.title;
+      banner.querySelector("p").textContent = survey.description;
+      const link = banner.querySelector("a");
+      link.textContent = survey.label;
+      link.href = survey.url;
+      banner.hidden = false;
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", updateSurvey, { once: true });
+    } else {
+      updateSurvey();
+    }
+  }
 
   if (sponsorPage) {
     const style = document.createElement("style");
