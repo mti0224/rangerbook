@@ -75,3 +75,23 @@ test("home announcement is first and PvP announcement is between filters and ran
     assert.match(html,/target="_blank" rel="noopener noreferrer"/);
   }
 });
+
+test("Ranger list opts into the shared announcement and pagination inserts above it", () => {
+  const html = fs.readFileSync(path.join(root, "ranger/ranger/index.html"), "utf8");
+  const ranger = fs.readFileSync(path.join(root, "assets/js/ranger.js"), "utf8");
+  assert.match(html,/<html[^>]*data-rb-survey/);
+  assert.equal((html.match(/<section class="region-survey" data-region-survey hidden data-i18n-ignore/g) || []).length, 1);
+  assert.match(html,/<section class="summary-bar">[\s\S]*?<\/section>\s*<section class="region-survey"[\s\S]*?<\/section>\s*<section class="ranger-list-layout">/);
+  assert.match(html,/region-survey\.css\?v=20261207-survey1/);
+  assert.match(html,/visitor-region\.js\?v=20261207-survey2/);
+  assert.match(html,/ranger\.js\?v=20261207-survey1/);
+  assert.match(ranger,/document\.querySelector\("\.summary-bar"\)\?\.insertAdjacentElement\("afterend", topBar\)/);
+});
+
+test("Ranger detail moves the same announcement into its hidden shell and before stats, not into the preview modal", () => {
+  const ranger = fs.readFileSync(path.join(root, "assets/js/ranger.js"), "utf8");
+  assert.match(ranger,/const surveyBanner = document\.querySelector\("\[data-region-survey\]"\)/);
+  assert.match(ranger,/content\.hidden = true;[\s\S]*?if \(surveyBanner\) content\.appendChild\(surveyBanner\);/);
+  assert.match(ranger,/els\.modalContent\.innerHTML = renderDetail\(row\.ranger, animationMeta\);\s*if \(isDetailPage\) \{\s*const basicSection = els\.modalContent\.querySelector\("\.ranger-stat-grid"\)\?\.closest\("\.detail-section"\);\s*if \(surveyBanner && basicSection\) basicSection\.before\(surveyBanner\);\s*mountLevelControl\(row\.ranger\);\s*revealDetailPage\(\);/);
+  assert.equal((ranger.match(/basicSection\.before\(surveyBanner\)/g) || []).length, 1);
+});

@@ -71,6 +71,8 @@ jobs:
           node --check assets/js/ranger-animation-hit-effect.js
       - name: Validate plist decimal rectangles and atlas aliases
         run: python3 -m unittest discover -s tests -p 'test_animation_plist.py'
+      - name: Validate regional survey placement and routing
+        run: node --test tests/region-survey.test.js
       - name: Validate projectile engine regressions
         run: |
           node --test tests/ranger-animation-native-playback.test.js

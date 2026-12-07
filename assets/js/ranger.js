@@ -89,6 +89,7 @@
   };
   const modalPanel = els.modal?.querySelector(".modal-panel");
   let detailPage = null;
+  const surveyBanner = document.querySelector("[data-region-survey]");
 
   function rawText(value) {
     if (value === null || value === undefined) return "";
@@ -971,6 +972,8 @@
     content.className = "ranger-detail-content";
     content.hidden = true;
     content.appendChild(els.modalContent);
+    // Keep the announcement inside the hidden detail shell until stats are ready.
+    if (surveyBanner) content.appendChild(surveyBanner);
     main.append(status, content);
     detailPage = { backLink, status, content };
   }
@@ -1010,6 +1013,8 @@
 
     els.modalContent.innerHTML = renderDetail(row.ranger, animationMeta);
     if (isDetailPage) {
+      const basicSection = els.modalContent.querySelector(".ranger-stat-grid")?.closest(".detail-section");
+      if (surveyBanner && basicSection) basicSection.before(surveyBanner);
       mountLevelControl(row.ranger);
       revealDetailPage();
       // Animation timing and sprite hosts must never block the character data.
