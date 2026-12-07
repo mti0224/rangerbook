@@ -59,11 +59,17 @@ test("network failure hides announcement and non-target pages do not add lookups
   assert.equal(other.banner.hidden,true);
 });
 
-test("both target pages have a hidden announcement before all main content", () => {
+test("home announcement is first and PvP announcement is between filters and ranking", () => {
   for (const file of ["index.html","pvp/usage/index.html"]) {
     const html = fs.readFileSync(path.join(root,file),"utf8");
     assert.match(html,/<html[^>]*data-rb-survey/);
-    assert.match(html,/<main[^>]*>\s*<section class="region-survey" data-region-survey hidden data-i18n-ignore/);
+    assert.equal((html.match(/<section class="region-survey" data-region-survey hidden data-i18n-ignore/g) || []).length, 1);
+    if (file === "index.html") {
+      assert.match(html,/<main[^>]*>\s*<section class="region-survey" data-region-survey hidden data-i18n-ignore/);
+    } else {
+      assert.match(html,/<section class="pvp-data-controls"[^>]*>[\s\S]*?<\/section>\s*<section class="region-survey" data-region-survey hidden data-i18n-ignore/);
+      assert.ok(html.indexOf('class="region-survey"') < html.indexOf('class="pvp-data-panel pvp-usage-panel"'));
+    }
     assert.match(html,/region-survey\.css\?v=20261207-survey1/);
     assert.match(html,/visitor-region\.js\?v=20261207-survey2/);
     assert.match(html,/target="_blank" rel="noopener noreferrer"/);
