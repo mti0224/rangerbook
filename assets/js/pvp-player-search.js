@@ -445,6 +445,7 @@
     try {
       const payload = await auth.api(`/super-admin/player-search?q=${encodeURIComponent(query)}&limit=50${byGid ? "&mode=gid" : ""}`);
       if (sequence !== searchSequence) return;
+      if (byGid && payload?.searchMode !== "gid") throw new Error("遊戲 ID 查詢暫時不可用。");
       renderSuggestions(payload?.items || []);
       setStatus(payload?.count ? (byGid ? st("found","找到玩家。") : `找到 ${payload.count} 筆符合結果。`) : "");
     } catch (error) {
@@ -470,7 +471,7 @@
     closeSuggestions();
 
     selectedName.textContent = item.name || "未公開名稱";
-    selectedMeta.textContent = [item.guildName, item.tier].filter(Boolean).join(" · ");
+    selectedMeta.textContent = [Number.isInteger(item.level) ? `Lv. ${item.level}` : "", item.guildName, item.tier].filter(Boolean).join(" · ");
     teamSelect.value = "pvpteam";
     teamSelect.disabled = item.hasPvpRecord === false;
     selection.hidden = false;

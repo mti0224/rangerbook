@@ -877,7 +877,8 @@
     "playerSearch.empty": "找不到可公開查詢的玩家。",
     "playerSearch.loading": "搜尋玩家中…",
     "playerSearch.found": "找到玩家。",
-    "playerSearch.noPvp": "目前沒有相關的 PvP 紀錄。"
+    "playerSearch.noPvp": "目前沒有相關的 PvP 紀錄。",
+    "playerSearch.bindingGuide": "尚未綁定，請以遊戲暱稱或遊戲 ID 搜尋你的帳號"
   },
   "en": {
     "nav.home": "Home",
@@ -1757,7 +1758,8 @@
     "playerSearch.empty": "No publicly searchable player found.",
     "playerSearch.loading": "Searching players…",
     "playerSearch.found": "Player found.",
-    "playerSearch.noPvp": "No PvP records are currently available."
+    "playerSearch.noPvp": "No PvP records are currently available.",
+    "playerSearch.bindingGuide": "Not linked yet. Search for your account by nickname or game ID."
   },
   "th": {
     "analysis.help.open": "ดูคำอธิบายการวิเคราะห์อุปกรณ์",
@@ -1913,7 +1915,8 @@
     "playerSearch.empty": "ไม่พบผู้เล่นที่เปิดเผยข้อมูลให้ค้นหา",
     "playerSearch.loading": "กำลังค้นหาผู้เล่น…",
     "playerSearch.found": "พบผู้เล่นแล้ว",
-    "playerSearch.noPvp": "ยังไม่มีข้อมูล PvP"
+    "playerSearch.noPvp": "ยังไม่มีข้อมูล PvP",
+    "playerSearch.bindingGuide": "ยังไม่ได้เชื่อมบัญชี ค้นหาบัญชีของคุณด้วยชื่อเล่นหรือ ID เกม"
   },
   "jp": {
     "analysis.help.open": "装備分析の説明を見る",
@@ -2069,6 +2072,7 @@
     "playerSearch.empty": "公開検索できるプレイヤーが見つかりません。",
     "playerSearch.loading": "プレイヤーを検索中…",
     "playerSearch.found": "プレイヤーが見つかりました。",
-    "playerSearch.noPvp": "現在、該当するPvP記録はありません。"
+    "playerSearch.noPvp": "現在、該当するPvP記録はありません。",
+    "playerSearch.bindingGuide": "未連携です。プレイヤー名またはゲームIDで自分のアカウントを検索してください。"
   }
 }

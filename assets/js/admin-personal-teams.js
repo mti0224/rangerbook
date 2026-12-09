@@ -71,7 +71,7 @@
     const guide = get("adminPersonalStepGuide");
     if (guide) {
       guide.hidden = step === "challenge";
-      guide.dataset.i18n = "member." + (step === "medal" ? "teamMedalGuide" : "teamSearchGuide");
+      guide.dataset.i18n = step === "medal" ? "member.teamMedalGuide" : "playerSearch.bindingGuide";
       guide.textContent = window.RangerbookI18n?.t(guide.dataset.i18n) || guide.textContent;
     }
     if (get("adminPersonalChooseAgain")) get("adminPersonalChooseAgain").hidden = step === "search";
@@ -200,7 +200,7 @@
     if (query.length < 2) return;
     const id = version;
     requestBusy(true);
-    setStatus(t("status.searching","搜尋玩家中…"));
+    setStatus(byGid ? st("loading","搜尋玩家中…") : t("status.searching","搜尋玩家中…"));
     candidatesPanel.replaceChildren();
     if (get("adminPersonalResults")) get("adminPersonalResults").hidden = true;
     selectedPanel.hidden = true;
@@ -208,6 +208,7 @@
     try {
       const data = await auth.api("/member/game-players/search?q=" + encodeURIComponent(query) + (byGid ? "&mode=gid" : ""));
       if (id !== version || !adminAllowed()) return;
+      if (byGid && data?.searchMode !== "gid") throw new Error("遊戲 ID 查詢暫時不可用。");
       const items = Array.isArray(data.items) ? data.items : [];
       for (const item of items) {
         const button = document.createElement("button");
@@ -231,9 +232,9 @@
         candidatesPanel.append(button);
       }
       if (get("adminPersonalResults")) get("adminPersonalResults").hidden = !items.length;
-      setStatus(items.length ? t("status.choose","請從候選名單選擇你的遊戲帳號。") : t("status.notFound","找不到符合名稱的玩家。"));
+      setStatus(items.length ? t("status.choose","請從候選名單選擇你的遊戲帳號。") : (byGid ? st("empty","找不到可公開查詢的玩家。") : t("status.notFound","找不到符合名稱的玩家。")));
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.searchFailed"), true);
+      if (id === version && adminAllowed()) setStatus(byGid ? ({"遊戲 ID 格式不正確。": st("invalid","請輸入有效的 8 碼遊戲 ID。"), "遊戲 ID 查詢過於頻繁。":st("rate","查詢過於頻繁，請稍後再試。"), "操作過於頻繁，請稍後再試。":st("rate","查詢過於頻繁，請稍後再試。")})[error.message] || st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。") : serverMessage(error.message, "status.searchFailed"), true);
     } finally {
       requestBusy(false);
     }
