@@ -525,7 +525,7 @@
       setStatus();
       return;
     }
-    if (gidMode() && input.value.trim().length !== 8) { setStatus(); return; }
+    if (gidMode() && input.value.trim().length !== 8) { setStatus(st("invalid","請輸入有效的 8 碼遊戲 ID。"), "error"); return; }
     queueSearch();
   });
 

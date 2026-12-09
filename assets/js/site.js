@@ -375,7 +375,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   if (!window.RangerbookI18n && !document.querySelector("script[data-rangerbook-i18n]")) {
     const script = document.createElement("script");
     script.dataset.rangerbookI18n = "true";
-    script.src = rootPrefix + "assets/js/i18n.js?v=20261201-traffic-all1";
+    script.src = rootPrefix + "assets/js/i18n.js?v=20261209-gid4";
     document.head.appendChild(script);
   }
 
