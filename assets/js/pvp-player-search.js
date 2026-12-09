@@ -17,6 +17,7 @@
   const searchError = error => ({
     "遊戲 ID 格式不正確。": st("invalid","請輸入有效的 8 碼遊戲 ID。"),
     "遊戲 ID 查詢過於頻繁。": st("rate","查詢過於頻繁，請稍後再試。"),
+    "操作過於頻繁，請稍後再試。": st("rate","查詢過於頻繁，請稍後再試。"),
     "遊戲 ID 查詢暫時不可用。": st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。")
   })[error.message] || st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。");
   const suggestions = $("pvpPlayerSearchSuggestions");

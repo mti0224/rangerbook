@@ -48,7 +48,7 @@
     const gid = searchMode.value === "gid";
     searchInput.value = ""; searchInput.minLength = gid ? 8 : 2; searchInput.maxLength = gid ? 8 : 64;
     const key = gid ? "gidPlaceholder" : "nicknamePlaceholder";
-    searchInput.dataset.i18nPlaceholder = "playerSearch." + key;
+    searchInput.dataset.i18nPlaceholder = gid ? "playerSearch.gidPlaceholder" : "admin.personal.search.placeholder";
     searchInput.placeholder = st(key, gid ? "請輸入 8 碼遊戲 ID" : "請輸入玩家暱稱");
     selected = null; get("adminPersonalCandidates").replaceChildren();
     get("adminPersonalResults").hidden = true; setStatus(); searchInput.focus();
@@ -71,7 +71,7 @@
     const guide = get("adminPersonalStepGuide");
     if (guide) {
       guide.hidden = step === "challenge";
-      guide.dataset.i18n = step === "medal" ? "member.teamMedalGuide" : "playerSearch.bindingGuide";
+      guide.dataset.i18n = step === "medal" ? "member.teamMedalGuide" : "member.teamSearchGuide";
       guide.textContent = window.RangerbookI18n?.t(guide.dataset.i18n) || guide.textContent;
     }
     if (get("adminPersonalChooseAgain")) get("adminPersonalChooseAgain").hidden = step === "search";

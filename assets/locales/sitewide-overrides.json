@@ -2094,10 +2094,10 @@
   },
   {
     "key": "UI:member.teamSearchGuide",
-    "zh_TW": "尚未綁定，請搜尋你目前的遊戲內暱稱",
-    "en": "No game account linked. Search for your current in-game nickname.",
-    "jp": "未連携です。現在のゲーム内ニックネームを検索してください。",
-    "th": "ยังไม่ได้เชื่อมโยงบัญชีเกม โปรดค้นหาชื่อเล่นปัจจุบันในเกม"
+    "zh_TW": "尚未綁定，請以遊戲暱稱或遊戲 ID 搜尋你的帳號",
+    "en": "Not linked yet. Search for your account by nickname or game ID.",
+    "th": "ยังไม่ได้เชื่อมบัญชี ค้นหาบัญชีของคุณด้วยชื่อเล่นหรือ ID เกม",
+    "jp": "未連携です。プレイヤー名またはゲームIDで自分のアカウントを検索してください。"
   },
   {
     "key": "UI:member.teamMedalGuide",
@@ -3337,5 +3337,103 @@
     "en": "Skill %N1",
     "th": "สกิล %N1",
     "jp": "スキル %N1"
+  },
+  {
+    "key": "UI:playerSearch.method",
+    "zh_TW": "搜尋方式",
+    "en": "Search by",
+    "th": "ค้นหาด้วย",
+    "jp": "検索方法"
+  },
+  {
+    "key": "UI:playerSearch.nickname",
+    "zh_TW": "玩家暱稱",
+    "en": "Player nickname",
+    "th": "ชื่อเล่นผู้เล่น",
+    "jp": "プレイヤー名"
+  },
+  {
+    "key": "UI:playerSearch.gid",
+    "zh_TW": "遊戲 ID",
+    "en": "Game ID",
+    "th": "ID เกม",
+    "jp": "ゲームID"
+  },
+  {
+    "key": "UI:playerSearch.nicknamePlaceholder",
+    "zh_TW": "請輸入玩家暱稱",
+    "en": "Enter player nickname",
+    "th": "กรอกชื่อเล่นผู้เล่น",
+    "jp": "プレイヤー名を入力"
+  },
+  {
+    "key": "UI:playerSearch.gidPlaceholder",
+    "zh_TW": "請輸入 8 碼遊戲 ID",
+    "en": "Enter 8-character game ID",
+    "th": "กรอก ID เกม 8 ตัวอักษร",
+    "jp": "8桁のゲームIDを入力"
+  },
+  {
+    "key": "UI:playerSearch.intro",
+    "zh_TW": "以玩家暱稱或遊戲 ID 搜尋，選取玩家後即時讀取目前隊伍。",
+    "en": "Search by nickname or game ID, then select a player to view their current teams.",
+    "th": "ค้นหาด้วยชื่อเล่นหรือ ID เกม แล้วเลือกผู้เล่นเพื่อดูทีมปัจจุบัน",
+    "jp": "プレイヤー名またはゲームIDで検索し、選択して現在のチームを表示します。"
+  },
+  {
+    "key": "UI:playerSearch.invalid",
+    "zh_TW": "請輸入有效的 8 碼遊戲 ID。",
+    "en": "Enter a valid 8-character game ID.",
+    "th": "กรอก ID เกม 8 ตัวอักษรที่ถูกต้อง",
+    "jp": "有効な8桁のゲームIDを入力してください。"
+  },
+  {
+    "key": "UI:playerSearch.rate",
+    "zh_TW": "查詢過於頻繁，請稍後再試。",
+    "en": "Too many searches. Try again later.",
+    "th": "ค้นหาบ่อยเกินไป โปรดลองอีกครั้งภายหลัง",
+    "jp": "検索回数が多すぎます。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:playerSearch.unavailable",
+    "zh_TW": "遊戲 ID 查詢暫時不可用，請稍後再試。",
+    "en": "Game ID search is temporarily unavailable. Try again later.",
+    "th": "ไม่สามารถค้นหาด้วย ID เกมได้ชั่วคราว โปรดลองอีกครั้งภายหลัง",
+    "jp": "ゲームID検索は一時的に利用できません。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:playerSearch.empty",
+    "zh_TW": "找不到可公開查詢的玩家。",
+    "en": "No publicly searchable player found.",
+    "th": "ไม่พบผู้เล่นที่เปิดเผยข้อมูลให้ค้นหา",
+    "jp": "公開検索できるプレイヤーが見つかりません。"
+  },
+  {
+    "key": "UI:playerSearch.loading",
+    "zh_TW": "搜尋玩家中…",
+    "en": "Searching players…",
+    "th": "กำลังค้นหาผู้เล่น…",
+    "jp": "プレイヤーを検索中…"
+  },
+  {
+    "key": "UI:playerSearch.found",
+    "zh_TW": "找到玩家。",
+    "en": "Player found.",
+    "th": "พบผู้เล่นแล้ว",
+    "jp": "プレイヤーが見つかりました。"
+  },
+  {
+    "key": "UI:playerSearch.noPvp",
+    "zh_TW": "目前沒有相關的 PvP 紀錄。",
+    "en": "No PvP records are currently available.",
+    "th": "ยังไม่มีข้อมูล PvP",
+    "jp": "現在、該当するPvP記録はありません。"
+  },
+  {
+    "key": "UI:admin.personal.search.placeholder",
+    "zh_TW": "請輸入玩家暱稱",
+    "en": "Enter player nickname",
+    "th": "กรอกชื่อเล่นผู้เล่น",
+    "jp": "プレイヤー名を入力"
   }
 ]
