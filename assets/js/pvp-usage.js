@@ -30,6 +30,9 @@
     type: document.getElementById("pvpUsageType"),
     element: document.getElementById("pvpUsageElement"),
     deltaMode: document.getElementById("pvpUsageDeltaMode"),
+    deltaField: document.getElementById("pvpUsageDeltaField"),
+    deltaHelp: document.getElementById("pvpUsageDeltaHelp"),
+    deltaHelpText: document.getElementById("pvpUsageDeltaHelpText"),
     modal: document.getElementById("pvpUsageModal"),
     modalContent: document.getElementById("pvpUsageModalContent"),
     modalClose: document.getElementById("pvpUsageModalClose"),
@@ -39,6 +42,7 @@
   let rows = [];
   let weeklySnapshot = null;
   let weeklyDate = "";
+  let weeklyLoading = true;
   let gearNameByCode = {};
   let abilityMap = {};
   let rangerByCode = {};
@@ -112,15 +116,38 @@
   }
 
   const deltaLabels = {
-    zh: ["顯示差異", "無", "顯示差異數量", "顯示差異百分比", "次"],
-    en: ["Show difference", "None", "Show count difference", "Show percentage difference", " times"],
-    th: ["แสดงความแตกต่าง", "ไม่แสดง", "แสดงผลต่างจำนวนครั้ง", "แสดงผลต่างเป็นเปอร์เซ็นต์", " ครั้ง"],
-    jp: ["差分表示", "なし", "回数の差分を表示", "変動率を表示", "回"],
+    zh: ["顯示差異", "無", "顯示差異數量", "顯示差異百分比", "次", "對照資料的時間", "：", "載入中…", "暫無對照資料"],
+    en: ["Show difference", "None", "Show count difference", "Show percentage difference", " times", "Comparison data date", ": ", "Loading…", "Comparison data unavailable"],
+    th: ["แสดงความแตกต่าง", "ไม่แสดง", "แสดงผลต่างจำนวนครั้ง", "แสดงผลต่างเป็นเปอร์เซ็นต์", " ครั้ง", "วันที่ของข้อมูลที่ใช้เปรียบเทียบ", ": ", "กำลังโหลด…", "ไม่มีข้อมูลเปรียบเทียบ"],
+    jp: ["差分表示", "なし", "回数の差分を表示", "変動率を表示", "回", "比較データの日付", "：", "読み込み中…", "比較データなし"],
   };
 
   function currentDeltaLabels() {
     const locale = String(window.RangerbookI18n?.locale || "").toLowerCase().split(/[-_]/)[0];
     return deltaLabels[locale === "ja" ? "jp" : locale] || deltaLabels.zh;
+  }
+
+  function isLegendLeague() {
+    return (window.RANGERBOOK_PVP_LEAGUE || dataSet.metadata?.league || "LEGEND") === "LEGEND";
+  }
+
+  function setDeltaHelpOpen(open) {
+    const visible = Boolean(open && isLegendLeague());
+    if (elements.deltaHelpText) elements.deltaHelpText.hidden = !visible;
+    elements.deltaHelp?.setAttribute("aria-expanded", String(visible));
+  }
+
+  function updateDeltaHelp() {
+    const legend = isLegendLeague();
+    if (elements.deltaField) elements.deltaField.hidden = !legend;
+    if (elements.deltaMode) elements.deltaMode.disabled = !legend;
+    if (!legend) setDeltaHelpOpen(false);
+    const labels = currentDeltaLabels();
+    const value = weeklySnapshot?.date === weeklyDate && weeklyDate
+      ? weeklyDate.replaceAll("-", "/")
+      : weeklyLoading ? labels[7] : labels[8];
+    if (elements.deltaHelpText) elements.deltaHelpText.textContent = labels[5] + labels[6] + value;
+    elements.deltaHelp?.setAttribute("aria-label", labels[5]);
   }
 
   function localizeDeltaMode() {
@@ -129,6 +156,7 @@
     if (label) label.textContent = labels[0];
     const options = elements.deltaMode?.options;
     if (options) for (let i = 0; i < options.length; i++) options[i].textContent = labels[i + 1];
+    updateDeltaHelp();
     if (rows.length) renderRows();
   }
 
@@ -150,7 +178,7 @@
 
   function renderWeeklyChange(row) {
     const mode = elements.deltaMode?.value || "percent";
-    if (mode === "none") return "";
+    if (!isLegendLeague() || mode === "none") return "";
     const scopeKey = elements.topN?.value || "all";
     const previous = weeklySnapshot?.scopes?.[scopeKey]?.rangers?.[String(row.rangerId)];
     const change = weeklyChange(row.appearanceCount, previous?.appearanceCount, mode, currentDeltaLabels()[4]);
@@ -444,7 +472,10 @@
       weeklyDate = previousSaturday();
       const league = window.RANGERBOOK_PVP_LEAGUE || dataSet.metadata?.league || "LEGEND";
       weeklySnapshot = null;
-      const weeklyRequest = loadWeeklySnapshot(weeklyDate, league);
+      weeklyLoading = true;
+      updateDeltaHelp();
+      const requestedWeeklyDate = weeklyDate;
+      const weeklyRequest = loadWeeklySnapshot(requestedWeeklyDate, league);
       rangerByCode = Object.fromEntries((rangerCatalog.rangers || []).map(row => [row.rangerCode, row]));
       gearNameByCode = Object.fromEntries(
         Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)])
@@ -452,11 +483,18 @@
       abilityMap = abilities && typeof abilities === "object" ? abilities : {};
       applyScope();
       const snapshot = await weeklyRequest;
-      if (weeklyDate === previousSaturday()) {
+      if (weeklyDate === requestedWeeklyDate && requestedWeeklyDate === previousSaturday()) {
         weeklySnapshot = snapshot;
+        weeklyLoading = false;
+        updateDeltaHelp();
         renderRows();
+      } else if (weeklyDate === requestedWeeklyDate) {
+        weeklyLoading = false;
+        updateDeltaHelp();
       }
     } catch (error) {
+      weeklyLoading = false;
+      updateDeltaHelp();
       console.error("PvP usage load failed", error);
       setStatus("角色使用率資料尚未產生或目前無法載入。", true);
       if (elements.body) elements.body.innerHTML = "";
@@ -470,6 +508,12 @@
 
   elements.topN?.addEventListener("change", applyScope);
   elements.deltaMode?.addEventListener("change", renderRows);
+  elements.deltaHelp?.addEventListener("click", () => {
+    setDeltaHelpOpen(elements.deltaHelpText?.hidden);
+  });
+  document.addEventListener("click", (event) => {
+    if (!elements.deltaHelpText?.hidden && !elements.deltaField?.contains(event.target)) setDeltaHelpOpen(false);
+  });
   window.addEventListener("rangerbook:locale-ready", localizeDeltaMode);
   localizeDeltaMode();
 
@@ -498,7 +542,12 @@
     if (event.target.closest("[data-pvp-modal-close]")) closeModal();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeModal();
+    if (event.key === "Escape") {
+      if (elements.deltaHelpText && !elements.deltaHelpText.hidden) {
+        setDeltaHelpOpen(false);
+        elements.deltaHelp?.focus();
+      } else closeModal();
+    }
   });
 
   load();
