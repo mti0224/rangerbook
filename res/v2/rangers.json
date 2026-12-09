@@ -352917,7 +352917,7 @@
                             },
                             "rangePoints": 200.0,
                             "availableIn": {
-                                "events": true,
+                                "events": false,
                                 "guardian": false
                             }
                         }
@@ -357544,8 +357544,8 @@
                             },
                             "rangePoints": 270.0,
                             "availableIn": {
-                                "events": true,
-                                "guardian": true
+                                "events": false,
+                                "guardian": false
                             }
                         }
                     ]
@@ -357686,8 +357686,8 @@
                             },
                             "rangePoints": 270.0,
                             "availableIn": {
-                                "events": true,
-                                "guardian": true
+                                "events": false,
+                                "guardian": false
                             }
                         }
                     ]
