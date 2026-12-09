@@ -225,9 +225,9 @@
   async function loadUi(selected) {
     try {
       const [baseResult,pwaResult,overridesResult] = await Promise.allSettled([
-        json(root + "assets/locales/ui.json?v=20261104-team-stars1"),
+        json(root + "assets/locales/ui.json?v=20261209-gid3"),
         json(root + "assets/locales/pwa.json"),
-        json(root + "assets/locales/sitewide-overrides.json?v=20261201-traffic-all1")
+        json(root + "assets/locales/sitewide-overrides.json?v=20261209-gid4")
       ]);
       const all = baseResult.status === "fulfilled" ? baseResult.value : {};
       const pwa = pwaResult.status === "fulfilled" ? pwaResult.value : {};

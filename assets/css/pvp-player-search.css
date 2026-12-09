@@ -187,3 +187,10 @@ html[data-theme="dark"] .pvp-search-status.success {
 html[data-theme="dark"] .pvp-search-status.error {
   color: #fca5a5;
 }
+
+.gid-search-mode { display:grid; gap:.4rem; min-width:0; }
+.gid-search-mode > span { color:var(--muted); font-size:.8rem; font-weight:800; }
+.gid-search-mode select { width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:.8rem; padding:.78rem .9rem; background:var(--bg); color:var(--text); font:inherit; min-height:44px; }
+.gid-search-mode select:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.pvp-search-card > .gid-search-mode { margin-bottom:.8rem; max-width:18rem; }
+@media(max-width:640px) { .pvp-search-card > .gid-search-mode { max-width:none; } }

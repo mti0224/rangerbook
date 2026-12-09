@@ -10,6 +10,16 @@
   const $ = (id) => document.getElementById(id);
   const page = $("pvpPlayerSearchPage");
   const input = $("pvpPlayerSearchInput");
+  const mode = $("pvpPlayerSearchMode");
+  const st = (key, fallback) => window.RangerbookI18n?.t("playerSearch." + key, fallback) || fallback;
+  const gidMode = () => mode?.value === "gid";
+  const validGid = value => /^[0-9a-fA-F]{8}$/.test(value);
+  const searchError = error => ({
+    "遊戲 ID 格式不正確。": st("invalid","請輸入有效的 8 碼遊戲 ID。"),
+    "遊戲 ID 查詢過於頻繁。": st("rate","查詢過於頻繁，請稍後再試。"),
+    "操作過於頻繁，請稍後再試。": st("rate","查詢過於頻繁，請稍後再試。"),
+    "遊戲 ID 查詢暫時不可用。": st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。")
+  })[error.message] || st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。");
   const suggestions = $("pvpPlayerSearchSuggestions");
   const status = $("pvpPlayerSearchStatus");
   const selection = $("pvpPlayerSearchSelection");
@@ -385,7 +395,7 @@
     activeSuggestion = -1;
 
     if (!searchItems.length) {
-      suggestions.innerHTML = '<div class="pvp-search-empty">找不到符合的玩家名稱。</div>';
+      suggestions.innerHTML = '<div class="pvp-search-empty">' + escapeHtml(gidMode() ? st("empty","找不到可公開查詢的玩家。") : "找不到符合的玩家名稱。") + '</div>';
       suggestions.hidden = false;
       input.setAttribute("aria-expanded", "true");
       return;
@@ -425,17 +435,24 @@
       return;
     }
 
-    setStatus("搜尋中…");
+    if (gidMode() && !validGid(query)) {
+      closeSuggestions(); searchItems = [];
+      setStatus(st("invalid","請輸入有效的 8 碼遊戲 ID。"), "error");
+      return;
+    }
+    const byGid = gidMode();
+    setStatus(byGid ? st("loading","搜尋玩家中…") : "搜尋中…");
 
     try {
-      const payload = await auth.api(`/super-admin/player-search?q=${encodeURIComponent(query)}&limit=50`);
+      const payload = await auth.api(`/super-admin/player-search?q=${encodeURIComponent(query)}&limit=50${byGid ? "&mode=gid" : ""}`);
       if (sequence !== searchSequence) return;
+      if (byGid && payload?.searchMode !== "gid") throw new Error("遊戲 ID 查詢暫時不可用。");
       renderSuggestions(payload?.items || []);
-      setStatus(payload?.count ? `找到 ${payload.count} 筆符合結果。` : "");
+      setStatus(payload?.count ? (byGid ? st("found","找到玩家。") : `找到 ${payload.count} 筆符合結果。`) : "");
     } catch (error) {
       if (sequence !== searchSequence) return;
       closeSuggestions();
-      setStatus(error.message, "error");
+      setStatus(byGid ? searchError(error) : error.message, "error");
     }
   }
 
@@ -451,13 +468,19 @@
     selectedPlayer = item;
     playerPayload = null;
     window.RangerbookTeamAnalysis?.clear();
-    input.value = item.name || "";
+    if (!gidMode()) input.value = item.name || "";
     closeSuggestions();
 
     selectedName.textContent = item.name || "未公開名稱";
-    selectedMeta.textContent = [item.guildName, item.tier].filter(Boolean).join(" · ");
+    selectedMeta.textContent = [Number.isInteger(item.level) ? `Lv. ${item.level}` : "", item.guildName, item.tier].filter(Boolean).join(" · ");
     teamSelect.value = "pvpteam";
+    teamSelect.disabled = item.hasPvpRecord === false;
     selection.hidden = false;
+    if (item.hasPvpRecord === false) {
+      result.hidden = true;
+      setStatus(st("noPvp","目前沒有相關的 PvP 紀錄。"));
+      return;
+    }
     result.hidden = false;
     teamGrid.innerHTML = '<div class="pvp-search-loading">正在讀取玩家目前隊伍…</div>';
     renderUnitDetail(null);
@@ -484,8 +507,11 @@
   }
 
   input.addEventListener("input", () => {
+    ++searchSequence;
+    window.clearTimeout(searchTimer);
+    searchItems = [];
     const currentName = selectedPlayer?.name || "";
-    if (selectedPlayer && input.value !== currentName) {
+    if (selectedPlayer && (gidMode() || input.value !== currentName)) {
       selectedPlayer = null;
       playerQuerySequence++;
       playerPayload = null;
@@ -499,7 +525,19 @@
       setStatus();
       return;
     }
+    if (gidMode() && input.value.trim().length !== 8) { setStatus(st("invalid","請輸入有效的 8 碼遊戲 ID。"), "error"); return; }
     queueSearch();
+  });
+
+  mode?.addEventListener("change", () => {
+    window.clearTimeout(searchTimer); ++searchSequence; ++playerQuerySequence;
+    input.value = ""; input.maxLength = gidMode() ? 8 : 80;
+    const key = gidMode() ? "gidPlaceholder" : "nicknamePlaceholder";
+    input.dataset.i18nPlaceholder = "playerSearch." + key;
+    input.placeholder = st(key, gidMode() ? "請輸入 8 碼遊戲 ID" : "請輸入玩家暱稱");
+    searchItems = []; selectedPlayer = null; playerPayload = null;
+    closeSuggestions(); selection.hidden = true; result.hidden = true;
+    window.RangerbookTeamAnalysis?.clear(); setStatus(); input.focus();
   });
 
   input.addEventListener("focus", () => {

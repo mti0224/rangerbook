@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" href="../../assets/main_icon/icon.png">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/pvp-player-teams.css?v=20261016-values1">
-  <link rel="stylesheet" href="../../assets/css/pvp-player-search.css?v=20260919-1">
+  <link rel="stylesheet" href="../../assets/css/pvp-player-search.css?v=20261209-gid2">
   <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20260429c">
   <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20260430c">
   <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20260525a">
@@ -51,17 +51,18 @@
     <section class="page-title">
       <p class="eyebrow">Super Admin</p>
       <h1>查詢玩家隊伍</h1>
-      <p>以玩家名稱搜尋，選取玩家後即時讀取目前隊伍。</p>
+      <p><span data-i18n="playerSearch.intro">以玩家暱稱或遊戲 ID 搜尋，選取玩家後即時讀取目前隊伍。</span></p>
     </section>
 
     <section class="pvp-search-card">
+      <label class="gid-search-mode"><span data-i18n="playerSearch.method">搜尋方式</span><select id="pvpPlayerSearchMode"><option value="nickname" data-i18n="playerSearch.nickname">玩家暱稱</option><option value="gid" data-i18n="playerSearch.gid">遊戲 ID</option></select></label>
       <label class="pvp-search-field" for="pvpPlayerSearchInput">
         <span>玩家名稱</span>
         <input
           id="pvpPlayerSearchInput"
           class="pvp-search-input"
           type="search"
-          placeholder="輸入完整或部分名稱"
+          placeholder="請輸入玩家暱稱" data-i18n-placeholder="playerSearch.nicknamePlaceholder"
           autocomplete="off"
           maxlength="80"
           role="combobox"
@@ -119,11 +120,11 @@
   <script src="../../assets/js/player-equipment-effects.js?v=20261016-values1"></script>
   <script src="../../assets/js/v2-data.js?v=20261130-stage-talent1"></script>
   <script src="../../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
-  <script src="../../assets/js/site.js?v=20261018-distbars2"></script>
+  <script src="../../assets/js/site.js?v=20261209-gid4"></script>
   <script src="../../assets/js/admin-auth.js"></script>
   <script src="../../assets/js/team-analysis-model.js?v=20261018-singlehit1"></script>
   <script src="../../assets/js/team-analysis-overview-model.js?v=20261018-overview1"></script>
   <script src="../../assets/js/team-analysis.js?v=20261108-filter-icons1"></script>
-  <script src="../../assets/js/pvp-player-search.js?v=20261108-icons1"></script>
+  <script src="../../assets/js/pvp-player-search.js?v=20261209-gid4"></script>
 </body>
 </html>

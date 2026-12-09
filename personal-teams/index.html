@@ -33,15 +33,16 @@
   <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261013-v2.5">
   <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261010a">
   <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261014-toggle1">
-  <link rel="stylesheet" href="../assets/css/member.css?v=20261024-bound-layout">
+  <link rel="stylesheet" href="../assets/css/member.css?v=20261209-gid2">
 </head>
 <body class="gt-app"><div id="site-header"></div><main class="page personal-teams-page"><div class="admin-shell"><section class="page-title member-banner"><p class="eyebrow member-banner-brand" lang="en">LINE Rangers Database</p><h1 data-i18n="member.personalTitle">個人隊伍</h1><p data-i18n="member.personalIntro">檢視並分析你的遊戲隊伍</p></section><section id="memberGate" class="admin-card"><a href="../login/" data-i18n="member.goLogin">前往登入</a></section>      <section id="adminPersonalPanel" class="admin-workspace-panel" hidden>
         <div id="adminPersonalUnbound" class="admin-card personal-verify personal-binding-card" data-step="search">
           <div class="personal-binding-heading"><h2 data-i18n="member.personalTeams">個人遊戲隊伍</h2><button type="button" id="adminPersonalChooseAgain" data-i18n="member.teamChooseAgain" hidden>重新選擇遊戲帳號</button></div>
-          <p id="adminPersonalStepGuide" class="personal-step-guide" data-i18n="member.teamSearchGuide">尚未綁定，請搜尋你目前的遊戲內暱稱</p>
+          <p id="adminPersonalStepGuide" class="personal-step-guide" data-i18n="member.teamSearchGuide">尚未綁定，請以遊戲暱稱或遊戲 ID 搜尋你的帳號</p>
           <form id="adminPersonalSearchForm" class="admin-form">
+            <label class="gid-search-mode"><span data-i18n="playerSearch.method">搜尋方式</span><select id="adminPersonalSearchMode"><option value="nickname" data-i18n="playerSearch.nickname">玩家暱稱</option><option value="gid" data-i18n="playerSearch.gid">遊戲 ID</option></select></label>
             <label><span class="member-visually-hidden" data-i18n="admin.personal.search.label">遊戲內名稱</span>
-              <input id="adminPersonalSearch" type="search" minlength="2" maxlength="64" data-i18n-placeholder="admin.personal.search.placeholder" placeholder="輸入至少兩個字元" autocomplete="off" required>
+              <input id="adminPersonalSearch" type="search" minlength="2" maxlength="64" data-i18n-placeholder="playerSearch.nicknamePlaceholder" placeholder="請輸入玩家暱稱" autocomplete="off" required>
             </label>
             <button type="submit" class="primary personal-primary" data-i18n="member.search">搜尋</button>
           </form>
@@ -91,7 +92,7 @@
       </section>
 
 </div></main>
-<script src="../assets/js/v2-data.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/admin-auth.js"></script>
-<script src="../assets/js/admin-personal-teams.js"></script>
+<script src="../assets/js/v2-data.js"></script><script src="../assets/js/site.js?v=20261209-gid4"></script><script src="../assets/js/admin-auth.js"></script>
+<script src="../assets/js/admin-personal-teams.js?v=20261209-gid4"></script>
 <script src="../assets/js/member-page.js"></script>
 </body></html>
