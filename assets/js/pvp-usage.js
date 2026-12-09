@@ -43,6 +43,7 @@
   let weeklySnapshot = null;
   let weeklyDate = "";
   let weeklyLoading = true;
+  let deltaHelpPinned = false;
   let gearNameByCode = {};
   let abilityMap = {};
   let rangerByCode = {};
@@ -137,11 +138,16 @@
     elements.deltaHelp?.setAttribute("aria-expanded", String(visible));
   }
 
+  function closeDeltaHelp() {
+    deltaHelpPinned = false;
+    setDeltaHelpOpen(false);
+  }
+
   function updateDeltaHelp() {
     const legend = isLegendLeague();
     if (elements.deltaField) elements.deltaField.hidden = !legend;
     if (elements.deltaMode) elements.deltaMode.disabled = !legend;
-    if (!legend) setDeltaHelpOpen(false);
+    if (!legend) closeDeltaHelp();
     const labels = currentDeltaLabels();
     const value = weeklySnapshot?.date === weeklyDate && weeklyDate
       ? weeklyDate.replaceAll("-", "/")
@@ -508,11 +514,18 @@
 
   elements.topN?.addEventListener("change", applyScope);
   elements.deltaMode?.addEventListener("change", renderRows);
+  elements.deltaHelp?.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") setDeltaHelpOpen(true);
+  });
+  elements.deltaHelp?.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse" && !deltaHelpPinned) setDeltaHelpOpen(false);
+  });
   elements.deltaHelp?.addEventListener("click", () => {
-    setDeltaHelpOpen(elements.deltaHelpText?.hidden);
+    deltaHelpPinned = !deltaHelpPinned;
+    setDeltaHelpOpen(deltaHelpPinned);
   });
   document.addEventListener("click", (event) => {
-    if (!elements.deltaHelpText?.hidden && !elements.deltaField?.contains(event.target)) setDeltaHelpOpen(false);
+    if (!elements.deltaHelpText?.hidden && !elements.deltaField?.contains(event.target)) closeDeltaHelp();
   });
   window.addEventListener("rangerbook:locale-ready", localizeDeltaMode);
   localizeDeltaMode();
@@ -544,7 +557,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (elements.deltaHelpText && !elements.deltaHelpText.hidden) {
-        setDeltaHelpOpen(false);
+        closeDeltaHelp();
         elements.deltaHelp?.focus();
       } else closeModal();
     }
