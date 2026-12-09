@@ -40,8 +40,9 @@
           <div class="personal-binding-heading"><h2 data-i18n="member.personalTeams">個人遊戲隊伍</h2><button type="button" id="adminPersonalChooseAgain" data-i18n="member.teamChooseAgain" hidden>重新選擇遊戲帳號</button></div>
           <p id="adminPersonalStepGuide" class="personal-step-guide" data-i18n="member.teamSearchGuide">尚未綁定，請搜尋你目前的遊戲內暱稱</p>
           <form id="adminPersonalSearchForm" class="admin-form">
+            <label class="gid-search-mode"><span data-i18n="playerSearch.method">搜尋方式</span><select id="adminPersonalSearchMode"><option value="nickname" data-i18n="playerSearch.nickname">玩家暱稱</option><option value="gid" data-i18n="playerSearch.gid">遊戲 ID</option></select></label>
             <label><span class="member-visually-hidden" data-i18n="admin.personal.search.label">遊戲內名稱</span>
-              <input id="adminPersonalSearch" type="search" minlength="2" maxlength="64" data-i18n-placeholder="admin.personal.search.placeholder" placeholder="輸入至少兩個字元" autocomplete="off" required>
+              <input id="adminPersonalSearch" type="search" minlength="2" maxlength="64" data-i18n-placeholder="playerSearch.nicknamePlaceholder" placeholder="請輸入玩家暱稱" autocomplete="off" required>
             </label>
             <button type="submit" class="primary personal-primary" data-i18n="member.search">搜尋</button>
           </form>
@@ -92,6 +93,6 @@
 
 </div></main>
 <script src="../assets/js/v2-data.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/admin-auth.js"></script>
-<script src="../assets/js/admin-personal-teams.js"></script>
+<script src="../assets/js/admin-personal-teams.js?v=20261209-gid1"></script>
 <script src="../assets/js/member-page.js"></script>
 </body></html>

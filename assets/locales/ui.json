@@ -864,7 +864,20 @@
     "analysis.role.metric.mineral": "生產礦物費用",
     "analysis.role.metric.respawn": "Ranger 再生產時間",
     "analysis.role.units": "%N1 隻 Ranger",
-    "analysis.role.noData": "—"
+    "analysis.role.noData": "—",
+    "playerSearch.method": "搜尋方式",
+    "playerSearch.nickname": "玩家暱稱",
+    "playerSearch.gid": "遊戲 ID",
+    "playerSearch.nicknamePlaceholder": "請輸入玩家暱稱",
+    "playerSearch.gidPlaceholder": "請輸入 8 碼遊戲 ID",
+    "playerSearch.intro": "以玩家暱稱或遊戲 ID 搜尋，選取玩家後即時讀取目前隊伍。",
+    "playerSearch.invalid": "請輸入有效的 8 碼遊戲 ID。",
+    "playerSearch.rate": "查詢過於頻繁，請稍後再試。",
+    "playerSearch.unavailable": "遊戲 ID 查詢暫時不可用，請稍後再試。",
+    "playerSearch.empty": "找不到可公開查詢的玩家。",
+    "playerSearch.loading": "搜尋玩家中…",
+    "playerSearch.found": "找到玩家。",
+    "playerSearch.noPvp": "目前沒有相關的 PvP 紀錄。"
   },
   "en": {
     "nav.home": "Home",
@@ -1731,7 +1744,20 @@
     "analysis.role.metric.mineral": "Mineral cost",
     "analysis.role.metric.respawn": "Ranger respawn",
     "analysis.role.units": "%N1 Rangers",
-    "analysis.role.noData": "—"
+    "analysis.role.noData": "—",
+    "playerSearch.method": "Search by",
+    "playerSearch.nickname": "Player nickname",
+    "playerSearch.gid": "Game ID",
+    "playerSearch.nicknamePlaceholder": "Enter player nickname",
+    "playerSearch.gidPlaceholder": "Enter 8-character game ID",
+    "playerSearch.intro": "Search by nickname or game ID, then select a player to view their current teams.",
+    "playerSearch.invalid": "Enter a valid 8-character game ID.",
+    "playerSearch.rate": "Too many searches. Try again later.",
+    "playerSearch.unavailable": "Game ID search is temporarily unavailable. Try again later.",
+    "playerSearch.empty": "No publicly searchable player found.",
+    "playerSearch.loading": "Searching players…",
+    "playerSearch.found": "Player found.",
+    "playerSearch.noPvp": "No PvP records are currently available."
   },
   "th": {
     "analysis.help.open": "ดูคำอธิบายการวิเคราะห์อุปกรณ์",
@@ -1874,7 +1900,20 @@
     "analysis.role.metric.mineral": "ค่าแร่ในการผลิต",
     "analysis.role.metric.respawn": "เวลาผลิตเรนเจอร์ซ้ำ",
     "analysis.role.units": "เรนเจอร์ %N1 ตัว",
-    "analysis.role.noData": "—"
+    "analysis.role.noData": "—",
+    "playerSearch.method": "ค้นหาด้วย",
+    "playerSearch.nickname": "ชื่อเล่นผู้เล่น",
+    "playerSearch.gid": "ID เกม",
+    "playerSearch.nicknamePlaceholder": "กรอกชื่อเล่นผู้เล่น",
+    "playerSearch.gidPlaceholder": "กรอก ID เกม 8 ตัวอักษร",
+    "playerSearch.intro": "ค้นหาด้วยชื่อเล่นหรือ ID เกม แล้วเลือกผู้เล่นเพื่อดูทีมปัจจุบัน",
+    "playerSearch.invalid": "กรอก ID เกม 8 ตัวอักษรที่ถูกต้อง",
+    "playerSearch.rate": "ค้นหาบ่อยเกินไป โปรดลองอีกครั้งภายหลัง",
+    "playerSearch.unavailable": "ไม่สามารถค้นหาด้วย ID เกมได้ชั่วคราว โปรดลองอีกครั้งภายหลัง",
+    "playerSearch.empty": "ไม่พบผู้เล่นที่เปิดเผยข้อมูลให้ค้นหา",
+    "playerSearch.loading": "กำลังค้นหาผู้เล่น…",
+    "playerSearch.found": "พบผู้เล่นแล้ว",
+    "playerSearch.noPvp": "ยังไม่มีข้อมูล PvP"
   },
   "jp": {
     "analysis.help.open": "装備分析の説明を見る",
@@ -2017,6 +2056,19 @@
     "analysis.role.metric.mineral": "生産鉱物コスト",
     "analysis.role.metric.respawn": "レンジャー再生産時間",
     "analysis.role.units": "レンジャー%N1体",
-    "analysis.role.noData": "—"
+    "analysis.role.noData": "—",
+    "playerSearch.method": "検索方法",
+    "playerSearch.nickname": "プレイヤー名",
+    "playerSearch.gid": "ゲームID",
+    "playerSearch.nicknamePlaceholder": "プレイヤー名を入力",
+    "playerSearch.gidPlaceholder": "8桁のゲームIDを入力",
+    "playerSearch.intro": "プレイヤー名またはゲームIDで検索し、選択して現在のチームを表示します。",
+    "playerSearch.invalid": "有効な8桁のゲームIDを入力してください。",
+    "playerSearch.rate": "検索回数が多すぎます。しばらくしてから再試行してください。",
+    "playerSearch.unavailable": "ゲームID検索は一時的に利用できません。しばらくしてから再試行してください。",
+    "playerSearch.empty": "公開検索できるプレイヤーが見つかりません。",
+    "playerSearch.loading": "プレイヤーを検索中…",
+    "playerSearch.found": "プレイヤーが見つかりました。",
+    "playerSearch.noPvp": "現在、該当するPvP記録はありません。"
   }
 }

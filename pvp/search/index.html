@@ -51,17 +51,18 @@
     <section class="page-title">
       <p class="eyebrow">Super Admin</p>
       <h1>查詢玩家隊伍</h1>
-      <p>以玩家名稱搜尋，選取玩家後即時讀取目前隊伍。</p>
+      <p><span data-i18n="playerSearch.intro">以玩家暱稱或遊戲 ID 搜尋，選取玩家後即時讀取目前隊伍。</span></p>
     </section>
 
     <section class="pvp-search-card">
+      <label class="gid-search-mode"><span data-i18n="playerSearch.method">搜尋方式</span><select id="pvpPlayerSearchMode"><option value="nickname" data-i18n="playerSearch.nickname">玩家暱稱</option><option value="gid" data-i18n="playerSearch.gid">遊戲 ID</option></select></label>
       <label class="pvp-search-field" for="pvpPlayerSearchInput">
         <span>玩家名稱</span>
         <input
           id="pvpPlayerSearchInput"
           class="pvp-search-input"
           type="search"
-          placeholder="輸入完整或部分名稱"
+          placeholder="請輸入玩家暱稱" data-i18n-placeholder="playerSearch.nicknamePlaceholder"
           autocomplete="off"
           maxlength="80"
           role="combobox"
@@ -124,6 +125,6 @@
   <script src="../../assets/js/team-analysis-model.js?v=20261018-singlehit1"></script>
   <script src="../../assets/js/team-analysis-overview-model.js?v=20261018-overview1"></script>
   <script src="../../assets/js/team-analysis.js?v=20261108-filter-icons1"></script>
-  <script src="../../assets/js/pvp-player-search.js?v=20261108-icons1"></script>
+  <script src="../../assets/js/pvp-player-search.js?v=20261209-gid1"></script>
 </body>
 </html>

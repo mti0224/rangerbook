@@ -41,6 +41,18 @@
   const section = get("adminPersonalPanel");
   const status = get("adminPersonalStatus");
   const searchForm = get("adminPersonalSearchForm");
+  const searchMode = get("adminPersonalSearchMode");
+  const searchInput = get("adminPersonalSearch");
+  const st = (key, fallback) => window.RangerbookI18n?.t("playerSearch." + key, fallback) || fallback;
+  searchMode?.addEventListener("change", () => {
+    const gid = searchMode.value === "gid";
+    searchInput.value = ""; searchInput.minLength = gid ? 8 : 2; searchInput.maxLength = gid ? 8 : 64;
+    const key = gid ? "gidPlaceholder" : "nicknamePlaceholder";
+    searchInput.dataset.i18nPlaceholder = "playerSearch." + key;
+    searchInput.placeholder = st(key, gid ? "請輸入 8 碼遊戲 ID" : "請輸入玩家暱稱");
+    selected = null; get("adminPersonalCandidates").replaceChildren();
+    get("adminPersonalResults").hidden = true; setStatus(); searchInput.focus();
+  });
   const medalForm = get("adminPersonalMedalForm");
   const selectedPanel = get("adminPersonalSelected");
   const candidatesPanel = get("adminPersonalCandidates");
@@ -89,7 +101,7 @@
   }
   function requestBusy(value) {
     busy = value;
-    for (const item of section.querySelectorAll("button, input")) {
+    for (const item of section.querySelectorAll("button, input, select")) {
       item.disabled = value;
     }
   }
@@ -181,6 +193,10 @@
     event.preventDefault();
     if (!adminAllowed() || busy) return;
     const query = get("adminPersonalSearch").value.trim();
+    const byGid = searchMode?.value === "gid";
+    if (byGid && !/^[0-9a-fA-F]{8}$/.test(query)) {
+      setStatus(st("invalid","請輸入有效的 8 碼遊戲 ID。"), true); return;
+    }
     if (query.length < 2) return;
     const id = version;
     requestBusy(true);
@@ -190,7 +206,7 @@
     selectedPanel.hidden = true;
     selected = null;
     try {
-      const data = await auth.api("/member/game-players/search?q=" + encodeURIComponent(query));
+      const data = await auth.api("/member/game-players/search?q=" + encodeURIComponent(query) + (byGid ? "&mode=gid" : ""));
       if (id !== version || !adminAllowed()) return;
       const items = Array.isArray(data.items) ? data.items : [];
       for (const item of items) {
