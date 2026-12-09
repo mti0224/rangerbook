@@ -2296,6 +2296,20 @@
     "jp": "ラビリンスページにマップ全体図を追加し、ステージを直感的に探せるようにしました。"
   },
   {
+    "key": "UI:update.log.2026-12-07.1",
+    "zh_TW": "PvP使用率頁面的「顯示差異」欄位新增提示按鈕，可以查看比較的時間基準",
+    "en": "Added a help button next to Show difference on the PvP usage rate page to display the comparison data date.",
+    "th": "เพิ่มปุ่มคำอธิบายข้างตัวเลือกแสดงความแตกต่างในหน้าอัตราการใช้งาน PvP เพื่อดูวันที่ของข้อมูลที่ใช้เปรียบเทียบ",
+    "jp": "PvP使用率ページの「差分表示」にヘルプボタンを追加し、比較データの日付を確認できるようにしました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-07.2",
+    "zh_TW": "現在綁定個人遊戲帳號時，可以透過遊戲 ID（8 碼 ID）查詢帳號",
+    "en": "When linking your personal game account, you can now search for it using your 8-character game ID.",
+    "th": "ตอนนี้สามารถค้นหาบัญชีเกมด้วย ID เกม (8 ตัวอักษร) เมื่อเชื่อมโยงบัญชีเกมส่วนตัว",
+    "jp": "個人のゲームアカウントを連携する際に、8文字のゲームIDでアカウントを検索できるようになりました。"
+  },
+  {
     "key": "UI:site.admin.directory0",
     "zh_TW": "搜尋帳號",
     "en": "Search accounts",
