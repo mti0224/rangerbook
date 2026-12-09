@@ -171,7 +171,15 @@ for (const [source, rows] of bySource) {
   }
 }
 assert.ok(adminHtml.includes('data-i18n="member.personalTeams"'));
-assert.ok(adminHtml.includes('data-i18n-placeholder="admin.personal.search.placeholder"'));
+assert.ok(adminHtml.includes('data-i18n-placeholder="playerSearch.nicknamePlaceholder"'));
+const gidShared = JSON.parse(source('assets/locales/sitewide-overrides.json'));
+for (const key of ['method','nickname','gid','nicknamePlaceholder','gidPlaceholder','intro','invalid','rate','unavailable','empty','loading','found','noPvp']) {
+ const row=gidShared.find(x=>x.key==='UI:playerSearch.'+key);
+ assert.ok(row, 'missing GID UI key '+key);
+ for (const lang of ['zh_TW','en','th','jp']) assert.ok(row[lang]?.trim(), 'missing GID UI translation '+key+' '+lang);
+}
+assert.ok(adminHtml.includes('id="adminPersonalSearchMode"'));
+assert.ok(source('pvp/search/index.html').includes('id="pvpPlayerSearchMode"'));
 assert.match(viewerJs, /window\.RangerbookI18n\?\.readyGame/);
 assert.match(adminJs, /serverErrorKeys/);
 console.log('PERSONAL_I18N_OK: four locale catalogs and UI bindings are complete');

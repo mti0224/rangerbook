@@ -274,10 +274,10 @@
   },
   {
     "key": "UI:admin.personal.search.placeholder",
-    "zh_TW": "請輸入玩家暱稱",
-    "en": "Enter player nickname",
-    "th": "กรอกชื่อเล่นผู้เล่น",
-    "jp": "プレイヤー名を入力"
+    "zh_TW": "輸入至少兩個字元",
+    "en": "Enter at least 2 characters",
+    "th": "ป้อนอย่างน้อย 2 ตัวอักษร",
+    "jp": "2文字以上入力"
   },
   {
     "key": "UI:admin.personal.status.badMedal",

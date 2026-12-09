@@ -3428,12 +3428,5 @@
     "en": "No PvP records are currently available.",
     "th": "ยังไม่มีข้อมูล PvP",
     "jp": "現在、該当するPvP記録はありません。"
-  },
-  {
-    "key": "UI:admin.personal.search.placeholder",
-    "zh_TW": "請輸入玩家暱稱",
-    "en": "Enter player nickname",
-    "th": "กรอกชื่อเล่นผู้เล่น",
-    "jp": "プレイヤー名を入力"
   }
 ]
