@@ -1,124 +1,131 @@
 (() => {
-  function getTopPaginationBar() {
-    return document.querySelector(".pagination-bar:not(.pagination-bar-bottom)");
-  }
+  const TOP = ".pagination-bar:not(.pagination-bar-bottom)";
+  const LIST = ".ranger-list-layout, .layout.modal-list-layout, .ranger-list, .ability-list, .gear-list, .ranking-list";
+  let topBar = null;
+  let bottomBar = null;
+  let pagesMarkup = null;
+  let queued = false;
 
-  function getListAnchor(topBar) {
-    let node = topBar?.nextElementSibling;
+  function getListAnchor(top) {
+    let node = top.nextElementSibling;
     while (node) {
-      if (
-        node.matches?.(".ranger-list-layout, .layout.modal-list-layout, .ranger-list, .ability-list, .gear-list, .ranking-list") ||
-        node.querySelector?.(".ranger-list, .ability-list, .gear-list, .ranking-list")
-      ) return node;
+      if (node.matches(LIST) || node.querySelector(LIST)) return node;
       node = node.nextElementSibling;
     }
-    return document.querySelector(".ranger-list-layout, .layout.modal-list-layout, .ranking-list") || topBar;
+    return document.querySelector(".ranger-list-layout, .layout.modal-list-layout, .ranking-list") || top;
   }
 
-  function ensureBottomBar() {
-    const topBar = getTopPaginationBar();
-    const existing = document.getElementById("bottomPaginationBar");
-    if (!topBar || topBar.hidden) {
-      if (existing) existing.hidden = true;
-      return null;
-    }
-
-    let bottomBar = existing;
-    if (!bottomBar) {
-      bottomBar = document.createElement("section");
-      bottomBar.id = "bottomPaginationBar";
-      bottomBar.className = "pagination-bar pagination-bar-bottom";
-      getListAnchor(topBar).insertAdjacentElement("afterend", bottomBar);
-    }
-    bottomBar.hidden = false;
-    return bottomBar;
-  }
-
-  function syncBottomPagination() {
-    const topBar = getTopPaginationBar();
-    const bottomBar = ensureBottomBar();
-    if (!topBar || !bottomBar) return;
-
-    const info = document.getElementById("paginationInfo")?.textContent || "";
-    const size = document.getElementById("paginationSize")?.value || "60";
-    const prevDisabled = document.getElementById("paginationPrev")?.disabled ? "disabled" : "";
-    const nextDisabled = document.getElementById("paginationNext")?.disabled ? "disabled" : "";
-    const pagesHtml = document.getElementById("paginationPages")?.innerHTML || "";
-
-    bottomBar.innerHTML = `
-      <div class="pagination-info bottom-pagination-info">${info}</div>
+  function createBottomBar(top) {
+    const bar = document.createElement("section");
+    bar.id = "bottomPaginationBar";
+    bar.className = "pagination-bar pagination-bar-bottom";
+    bar.innerHTML = `
+      <div class="pagination-info bottom-pagination-info"></div>
       <div class="pagination-actions">
         <label class="pagination-size">
           <span>每頁顯示</span>
-          <select id="bottomPaginationSize">
-            <option value="30" ${size === "30" ? "selected" : ""}>30</option>
-            <option value="60" ${size === "60" ? "selected" : ""}>60</option>
-            <option value="120" ${size === "120" ? "selected" : ""}>120</option>
-          </select>
+          <select id="bottomPaginationSize"></select>
         </label>
-        <button id="bottomPaginationPrev" type="button" ${prevDisabled}>上一頁</button>
-        <div id="bottomPaginationPages" class="pagination-pages">${pagesHtml}</div>
-        <button id="bottomPaginationNext" type="button" ${nextDisabled}>下一頁</button>
-      </div>
-    `;
+        <button id="bottomPaginationPrev" type="button">上一頁</button>
+        <div id="bottomPaginationPages" class="pagination-pages"></div>
+        <button id="bottomPaginationNext" type="button">下一頁</button>
+      </div>`;
+    bar.addEventListener("change", (event) => {
+      if (event.target.id !== "bottomPaginationSize") return;
+      const size = topBar?.querySelector("#paginationSize");
+      if (!size || size.disabled) return;
+      size.value = event.target.value;
+      size.dispatchEvent(new Event("change", { bubbles: true }));
+      scheduleSync();
+    });
+    bar.addEventListener("click", (event) => {
+      const button = event.target.closest?.("button");
+      if (!button || button.disabled || !topBar) return;
+      let target;
+      if (button.id === "bottomPaginationPrev") target = topBar.querySelector("#paginationPrev");
+      else if (button.id === "bottomPaginationNext") target = topBar.querySelector("#paginationNext");
+      else if (button.matches("#bottomPaginationPages .pagination-page[data-page]")) {
+        target = [...topBar.querySelectorAll("#paginationPages .pagination-page[data-page]")]
+          .find((candidate) => candidate.dataset.page === button.dataset.page);
+      }
+      if (!target || target.disabled) return;
+      event.preventDefault();
+      target.click();
+      scheduleSync();
+    });
+    getListAnchor(top).insertAdjacentElement("afterend", bar);
+    pagesMarkup = null;
+    return bar;
   }
 
-  function clickTopPage(page) {
-    const selector = `#paginationPages .pagination-page[data-page="${CSS.escape(page)}"]`;
-    const topButton = document.querySelector(selector);
-    if (topButton) topButton.click();
+  function setText(node, text) {
+    if (node && node.textContent !== text) node.textContent = text;
   }
 
-  document.addEventListener("change", (event) => {
-    if (event.target?.id !== "bottomPaginationSize") return;
-    const topSize = document.getElementById("paginationSize");
-    if (!topSize) return;
-    topSize.value = event.target.value;
-    topSize.dispatchEvent(new Event("change", { bubbles: true }));
-  });
-
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-
-    if (target.id === "bottomPaginationPrev") {
-      event.preventDefault();
-      document.getElementById("paginationPrev")?.click();
+  const topObserver = new MutationObserver(scheduleSync);
+  function syncBottomPagination() {
+    queued = false;
+    const currentTop = document.querySelector(TOP);
+    if (currentTop !== topBar) {
+      topObserver.disconnect();
+      topBar = currentTop;
+      pagesMarkup = null;
+      if (topBar) topObserver.observe(topBar, { childList: true, subtree: true, characterData: true, attributes: true });
+    }
+    if (!topBar || topBar.hidden) {
+      if (bottomBar && !bottomBar.hidden) bottomBar.hidden = true;
       return;
     }
-
-    if (target.id === "bottomPaginationNext") {
-      event.preventDefault();
-      document.getElementById("paginationNext")?.click();
-      return;
+    if (!bottomBar?.isConnected) bottomBar = createBottomBar(topBar);
+    if (bottomBar.hidden) bottomBar.hidden = false;
+    const topSize = topBar.querySelector("#paginationSize");
+    const size = bottomBar.querySelector("#bottomPaginationSize");
+    if (topSize && size) {
+      // Keep the select itself stable, including while the native menu is open.
+      const sourceOptions = [...topSize.options].map((option) => [option.value, option.textContent, option.disabled]);
+      const bottomOptions = [...size.options].map((option) => [option.value, option.textContent, option.disabled]);
+      if (JSON.stringify(sourceOptions) !== JSON.stringify(bottomOptions)) {
+        size.replaceChildren(...sourceOptions.map(([value, label, disabled]) => {
+          const option = new Option(label, value);
+          option.disabled = disabled;
+          return option;
+        }));
+      }
+      if (size.value !== topSize.value) size.value = topSize.value;
+      if (size.disabled !== topSize.disabled) size.disabled = topSize.disabled;
     }
-
-    const pageButton = target.closest("#bottomPaginationPages .pagination-page");
-    if (pageButton) {
-      event.preventDefault();
-      clickTopPage(pageButton.dataset.page || "1");
+    setText(bottomBar.querySelector(".bottom-pagination-info"), topBar.querySelector("#paginationInfo")?.textContent || "");
+    setText(bottomBar.querySelector(".pagination-size span"), topBar.querySelector(".pagination-size span")?.textContent || "每頁顯示");
+    for (const [id, fallback] of [["Prev", "上一頁"], ["Next", "下一頁"]]) {
+      const source = topBar.querySelector(`#pagination${id}`);
+      const target = bottomBar.querySelector(`#bottomPagination${id}`);
+      setText(target, source?.textContent || fallback);
+      const disabled = !source || source.disabled;
+      if (target.disabled !== disabled) target.disabled = disabled;
     }
-  });
+    const nextMarkup = topBar.querySelector("#paginationPages")?.innerHTML || "";
+    if (nextMarkup !== pagesMarkup) {
+      bottomBar.querySelector("#bottomPaginationPages").innerHTML = nextMarkup;
+      pagesMarkup = nextMarkup;
+    }
+  }
 
-  let timer = 0;
   function scheduleSync() {
-    clearTimeout(timer);
-    timer = setTimeout(syncBottomPagination, 60);
+    if (queued) return;
+    queued = true;
+    queueMicrotask(syncBottomPagination);
   }
 
-  const observer = new MutationObserver((mutations) => {
-    if (mutations.some((mutation) => mutation.target?.closest?.("#bottomPaginationBar"))) return;
-    scheduleSync();
+  // Observe only structural changes that can add/remove the top bar itself.
+  // Unrelated cards, lazy-loaded images, and footer updates must not rebuild it.
+  const structureObserver = new MutationObserver((mutations) => {
+    if (topBar && !topBar.isConnected) return scheduleSync();
+    if (mutations.some((record) => [...record.addedNodes, ...record.removedNodes].some((node) =>
+      node.nodeType === 1 && (node.matches(TOP) || node.querySelector(TOP))))) scheduleSync();
   });
-
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["hidden", "disabled", "class", "data-page"]
+  structureObserver.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("change", (event) => {
+    if (event.target.id === "paginationSize") scheduleSync();
   });
-
-  document.addEventListener("DOMContentLoaded", scheduleSync);
-  window.addEventListener("load", scheduleSync);
   scheduleSync();
 })();
