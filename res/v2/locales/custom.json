@@ -589,7 +589,7 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_BUFF-CHANGE_SPLASH",
-        "zh_TW": "轉換為範圍攻擊",
+        "zh_TW": "普通攻擊變為範圍攻擊",
         "en": "Change to Area Attack",
         "th": "เปลี่ยนเป็นการโจมตีแบบพื้นที่",
         "jp": "範囲攻撃に変更"
@@ -743,35 +743,35 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEANING_DEBUFF",
-        "zh_TW": "清除夥伴的負面狀態 (暫時)",
+        "zh_TW": "清除夥伴的負面狀態 (持續)",
         "en": "Temporarily remove allies' debuffs",
         "th": "ลบดีบัฟของพันธมิตรชั่วคราว",
         "jp": "味方のデバフを一時的に解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEANING_DOTHEAL",
-        "zh_TW": "清除持續體力恢復 (暫時)",
+        "zh_TW": "清除持續體力恢復 (持續)",
         "en": "Temporarily remove continuous HP recovery",
         "th": "ลบการฟื้นฟู HP ต่อเนื่องชั่วคราว",
         "jp": "継続HP回復を一時的に解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEANING_DOTHEAL-ATK",
-        "zh_TW": "清除持續體力恢復 (暫時)",
+        "zh_TW": "清除持續體力恢復 (持續)",
         "en": "Temporarily remove continuous HP recovery",
         "th": "ลบการฟื้นฟู HP ต่อเนื่องชั่วคราว",
         "jp": "継続HP回復を一時的に解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEANING_ENEMY",
-        "zh_TW": "清除增益效果 (暫時)",
+        "zh_TW": "清除增益效果 (持續)",
         "en": "Temporarily remove buffs",
         "th": "ลบบัฟชั่วคราว",
         "jp": "バフを一時的に解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEANING_POISON",
-        "zh_TW": "清除持續傷害 (暫時)",
+        "zh_TW": "清除持續傷害 (持續)",
         "en": "Temporarily remove continuous damage",
         "th": "ลบความเสียหายต่อเนื่องชั่วคราว",
         "jp": "継続ダメージを一時的に解除"
@@ -785,49 +785,49 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEANING_UNBEAT",
-        "zh_TW": "清除敵人無敵技能 (暫時)",
+        "zh_TW": "清除敵人無敵技能 (持續)",
         "en": "Temporarily remove enemy invincibility Skills",
         "th": "ลบทักษะอมตะของศัตรูชั่วคราว",
         "jp": "敵の無敵スキルを一時的に解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEAN_ALLY",
-        "zh_TW": "清除夥伴的負面狀態",
+        "zh_TW": "清除夥伴的負面狀態 (單次)",
         "en": "Remove allies' debuffs",
         "th": "ลบดีบัฟของพันธมิตร",
         "jp": "味方のデバフを解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEAN_DOTHEAL",
-        "zh_TW": "清除持續體力恢復",
+        "zh_TW": "清除持續體力恢復 (單次)",
         "en": "Remove continuous HP recovery",
         "th": "ลบการฟื้นฟู HP ต่อเนื่อง",
         "jp": "継続HP回復を解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEAN_ENEMY",
-        "zh_TW": "清除增益效果",
+        "zh_TW": "清除增益效果 (單次)",
         "en": "Remove buffs",
         "th": "ลบบัฟ",
         "jp": "バフを解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEAN_POISON",
-        "zh_TW": "清除持續傷害",
+        "zh_TW": "清除持續傷害 (單次)",
         "en": "Remove continuous damage",
         "th": "ลบความเสียหายต่อเนื่อง",
         "jp": "継続ダメージを解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEAN_UNBEAT",
-        "zh_TW": "清除敵人無敵技能",
+        "zh_TW": "清除敵人無敵技能 (單次)",
         "en": "Remove enemy invincibility Skills",
         "th": "ลบทักษะอมตะของศัตรู",
         "jp": "敵の無敵スキルを解除"
     },
     {
         "key": "CUSTOM:SKILLEFF_CLEAN_UNBEAT-ATKSPD",
-        "zh_TW": "範圍無敵取消",
+        "zh_TW": "清除敵人無敵技能 (單次)",
         "en": "Cancel area invincibility",
         "th": "ยกเลิกสถานะอมตะแบบพื้นที่",
         "jp": "範囲無敵を解除"
@@ -967,14 +967,14 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_DMG_NORMAL",
-        "zh_TW": "造成額外技能傷害",
+        "zh_TW": "造成額外普通攻擊傷害",
         "en": "Deal Additional Skill Damage",
         "th": "สร้างความเสียหายทักษะเพิ่มเติม",
         "jp": "追加スキルダメージを与える"
     },
     {
         "key": "CUSTOM:SKILLEFF_DMG_SKILL",
-        "zh_TW": "造成額外技能傷害",
+        "zh_TW": "造成額外技能攻擊傷害",
         "en": "Deal Additional Skill Damage",
         "th": "สร้างความเสียหายทักษะเพิ่มเติม",
         "jp": "追加スキルダメージを与える"
@@ -1051,42 +1051,42 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_POLYMORPH",
-        "zh_TW": "敵軍變身 (變形)",
+        "zh_TW": "敵軍變身 (外觀變為變身獸)",
         "en": "Transform Enemies (Polymorph)",
         "th": "เปลี่ยนร่างศัตรู (แปลงร่าง)",
         "jp": "敵変身（変形）"
     },
     {
         "key": "CUSTOM:SKILLEFF_SCALE",
-        "zh_TW": "敵軍變身 (縮放)",
+        "zh_TW": "敵軍變身 (大小縮放)",
         "en": "Transform Enemies (Scale)",
         "th": "เปลี่ยนขนาดศัตรู",
         "jp": "敵変身（サイズ変更）"
     },
     {
         "key": "CUSTOM:SKILLEFF_SILENCE",
-        "zh_TW": "禁止敵軍使用技能 (靜止)",
+        "zh_TW": "禁止敵軍使用技能 (靜止、沈默)",
         "en": "Prevent enemies from using Skills (Silence)",
         "th": "ทำให้ศัตรูใช้ทักษะไม่ได้ (ใบ้)",
         "jp": "敵のスキル使用を封じる（沈黙）"
     },
     {
         "key": "CUSTOM:SKILLEFF_SKILL_RESET",
-        "zh_TW": "重置部分我方技能CD",
+        "zh_TW": "重置部分我方技能冷卻",
         "en": "Reset some allied Skill cooldowns",
         "th": "รีเซ็ตคูลดาวน์ทักษะของพันธมิตรบางตัว",
         "jp": "一部の味方のスキルクールタイムをリセット"
     },
     {
         "key": "CUSTOM:SKILLEFF_STUN",
-        "zh_TW": "擊暈",
+        "zh_TW": "擊暈 (電暈、昏迷)",
         "en": "Stun",
         "th": "ชะงัก",
         "jp": "スタン"
     },
     {
         "key": "CUSTOM:SKILLEFF_SUMMON",
-        "zh_TW": "召喚支持",
+        "zh_TW": "召喚支持 (召喚獸)",
         "en": "Summon Support",
         "th": "อัญเชิญกำลังเสริม",
         "jp": "援軍召喚"
@@ -1296,14 +1296,14 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_BUBBLE",
-        "zh_TW": "用泡泡使敵人飄浮",
+        "zh_TW": "用泡泡使部分敵人飄浮",
         "en": "Float enemies into the air with bubbles",
         "th": "ทำให้ศัตรูลอยขึ้นด้วยฟองสบู่",
         "jp": "泡で敵を浮かせる"
     },
     {
         "key": "CUSTOM:SKILLEFF_BUFF-SKILL_DELAY",
-        "zh_TW": "技能延遲時間縮短",
+        "zh_TW": "技能冷卻時間縮短",
         "en": "Reduce Skill delay time",
         "th": "ลดเวลาหน่วงทักษะ",
         "jp": "スキル遅延時間を短縮"
@@ -1338,7 +1338,7 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_DEBUFF-SKILL_DELAY",
-        "zh_TW": "技能延遲時間增加",
+        "zh_TW": "技能冷卻時間增加",
         "en": "Increase Skill delay time",
         "th": "เพิ่มเวลาหน่วงทักษะ",
         "jp": "スキル遅延時間を延長"
@@ -1352,7 +1352,7 @@
     },
     {
         "key": "CUSTOM:SKILLEFF_FEAR",
-        "zh_TW": "使敵人陷入恐懼",
+        "zh_TW": "使部分敵人陷入恐懼",
         "en": "Inflict Fear on enemies",
         "th": "ทำให้ศัตรูหวาดกลัว",
         "jp": "敵に恐怖を与える"
