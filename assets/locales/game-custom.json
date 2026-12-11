@@ -926,7 +926,7 @@
   },
   {
     "key": "SKILLEFF_BUBBLE",
-    "zh_TW": "用泡泡使敵人飄浮",
+    "zh_TW": "用泡泡使部分敵人飄浮",
     "en": "Float enemies into the air with bubbles"
   },
   {
@@ -966,7 +966,7 @@
   },
   {
     "key": "SKILLEFF_FEAR",
-    "zh_TW": "使敵人陷入恐懼",
+    "zh_TW": "使部分敵人陷入恐懼",
     "en": "Inflict Fear on enemies"
   },
   {
