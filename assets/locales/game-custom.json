@@ -766,7 +766,7 @@
   },
   {
     "key": "SKILLEFF_SKILL_RESET",
-    "zh_TW": "重置我方技能冷卻",
+    "zh_TW": "重置部分我方技能冷卻",
     "en": "Reset some allied Skill cooldowns"
   },
   {
