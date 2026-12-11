@@ -1072,7 +1072,7 @@
   },
   {
     "key": "SKILLEFF_SKILL_RESET",
-    "zh_TW": "重置我方技能冷卻",
+    "zh_TW": "重置部分我方技能冷卻",
     "en": "Reset some allied Skill cooldowns",
     "th": "รีเซ็ตคูลดาวน์ทักษะของพันธมิตรบางตัว",
     "jp": "一部の味方のスキルクールタイムをリセット"
