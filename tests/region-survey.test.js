@@ -84,7 +84,7 @@ test("Ranger list opts into the shared announcement and pagination inserts above
   assert.match(html,/<section class="summary-bar">[\s\S]*?<\/section>\s*<section class="region-survey"[\s\S]*?<\/section>\s*<section class="ranger-list-layout">/);
   assert.match(html,/region-survey\.css\?v=20261207-survey1/);
   assert.match(html,/visitor-region\.js\?v=20261207-survey2/);
-  assert.match(html,/ranger\.js\?v=20261207-survey1/);
+  assert.match(html,/ranger\.js\?v=20261213-perf1/);
   assert.match(ranger,/document\.querySelector\("\.summary-bar"\)\?\.insertAdjacentElement\("afterend", topBar\)/);
 });
 
