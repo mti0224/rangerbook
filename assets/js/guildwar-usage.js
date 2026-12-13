@@ -199,7 +199,8 @@
     els.modalContent.innerHTML=`<div class="pvp-modal-empty">角色詳細統計載入中…</div>`;
     els.modal.hidden=false;document.body.classList.add("modal-open");
     try {
-      await ensureDetailData();
+      await Promise.all([ensureDetailData(),loadLabels()]);
+      if(modalState.id!==row.rangerId || els.modal.hidden)return;
       const d=buildDetail(row.rangerId),common=(d.coOccurrence||[]).slice(0,5).map(x=>`<span>${esc(infoFor(x.unitCode).name)} ${num(x.rate)}%</span>`).join("");
       els.modalContent.innerHTML=`<header class="pvp-modal-ranger-header"><img class="pvp-modal-ranger-image" src="${RANGER_IMAGE(row.rangerId)}" alt=""><div class="pvp-modal-ranger-copy"><h2 id="guildUsageModalTitle">${esc(row.name)}</h2><p>${esc(rangerMeta(row))}</p><div class="pvp-modal-summary"><span><strong>${num(row.usageRate)}%</strong> 使用率</span><span><strong>${num(row.playerCount)}</strong> 名玩家</span><span><strong>${num(row.guildUsageRate)}%</strong> 公會普及率</span></div></div><a class="pvp-modal-detail-link" href="${RANGER_DETAIL(row.rangerId)}">查看角色詳細資料</a></header><section class="pvp-modal-section"><div class="pvp-modal-section-heading"><h3>配裝情況</h3></div><div class="pvp-equipment-grid">${SLOTS.map(s=>gearCard(d,s)).join("")}</div></section>${comboSection(d)}<section class="pvp-modal-section pvp-modal-section--no-divider"><div class="pvp-modal-section-heading"><h3>覺醒能力使用情況</h3></div>${optionList(d.awakeningUsage,"ability")}</section><section class="pvp-modal-section"><div class="pvp-modal-section-heading"><h3>才能解放狀態</h3></div>${optionList(d.talentUsage,"talent")}</section>${common?`<section class="pvp-modal-section"><div class="pvp-modal-section-heading"><h3>常見搭配角色</h3></div><div class="pvp-modal-summary">${common}</div></section>`:""}`;
     } catch (error) {
@@ -210,8 +211,22 @@
 
   function closeModal(){if(!els.modal||els.modal.hidden)return;els.modal.hidden=true;document.body.classList.remove("modal-open");}
   async function optional(url){try{const r=await fetch(url);return r.ok?await r.json():{};}catch{return {};}}
-  async function loadSupport(){if(supportLoaded)return;const [rangers,ids,abilities]=await Promise.all([optional(RANGERS_URL),optional(ID_DICT_URL),optional(ABILITY_URL)]);rangerMap={};(Array.isArray(rangers)?rangers:[]).forEach(r=>{const id=String(r.id||r.ranger_id||"");if(id)rangerMap[id]={name:String(r.name||r["Ranger名稱"]||id),star:String(r.star||r["Ranger星數"]||""),type:String(r.type||r["類型"]||""),element:String(r.element||r["屬性"]||"")}});gearNames=Object.fromEntries(Object.entries(ids||{}).map(([name,code])=>[String(code),String(name)]));abilityMap=abilities||{};supportLoaded=true;}
-
+  async function loadSupport(){
+    if(supportLoaded)return;
+    const rangers=await optional(RANGERS_URL);
+    rangerMap={};(Array.isArray(rangers)?rangers:[]).forEach(r=>{const id=String(r.id||r.ranger_id||"");if(id)rangerMap[id]={name:String(r.name||r["Ranger名稱"]||id),star:String(r.star||r["Ranger星數"]||""),type:String(r.type||r["類型"]||""),element:String(r.element||r["屬性"]||"")}});supportLoaded=true;
+  }
+  async function loadLabels(){
+    try {
+      const labels=await window.RangerbookV2.usageLabels();
+      gearNames=labels.gear;
+      abilityMap=labels.abilities;
+    } catch {
+      const [ids,abilities]=await Promise.all([optional(ID_DICT_URL),optional(ABILITY_URL)]);
+      gearNames=Object.fromEntries(Object.entries(ids||{}).map(([name,code])=>[String(code),String(name)]));
+      abilityMap=abilities||{};
+    }
+  }
   async function load(){
     const tier=currentTier(), label=TIER_LABELS[tier]||tier;
     status("公會戰角色使用率資料載入中…");

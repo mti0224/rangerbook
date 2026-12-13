@@ -322,13 +322,25 @@
   }
   async function openRanger(id) {
     state.selectedId = id;
-    const ranger = state.rows.find((r) => getId(r) === id);
+    let ranger = state.rows.find((r) => getId(r) === id);
     if (!ranger) return;
     els.modalContent.innerHTML = `<div class="empty-state small">資料載入中...</div>`;
     els.modal.hidden = false;
     document.body.classList.add("modal-open");
     els.modal.scrollTop = 0;
     if (modalPanel) modalPanel.scrollTop = 0;
+    if(state.preview) {
+      try {
+        const one=await window.RangerbookV2.singleRanger(id);
+        if(state.selectedId!==id)return;
+        ranger=one.ranger;
+        Object.assign(state.abilityMap,one.abilities);
+      } catch {
+        const rows=await window.RangerbookV2.rangerPageRows();
+        ranger=rows.find(row=>getId(row)===id);
+        state.abilityMap=await window.RangerbookV2.rangerPageAbilities();
+      }
+    }
     await window.RangerbookEvolution?.ready();
     const animationMeta = await loadAnimationMeta(id);
     if (state.selectedId !== id) return;
@@ -345,6 +357,14 @@
 
   async function init() {
     try {
+      const preview=await window.RangerbookV2?.rangerListPreview?.();
+      if(preview) {
+        await window.RangerbookI18n?.ready;
+        state.preview=true;
+        state.rows=preview;
+        render(true);
+        return;
+      }
       const [dataRes, abilityRes] = await Promise.all([fetch(DATA_URL), fetch(ABILITY_DATA_URL).catch(() => null)]);
       if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status}`);
       state.rows = normalizeRows(await dataRes.json());

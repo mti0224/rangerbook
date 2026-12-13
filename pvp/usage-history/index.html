@@ -84,39 +84,10 @@
       </div>
     </section>
   </main>
-  <script src="../../assets/js/v2-data.js?v=20261130-stage-talent1"></script>
+  <script src="../../assets/js/v2-data.js?v=20261213-perf1"></script>
+  <script src="../../assets/js/i18n.js?v=20261209-gid4"></script>
   <script src="../../assets/js/site.js?v=20261014-toggle1"></script>
-  <script>
-    (() => {
-      const nativeFetch = window.fetch.bind(window);
-      window.fetch = async (input, init) => {
-        const url = typeof input === "string" ? input : input?.url || "";
-        if (!url.includes("/res/id_dict.json")) return nativeFetch(input, init);
-
-        try {
-          const response = await nativeFetch("../../res/Rangers_data.json", { cache: "no-store" });
-          if (!response.ok) return nativeFetch(input, init);
-          const rows = await response.json();
-          const dictionary = Object.fromEntries(
-            (Array.isArray(rows) ? rows : [])
-              .map((row) => [
-                String(row?.["Ranger名稱"] || row?.ranger_id || ""),
-                String(row?.ranger_id || ""),
-              ])
-              .filter(([name, id]) => name && id)
-          );
-          return new Response(JSON.stringify(dictionary), {
-            status: 200,
-            headers: { "Content-Type": "application/json; charset=utf-8" },
-          });
-        } catch (error) {
-          console.warn("角色名稱資料載入失敗，改用原始字典。", error);
-          return nativeFetch(input, init);
-        }
-      };
-    })();
-  </script>
-  <script src="../../assets/js/pvp-usage-history.js?v=20261013-v2.5"></script>
+  <script src="../../assets/js/pvp-usage-history.js?v=20261213-perf1"></script>
   <script>
     (() => {
       const select = document.getElementById("pvpHistoryRanger");

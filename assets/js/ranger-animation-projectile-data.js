@@ -53,11 +53,11 @@
     }
 
     try {
-      const [meta, projectileData] = await Promise.all([
-        response.clone().json(),
-        loadProjectileData(),
-      ]);
-      const unitId = inferUnitId(meta, url);
+      const meta=await response.clone().json();
+      const unitId=inferUnitId(meta,url);
+      const one=unitId && window.RangerbookV2?.projectilesFor
+        ? await window.RangerbookV2.projectilesFor(unitId).catch(()=>null) : null;
+      const projectileData=one?.units?.[unitId]?one:await loadProjectileData();
       const unitData = projectileData?.units?.[unitId];
       const bodyPart = meta?.parts?.body;
       if (!unitData || !bodyPart) return response;

@@ -72,5 +72,10 @@
   new MutationObserver(queueRender).observe(modalContent, { childList: true, subtree: true });
   if (isGuildWar) document.getElementById("guildUsageTier")?.addEventListener("change", loadData);
   else window.addEventListener("rangerbook:pvp-usage-data-ready", (event) => acceptData(event.detail || {}));
+  if (!isGuildWar) {
+    window.addEventListener("rangerbook:usage-gear",event=>{gearNames=event.detail;});
+    loadData();
+    return;
+  }
   Promise.all([fetch(ID_DICT_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})), loadData()]).then(([idDict]) => { gearNames = Object.fromEntries(Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)])); queueRender(); }).catch(() => {});
 })();

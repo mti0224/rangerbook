@@ -461,10 +461,12 @@
 
   async function init() {
     try {
+      const requestedKey=getRequestedStageKey();
+      const slice=window.RangerbookV2?.mazeStages;
       const [stageRes, enemyRes, abilityRes] = await Promise.all([
-        fetch(DATA_URL),
-        fetch(ENEMY_DATA_URL).catch(() => null),
-        fetch(ABILITY_DATA_URL).catch(() => null),
+        slice ? slice(requestedKey).then(rows=>({ok:true,json:()=>rows})).catch(()=>fetch(DATA_URL)) : fetch(DATA_URL),
+        requestedKey ? fetch(ENEMY_DATA_URL).catch(() => null) : null,
+        requestedKey ? fetch(ABILITY_DATA_URL).catch(() => null) : null,
         window.RangerbookI18n?.ready
       ]);
       if (!stageRes.ok) throw new Error(`HTTP ${stageRes.status}`);
@@ -479,7 +481,6 @@
       }
       if (abilityRes && abilityRes.ok) state.abilityMap = await abilityRes.json();
 
-      const requestedKey = getRequestedStageKey();
       const stage = state.stages.find((item) => item.key === requestedKey);
       if (stage) {
         renderStageDetail(stage);

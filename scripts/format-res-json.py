@@ -41,13 +41,20 @@ def format_json(text: str) -> str:
     return ''.join(output) + '\n'
 
 
-def format_files(paths):
+def format_files(paths, compact=False):
     files = sorted({file for path in paths for file in
                     (path.rglob('*.json') if path.is_dir() else [path])})
     changed = 0
     for file in files:
         before = file.read_text(encoding='utf-8')
-        after = format_json(before)
+        if compact:
+            # Preserve the exact spelling of numeric and string tokens.
+            json.loads(before, parse_float=Decimal)
+            after = ''.join(TOKEN.findall(before)) + '\n'
+            if json.loads(after, parse_float=Decimal) != json.loads(before, parse_float=Decimal):
+                raise ValueError(f"Compact JSON mismatch: {file}")
+        else:
+            after = format_json(before)
         if before != after:
             file.write_text(after, encoding='utf-8')
             changed += 1
@@ -57,8 +64,9 @@ def format_files(paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paths', nargs='*', type=Path, default=[Path('res')])
+    parser.add_argument("--compact", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(format_files(args.paths)))
+    print(json.dumps(format_files(args.paths, args.compact)))
 
 
 if __name__ == '__main__':

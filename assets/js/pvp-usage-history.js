@@ -4,7 +4,8 @@
   const escapeHtml = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const INDEX_URL = "https://pvp-data.warmycat.com/history/index.json";
   const BASE_URL = "https://pvp-data.warmycat.com/history/";
-  const ID_DICT_URL = "../../res/id_dict.json";
+  const months=new Map();
+  let historyRequest=0;
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const MAX_SELECTED = 5;
   const SERIES_COLORS = ["#2563eb", "#dc2626", "#16a34a", "#9333ea", "#ea580c"];
@@ -51,19 +52,15 @@
   }
 
   async function fetchJson(url) {
-    const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`);
+    const response = await fetch(url);
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     return response.json();
   }
 
   async function loadHistory() {
-    const [index, dict] = await Promise.all([
-      fetchJson(INDEX_URL),
-      fetchJson(ID_DICT_URL).catch(() => ({})),
-    ]);
-    rangerNames = Object.fromEntries(
-      Object.entries(dict || {}).map(([name, id]) => [String(id), String(name)])
-    );
+    const request=++historyRequest;
+    const [index,catalog]=await Promise.all([fetchJson(INDEX_URL),window.RangerbookV2.units()]);
+    rangerNames=Object.fromEntries(catalog.rangers.map(row=>[row.rangerCode,window.RangerbookV2.text(row.nameKey)]));
     const files = Array.isArray(index.files) ? index.files : [];
     if (!files.length) {
       snapshots = [];
@@ -72,7 +69,21 @@
       return;
     }
 
-    const monthly = await Promise.all(files.map((file) => fetchJson(BASE_URL + encodeURIComponent(file))));
+    // Ranges count observations. Keep walking back across missing days/months.
+    const limit=el.range.value==="all"?Infinity:Number(el.range.value);
+    const monthly=[];
+    let count=0;
+    for (const file of [...files].sort().reverse()) {
+      const key=file+"@"+(index.updatedAtUtc||index.latestDate||"");
+      if(!months.has(key))months.set(key,fetchJson(BASE_URL+encodeURIComponent(file)).catch(error=>{
+        months.delete(key);throw error;
+      }));
+      const data=await months.get(key);
+      if(request!==historyRequest)return;
+      monthly.push(data);
+      count+=(data.snapshots||[]).filter(item=>item.date).length;
+      if(count>=limit)break;
+    }
     snapshots = monthly.flatMap((data) => Array.isArray(data.snapshots) ? data.snapshots : [])
       .map(normalizeSnapshot)
       .filter((item) => item.date)
@@ -85,6 +96,7 @@
       }
     }
 
+    rangerOptions.forEach(x=>ids.add(x.id));
     rangerOptions = [...ids].map((id) => ({ id, name: rangerName(id) }))
       .sort((a, b) => a.name.localeCompare(b.name, "zh-Hant"));
 
@@ -299,7 +311,7 @@
 
   el.search.addEventListener("input", filterOptions);
   el.scope.addEventListener("change", render);
-  el.range.addEventListener("change", render);
+  el.range.addEventListener("change", ()=>loadHistory().catch(error=>{console.error(error);render();}));
   el.selected.addEventListener("click", (event) => {
     const button = event.target.closest("[data-remove-id]");
     if (!button) return;

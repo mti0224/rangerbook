@@ -54,10 +54,17 @@ const expectNumber=v=>Number(v).toLocaleString('zh-Hant',{maximumFractionDigits:
   await go('/ranger/ranger/?detail='+selected[0].rangerCode);const detail=page.locator('.ranger-detail-head');await combat(detail,selected[0]);await geometry(detail);
   await detail.screenshot({path:path.join(root,`artifacts/unit-icons/detail-${locale}.png`)});
   await go('/ranger/ranking/');const ranking=page.locator('.ranking-card').first();await ranking.waitFor();assert.equal(await ranking.locator('.ranger-type-icon').count(),1);assert.equal(await ranking.locator('.ranking-card-meta').count(),0);
+  // PvP displays names and badges only. Combat stats belong to Ranger cards.
+  async function usageIdentity(host) {
+    await host.waitFor();
+    assert.equal(await host.locator('.ranger-type-icon').count(),1);
+    assert.equal(await host.locator('.ranger-mini-stats,.ranger-tags,.pvp-ranger-sub').count(),0);
+    assert.ok((await host.innerText()).trim());
+  }
   await go('/pvp/usage/');await page.locator('.pvp-ranger-trigger').first().waitFor();
-  for(const r of selected){const button=page.locator(`.pvp-ranger-trigger[data-ranger-id="${r.rangerCode}"]`);await combat(button,r);assert.equal(await button.locator('.ranger-element-icon').count(),r.elementType==='NONE'?0:1);}
+  for(const r of selected){const button=page.locator(`.pvp-ranger-trigger[data-ranger-id="${r.rangerCode}"]`);await usageIdentity(button);assert.equal(await button.locator('.ranger-element-icon').count(),r.elementType==='NONE'?0:1);}
   for(const theme of ['light','dark'])for(const width of [1280,390,320]){await page.setViewportSize({width,height:900});await closeDrawer();await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);await geometry(page.locator('#pvpUsageBody'));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(width===390)await page.screenshot({fullPage:true,path:path.join(root,`artifacts/unit-icons/usage-${locale}-${theme}.png`)});}
-  await page.locator(`.pvp-ranger-trigger[data-ranger-id="${selected[0].rangerCode}"]`).click();const header=page.locator('.pvp-modal-ranger-header');await combat(header,selected[0]);await geometry(header);
+  await page.locator(`.pvp-ranger-trigger[data-ranger-id="${selected[0].rangerCode}"]`).click();const header=page.locator('.pvp-modal-ranger-header');await usageIdentity(header);await geometry(header);
   await page.setViewportSize({width:1280,height:1000});
   for(const route of ['search','leaderboard']) {
    await go('/pvp/'+route+'/');

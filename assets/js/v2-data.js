@@ -9,7 +9,17 @@
   const pageUrl=new URL(location.href);
   const detailId=/\/ranger\/ranger\//.test(pageUrl.pathname)
     ? pageUrl.searchParams.get('detail') || pageUrl.pathname.match(/\/ranger\/ranger\/([^/]+)\/?$/)?.[1] : null;
-  const listPage=/\/ranger\/ranger\/$/.test(pageUrl.pathname) && !detailId;
+  const listPage=/\/ranger\/(?:ranger|ranking)\/(?:index\.html)?$/.test(pageUrl.pathname) && !detailId;
+  const mazeGrid=/\/labyrinth\/stage\/(?:index\.html)?$/.test(pageUrl.pathname) && !pageUrl.searchParams.get('stage') && !pageUrl.hash;
+  const unitPage=/\/(?:pvp\/(?:usage|usage-history)|ranger\/compare|guildwar\/usage)\/(?:index\.html)?$/.test(pageUrl.pathname);
+  let unitsPromise;
+  function unitIndex() {
+    return unitsPromise ||= nativeFetch(root+'res/v2/fast/units.json').then(async r=>{
+      if(!r.ok)return null;
+      const d=await r.json();
+      return d.schemaVersion===2 && Array.isArray(d.rangers) && Array.isArray(d.locales)?d:null;
+    }).catch(()=>null);
+  }
   let previewPromise;
   function previewBundle() {
     return previewPromise ||= nativeFetch(root+'res/v2/fast/ranger-list.json').then(async response=>{
@@ -101,7 +111,8 @@
   function loadCatalog(name) {
     return catalogPromises[name] ||= (async()=>{
     const version=name==="ui"?"20261024-updatelog1":"20261013-thai1";
-    let rows=name==='official' ? (await (listPage?previewBundle():detailBundle()))?.locales : null;
+    let rows=name==='official' ? (await (unitPage?unitIndex():listPage?previewBundle():detailBundle()))?.locales : null;
+    if (name==='official' && mazeGrid)rows=[];
     if(!rows) {
       let r;
       if(name==='official' || (name==='official-full' && listPage)) {
@@ -320,7 +331,37 @@
     })().catch(error=>{pageAbilitiesPromise=null;throw error;});
   }
   async function evolutionRows() {
-    return (await detailBundle())?.evolutionRangers || (await data('rangers')).rangers;
+    return (await detailBundle())?.evolutionRangers || (listPage && (await previewBundle())?.rangers) || (await data('rangers')).rangers;
+  }
+  function includeTerms(rows) {
+    for (const row of rows) {
+      if(catalog.has(row.key))continue;
+      catalog.set(row.key,row);
+      pair(row.zh_TW,row[locale],/^EQUIP:GEAR_ATTR_.*_nm$/.test(row.key)?4:/^ABILITY:.*_nm$/.test(row.key)?3:0);
+    }
+  }
+  async function singleRanger(id) {
+    const bundle=await data('fast/ranger/'+encodeURIComponent(id));
+    if(bundle.rangers[0]?.rangerCode!==id)throw Error('Ranger bundle mismatch');
+    includeTerms(bundle.locales);
+    const abilities=await abilityMap(bundle.abilities);
+    return {ranger:actorRecords(bundle.rangers,abilities)[0],abilities};
+  }
+  async function units() {
+    if (unitPage) {
+      await ensureCatalogs();
+      const index=await unitIndex();
+      if (index)return index;
+    }
+    return data("ranger-index");
+  }
+  async function usageLabels() {
+    const labels=await data('fast/usage-labels');
+    includeTerms(labels.locales);
+    const gear=Object.fromEntries(labels.gear.map(r=>[r.equipCode,render(r.nameKey,locale)]));
+    const abilities=Object.fromEntries(labels.abilities.map(r=>[r.abilityCode,
+      {icon:r.icon,'名稱':text(r.nameKey),__v2:{nameKey:r.nameKey}}]));
+    return {gear,abilities};
   }
   async function equipment() {
     return (await data("equipment")).equipment.map(x=>{
@@ -373,8 +414,20 @@
       default: throw new Error("Unknown V2 wave condition "+w.kind);
     }
   }
-  async function stages(mode) {
-    const dataset=await data("stages/"+mode);
+  async function mazeStages(key) {
+    const grid=await data("fast/maze");
+    const result=Object.fromEntries(grid.tiles.map(tile=>[tile,{"等級1":{}}]));
+    if(key && Object.hasOwn(result,key)){
+      const map=key.split("_")[0];
+      const batch=await data("fast/maze-"+map);
+      const details=await stages("labyrinth",batch);
+      if(!details[key])throw Error("Missing maze stage "+key);
+      Object.assign(result,details);
+    }
+    return result;
+  }
+  async function stages(mode,source) {
+    const dataset=source || await data("stages/"+mode);
     const out={};
     if(mode==="labyrinth" && Array.isArray(dataset.maps)) out._maps=dataset.maps;
     for(const x of dataset.stages) {
@@ -438,13 +491,13 @@
     "困難關卡生產線.json":()=>stages("hard"),"極限關卡生產線.json":()=>stages("extreme"),
     "無限之塔敵人生產線.json":()=>stages("endless"),"迷宮關卡生產線.json":()=>stages("labyrinth"),
     "迷宮遺物.json":artifacts,"projectile_data.json":projectiles,
-    "Ranger_index.json":async()=>(await data("ranger-index")).rangers.map(x=>({
+    "Ranger_index.json":async()=>(await units()).rangers.map(x=>({
       id:x.rangerCode,name:text(x.nameKey),localizedName:render(x.nameKey,locale),
       nameAliases:[...new Set(["zh_TW","en","th","jp"].map(lang=>render(x.nameKey,lang)))],
       localizedTags:localizedRangerTags(x),
       star:stars(x),type:types[x.roleType],element:elements[x.elementType]
     })),
-    "id_dict.json":async()=>Object.fromEntries((await equipment()).map(x=>[x["裝備名稱"],x.id])),
+    "id_dict.json":async()=>Object.fromEntries((await data("equipment-name-index")).equipment.map(x=>[text(x.nameKey),x.equipCode])),
     "effect_dict.json":async()=>(await data("equipment-effects")).effects.map(x=>({attrNo:x.attributeId,"效果名稱":text(x.optionKey)}))};
   for(const [old,mode] of Object.entries({hsEnemy:"hard",extremeEnemy:"extreme",infEnemy:"endless",eventStageEnemy:"event",adventEnemy:"advent",labyrinthEnemy:"labyrinth"}))
     routes[old+"_data.json"]=()=>actors("enemies/"+mode);
@@ -478,12 +531,24 @@
     }catch(e){viewCache.delete(path);console.error("V2 view failed",path,e);return new Response(JSON.stringify({error:"V2 unavailable"}),{status:503,headers:{"Content-Type":"application/json"}});}
   };
   window.RangerbookV2={get ready(){return ensureCatalogs();},get locale(){return locale;},data,render,text,catalog,
-    rangerPageRows,rangerPageAbilities,evolutionRows,
+    rangerPageRows,rangerPageAbilities,evolutionRows,singleRanger,usageLabels,mazeStages,
+    units,
+    async searchIndex() {
+      await ensureCatalogs();
+      const [index,terms]=await Promise.all([data('fast/search'),
+        locale==='zh_TW'?null:data('fast/locales/search-'+locale)]);
+      for(const [i,label] of terms?.pairs||[]) pair(index.words[i],label,2);
+      return index;
+    },
     async rangerListPreview() {
       const bundle=await previewBundle();
       if(!bundle)return null;
       await ensureCatalogs();
       return actorRecords(bundle.rangers,{});
+    },
+    async projectilesFor(id) {
+      const bundle=detailId===id ? await detailBundle() : await data('fast/ranger/'+encodeURIComponent(id));
+      return bundle?.projectiles?.length ? projectileRecords(bundle.projectiles) : null;
     },
     async rangerPageProjectiles() {
       const bundle=await detailBundle();

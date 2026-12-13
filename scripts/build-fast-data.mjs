@@ -8,7 +8,7 @@ export async function buildFastData(root) {
   await rm(dir,{recursive:true,force:true});
   await mkdir(path.join(dir,'ranger'),{recursive:true});
   await mkdir(path.join(dir,'locales'),{recursive:true});
-  const write=(name,value)=>writeFile(path.join(dir,name+'.json'),JSON.stringify(value,null,4)+'\n');
+  const write=(name,value)=>writeFile(path.join(dir,name+'.json'),JSON.stringify(value)+'\n');
   // Keep all four name aliases for multilingual search; other text needs only
   // Chinese canonical text, English fallback and the selected display language.
   for(const locale of ['zh_TW','en','th','jp']) await write('locales/'+locale,official.map(row=>
@@ -28,9 +28,31 @@ export async function buildFastData(root) {
   const nameKeys=new Set(rangers.rangers.map(row=>row.nameKey));
   await write('ranger-list',{schemaVersion:2,rangers:rangers.rangers.map(row=>({
     rangerCode:row.rangerCode,nameKey:row.nameKey,starGrade:row.starGrade,evolution:row.evolution,
-    roleType:row.roleType,elementType:row.elementType,releaseDate:row.releaseDate,tags:row.tags,
-    stats:{hp:row.stats.hp,attack:row.stats.attack,mineralCost:row.stats.mineralCost}
+    roleType:row.roleType,elementType:row.elementType,releaseDate:row.releaseDate,tags:row.tags,evolutionTargets:row.evolutionTargets,
+    stats:{hp:row.stats.hp,attack:row.stats.attack,mineralCost:row.stats.mineralCost,attackRange:row.stats.attackRange,attackRangePoints:row.stats.attackRangePoints,moveSpeed:row.stats.moveSpeed}
   })),locales:official.filter(row=>nameKeys.has(row.key))});
+  if (rangers.rangers.length) {
+    const index = (await read('ranger-index')).rangers;
+    if(index.length!==byId.size || index.some(r=>!byId.has(r.rangerCode))) throw new Error('Invalid unit index');
+    await write('units',{schemaVersion:2,rangers:index,locales:official.filter(row=>nameKeys.has(row.key))});
+    const gear=(await read('equipment-name-index')).equipment;
+    const abilityLabels=abilities.abilities.map(({abilityCode,icon,nameKey})=>({abilityCode,icon,nameKey}));
+    const labels=new Set([...gear,...abilityLabels].map(r=>r.nameKey));
+    await write('usage-labels',{schemaVersion:2,gear,abilities:abilityLabels,locales:official.filter(r=>labels.has(r.key))});
+    const {buildSearch}=await import('./build-search.mjs');
+    await buildSearch(root,write);
+    const maze=await read('stages/labyrinth');
+    const maps=new Map(), tiles=new Set();
+    for(const row of maze.stages) {
+      const tile=row.tileCode||row.tile;
+      if(!/^la\d+$/.test(row.mapId) || !tile.startsWith(row.mapId+'_'))throw Error('Unknown maze tile '+tile);
+      tiles.add(tile);
+      if(!maps.has(row.mapId))maps.set(row.mapId,[]);
+      maps.get(row.mapId).push(row);
+    }
+    await write('maze',{schemaVersion:2,tiles:[...tiles]});
+    for(const [map,stages] of maps)await write('maze-'+map,{schemaVersion:2,stages});
+  }
   const graph=new Map();
   for(const row of byId.values()) for(const target of row.evolutionTargets || []) {
     if(!byId.has(target.rangerCode)) throw new Error('Unknown evolution target '+target.rangerCode);
@@ -57,7 +79,7 @@ export async function buildFastData(root) {
     const projectile=projectiles.units[row.rangerCode];
     const bundle={schemaVersion:2,rangers:[row],abilities:selectedAbilities,evolutionRangers,projectiles:projectile?[projectile]:[],
       locales:[...refs].map(key=>byKey.get(key)).filter(Boolean)};
-    const bytes=JSON.stringify(bundle,null,4)+'\n';
+    const bytes=JSON.stringify(bundle)+'\n';
     total+=Buffer.byteLength(bytes);max=Math.max(max,Buffer.byteLength(bytes));
     await writeFile(path.join(dir,'ranger',row.rangerCode+'.json'),bytes);
   }

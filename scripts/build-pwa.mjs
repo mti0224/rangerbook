@@ -23,7 +23,7 @@ async function files(dir) {
   }
   return out.sort();
 }
-execFileSync('python3',[path.join(root,'scripts/format-res-json.py'),path.join(root,'res')],{stdio:'inherit'});
+execFileSync('python3',[path.join(root,'scripts/format-res-json.py'),'--compact',path.join(root,'res/v2')],{stdio:'inherit'});
 console.log('Fast data',await buildFastData(root));
 // Hash the actual public website only: maintenance documents, tests and
 // unpublished files must not create application/data releases.

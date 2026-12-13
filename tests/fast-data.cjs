@@ -26,3 +26,20 @@ for(const locale of ['zh_TW','en','th','jp']) {
   for(let i=0;i<rows.length;i++)if(/^UNIT:.*_nm$/.test(rows[i].key))assert.deepEqual(rows[i],official[i],'All multilingual name aliases remain searchable');
 }
 console.log(`FAST_DATA_OK ${rangers.length} faithful details; max ${max} formatted bytes / ${maxCompact} compact bytes; four locales; preview stats`);
+
+const fast=n=>read('res/v2/fast/'+n+'.json');
+assert.deepEqual(fast('units').rangers,read('res/v2/ranger-index.json').rangers);
+assert.deepEqual(fast('usage-labels').gear,read('res/v2/equipment-name-index.json').equipment);
+const {records,words}=fast('search');
+assert.deepEqual(records.map(r=>r.id),rangers.map(r=>r.rangerCode));
+assert.ok(records.every(r=>r.fields.every(i=>typeof words[i]==='string')));
+for (const [i,r] of rangers.entries()) {
+  const stats=preview.rangers[i].stats;
+  for (const k of ['attackRange','attackRangePoints','moveSpeed'])assert.deepEqual(stats[k],r.stats[k]);
+}
+const maze=read('res/v2/stages/labyrinth.json').stages;
+assert.deepEqual(fast('maze').tiles,[...new Set(maze.map(x=>x.tileCode||x.tile))]);
+for (const map of new Set(maze.map(x=>x.mapId))) {
+  assert.deepEqual(fast('maze-'+map).stages,maze.filter(x=>x.mapId===map));
+}
+console.log('SEARCH_AND_MAPS_OK',records.length,maze.length);

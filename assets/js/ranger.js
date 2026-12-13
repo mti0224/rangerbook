@@ -280,7 +280,7 @@
     return {conditions,effects};
   }
 
-  function searchBlob(ranger) {
+  function searchFields(ranger) {
     const skills = ["技能1", "技能2"].flatMap((key) => {
       const skill = getSkill(ranger, key);
       return skill
@@ -303,7 +303,46 @@
       getName(ranger), ranger?.["Ranger名稱"], getId(ranger), ranger?.["角色敘述"], ranger?.["登場時間"], ranger?.["Ranger星數"],
       ranger?.["類型"], ranger?.["屬性"], ranger?.["命中率"], ranger?.["技能命中率"],
       ...talent.conditions, ...talent.effects, ...abilities, ...skills
-    ].map(rawText).flatMap(value=>[value,window.RangerbookI18n?.uiText(value)||value]).join(" ").toLowerCase();
+    ].map(rawText);
+  }
+
+  function searchText(value) {
+    return (value+" "+(window.RangerbookI18n?.uiText(value)||value)).toLowerCase();
+  }
+  function searchBlob(ranger) {
+    return searchFields(ranger).map(searchText).join(" ");
+  }
+
+  // Build-time entry point. Share the exact field selection and filters with the fallback.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports.searchRecords = (rows,abilities) => {
+      state.abilityMap=abilities;
+      return rows.map(ranger=>({id:getId(ranger),fields:searchFields(ranger).slice(1),
+        skills:skillEffects(ranger),abilities:abilityFilterValues(ranger),
+        talent:talentSearchCategories(ranger),hasTalent:!isNone(ranger["才能"])}));
+    };
+    return;
+  }
+
+  async function installIndex() {
+    const index=await window.RangerbookV2.searchIndex();
+    await window.RangerbookI18n?.ready;
+    const byId=new Map(index.records.map(record=>[record.id,record]));
+    const words=index.words.map(searchText);
+    const rows=state.rows.map(row=>{
+      const record=byId.get(getId(row.ranger));
+      if(!record)throw Error("Missing Ranger search record");
+      return {...row,record,search:searchText(getName(row.ranger))+" "+record.fields.map(i=>words[i]).join(" ")};
+    });
+    fillSelect(els.skillEffect,rows.flatMap(x=>x.record.skills),"技能效果");
+    fillSelect(els.abilityEffect,rows.flatMap(x=>x.record.abilities),"能力");
+    fillSelect(els.talentCondition,rows.flatMap(x=>x.record.talent.conditions),"才能條件");
+    fillSelect(els.talentEffect,rows.flatMap(x=>x.record.talent.effects),"才能效果");
+    state.rows=rows;
+    if(els.advancedToggle){els.advancedToggle.disabled=false;els.advancedToggle.removeAttribute("aria-busy");}
+    if(els.special)els.special.disabled=false;
+    if(els.search?.value || els.special?.value)applyFilters(false);
+    else state.filtered=rows;
   }
 
   function valueText(value) {
@@ -520,17 +559,17 @@
     const selectedTalentEffect = text(els.talentEffect?.value);
     const stars=checkedValues(els.star),types=checkedValues(els.type),elements=checkedValues(els.element);
 
-    state.filtered = state.rows.filter(({ ranger, search }) => {
-      const talent = talentSearchCategories(ranger);
+    state.filtered = state.rows.filter(({ ranger, search, record }) => {
+      const talent = record?.talent || talentSearchCategories(ranger);
       if (query && !search.includes(query)) return false;
       if (stars.length && !stars.includes(ranger["Ranger星數"])) return false;
       if (types.length && !types.includes(ranger["類型"])) return false;
       if (elements.length && !elements.includes(ranger["屬性"])) return false;
       if (els.special?.value === "nft" && !isYes(ranger["nft角色"])) return false;
       if (els.special?.value === "event" && !isYes(ranger["降臨關卡角色"])) return false;
-      if (els.special?.value === "talent" && isNone(ranger["才能"])) return false;
-      if (selectedSkillEffect && !skillEffects(ranger).includes(selectedSkillEffect)) return false;
-      if (selectedAbility && !abilityFilterValues(ranger).includes(selectedAbility)) return false;
+      if (els.special?.value === "talent" && (record ? !record.hasTalent : isNone(ranger["才能"]))) return false;
+      if (selectedSkillEffect && !(record?.skills || skillEffects(ranger)).includes(selectedSkillEffect)) return false;
+      if (selectedAbility && !(record?.abilities || abilityFilterValues(ranger)).includes(selectedAbility)) return false;
       if (selectedTalentCondition && !talent.conditions.includes(selectedTalentCondition)) return false;
       if (selectedTalentEffect && !talent.effects.includes(selectedTalentEffect)) return false;
       return true;
@@ -1002,10 +1041,17 @@
     let row = state.rows.find(({ ranger }) => getId(ranger) === id);
     if (!row || !els.modalContent) return false;
     if(state.preview) {
-      const [rows,abilities]=await Promise.all([window.RangerbookV2.rangerPageRows(),window.RangerbookV2.rangerPageAbilities()]);
-      const ranger=rows.find(r=>getId(r)===id);
-      if(!ranger)return false;
-      row={ranger};state.abilityMap=abilities;
+      try {
+        const item=await window.RangerbookV2.singleRanger(id);
+        if(state.selectedId!==id)return false;
+        row={ranger:item.ranger};
+        Object.assign(state.abilityMap,item.abilities);
+      } catch {
+        const [rows,abilities]=await Promise.all([window.RangerbookV2.rangerPageRows(),window.RangerbookV2.rangerPageAbilities()]);
+        const ranger=rows.find(r=>getId(r)===id);
+        if(!ranger)return false;
+        row={ranger};state.abilityMap=abilities;
+      }
     }
     await window.RangerbookEvolution?.ready();
     const animationMeta = state.animationMetaCache.get(id) || null;
@@ -1039,6 +1085,7 @@
 
   function closeModal() {
     if (!els.modal || isDetailPage) return;
+    state.selectedId = "";
     els.modal.hidden = true;
     if (els.modalContent) els.modalContent.innerHTML = "";
     document.body.classList.remove("modal-open");
@@ -1098,6 +1145,8 @@
           renderList();
           // Let the small preview paint before requesting full filter data.
           await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          try { await installIndex(); return; }
+          catch(error) { console.warn("Search index unavailable, loading complete filters",error); }
         }
       }
       const [raw, abilities] = await Promise.all([

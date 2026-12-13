@@ -536,7 +536,15 @@
   }
 
   async function chooseRanger(side, id) {
-    const loaded = await loadFullData();
+    let loaded=state.fullMap.has(id);
+    if(!loaded) {
+      try {
+        const item=await window.RangerbookV2.singleRanger(id);
+        state.fullMap.set(id,item.ranger);
+        buildAbilityIndexes({...state.abilityMap,...item.abilities});
+        loaded=true;
+      } catch { loaded=await loadFullData(); }
+    }
     if (!loaded) {
       renderResult("角色完整資料載入失敗。");
       return;

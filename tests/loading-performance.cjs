@@ -18,7 +18,7 @@ const blocked=new Set(['res/v2/rangers.json','res/v2/abilities.json','res/v2/loc
    if(url.origin!==base)return route.abort();
    let name=decodeURIComponent(url.pathname).replace(/^\//,'');if(name.endsWith('/'))name+='index.html';
    requests.push(name);
-   if(holdBackground && ['res/v2/rangers.json','res/v2/abilities.json'].includes(name))
+   if(holdBackground && name==='res/v2/fast/search.json')
      return backgroundGate.then(()=>route.fulfill({contentType:'application/json',body:read(name)}));
    if(blocked.has(name))return route.fulfill({status:503,body:'large data deliberately unavailable'});
    if(!fs.existsSync(path.join(root,name)))return route.fulfill({status:404,body:''});
@@ -54,6 +54,14 @@ const blocked=new Set(['res/v2/rangers.json','res/v2/abilities.json','res/v2/loc
     await page.locator('#typeFilter input[value="力量型"]').check();
     assert.equal(await page.locator('#typeFilter input:checked').count(),2,'Inline checkboxes are usable after background completion');
   }
+  await page.waitForFunction(()=>!document.querySelector('#rangerAdvancedToggleBtn').disabled);
+  assert.ok(requests.includes('res/v2/fast/search.json'));
+  assert.ok(!requests.some(n=>blocked.has(n)||n.startsWith('assets/js/ranger-animation-')), 'List must skip full databases and animation scripts');
+  await page.locator('.ranger-card').first().click();
+  await page.locator('#rangerModal:not([hidden])').waitFor({timeout:5000});
+  assert.ok(requests.some(n=>n.startsWith('res/v2/fast/ranger/')));
+  assert.ok(!requests.some(n=>blocked.has(n)), 'Summary must only use a single bundle');
+  assert.deepEqual(errors,[]);
   await context.close();
  }}finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

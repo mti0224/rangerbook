@@ -47,7 +47,19 @@
   let gearNameByCode = {};
   let abilityMap = {};
   let rangerByCode = {};
-  let rangerCatalogPromise;
+  let labelsPromise;
+  let modalRequest=0;
+  function prepareLabels() {
+    return labelsPromise ||= window.RangerbookV2.usageLabels().catch(async () => {
+      labelsPromise=null;
+      const [ids,abilities]=await Promise.all([optionalJson(ID_DICT_URL),optionalJson(ABILITY_DATA_URL)]);
+      return {gear:Object.fromEntries(Object.entries(ids).map(([name,code])=>[code,name])),abilities};
+    }).then(({gear,abilities})=>{
+      gearNameByCode=gear;
+      abilityMap=abilities;
+      window.dispatchEvent(new CustomEvent("rangerbook:usage-gear",{detail:gear}));
+    });
+  }
   const modalState = {
     rangerId: "",
     gearPages: { WEAPON: 0, ARMOR: 0, ACC: 0 },
@@ -105,11 +117,11 @@
   async function loadWeeklySnapshot(date, league) {
     // The published history archive is documented as LEGEND-only.
     if (league !== "LEGEND") return null;
-    const index = await optionalJson(HISTORY_BASE_URL + "index.json?t=" + Date.now());
+    const index = await optionalJson(HISTORY_BASE_URL + "index.json");
     const files = Array.isArray(index.files) ? index.files.filter(file => typeof file === "string") : [];
     const monthFiles = files.filter(file => file.includes(date.slice(0, 7)));
     for (const file of monthFiles.length ? monthFiles : files) {
-      const monthly = await optionalJson(HISTORY_BASE_URL + encodeURIComponent(file) + "?t=" + Date.now());
+      const monthly = await optionalJson(HISTORY_BASE_URL + encodeURIComponent(file));
       const snapshot = Array.isArray(monthly.snapshots) ? monthly.snapshots.find(item => item.date === date) : null;
       if (snapshot) return snapshot;
     }
@@ -449,6 +461,7 @@
   }
 
   function closeModal() {
+    modalRequest++;
     if (!elements.modal || elements.modal.hidden) return;
     elements.modal.hidden = true;
     document.body.classList.remove("modal-open");
@@ -467,14 +480,14 @@
   async function load() {
     setStatus("角色使用率資料載入中…");
     try {
-      const [response, idDict, abilities, rangerCatalog] = await Promise.all([
-        fetch(`${DATA_URL}`),
-        optionalJson(ID_DICT_URL),
-        optionalJson(ABILITY_DATA_URL),
-        rangerCatalogPromise ||= window.RangerbookV2.data("fast/ranger-list").catch(error => { rangerCatalogPromise = null; console.warn("Ranger catalog unavailable", error); return {}; }),
+      const request=fetch(DATA_URL);
+      // The league switcher shares this exact fetch with the combination panel.
+      const shared=window.RANGERBOOK_PVP_USAGE_DATA_PROMISE;
+      const [response,rangerCatalog]=await Promise.all([
+        request,window.RangerbookV2.units().catch(()=>({})),window.RangerbookI18n?.ready
       ]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      dataSet = await response.json();
+      dataSet = await shared || await response.json();
       weeklyDate = previousSaturday();
       const league = window.RANGERBOOK_PVP_LEAGUE || dataSet.metadata?.league || "LEGEND";
       weeklySnapshot = null;
@@ -483,10 +496,6 @@
       const requestedWeeklyDate = weeklyDate;
       const weeklyRequest = loadWeeklySnapshot(requestedWeeklyDate, league);
       rangerByCode = Object.fromEntries((rangerCatalog.rangers || []).map(row => [row.rangerCode, row]));
-      gearNameByCode = Object.fromEntries(
-        Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)])
-      );
-      abilityMap = abilities && typeof abilities === "object" ? abilities : {};
       applyScope();
       const snapshot = await weeklyRequest;
       if (weeklyDate === requestedWeeklyDate && requestedWeeklyDate === previousSaturday()) {
@@ -534,7 +543,9 @@
     const trigger = event.target.closest("[data-ranger-id]");
     if (!trigger) return;
     const row = rows.find((item) => String(item.rangerId) === trigger.dataset.rangerId);
-    openModal(row);
+    if(!row)return;
+    const request=++modalRequest;
+    prepareLabels().then(()=>{if(request===modalRequest)openModal(row);});
   });
 
   elements.modalContent?.addEventListener("click", (event) => {
