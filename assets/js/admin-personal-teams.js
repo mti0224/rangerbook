@@ -38,6 +38,9 @@
   let selected = null;
   let busy = false;
   let version = 0;
+  let loading = false;
+  let viewerReady = false;
+  let authAccount = null;
   const section = get("adminPersonalPanel");
   const status = get("adminPersonalStatus");
   const searchForm = get("adminPersonalSearchForm");
@@ -59,6 +62,8 @@
   const challengePanel = get("adminPersonalChallenge");
   const boundPanel = get("adminPersonalBound");
   const unboundPanel = get("adminPersonalUnbound");
+  const confirmPanel = get("adminPersonalImportConfirm");
+  const importButton = get("adminPersonalImport");
 
   function showBindingStep(step) {
     section.dataset.bindingState = "unbound";
@@ -99,13 +104,33 @@
   function adminAllowed() {
     return auth.getUser().logged_in && !auth.getUser().must_change_password && !section.hidden;
   }
+  function syncControls() {
+    for (const item of section.querySelectorAll("button, input, select")) {
+      item.disabled = busy || loading;
+    }
+    importButton.disabled = busy || loading || !confirmPanel.hidden;
+    get("adminPersonalUnbind").disabled = busy || loading || !confirmPanel.hidden;
+  }
   function requestBusy(value) {
     busy = value;
-    for (const item of section.querySelectorAll("button, input, select")) {
-      item.disabled = value;
-    }
+    syncControls();
+  }
+  function closeImportConfirm(restoreFocus = false) {
+    confirmPanel.hidden = true;
+    syncControls();
+    if (restoreFocus && !importButton.disabled) importButton.focus();
+  }
+  async function personalApi(path, options = {}, timeout = 30000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try { return await auth.api(path, { ...options, signal: controller.signal }); }
+    catch (error) {
+      if (controller.signal.aborted) throw new Error(window.RangerbookI18n?.t("member.networkError", "無法連線，若剛才已送出，請先確認目前狀態。") || "Connection timed out. Check the current status before retrying.");
+      throw error;
+    } finally { clearTimeout(timer); }
   }
   function clearPrivateView() {
+    closeImportConfirm();
     selected = null;
     selectedPanel.hidden = true;
     challengePanel.hidden = true;
@@ -114,7 +139,7 @@
     candidatesPanel.replaceChildren();
     showBindingStep("search");
     const viewer = get("adminPersonalViewer");
-    if (viewer) { viewer.hidden = true; viewer.removeAttribute("src"); }
+    if (viewer) { viewerReady = false; viewer.hidden = true; viewer.removeAttribute("src"); }
     get("adminPersonalUnbindForm").hidden = true;
     get("adminPersonalUnbindPassword").value = "";
     get("adminPersonalMedal").value = "";
@@ -146,23 +171,29 @@
     viewer.hidden = !populated;
     if (populated) {
       // Own authenticated API is queried by the embedded existing search renderer.
-      viewer.src = "../pvp/search/?personal=1";
+      if (viewerReady && viewer.getAttribute("src")) {
+        viewer.contentWindow?.postMessage({ type: "rangerbook-personal-refresh" }, window.location.origin);
+      } else {
+        viewerReady = false;
+        viewer.src = "../pvp/search/?personal=1";
+      }
     } else {
+      viewerReady = false;
       viewer.removeAttribute("src");
     }
   }
 
-  async function refresh() {
+  async function refresh(force = false) {
+    if (!adminAllowed() || loading || (!force && (busy || !confirmPanel.hidden))) return;
     const id = ++version;
+    loading = true;
     clearPrivateView();
-    searchForm.hidden = false;
-    candidatesPanel.hidden = false;
-    if (!adminAllowed()) return;
-    await window.RangerbookI18n?.ready;
-    if (id !== version || !adminAllowed()) return;
-    setStatus(t("status.loading", "讀取個人隊伍狀態中…"));
+    syncControls();
     try {
-      const info = await auth.api("/member/game-binding/status");
+      await window.RangerbookI18n?.ready;
+      if (id !== version || !adminAllowed()) return;
+      setStatus(t("status.loading", "讀取個人隊伍狀態中…"));
+      const info = await personalApi("/member/game-binding/status", {}, 15000);
       if (id !== version || !adminAllowed()) return;
       if (info.bound) {
         section.dataset.bindingState = "bound";
@@ -171,7 +202,7 @@
         placeStatus();
         const player = info.player || {};
         get("adminPersonalBoundLabel").textContent = player.player_name || t("status.unknownPlayer","未知玩家");
-        const privateInfo = await auth.api("/member/personal-teams");
+        const privateInfo = await personalApi("/member/personal-teams", {}, 15000);
         if (id !== version || !adminAllowed()) return;
         drawTeams(privateInfo.teams);
         if (privateInfo.teams && (!Array.isArray(privateInfo.teams.pvpteam) || !Array.isArray(privateInfo.teams.guildwar))) {
@@ -186,6 +217,8 @@
       if (status.textContent === t("status.loading","讀取個人隊伍狀態中…")) setStatus("");
     } catch (error) {
       if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.loadFailed"), true);
+    } finally {
+      if (id === version) { loading = false; syncControls(); }
     }
   }
 
@@ -290,7 +323,8 @@
       });
       if (id !== version || !adminAllowed()) return;
       if (response.verified) {
-        await refresh();
+        await refresh(true);
+        if (!adminAllowed()) return;
         setStatus(t("status.verified","驗證成功！請先恢復 Ranger 原本位置，再匯入隊伍。"));
       } else {
         setStatus(serverMessage(response.message, "status.noSwap"), true);
@@ -302,21 +336,36 @@
     }
   });
 
-  get("adminPersonalImport").addEventListener("click", async () => {
-    if (!adminAllowed() || busy) return;
-    if (!window.confirm(t("status.confirmImport","確認已恢復驗證時交換的 Ranger 位置？現在要匯入自己的隊伍嗎？"))) return;
+  importButton.addEventListener("click", () => {
+    if (!adminAllowed() || busy || loading || boundPanel.hidden) return;
+    get("adminPersonalImportQuestion").textContent = t("status.confirmImport","確認已恢復驗證時交換的 Ranger 位置？現在要匯入自己的隊伍嗎？");
+    confirmPanel.hidden = false;
+    syncControls();
+    get("adminPersonalImportCancel").focus();
+  });
+  get("adminPersonalImportCancel").addEventListener("click", () => closeImportConfirm(true));
+  confirmPanel.addEventListener("keydown", event => {
+    if (event.key === "Escape") { event.preventDefault(); closeImportConfirm(true); }
+  });
+  get("adminPersonalImportAccept").addEventListener("click", async () => {
+    if (!adminAllowed() || busy || loading || boundPanel.hidden || confirmPanel.hidden) return;
     const id = version;
     requestBusy(true);
+    closeImportConfirm();
     setStatus(t("status.importing","正在匯入最新隊伍…"));
     try {
-      await auth.api("/member/personal-teams/import", { method: "POST" });
+      const payload = await personalApi("/member/personal-teams/import", { method: "POST" });
       if (id !== version || !adminAllowed()) return;
-      await refresh();
+      if (!payload?.ok || !payload.teams || !importedTime(payload.importedAtUtc)) {
+        throw new Error(t("status.importFailed","匯入失敗，請確認目前狀態。"));
+      }
+      get("adminPersonalLastImported").textContent = f("status.lastImported", [importedTime(payload.importedAtUtc)], "最後匯入時間：%N1");
+      drawTeams(payload.teams);
       setStatus(t("status.imported","個人隊伍已更新。"));
     } catch (error) {
       if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.importFailed"), true);
     } finally {
-      requestBusy(false);
+      if (id === version) { requestBusy(false); importButton.focus(); }
     }
   });
 
@@ -342,7 +391,8 @@
         method: "POST", body: JSON.stringify({ password })
       });
       if (id !== version || !adminAllowed()) return;
-      await refresh();
+      await refresh(true);
+      if (!adminAllowed()) return;
       setStatus(t("status.unbound","已解除綁定，可重新搜尋並綁定其他遊戲帳號。"));
     } catch (error) {
       if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.unbindFailed"), true);
@@ -358,19 +408,23 @@
     if (event.data?.type !== "rangerbook-personal-viewer-height") return;
     const height = Number(event.data.height);
     if (Number.isFinite(height) && height >= 300 && height <= 9000) {
+      viewerReady = true;
       viewer.style.height = Math.ceil(height) + "px";
     }
   });
 
   window.addEventListener("rangerbook:auth-changed", event => {
-    if (!event.detail?.logged_in || event.detail.must_change_password) {
+    const account = event.detail?.logged_in && !event.detail.must_change_password ? event.detail.account || null : null;
+    if (account !== authAccount || !account) {
+      authAccount = account;
       ++version;
+      loading = false;
+      busy = false;
       clearPrivateView();
-      return;
+      if (adminAllowed()) refresh();
     }
-    if (adminAllowed()) refresh();
   });
   window.addEventListener("rangerbook:personal-teams-open", () => { if (adminAllowed()) refresh(); });
   window.RangerbookPersonalTeams = { refresh };
-  auth.ready().then(() => { if (adminAllowed()) refresh(); });
+  auth.ready().then(() => { if (adminAllowed()) { authAccount = auth.getUser().account; refresh(); } });
 })();

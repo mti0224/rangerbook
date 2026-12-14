@@ -13,7 +13,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   let user={logged_in:true,account:'fixture-user',role:'user'},factor=false,email=null,proof=0,reauthRate=false,offline=false,hold=false,release;
   let accountRace=false,accountOffline=false;
   let loginMfa=false,loginPasswordChange=false,invalidLink=false,failCancel=false,expireFactor=false,mailPaused=false;
-  let gameChallenge=null,gameBound=false,swapAttempts=0,searchMode="results";
+  let gameChallenge=null,gameBound=false,swapAttempts=0,searchMode="results",importFails=false;
   const calls=[],errors=[],outbound=[];
   await context.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url());
@@ -72,6 +72,10 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
         else {gameBound=true;gameChallenge=null;data={verified:true};}
       }
       if(url.pathname==='/member/personal-teams')data={bound:gameBound,teams:{pvpteam:[],guildwar:[]}};
+       if(url.pathname==='/member/personal-teams/import'){
+         if(importFails)return route.fulfill({status:502,json:{detail:'fixture failure'},headers});
+         data={ok:true,importedAtUtc:'2026-10-25T01:02:03Z',teams:{pvpteam:[],guildwar:[]}};
+       }
       if(url.pathname.startsWith('/admin/'))data={items:[]};
       return route.fulfill({json:data,headers});
     }
@@ -344,7 +348,30 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   assert.equal(await page.locator('#adminPersonalBoundLabel').innerText(),'Fixture');
   assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/24 09:02:03/);
   assert.equal(await page.locator('#adminPersonalStatus').evaluate(el=>el.parentElement.id),'adminPersonalAccountCard');
-  // Sidebar logout is quiet on success; failure behavior is covered by security-browser.
+  // Native dialogs can be suppressed by in-app browsers. Never use one for import.
+   await page.evaluate(()=>{window.confirm=()=>{throw new Error('native confirm must not be used');};});
+   const importCount=()=>calls.filter(c=>c.path==='/member/personal-teams/import'&&c.method==='POST').length;
+   const beforeImport=importCount();
+   await page.locator('#adminPersonalImport').click();
+   await page.locator('#adminPersonalImportConfirm').waitFor();
+   await page.locator('#adminPersonalImportCancel').click();
+   assert.equal(importCount(),beforeImport);
+   assert.equal(await page.locator('#adminPersonalImportConfirm').isVisible(),false);
+   importFails=true;
+   await page.locator('#adminPersonalImport').click();
+   await page.locator('#adminPersonalImportAccept').click();
+   await page.locator('#adminPersonalStatus.error').waitFor();
+   assert.equal(importCount(),beforeImport+1);
+   importFails=false;
+   await page.locator('#adminPersonalImport').click();
+   const beforeReads=calls.filter(c=>c.path==='/member/game-binding/status'||c.path==='/member/personal-teams').length;
+   await page.locator('#adminPersonalImportAccept').click();
+   await page.waitForFunction(()=>!document.querySelector('#adminPersonalImport').disabled);
+   assert.equal(importCount(),beforeImport+2);
+   assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/25 09:02:03/);
+   assert.equal(await page.locator('#adminPersonalStatus.error').count(),0);
+   assert.equal(calls.filter(c=>c.path==='/member/game-binding/status'||c.path==='/member/personal-teams').length,beforeReads,'Import reuses response without redundant reads');
+   // Sidebar logout is quiet on success; failure behavior is covered by security-browser.
   await go('/forgot-password/');await menu();await page.locator('.gt-user-navigation button[data-i18n="member.logout"]').click();
   await page.waitForFunction(()=>!window.RangerbookAuth.getUser().logged_in);
   await page.waitForFunction(()=>document.querySelector('.gt-logout-status').hidden&&document.querySelector('.gt-logout-status').textContent==='');

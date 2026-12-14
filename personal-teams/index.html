@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261013-v2.5">
   <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261010a">
   <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261014-toggle1">
-  <link rel="stylesheet" href="../assets/css/member.css?v=20261209-gid2">
+  <link rel="stylesheet" href="../assets/css/member.css?v=20261215-import1">
 </head>
 <body class="gt-app"><div id="site-header"></div><main class="page personal-teams-page"><div class="admin-shell"><section class="page-title member-banner"><p class="eyebrow member-banner-brand" lang="en">LINE Rangers Database</p><h1 data-i18n="member.personalTitle">個人隊伍</h1><p data-i18n="member.personalIntro">檢視並分析你的遊戲隊伍</p></section><section id="memberGate" class="admin-card"><a href="../login/" data-i18n="member.goLogin">前往登入</a></section>      <section id="adminPersonalPanel" class="admin-workspace-panel" hidden>
         <div id="adminPersonalUnbound" class="admin-card personal-verify personal-binding-card" data-step="search">
@@ -72,6 +72,13 @@
             <button id="adminPersonalImport" class="primary" type="button" data-i18n="admin.personal.bound.import">匯入／更新我的隊伍</button>
             <button id="adminPersonalUnbind" class="secondary" type="button" data-i18n="admin.personal.bound.unbind">解除遊戲帳號綁定</button>
           </div>
+          <div id="adminPersonalImportConfirm" class="personal-import-confirm" role="group" aria-labelledby="adminPersonalImportQuestion" hidden>
+            <p id="adminPersonalImportQuestion"></p>
+            <div class="admin-actions">
+              <button id="adminPersonalImportCancel" class="secondary" type="button" data-i18n="member.cancel">取消</button>
+              <button id="adminPersonalImportAccept" class="primary" type="button" data-i18n="member.confirm">確認</button>
+            </div>
+          </div>
           <p id="adminPersonalLastImported" class="admin-muted"></p>
           <form id="adminPersonalUnbindForm" class="admin-form personal-unbind-form" hidden>
             <h4 data-i18n="admin.personal.unbind.title">請確認解除綁定</h4>
@@ -93,6 +100,6 @@
 
 </div></main>
 <script src="../assets/js/v2-data.js"></script><script src="../assets/js/site.js?v=20261209-gid4"></script><script src="../assets/js/admin-auth.js"></script>
-<script src="../assets/js/admin-personal-teams.js?v=20261209-gid4"></script>
+<script src="../assets/js/admin-personal-teams.js?v=20261215-import1"></script>
 <script src="../assets/js/member-page.js"></script>
 </body></html>
