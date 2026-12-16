@@ -514,6 +514,37 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
       if (group && !a.classList.contains("gt-nav-hub")) expandGroup(group);
     }
   });
+  const navItems = new Map([...gtNav.children].map(item => {
+    const key = (item.dataset.i18n || item.firstElementChild.dataset.i18n).slice(4);
+    return [key, item];
+  }));
+  const moreSection = document.createElement("div");
+  moreSection.className = "gt-user-navigation";
+  const moreLabel = document.createElement("div");
+  moreLabel.className = "gt-sidebar-label";
+  moreLabel.dataset.i18n = "nav.moreSection";
+  moreLabel.textContent = "更多";
+  moreSection.append(moreLabel, navItems.get("about"), navItems.get("sponsor"));
+
+  const extraQueries = document.createElement("div");
+  extraQueries.id = "gt-extra-queries";
+  extraQueries.hidden = true;
+  const primaryKeys = ["rangers", "gear", "pvp", "ability"];
+  const primaryItems = primaryKeys.map(key => navItems.get(key));
+  extraQueries.append(...[...gtNav.children].filter(item => !primaryItems.includes(item)));
+  gtNav.append(...primaryItems);
+  const moreButton = document.createElement("button");
+  moreButton.type = "button";
+  moreButton.className = "gt-nav-hub";
+  moreButton.dataset.i18n = "nav.moreQueries";
+  moreButton.textContent = "更多...";
+  moreButton.setAttribute("aria-controls", extraQueries.id);
+  moreButton.setAttribute("aria-expanded", "false");
+  moreButton.addEventListener("click", () => {
+    extraQueries.hidden = !extraQueries.hidden;
+    moreButton.setAttribute("aria-expanded", String(!extraQueries.hidden));
+  });
+  gtNav.append(moreButton, extraQueries);
   const gtFoot = document.createElement("div");
   gtFoot.className = "gt-sidebar-bottom";
   const gtFootCaption = document.createElement("span");
@@ -534,14 +565,19 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   gtUserLabel.dataset.i18n = "member.user";
   gtUserLabel.textContent = "個人頁面";
   gtUserGroup.append(gtUserLabel);
-  const gtMemberLinks=[];
-  for (const [path,key,label] of [["personal-teams/","member.personalTeams","個人遊戲隊伍"],["account/","member.security","隱私權與密碼"]]) {
-    const link=document.createElement("a");link.href=rootPrefix+path;link.dataset.i18n=key;link.textContent=label;link.hidden=true;
-    if(gtPath.startsWith(rootPrefix+path))link.setAttribute("aria-current","page");
-    gtMemberLinks.push(link);gtUserGroup.append(link);
-  }
-  gtUserGroup.append(gtAdminLink);
-  const gtLoginLink=document.createElement("a");gtLoginLink.href=rootPrefix+"login/";gtLoginLink.dataset.i18n="member.login";gtLoginLink.textContent="登入";
+  const teamLink = document.createElement("a");
+  teamLink.href = rootPrefix + "personal-teams/";
+  teamLink.dataset.i18n = "nav.teamAnalysis";
+  teamLink.textContent = "隊伍分析";
+  if (gtPath.startsWith(rootPrefix + "personal-teams/")) teamLink.setAttribute("aria-current", "page");
+  gtUserGroup.append(teamLink);
+  const accountLink = document.createElement("a");
+  accountLink.href = rootPrefix + "account/";
+  accountLink.dataset.i18n = "member.security";
+  accountLink.textContent = "隱私權與密碼";
+  accountLink.hidden = true;
+  if (gtPath.startsWith(rootPrefix + "account/")) accountLink.setAttribute("aria-current", "page");
+  gtUserGroup.append(accountLink, gtAdminLink);
   const gtLogout=document.createElement("button");gtLogout.type="button";gtLogout.dataset.i18n="member.logout";gtLogout.textContent="登出";gtLogout.hidden=true;
   const gtLogoutStatus=document.createElement("p");gtLogoutStatus.setAttribute("role","status");gtLogoutStatus.className="gt-logout-status";gtLogoutStatus.hidden=true;
   gtLogout.addEventListener("click",async()=>{
@@ -558,7 +594,8 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     }catch {gtLogoutStatus.textContent=window.RangerbookI18n?.t("member.logoutFailed","登出失敗，請檢查網路後重試。");}
     finally{gtLogout.disabled=false;}
   });
-  gtUserGroup.append(gtLoginLink,gtLogout,gtLogoutStatus);gtNav.append(gtUserGroup);
+  gtUserGroup.append(gtLogout, gtLogoutStatus);
+  gtNav.append(gtUserGroup, moreSection);
   gtFoot.append(gtFootCaption);
   gtSidebar.append(gtDrawerTop, gtLabel, gtNav, gtFoot);
 
@@ -568,8 +605,8 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     const complete = user?.logged_in && !user.must_change_password && !user.mfa_required && !user.setup_required;
     const admin = complete && ["admin","super_admin"].includes(user.role);
     gtUserGroup.hidden = false;
-    gtMemberLinks.forEach(link=>link.hidden=!complete);
-    gtLoginLink.hidden=Boolean(complete);
+    accountLink.hidden = !complete;
+
     gtLogout.hidden=!(complete||user?.mfa_required||user?.setup_required||user?.must_change_password);
     gtAdminLink.hidden = !admin;
     gtProtectedLinks.forEach(({ link, roles }) => {
