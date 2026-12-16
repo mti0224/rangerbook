@@ -91,6 +91,16 @@ async function assertTranslated(page,locale,selector) {
       page.setDefaultTimeout(20000);
       const errors=[];page.on('pageerror',error => errors.push(error.message));
       await ready(page,'/settings/');
+      for (const key of ['nav.moreQueries', 'nav.moreSection', 'nav.teamAnalysis']) {
+        const label = page.locator(`#gt-site-drawer [data-i18n="${key}"]`);
+        assert.equal(await label.innerText(), expected(key,locale), `${locale} sidebar label: ${key}`);
+      }
+      const more = page.locator('#gt-site-drawer [data-i18n="nav.moreQueries"]');
+      assert.equal(await more.getAttribute('aria-expanded'),'false');
+      await more.click();
+      assert.equal(await more.getAttribute('aria-expanded'),'true');
+      await more.click();
+      assert.equal(await more.getAttribute('aria-expanded'),'false');
       // Existing attributes changed after insertion must translate, without observer loops.
       await page.evaluate(() => {const button=document.createElement('button');button.id='qaAttrs';button.textContent='QA';document.body.append(button);});
       await page.locator('#qaAttrs').evaluate(el => {

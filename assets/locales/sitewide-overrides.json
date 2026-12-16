@@ -3442,5 +3442,26 @@
     "en": "No PvP records are currently available.",
     "th": "ยังไม่มีข้อมูล PvP",
     "jp": "現在、該当するPvP記録はありません。"
+  },
+  {
+    "key": "UI:nav.moreQueries",
+    "zh_TW": "更多...",
+    "en": "More...",
+    "th": "เพิ่มเติม...",
+    "jp": "もっと見る..."
+  },
+  {
+    "key": "UI:nav.moreSection",
+    "zh_TW": "更多",
+    "en": "More",
+    "th": "เพิ่มเติม",
+    "jp": "その他"
+  },
+  {
+    "key": "UI:nav.teamAnalysis",
+    "zh_TW": "隊伍分析",
+    "en": "Team analysis",
+    "th": "วิเคราะห์ทีม",
+    "jp": "チーム分析"
   }
 ]
