@@ -566,7 +566,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   gtUserLabel.textContent = "個人頁面";
   gtUserGroup.append(gtUserLabel);
   const teamLink = document.createElement("a");
-  teamLink.href = rootPrefix + "personal-teams/";
+  teamLink.href = rootPrefix + "login/";
   teamLink.dataset.i18n = "nav.teamAnalysis";
   teamLink.textContent = "隊伍分析";
   if (gtPath.startsWith(rootPrefix + "personal-teams/")) teamLink.setAttribute("aria-current", "page");
@@ -605,6 +605,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     const complete = user?.logged_in && !user.must_change_password && !user.mfa_required && !user.setup_required;
     const admin = complete && ["admin","super_admin"].includes(user.role);
     gtUserGroup.hidden = false;
+    teamLink.href = rootPrefix + (complete ? "personal-teams/" : "login/");
     accountLink.hidden = !complete;
 
     gtLogout.hidden=!(complete||user?.mfa_required||user?.setup_required||user?.must_change_password);
