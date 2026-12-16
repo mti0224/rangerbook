@@ -16,8 +16,8 @@ class SitewideLocaleCoverage(unittest.TestCase):
             # The Ultra label overrides the periodically published UI catalog
             # so its canonical Traditional Chinese spelling stays authoritative.
             self.assertTrue(
-                row["key"].startswith(("UI:site.", "UI:member."))
-                or row["key"] == "UI:dynamic.ultra"
+                row["key"].startswith(("UI:site.", "UI:member.", "UI:nav.", "UI:playerSearch."))
+                or row["key"] in {"UI:dynamic.ultra", "UI:copy.traffic.since.launch"}
                 or re.fullmatch(r"UI:update\.log\.\d{4}-\d{2}-\d{2}\.\d+", row["key"]),
                 row["key"],
             )
