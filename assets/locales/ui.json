@@ -1,5 +1,8 @@
 {
   "zh-Hant": {
+    "nav.moreQueries": "更多...",
+    "nav.moreSection": "更多",
+    "nav.teamAnalysis": "隊伍分析",
     "nav.home": "首頁",
     "nav.rangers": "Rangers",
     "nav.pvp": "PvP",
@@ -867,6 +870,9 @@
     "analysis.role.noData": "—"
   },
   "en": {
+    "nav.moreQueries": "More...",
+    "nav.moreSection": "More",
+    "nav.teamAnalysis": "Team analysis",
     "nav.home": "Home",
     "nav.rangers": "Rangers",
     "nav.pvp": "PvP",
@@ -1734,6 +1740,9 @@
     "analysis.role.noData": "—"
   },
   "th": {
+    "nav.moreQueries": "เพิ่มเติม...",
+    "nav.moreSection": "เพิ่มเติม",
+    "nav.teamAnalysis": "วิเคราะห์ทีม",
     "analysis.help.open": "ดูคำอธิบายการวิเคราะห์อุปกรณ์",
     "analysis.help.title": "คำอธิบายการวิเคราะห์อุปกรณ์",
     "analysis.help.gearTitle": "อาวุธ / ชุดเกราะ / เครื่องประดับ",
@@ -1877,6 +1886,9 @@
     "analysis.role.noData": "—"
   },
   "jp": {
+    "nav.moreQueries": "もっと見る...",
+    "nav.moreSection": "その他",
+    "nav.teamAnalysis": "チーム分析",
     "analysis.help.open": "装備分析の説明を見る",
     "analysis.help.title": "装備分析について",
     "analysis.help.gearTitle": "武器／防具／アクセサリー",
