@@ -191,3 +191,6 @@ body.gt-app .gt-user-navigation { margin-top: .85rem; padding-top: .65rem; borde
 .gt-user-navigation > button:hover { background:var(--soft); }
 .gt-logout-status { font-size:.8rem; color:var(--text); padding-inline:12px; }
 .gt-logout-status:empty { display:none; }
+
+body.gt-app .gt-sidebar-nav > .gt-nav-hub[aria-expanded="true"]::after { transform: rotate(45deg); }
+body.gt-app .gt-sidebar-nav [hidden] { display: none !important; }
