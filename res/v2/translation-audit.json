@@ -1,5 +1,6757 @@
 {
     "schemaVersion": 2,
+    "referencedTranslationGaps": [
+        {
+            "key": "ABILITY:aab238_repeatCooltimeAdd_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:aab238_repeatCooltimeAdd_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab001_sleep_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab002_poison_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab003_reaper_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab004_ink_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab005_sirensong_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab201_flight_enemy_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab201_flight_enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab202_buildatk_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab203_ghost_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab211_passres_non_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab211_passres_non_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab224_cooltimeadd2_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab224_cooltimeadd2_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab225_aMirror_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab225_aMirror_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab227_st_kback2str_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab227_st_kback2str_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab237_repeatMineralAdd_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab237_repeatMineralAdd_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab238_repeatCooltimeAdd_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab238_repeatCooltimeAdd_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab302_fortune_fir_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab302_fortune_fir_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab601_def_missile_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab601_def_missile_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab701_team_fire_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab701_team_fire_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab702_team_str_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab702_team_str_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab703_team_brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab703_team_brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab905_st_kback_agi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab905_st_kback_agi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab905_st_kback_int_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab905_st_kback_int_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab905_st_kback_str_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab905_st_kback_str_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "ABILITY:ab_tlt_enemy_skill_ignore_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_acc_0107_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_amr_0107_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_test_acc_003_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_test_amr_002_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_test_wpn_001_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_wpn_0107_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "EQUIP:eq_wpn_test6_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1101_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1101_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1102_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1102_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1103_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1103_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1104_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1104_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1105_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1105_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1204_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:csk1204_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk1615_brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk83001_william_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk83001_william_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk83005_oliver_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk83005_oliver_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk83009_samuel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk83009_samuel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85003_clara_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85003_clara_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85004_manager_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85004_manager_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85005_ham_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85005_ham_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85009_metalman_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85009_metalman_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85010_mettaur_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85010_mettaur_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85011_willy_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85011_willy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85015_virgo_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85015_virgo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85016_gemini_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85016_gemini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85017_crush_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85017_crush_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85018_frankie_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85018_frankie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85019_jacob_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85019_jacob_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85020_sachiel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85020_sachiel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85021_ramiel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85021_ramiel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85022_naraku_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85022_naraku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85023_vega_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85023_vega_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85024_ryu_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85024_ryu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85025_shadow_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85025_shadow_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85026_eggman_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85026_eggman_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85027_ryuji_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85027_ryuji_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85028_naga_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk85028_naga_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk90055_eugene_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk910055_eugene_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91042_poppi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91042_poppi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91043_ryoko_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91043_ryoko_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91044_akira_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91044_akira_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91048_sena_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91050_eva_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91050_eva_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91055_eugene_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91057_koichi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91057_koichi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91058_hanabi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91058_hanabi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91066_koji_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91086_trini_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91086_trini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91089_dorby_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91089_dorby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91090_safety_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91090_safety_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91091_ted_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91091_ted_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91093_wang_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91093_wang_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91095_harris_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91095_harris_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91097_grill_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91098_julian_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91100_mephisto_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91102_yako_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:hsk91104_zila_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1241_brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1241_skbrown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1241_skbrown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1501sk_cony_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1501sk_cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1615_brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk1615_brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8006_paimon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8006_paimon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8007_bunnyking_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8007_bunnyking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8008_sano_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8008_sano_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8009_bigflower_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8009_bigflower_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8010_dudu_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk8010_dudu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81011_captain_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81011_captain_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81012_paku_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81012_paku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81013_p7_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81013_p7_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81014_wink_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81014_wink_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81015_tulu_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81015_tulu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81016_romi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81016_romi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81017_baron_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81017_baron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81018_gabriel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81020_ubis_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81021_engine_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81022_camcam_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81023-bongo_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81024_torres_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81025_harris_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81026-kimura_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81027_jackjim_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81029-drpaimon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81030-wingwing_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81031-bacon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk81032-kaku_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83001_william_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83001_william_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83002_pepe_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83002_pepe_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83003_jayden_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83003_jayden_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83004_carter_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83004_carter_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83005_oliver_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83005_oliver_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83006_lincoln_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83006_lincoln_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83007_grayson_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83007_grayson_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83008_joshua_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83008_joshua_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83009_samuel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83009_samuel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83010_issac_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83010_issac_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83011_henry_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83011_henry_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83012_levi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk83012_levi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85003_clara_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85003_clara_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85004_manager_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85004_manager_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85005_ham_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85005_ham_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85009_metalman_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85009_metalman_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85010_mettaur_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85010_mettaur_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85011_willy_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85011_willy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85015_virgo_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85015_virgo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85016_gemini_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85016_gemini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85017_crush_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85017_crush_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85018_frankie_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85018_frankie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85019_jacob_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85019_jacob_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85020_sachiel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85020_sachiel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85021_ramiel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85021_ramiel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85022_naraku_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85022_naraku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85023_vega_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85023_vega_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85024_ryu_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85024_ryu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85025_shadow_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85025_shadow_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85026_eggman_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85026_eggman_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85027_ryuji_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85027_ryuji_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85028_naga_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk85028_naga_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91038_tevez_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91038_tevez_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91039_adi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91039_adi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91040_pookie_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91040_pookie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91041_cheroki_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91041_cheroki_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91042_poppi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91042_poppi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91043_ryoko_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91043_ryoko_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91044_akira_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91044_akira_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91047_mabebe_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91050_eva_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91052_ralph_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91052_ralph_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91053_guru_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91053_guru_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91054_judy_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91054_judy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91055_eugene_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91056_tunga_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91056_tunga_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91057_koichi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91058_hanabi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91058_hanabi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91086_trini_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91086_trini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91087_toast_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91087_toast_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91088_takoko_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91088_takoko_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91089_dorby_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91089_dorby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91090_safety_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91090_safety_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91091_ted_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91091_ted_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91092_tyrion_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91092_tyrion_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91093_wang_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91093_wang_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91094_mason_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91094_mason_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91095_harris_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91095_harris_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91096_swager_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91097_grill_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91098_julian_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91099_mika_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91100_mephisto_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91102_yako_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91103_vetive_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91104_zila_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91105_tapir_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk91106_atok_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:sk_ab_revival_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk1163_sally_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk1163_sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8006_paimon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8006_paimon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8007_bunnyking_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8007_bunnyking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8008_sano_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8008_sano_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8009_bigflower_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk8009_bigflower_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81011_captain_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81011_captain_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81012_paku_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81012_paku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81013_p7_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81013_p7_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81014_wink_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81014_wink_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81015_tulu_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81015_tulu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81016_romi_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81016_romi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81017_baron_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81017_baron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81018_gabriel_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81020_ubis_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81021_engine_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81022_camcam_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81023-bongo_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81024_torres_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81025_harris_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81026-kimura_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81027_jackjim_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81029-drpaimon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81030-wingwing_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81031-bacon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "SKILL:usk81032-kaku_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g998-labirinth2_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g998-labirinth3_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g998-labirinth4_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g998-labirinth5_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g998-labirinth6_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g998-labirinth_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g999-labirinth2_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g999-labirinth3_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:g999-labirinth_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1009hsk-sally_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1009hsk-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1009sk-sally_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1009sk-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1009usk-sally_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1009usk-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1063hsk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1063hsk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1063usk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1063usk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1083sk-crush_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1083sk-crush_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1131hsk-king_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1131hsk-king_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1131usk-king_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1131usk-king_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1138sk-james_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1138sk-james_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1174hsk-cony_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1174hsk-cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1197sk-boss_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1197sk-boss_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1212hsk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1212hsk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1239u-jessica_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1241sk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1241sk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1276sk-cony_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1276sk-cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1286sk-sally_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1286sk-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1352hsk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1352hsk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1352sk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1352sk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1353sk-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1353sk-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1381sk-mk_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1381sk-mk_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1501sk-cony_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1501sk-cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u1582e-cony_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u2011hsk-mettaur_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u2011hsk-mettaur_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u2011sk-mettaur_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u2011sk-mettaur_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3911-tuto-brown_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3911-tuto-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3912-tuto-jessica_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3912-tuto-jessica_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3913-tuto-cony_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3913-tuto-cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3914-tuto-james_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3914-tuto-james_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3914sk-tuto-james_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3914sk-tuto-james_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3915-tuto-moon_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3915-tuto-moon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3998e-cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u3999e-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40001-bella_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40002-ham_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40003-ron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40004-pico_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40005-crush_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40006-dickey_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40007-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40008-boss_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40009-moon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40010-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40011-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40012-moon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40013-moon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40014-brown_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40015-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40016-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u40016sk-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u462e-sally_desc",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u462e-sally_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u471sk-cony_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50081-robert_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50082-diana_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50083-yeso_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50084-lulu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50085-kaku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50086-rudy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50087-sujin_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50088-paku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50089-aron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50090-rio_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50091-ted_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50092-trini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50093-drum01_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50094-drum02_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u50095-kamenrider_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60001-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60002-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60003-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60011-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60012-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60013-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60021-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60022-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60023-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60031-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60032-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60033-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60041-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60042-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60043-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60051-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60052-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u60053-enemy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80001-cage_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80002-cage_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80011-sandra_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80013-nikita_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80014-dorby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80015-jane_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80016-adi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80017-bowwow_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80018-dounus_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80019-isabel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80020-obed_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80021-croc_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80022-sujin_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80023-eric_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80024-pookie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80025-shuky_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80027-grill_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80029-spade_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80030-mika_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80031-wei_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80032-kirara_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80033-flavor_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80035-kuku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80036-zooka_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80037-onyx_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80038-dice_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u80039-marvin_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81001-kingking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81002-eagly_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81003-sooa_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81004-mephisto_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81005-thor_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81006-paimon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81007-bunnyking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81008-sano_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81009-bigflower_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81010-dudu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81011-captain_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81012-paku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81013-p7_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81014-wink_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81015-tulu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81016-romi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81017-baron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81018-gabriel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81020-ubis_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81021-engine_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81022-camcam_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81023-bongo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81024-torres_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81025-harris_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81026-kimura_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81027-jackjim_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81028-rio_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81029-drpaimon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81030-wingwing_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81031-bacon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u81032-kaku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82001-vetive_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82002-yoyo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82003-pinky_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82004-diesel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82005-scofield_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82006-lulu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82007-ubis_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82008-fishu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82009-izac_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82010-hide_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82011-airi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82012-raso_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82013-caco_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82014-magma_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82015-bunnyking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82016-kamenrider_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u82016-shuky_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83001-william_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83002-pepe_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83003-jayden_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83004-carter_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83005-oliver_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83006-lincoln_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83007-grayson_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83008-joshua_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83009-samuel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83010-issac_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83011-henry_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u83012-levi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85000-lia_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85001-alice_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85002-boss_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85003-clara_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85004-manager_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85005-ham_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85006-luis_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85007-simon_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85008-cherina_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85009-metalman_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85010-mettaur_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85010sk-mettaur_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85011-willy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85013-sisi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85014-sol_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85015-virgo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85016-gemini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85017-crush_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85018-frankie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85019-jacob_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85020-sachiel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85021-ramiel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85022-naraku_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85023-vega_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85024-ryu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85025-shadow_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85026-eggman_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85027-ryuji_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u85028-naga_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90242-crespo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90243-owen_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90244-overmas_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90245-rooney_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90246-maldiny_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90247-pirlo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u90248-cruyff_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91001-grey_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91002-ro-515_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91003-bomby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91004-nikita_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91005-nut_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91006-izac_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91007-abby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91008-colo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91009-vincent_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91010-cater_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91011-della_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91012-hajard_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91013-isabel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91014-guss_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91015-caco_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91016-obed_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91017-jane_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91018-aron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91019-dave_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91020-rio_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91021-liam_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91022-thor_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91023-lukie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91024-rudy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91025-jerome_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91026-eric_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91027-ruru_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91028-paul_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91029-croc_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91030-baal_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91031-gerard_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91032-kaldi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91033-cenovis_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91034-yena_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91035-kirara_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91036-mumu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91037-kimura_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91038-tevez_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91039-adi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91040-pookie_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91041-cheroki_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91042-poppi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91043-ryoko_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91044-akira_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91045-tyler_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91046-creamy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91047-mabebe_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91048-sena_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91049-convini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91050-eva_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91051-kyubae_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91052-ralph_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91053-guru_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91054-judy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91055-eugene_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91056-tunga_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91057-koichi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91058-hanabi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91061-kyubae2_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91062-creamy2_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91063-tyler2_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91064-navy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91065-dunce_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91066-koji_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91067-mundo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91068-richard_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91069-craig_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91070-piki_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91071-ryo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91072-amber_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91073-coocoo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91074-dice_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91075-crocky_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91076-spade_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91077-kingking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91079-didier_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91080-sujin_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91081-romi_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91082-death_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91083-crow_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91084-ade_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91085-bunnyking_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91086-trini_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91087-toast_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91088-takoko_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91089-dorby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91090-safety_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91091-ted_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91092-tyrion_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91093-wang_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91094-mason_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91095-harris_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91096-swager_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91097-grill_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91098-julian_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91099-mika_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91100-mephisto_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91102-yako_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91103-vetive_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91104-zila_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91105-tapir_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91106-atok_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91107-logan_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91108-piper_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91109-audrey_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91110-harper_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91111-alexander_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91112-aero_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91113-shooty_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91114-jackjim_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91115-hide_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91116-laika_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91117-diablo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91118-gaston_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91119-bebeto_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91120-hopkins_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91121-tori_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91122-scofield_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91123-ronda_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91124-shaun_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91125-mach_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91126-bale_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91127-torres_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91128-bb_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91129-sandra_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91130-yoyo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91131-yeso_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91132-cancho_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91133-jadu_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u91134-wink_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92001-grey_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92002-ro-515_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92003-bomby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92004-nikita_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92005-nut_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92007-abby_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92008-colo_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92010-cater_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92011-della_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92012-hajard_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92013-isabel_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92014-guss_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92015-caco_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92016-obed_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92018-aron_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92020-rio_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92021-liam_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92022-thor_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92024-rudy_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92025-jerome_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92026-eric_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92027-ruru_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92029-croc_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u92030-baal_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u99001-tuto-mephisto_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u99002-tuto-grey_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u99003-tuto-jerome_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u99004-tuto-dice_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u99005-tuto-ted_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u99006-tuto-mason_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        },
+        {
+            "key": "UNIT:u9999e-test_nm",
+            "languages": [
+                "zh_TW",
+                "en",
+                "th",
+                "jp"
+            ]
+        }
+    ],
     "officialReferencedButAbsentFromApi": [
         {
             "key": "ABILITY:aab238_repeatCooltimeAdd_desc",
