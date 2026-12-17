@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only audit of public V2 catalogs and semantic text bindings.
 
-Empty official translations are reported, never filled or treated as success.
+Blank translations and the published undefined placeholder are counted as missing.
 This CLI has no dependency on V1 output or the EC2 compiler environment.
 """
 import argparse
@@ -12,8 +12,13 @@ from pathlib import Path
 
 LANGUAGES = ("zh_TW", "en", "th", "jp")
 FIELDS = {"key", *LANGUAGES}
+UNDEFINED = "undefined"
 TOKEN = re.compile(r"%(?:N\d*|d\d*|s|n)|\{\$\d+[pf]\}")
 CJK = re.compile(r"[\u3400-\u9fff]")
+
+
+def has_translation(text):
+    return isinstance(text, str) and text.strip() not in ("", UNDEFINED)
 
 
 def slots(text):
@@ -46,7 +51,7 @@ def audit(root):
         file = root / "locales" / (kind + ".json")
         rows = json.loads(file.read_text(encoding="utf-8"))
         stats[kind] = {"total": len(rows), "missing": {
-            lang: sum(not isinstance(r.get(lang), str) or not r[lang].strip()
+            lang: sum(not has_translation(r.get(lang))
                       for r in rows) for lang in LANGUAGES}}
         for i, row in enumerate(rows):
             path = f"locales/{kind}.json[{i}]"
@@ -60,7 +65,7 @@ def audit(root):
             if any(ord(c) < 32 for c in key):
                 issue("control_character_key", path, key=key)
             if kind != "official":
-                layouts = {lang: slots(row[lang]) for lang in LANGUAGES if row[lang].strip()}
+                layouts = {lang: slots(row[lang]) for lang in LANGUAGES if has_translation(row[lang])}
                 signatures = {lang: sorted(s for s in values if s is not None)
                               for lang, values in layouts.items()}
                 if len({tuple(v) for v in signatures.values()}) > 1:
@@ -72,10 +77,10 @@ def audit(root):
             issue("missing_catalog_key", path, key=key)
             return
         row = catalog[key]
-        if not any(row[l].strip() for l in LANGUAGES):
+        if not any(has_translation(row[l]) for l in LANGUAGES):
             issue("empty_referenced_translation", path, key=key)
         for lang in LANGUAGES:
-            if not row[lang].strip():
+            if not has_translation(row[lang]):
                 continue
             required = slots(row[lang])
             native = [t[1:-1] for t in TOKEN.findall(row[lang]) if t.startswith("{$")]
@@ -149,7 +154,7 @@ def audit(root):
             "referencedKeys": len(references),
             "missingReferencedKeys": sorted(k for k in references if k not in catalog),
             "emptyReferencedKeys": sorted(k for k in references if k in catalog
-                                          and not any(catalog[k][l].strip() for l in LANGUAGES)),
+                                          and not any(has_translation(catalog[k][l]) for l in LANGUAGES)),
             "findingCounts": dict(collections.Counter(x["kind"] for x in findings)),
             "findings": findings}
 
