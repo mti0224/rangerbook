@@ -278463,6 +278463,574 @@
                 "color2": "violet"
             }
         },
+        "u1658e-ur": {
+            "unitCode": "u1658e-ur",
+            "nameKey": "UNIT:u1658e-ur_nm",
+            "visual": {
+                "resourceCode": "u1658e-ur",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.55,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.52,
+                    "y": 0.7
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1658_ur",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
+        "u1658h-ur": {
+            "unitCode": "u1658h-ur",
+            "nameKey": "UNIT:u1658h-ur_nm",
+            "visual": {
+                "resourceCode": "u1658h-ur",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.55,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.52,
+                    "y": 0.7
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1658_ur",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
+        "u1658u-ur": {
+            "unitCode": "u1658u-ur",
+            "nameKey": "UNIT:u1658u-ur_nm",
+            "visual": {
+                "resourceCode": "u1658u-ur",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.55,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.52,
+                    "y": 0.7
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1658_ur",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "usk1658_ur",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
+        "u1659e-ur": {
+            "unitCode": "u1659e-ur",
+            "nameKey": "UNIT:u1659e-ur_nm",
+            "visual": {
+                "resourceCode": "u1659e-ur",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.55,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.52,
+                    "y": 0.7
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1658_ur",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
         "u165e-jessica": {
             "unitCode": "u165e-jessica",
             "nameKey": "UNIT:u165e-jessica_nm",
@@ -278603,6 +279171,574 @@
                 "special": "",
                 "color1": null,
                 "color2": null
+            }
+        },
+        "u1660e-ur2": {
+            "unitCode": "u1660e-ur2",
+            "nameKey": "UNIT:u1660e-ur2_nm",
+            "visual": {
+                "resourceCode": "u1660e-ur2",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.62,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.6,
+                    "y": 0.66
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1660_ur2",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
+        "u1660h-ur2": {
+            "unitCode": "u1660h-ur2",
+            "nameKey": "UNIT:u1660h-ur2_nm",
+            "visual": {
+                "resourceCode": "u1660h-ur2",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.62,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.6,
+                    "y": 0.66
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1660_ur2",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
+        "u1660u-ur2": {
+            "unitCode": "u1660u-ur2",
+            "nameKey": "UNIT:u1660u-ur2_nm",
+            "visual": {
+                "resourceCode": "u1660u-ur2",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.62,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.6,
+                    "y": 0.66
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1660_ur2",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "usk1660_ur2",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
+            }
+        },
+        "u1661e-ur2": {
+            "unitCode": "u1661e-ur2",
+            "nameKey": "UNIT:u1661e-ur2_nm",
+            "visual": {
+                "resourceCode": "u1661e-ur2",
+                "guardianResourceCode": "",
+                "useEnemySprite": false,
+                "flying": false,
+                "scale": 1,
+                "shadowCenter": {
+                    "x": 0.62,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.6,
+                    "y": 0.66
+                }
+            },
+            "movement": {
+                "speedPointsPerSecond": 90,
+                "attackDelayFrames": 75,
+                "hitTimingPercent": {
+                    "normal": 0.5,
+                    "skill1": 0.5,
+                    "skill2": 100.0
+                }
+            },
+            "projectile": {
+                "length": null,
+                "duration": null
+            },
+            "attackChannels": {
+                "normal": {
+                    "skillCode": null,
+                    "animationPart": "bul",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": 280,
+                    "scopePoints": 150,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 12,
+                        "startPosition": {
+                            "x": 90,
+                            "y": 140
+                        },
+                        "alternateStartPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": -90,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_u1113ehatsuho"
+                    }
+                },
+                "skill1": {
+                    "skillCode": "sk1660_ur2",
+                    "animationPart": "bul2",
+                    "target": "UNIT",
+                    "attackStyle": "NONE",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "NONE",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "NONE",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "skattrd_u1659ur",
+                        "firing": "",
+                        "impact": "skhit_buff"
+                    }
+                },
+                "skill2": {
+                    "skillCode": "",
+                    "animationPart": "bul3",
+                    "target": "UNIT",
+                    "attackStyle": "PUNCH",
+                    "rangePoints": null,
+                    "scopePoints": null,
+                    "trajectory": {
+                        "style": "DIRECT",
+                        "enabled": false,
+                        "speed": 0,
+                        "startPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "alternateStartPosition": null,
+                        "endPosition": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "angles": {
+                            "start": 0,
+                            "end": 0
+                        },
+                        "rotation": "BODY_ANIMATION",
+                        "repeat": false
+                    },
+                    "soundAssets": {
+                        "preparation": "sk2attrd_u1659ur",
+                        "firing": "",
+                        "impact": "hit_weap_dir_sol_rock_ro"
+                    }
+                }
+            },
+            "effects": {
+                "normal": "",
+                "special": "",
+                "color1": "blue",
+                "color2": "violet"
             }
         },
         "u166e-jessica": {
@@ -451705,7 +452841,7 @@
         }
     },
     "validation": {
-        "unitCount": 3181,
+        "unitCount": 3189,
         "unknownMotionTypes": null
     }
 }

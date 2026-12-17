@@ -1,7 +1,7 @@
 {
     "schemaVersion": 2,
-    "updatedAt": "2026-12-11T07:37:00Z",
-    "resourceTimestamp": "1796795478000",
+    "updatedAt": "2026-12-17T05:26:29Z",
+    "resourceTimestamp": "1797476189000",
     "assetTypes": [
         "ability",
         "awake_ability_group",
@@ -41,7 +41,7 @@
         {
             "assetGroup": "ability",
             "format": "db",
-            "bytes": 162816,
+            "bytes": 164864,
             "removed": false
         },
         {
@@ -89,7 +89,7 @@
         {
             "assetGroup": "eqip_tlnt_attr",
             "format": "db",
-            "bytes": 14336,
+            "bytes": 15360,
             "removed": false
         },
         {
@@ -101,7 +101,7 @@
         {
             "assetGroup": "game_item_equip",
             "format": "db",
-            "bytes": 243712,
+            "bytes": 244736,
             "removed": false
         },
         {
@@ -167,19 +167,19 @@
         {
             "assetGroup": "lang_equip",
             "format": "ndb",
-            "bytes": 729088,
+            "bytes": 733184,
             "removed": false
         },
         {
             "assetGroup": "lang_unit",
             "format": "ndb",
-            "bytes": 11808768,
+            "bytes": 11849728,
             "removed": false
         },
         {
             "assetGroup": "skill",
             "format": "db",
-            "bytes": 1351680,
+            "bytes": 1357824,
             "removed": false
         },
         {
@@ -203,7 +203,7 @@
         {
             "assetGroup": "tlnt",
             "format": "db",
-            "bytes": 13312,
+            "bytes": 14336,
             "removed": false
         },
         {
@@ -215,7 +215,7 @@
         {
             "assetGroup": "unit",
             "format": "db",
-            "bytes": 2891776,
+            "bytes": 2900992,
             "removed": false
         },
         {
@@ -233,7 +233,7 @@
         {
             "assetGroup": "unit_reinforce_rate",
             "format": "db",
-            "bytes": 249856,
+            "bytes": 250880,
             "removed": false
         }
     ]

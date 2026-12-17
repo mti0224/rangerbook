@@ -5460,6 +5460,20 @@
         "jp": "戦闘中に、スキルのクールタイムが1秒減少します。"
     },
     {
+        "key": "ABILITY:ab_tlt_1658_desc",
+        "zh_TW": "戰鬥中出動時，將獲得以下效果。\\n* 使技能冷卻時間縮短2秒\\n* 提升移動速度150%（2秒）",
+        "en": "In battle, the following effect being applied when Rangers deploy\\n* Has a Skill Cooldowns reducing by 2 sec\\n* Has a increasing Move Speed +150% (2 sec)",
+        "th": "ระหว่างการต่อสู้จะเกิดผลลัพธ์ดังต่อไปนี้เมื่อออกปฎิบัติการ\\n* จะลดเวลารอทักษะ 2 วินาที\\n* จะเพิ่มความเร็วการเคลื่อนที่ +150% (2 วินาที)",
+        "jp": "戦闘中、出撃時に以下の効果が適用されます。\\n* スキルのクールタイムが2秒減少\\n* 移動速度+150%（2秒）"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1660_desc",
+        "zh_TW": "戰鬥中技能冷卻時間縮短1秒。",
+        "en": "In battle, Skill cooldowns are reduced by 1 second.",
+        "th": "ระหว่างการต่อสู้จะลดเวลารอของ\\nทักษะ 1 วินาที",
+        "jp": "戦闘中に、スキルのクールタイムが1秒減少します。"
+    },
+    {
         "key": "EQUIP:ENHANCE_TITLE",
         "zh_TW": "強化",
         "en": "ENHANCE",
@@ -7686,6 +7700,27 @@
         "jp": "抗魔のオーラ"
     },
     {
+        "key": "EQUIP:SPC_acc_0013_desc1",
+        "zh_TW": "降低傷害 <#78ff00>%s",
+        "en": "Damage Reduction <#78ff00>%s",
+        "th": "ลดความเสียหาย <#78ff00>%s",
+        "jp": "ダメージ減少 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0013_desc2",
+        "zh_TW": "出動10秒後，移動速度增加<#78ff00>{$3p}<->",
+        "en": "Increases Move Speed by <#78ff00>{$3p}<-> 10s after deployment",
+        "th": "หลังออกปฏิบัติการครบ 10 วินาทีจะเพิ่มความเร็วการเคลื่อนที่ <#78ff00>{$3p}<->",
+        "jp": "出撃から10秒後、移動速度<#78ff00>{$3p}<->増加"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0013_nm",
+        "zh_TW": "啟動準備",
+        "en": "Startup Prep",
+        "th": "เตรียมปฏิบัติการ",
+        "jp": "始動準備"
+    },
+    {
         "key": "EQUIP:SPC_acc_9998_desc1",
         "zh_TW": "스킬 명중률 <#78ff00>%s 증가_ZH",
         "en": "스킬 명중률 <#78ff00>%s 증가_EN",
@@ -7894,6 +7929,27 @@
         "en": "Deflect",
         "th": "ปัดป้อง",
         "jp": "受け流し"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0009_desc1",
+        "zh_TW": "技能抗性 <#78ff00>%s",
+        "en": "Skill Resistance <#78ff00>%s",
+        "th": "ต้านสกิล <#78ff00>%s",
+        "jp": "スキル抵抗 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0009_desc2",
+        "zh_TW": "受到水屬性智慧型敵人的技能攻擊時，將以高機率使被水屬性智慧型敵人附加的魅惑時間減少<#78ff00>{$3f}秒<->",
+        "en": "When hit with a Skill from a Water Intelligence-type enemy, high chance of reducing charm duration from Water Intelligence type enemies by <#78ff00>{$3f}s<->",
+        "th": "เมื่อรับการโจมตีด้วยทักษะจากศัตรูชนิดไหวพริบธาตุน้ำ มีโอกาสสูงที่จะลดระยะเวลาของผลลัพธ์หลงเสน่ห์ที่ได้รับจากศัตรูชนิดไหวพริบธาตุน้ำ <#78ff00>{$3f} วินาที<->",
+        "jp": "水属性の知能タイプの敵からスキル攻撃を受けた際、高確率で水属性の知能タイプの敵から受ける誘惑時間が<#78ff00>{$3f}秒<->減少"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0009_nm",
+        "zh_TW": "克服深海誘惑",
+        "en": "Deep-Sea Temptation Breaker",
+        "th": "พิชิตมนต์ทะเลลึก",
+        "jp": "深海の誘惑克服"
     },
     {
         "key": "EQUIP:SPC_amr_9998_desc1",
@@ -8188,6 +8244,27 @@
         "en": "Water Vaporization",
         "th": "สูญสิ้นความชื้น",
         "jp": "水分の蒸発"
+    },
+    {
+        "key": "EQUIP:SPC_wpn_0013_desc1",
+        "zh_TW": "魔法攻擊力 <#78ff00>%s",
+        "en": "Magical ATK <#78ff00>%s",
+        "th": "พลังเวทโจมตี <#78ff00>%s",
+        "jp": "魔法攻撃力 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_wpn_0013_desc2",
+        "zh_TW": "對敵人造成技能傷害時，對象每被附加1個負面效果，總技能傷害增加<#78ff00>{$3p}<->（狀態異常除外）",
+        "en": "Boosts total Skill Damage by <#78ff00>{$3p}<-> per debuff applied to the target when dealing Skill Damage to an enemy (excluding status ailments)",
+        "th": "เมื่อสร้างความเสียหายทักษะแก่ศัตรู จะเพิ่มความเสียหายรวมของทักษะ <#78ff00>{$3p}<-> ต่อผลลัพธ์ด้านลบ 1 ผลลัพธ์ที่เป้าหมายได้รับ (ยกเว้นสถานะผิดปกติ)",
+        "jp": "敵にスキルダメージを与えた時、対象に付与されたデバフ系効果1つにつき、総スキルダメージが<#78ff00>{$3p}<->増加（状態異常を除く）"
+    },
+    {
+        "key": "EQUIP:SPC_wpn_0013_nm",
+        "zh_TW": "加重苦痛",
+        "en": "Pain Amplifier",
+        "th": "ทวีความเจ็บปวด",
+        "jp": "苦痛加重"
     },
     {
         "key": "EQUIP:SPC_wpn_9998_desc1",
@@ -9891,6 +9968,13 @@
         "jp": "[MHA]死柄木の\\nマント"
     },
     {
+        "key": "EQUIP:eq_2612_acc_59_nm",
+        "zh_TW": "聖誕祝福鑰匙圈",
+        "en": "Christmas \\nBlessing Keychain",
+        "th": "พวงกุญแจฉลอง\\nคริสต์มาส",
+        "jp": "クリスマスの\\n祝福キーホルダー"
+    },
+    {
         "key": "EQUIP:eq_2612_amr_08_nm",
         "zh_TW": "[MHA]鋼鐵鞋底",
         "en": "[MHA]Iron Sole",
@@ -9905,11 +9989,25 @@
         "jp": "[MHA]エアフォース\\nグローブβ"
     },
     {
+        "key": "EQUIP:eq_2612_amr_49_nm",
+        "zh_TW": "聖誕樹冰刀鞋",
+        "en": "Christmas Tree \\nSkate Boots",
+        "th": "รองเท้าสเก็ต\\nต้นคริสต์มาส",
+        "jp": "クリスマスツリーの\\nスケート靴"
+    },
+    {
         "key": "EQUIP:eq_2612_wpn_07_nm",
         "zh_TW": "[MHA]手榴彈艙",
         "en": "[MHA]Grenade \\nBracer",
         "th": "[MHA]เกรเนด เบย์",
         "jp": "[MHA]グレネード\\n・ベイ"
+    },
+    {
+        "key": "EQUIP:eq_2612_wpn_39_nm",
+        "zh_TW": "聖誕雪人槌子",
+        "en": "Christmas \\nSnowman Hammer",
+        "th": "ค้อนตุ๊กตาหิมะ\\nคริสต์มาส",
+        "jp": "クリスマスの\\n雪だるまハンマー"
     },
     {
         "key": "EQUIP:eq_7s_acc_06_nm",
@@ -33579,6 +33677,48 @@
         "jp": "全てを壊す"
     },
     {
+        "key": "SKILL:hsk1658_ur_desc",
+        "zh_TW": "讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*產生擊退效果 \\n*攻擊力×6000%的範圍傷害",
+        "en": "Floats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Cancels enemy invincibility skills \\n*Enemy knockback \\n*ATK x 6000% Area Damage",
+        "th": "ทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*โจมตีทำให้ศัตรูกระเด็นถอยหลัง \\n*สร้างความเสียหาย 6000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍ノックバック効果 \\n*攻撃力×6000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1658_ur_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*產生擊退效果 \\n*攻擊力×6000%的範圍傷害",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nFloats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Cancels enemy invincibility skills \\n*Enemy knockback \\n*ATK x 6000% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*โจมตีทำให้ศัตรูกระเด็นถอยหลัง \\n*สร้างความเสียหาย 6000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍ノックバック効果 \\n*攻撃力×6000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1658_ur_nm",
+        "zh_TW": "無重力",
+        "en": "Zero Gravity",
+        "th": "ซีโร่ กราวิตี้",
+        "jp": "無重力(ゼログラビティ)"
+    },
+    {
+        "key": "SKILL:hsk1660_ur2_desc",
+        "zh_TW": "讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*使敵人的命中率減少40% （7秒）\\n*使敵人的技能命中率減少40% （7秒）\\n*電暈敵人 （4秒）\\n*攻擊力×3600%的範圍傷害",
+        "en": "Floats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Enemy Hit Rate -40% (7 sec)\\n*Enemy Skill Hit Rate -40% (7 sec)\\n*Stuns enemies (4 sec)\\n*ATK x 3600% Area Damage",
+        "th": "ทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ลดอัตราความแม่นยำของศัตรู 40% (7 วินาที)\\n*ลดอัตราความแม่นยำทักษะของศัตรู 40% (7 วินาที)\\n*ทำให้ศัตรูชะงัก (4 วินาที)\\n*สร้างความเสียหาย 3600% ของพลังโจมตีลงในพื้นที่",
+        "jp": "地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の命中率 40%ダウン (7秒)\\n*敵のスキル命中率 40%ダウン (7秒)\\n*敵軍スタン (4秒)\\n*攻撃力×3600%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1660_ur2_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*使敵人的命中率減少40% （7秒）\\n*使敵人的技能命中率減少40% （7秒）\\n*電暈敵人 （4秒）\\n*攻擊力×3600%的範圍傷害",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nFloats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Enemy Hit Rate -40% (7 sec)\\n*Enemy Skill Hit Rate -40% (7 sec)\\n*Stuns enemies (4 sec)\\n*ATK x 3600% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ลดอัตราความแม่นยำของศัตรู 40% (7 วินาที)\\n*ลดอัตราความแม่นยำทักษะของศัตรู 40% (7 วินาที)\\n*ทำให้ศัตรูชะงัก (4 วินาที)\\n*สร้างความเสียหาย 3600% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の命中率 40%ダウン (7秒)\\n*敵のスキル命中率 40%ダウン (7秒)\\n*敵軍スタン (4秒)\\n*攻撃力×3600%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1660_ur2_nm",
+        "zh_TW": "無重力",
+        "en": "Zero Gravity",
+        "th": "ซีโร่ กราวิตี้",
+        "jp": "無重力(ゼログラビティ)"
+    },
+    {
         "key": "SKILL:hsk2001_lia_desc",
         "zh_TW": "送出能把對方化為石頭般的恐怖目光，對敵人產生負面效果。\\n\\n*攻擊力×2000%的範圍傷害 \\n*降低敵人的爆擊機率50% （10秒）\\n*使敵人爆擊傷害減少50% （10秒）",
         "en": "Glares so menacingly as to turn an enemy to stone. Casts debilitating effects on enemies.\\n\\n* ATK x 2000% Area Damage \\n* Enemy Critical Hit Rate -50% (10 sec)\\n* Decreases enemy Critical Damage by 50% (10 sec)",
@@ -42922,6 +43062,34 @@
         "en": "Decay",
         "th": "ดีเคย์",
         "jp": "崩壊"
+    },
+    {
+        "key": "SKILL:sk1658_ur_desc",
+        "zh_TW": "當場轉一圈展現燦爛笑容。\n讓自己獲得正面效果。\\n\\n*形成防護罩 （5秒）\\n*提升技能命中率40% （12秒）\\n*提升技能閃避機率40% （12秒）",
+        "en": "Spins in place and flashes a bright, sunny smile.\nGood effects on self.\\n\\n*Creates a shield (5 sec)\\n*Skill Hit Rate +40% (12 sec)\\n*Skill Evade Rate +40% (12 sec)",
+        "th": "หมุนตัวรอบหนึ่งอยู่ตรงนั้น\nพร้อมกับแจกรอยยิ้มอันสดใสเบิกบาน\nสร้างผลลัพธ์ด้านบวกให้แก่ตนเอง\\n\\n*สร้างบาเรีย (5 วินาที)\\n*เพิ่มอัตราความแม่นยำของทักษะ 40% (12 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 40% (12 วินาที)",
+        "jp": "その場で一回転しながら、うららかな笑顔を振りまく。\n自身に良い効果を与える。\\n\\n*バリア形成 (5秒)\\n*スキル命中率40%アップ (12秒)\\n*スキル回避率40%アップ (12秒)"
+    },
+    {
+        "key": "SKILL:sk1658_ur_nm",
+        "zh_TW": "笑容無敵",
+        "en": "Smiles Are Best",
+        "th": "รอยยิ้มสำคัญที่สุด",
+        "jp": "笑顔が一番"
+    },
+    {
+        "key": "SKILL:sk1660_ur2_desc",
+        "zh_TW": "當場轉一圈展現燦爛笑容。\n讓自己獲得正面效果。\\n\\n*提升攻擊力100% （7秒）\\n*提升閃避機率30% （7秒）",
+        "en": "Spins in place and flashes a bright, sunny smile.\nGood effects on self.\\n\\n*ATK +100% (7 sec)\\n*Evade Rate +30% (7 sec)",
+        "th": "หมุนตัวรอบหนึ่งอยู่ตรงนั้น\nพร้อมกับแจกรอยยิ้มอันสดใสเบิกบาน\nสร้างผลลัพธ์ด้านบวกให้แก่ตนเอง\\n\\n*เพิ่มพลังโจมตี 100% (7 วินาที)\\n*เพิ่มอัตราการหลบหลีก 30% (7 วินาที)",
+        "jp": "その場で一回転しながら、うららかな笑顔を振りまく。\n自身に良い効果を与える。\\n\\n*攻撃力100%アップ (7秒)\\n*回避率30%アップ (7秒)"
+    },
+    {
+        "key": "SKILL:sk1660_ur2_nm",
+        "zh_TW": "笑容無敵",
+        "en": "Smiles Are Best",
+        "th": "รอยยิ้มสำคัญที่สุด",
+        "jp": "笑顔が一番"
     },
     {
         "key": "SKILL:sk16_desc",
@@ -58868,6 +59036,48 @@
         "en": "Destroy Everything",
         "th": "ทำลายล้างทุกสิ่งทุกอย่าง",
         "jp": "全てを壊す"
+    },
+    {
+        "key": "SKILL:usk1658_ur_desc",
+        "zh_TW": "讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*產生擊退效果 \\n*攻擊力×5000%的範圍傷害",
+        "en": "Floats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Cancels enemy invincibility skills \\n*Enemy knockback \\n*ATK x 5000% Area Damage",
+        "th": "ทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*โจมตีทำให้ศัตรูกระเด็นถอยหลัง \\n*สร้างความเสียหาย 5000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍ノックバック効果 \\n*攻撃力×5000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1658_ur_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*解除敵人的無敵技能 \\n*產生擊退效果 \\n*攻擊力×5000%的範圍傷害",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nFloats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Cancels enemy invincibility skills \\n*Enemy knockback \\n*ATK x 5000% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ยกเลิกทักษะอมตะของศัตรู \\n*โจมตีทำให้ศัตรูกระเด็นถอยหลัง \\n*สร้างความเสียหาย 5000% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(究極進化限定スキル)\\n\\n地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の無敵スキル解除 \\n*敵軍ノックバック効果 \\n*攻撃力×5000%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1658_ur_nm",
+        "zh_TW": "無重力",
+        "en": "Zero Gravity",
+        "th": "ซีโร่ กราวิตี้",
+        "jp": "無重力(ゼログラビティ)"
+    },
+    {
+        "key": "SKILL:usk1660_ur2_desc",
+        "zh_TW": "讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*使敵人的命中率減少30% （10秒）\\n*使敵人的技能命中率減少30% （10秒）\\n*電暈敵人 （6秒）\\n*攻擊力×3200%的範圍傷害",
+        "en": "Floats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Enemy Hit Rate -30% (10 sec)\\n*Enemy Skill Hit Rate -30% (10 sec)\\n*Stuns enemies (6 sec)\\n*ATK x 3200% Area Damage",
+        "th": "ทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ลดอัตราความแม่นยำของศัตรู 30% (10 วินาที)\\n*ลดอัตราความแม่นยำทักษะของศัตรู 30% (10 วินาที)\\n*ทำให้ศัตรูชะงัก (6 วินาที)\\n*สร้างความเสียหาย 3200% ของพลังโจมตีลงในพื้นที่",
+        "jp": "地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の命中率 30%ダウン (10秒)\\n*敵のスキル命中率 30%ダウン (10秒)\\n*敵軍スタン (6秒)\\n*攻撃力×3200%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1660_ur2_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n讓地上的石塊浮起並砸向敵人。\n對地面的敵人產生負面效果。\\n\\n*使敵人的命中率減少30% （10秒）\\n*使敵人的技能命中率減少30% （10秒）\\n*電暈敵人 （6秒）\\n*攻擊力×3200%的範圍傷害",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nFloats stones up from the ground\nand drops them on enemies.\nBad effects on ground enemies.\\n\\n*Enemy Hit Rate -30% (10 sec)\\n*Enemy Skill Hit Rate -30% (10 sec)\\n*Stuns enemies (6 sec)\\n*ATK x 3200% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nทำให้หินบนพื้นลอยขึ้นแล้วปล่อยให้ร่วงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรูบนพื้น\\n\\n*ลดอัตราความแม่นยำของศัตรู 30% (10 วินาที)\\n*ลดอัตราความแม่นยำทักษะของศัตรู 30% (10 วินาที)\\n*ทำให้ศัตรูชะงัก (6 วินาที)\\n*สร้างความเสียหาย 3200% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(究極進化限定スキル)\\n\\n地面の石を浮かせ、敵に向かって落とす。\n地上の敵に悪い効果を与える。\\n\\n*敵の命中率 30%ダウン (10秒)\\n*敵のスキル命中率 30%ダウン (10秒)\\n*敵軍スタン (6秒)\\n*攻撃力×3200%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1660_ur2_nm",
+        "zh_TW": "無重力",
+        "en": "Zero Gravity",
+        "th": "ซีโร่ กราวิตี้",
+        "jp": "無重力(ゼログラビティ)"
     },
     {
         "key": "SKILL:usk2013_ben_desc",
@@ -100226,6 +100436,90 @@
         "jp": "死柄木 弔"
     },
     {
+        "key": "UNIT:u1658e-ur_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1658e-ur_nm",
+        "zh_TW": "麗日御茶子",
+        "en": "Ochaco",
+        "th": "อุราระกะ",
+        "jp": "麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1658e-ur_snm",
+        "zh_TW": "麗日御茶子",
+        "en": "Ochaco",
+        "th": "อุราระกะ",
+        "jp": "麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1658h-ur_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1658h-ur_nm",
+        "zh_TW": "無重麗 麗日御茶子",
+        "en": "Uravity Ochaco",
+        "th": "อุราวิตี้ อุราระกะ",
+        "jp": "ウラビティ 麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1658h-ur_snm",
+        "zh_TW": "麗日御茶子",
+        "en": "Ochaco",
+        "th": "อุราระกะ",
+        "jp": "麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1658u-ur_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1658u-ur_nm",
+        "zh_TW": "雄英高中一年A班 麗日御茶子",
+        "en": "UA High 1-A Ochaco",
+        "th": "มัธยมยูเอห้อง 1-A อุราระกะ",
+        "jp": "雄英高校1-A 麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1658u-ur_snm",
+        "zh_TW": "麗日御茶子",
+        "en": "Ochaco",
+        "th": "อุราระกะ",
+        "jp": "麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1659e-ur_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1659e-ur_nm",
+        "zh_TW": "無重力 麗日御茶子",
+        "en": "Zero Gravity Ochaco",
+        "th": "ซีโร่ กราวิตี้ อุราระกะ",
+        "jp": "無重力（ゼログラビティ） 麗日お茶子"
+    },
+    {
+        "key": "UNIT:u1659e-ur_snm",
+        "zh_TW": "麗日御茶子",
+        "en": "Ochaco",
+        "th": "อุราระกะ",
+        "jp": "麗日お茶子"
+    },
+    {
         "key": "UNIT:u165e-jessica_desc",
         "zh_TW": "演出電影的功夫大師",
         "en": "A martial artist cast in the movie as a qualified Kung Fu master",
@@ -100245,6 +100539,90 @@
         "en": "JESSICA",
         "th": "JESSICA",
         "jp": "ジェシカ"
+    },
+    {
+        "key": "UNIT:u1660e-ur2_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1660e-ur2_nm",
+        "zh_TW": "御茶子(聖誕老人)",
+        "en": "Ochaco(Santa)",
+        "th": "อุราระกะ(ซานต้า)",
+        "jp": "お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1660e-ur2_snm",
+        "zh_TW": "御茶子(聖誕老人)",
+        "en": "Ochaco(Santa)",
+        "th": "อุราระกะ(ซานต้า)",
+        "jp": "お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1660h-ur2_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1660h-ur2_nm",
+        "zh_TW": "無重麗 御茶子(聖誕老人)",
+        "en": "Uravity Ochaco(Santa)",
+        "th": "อุราวิตี้ อุราระกะ(ซานต้า)",
+        "jp": "ウラビティ お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1660h-ur2_snm",
+        "zh_TW": "御茶子(聖誕老人)",
+        "en": "Ochaco(Santa)",
+        "th": "อุราระกะ(ซานต้า)",
+        "jp": "お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1660u-ur2_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1660u-ur2_nm",
+        "zh_TW": "雄英高中一年A班 御茶子(聖誕老人)",
+        "en": "UA High 1-A Ochaco(Santa)",
+        "th": "มัธยมยูเอห้อง 1-A อุราระกะ(ซานต้า)",
+        "jp": "雄英高校1-A お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1660u-ur2_snm",
+        "zh_TW": "御茶子(聖誕老人)",
+        "en": "Ochaco(Santa)",
+        "th": "อุราระกะ(ซานต้า)",
+        "jp": "お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1661e-ur2_desc",
+        "zh_TW": "性格開朗表裡如一，\n也是出久的知心好友。",
+        "en": "Bright, open-hearted,\nand Deku's wonderful\nunderstanding friend!",
+        "th": "นิสัยร่าเริงสดใสเปิดเผยจริงใจ\nเป็นผู้ที่เข้าใจเดกุเป็นอย่างดี",
+        "jp": "明るく裏表のない性格で、\n出久の良き理解者。"
+    },
+    {
+        "key": "UNIT:u1661e-ur2_nm",
+        "zh_TW": "無重力 御茶子(聖誕老人)",
+        "en": "Zero Gravity Ochaco(Santa)",
+        "th": "ซีโร่ กราวิตี้ อุราระกะ(ซานต้า)",
+        "jp": "無重力(ゼログラビティ) お茶子(サンタ)"
+    },
+    {
+        "key": "UNIT:u1661e-ur2_snm",
+        "zh_TW": "御茶子(聖誕老人)",
+        "en": "Ochaco(Santa)",
+        "th": "อุราระกะ(ซานต้า)",
+        "jp": "お茶子(サンタ)"
     },
     {
         "key": "UNIT:u166e-jessica_desc",

@@ -14090,12 +14090,76 @@
             "elementType": "WATER"
         },
         {
+            "rangerCode": "u1658e-ur",
+            "nameKey": "UNIT:u1658e-ur_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1658h-ur",
+            "nameKey": "UNIT:u1658h-ur_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1658u-ur",
+            "nameKey": "UNIT:u1658u-ur_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1659e-ur",
+            "nameKey": "UNIT:u1659e-ur_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
             "rangerCode": "u165e-jessica",
             "nameKey": "UNIT:u165e-jessica_nm",
             "starGrade": 5,
             "evolution": "NORMAL",
             "roleType": "STR",
             "elementType": "NONE"
+        },
+        {
+            "rangerCode": "u1660e-ur2",
+            "nameKey": "UNIT:u1660e-ur2_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1660h-ur2",
+            "nameKey": "UNIT:u1660h-ur2_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1660u-ur2",
+            "nameKey": "UNIT:u1660u-ur2_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "INT",
+            "elementType": "TREE"
+        },
+        {
+            "rangerCode": "u1661e-ur2",
+            "nameKey": "UNIT:u1661e-ur2_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "TREE"
         },
         {
             "rangerCode": "u166e-jessica",

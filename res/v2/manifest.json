@@ -14,17 +14,17 @@
         "stages/labyrinth": "raw/labyrinth_map, labyrinth_battle_stage, labyrinth_ai, labyrinth_prdn_line, unit and reinforcement; map-aware stage compiler",
         "others": "V2-owned private compatibility processors; raw API inputs"
     },
-    "sourceFingerprint": "ee5919ce11822662f98dbb07b863e6e0ad413e0acd3ae6b11008a11f0713b6ff",
+    "sourceFingerprint": "f8d0b2dba03c33e4ef88f797083939e1d332e6ff813c031c0f4b433772a508c0",
     "status": "standalone_v2",
     "datasets": {
-        "rangers": 2340,
-        "equipment": 959,
+        "rangers": 2348,
+        "equipment": 962,
         "abilities": 210,
-        "ranger-index": 2340,
-        "equipment-name-index": 959,
+        "ranger-index": 2348,
+        "equipment-name-index": 962,
         "equipment-effects": 149,
         "labyrinth-artifacts": 86,
-        "projectiles": 3181,
+        "projectiles": 3189,
         "resources": 33,
         "enemies/hard": 130,
         "enemies/extreme": 24,
@@ -52,16 +52,16 @@
     },
     "languageCatalogs": {
         "official": {
-            "total": 17704,
-            "withEnglish": 16945,
-            "withThai": 16945,
-            "withJapanese": 16945
+            "total": 17758,
+            "withEnglish": 16999,
+            "withThai": 16999,
+            "withJapanese": 16999
         },
         "custom": {
-            "total": 479,
-            "withEnglish": 479,
-            "withThai": 479,
-            "withJapanese": 479
+            "total": 481,
+            "withEnglish": 481,
+            "withThai": 481,
+            "withJapanese": 481
         },
         "ui": {
             "total": 986,
@@ -73,7 +73,7 @@
     "translationAudit": {
         "missingOfficialApiKeys": 750,
         "unresolvedGeneratedTextKeys": 0,
-        "userAuthoredCustomKeys": 479,
+        "userAuthoredCustomKeys": 481,
         "allPublicDisplayKeysArePresent": true,
         "allReferencedTranslationsComplete": false,
         "officialApiRowsMissingEnglish": 9

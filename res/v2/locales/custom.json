@@ -1428,6 +1428,13 @@
         "jp": "自身の位置から%d%より遠い距離のスキル攻撃を受けた時"
     },
     {
+        "key": "CUSTOM:TALENT_TEXT_TLT_SKILLREALHIT_ATKRANGE_FAR",
+        "zh_TW": "受到遠距離敵人的技能攻擊並實際受到傷害時",
+        "en": "When this Ranger takes skill damage from a distant enemy",
+        "th": "เมื่อเรนเจอร์ได้รับความเสียหายจากทักษะของศัตรูที่อยู่ไกล",
+        "jp": "離れた敵からスキルダメージを受けた時"
+    },
+    {
         "key": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
         "zh_TW": "技能命中在體力還有%d%以上的敵人",
         "en": "When a Skill hits an enemy with at least %d% HP remaining",
@@ -3351,5 +3358,12 @@
         "en": "Super Giant status resistance and other effects",
         "th": "ต้านทานสถานะผิดปกติและเอฟเฟกต์อื่นของซูเปอร์ไจแอนท์",
         "jp": "状態異常無効などの超重量級効果"
+    },
+    {
+        "key": "CUSTOM:SKILLEFF_BUFF-DEBUFF_PER_DMG_SKILL",
+        "zh_TW": "目標每有 1 個負面效果，總技能傷害增加（狀態異常除外）",
+        "en": "Increases total skill damage for each debuff on the target (excluding status ailments)",
+        "th": "เพิ่มความเสียหายรวมของทักษะต่อผลลัพธ์ด้านลบแต่ละรายการบนเป้าหมาย (ยกเว้นสถานะผิดปกติ)",
+        "jp": "対象のデバフ系効果1つにつき総スキルダメージが増加（状態異常を除く）"
     }
 ]
