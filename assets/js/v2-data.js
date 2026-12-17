@@ -40,6 +40,7 @@
         return value;
       }).catch(()=>null);
   }
+  const MISSING_TRANSLATION = "undefined";
   const language = {"zh-Hant":"zh_TW",zh_TW:"zh_TW",en:"en",th:"th",jp:"jp",ja:"jp"};
   let saved; try {saved=localStorage.getItem("rangerbook-language");} catch (_) {}
   if (!language[saved] && typeof document!=="undefined")
@@ -56,7 +57,7 @@
   const number = n => String(Math.round(Number(n)*1000)/1000);
   function pair(source, target, priority=0) {
     source=normalized(source);target=normalized(target);
-    if (!source || !target || source===target) return;
+    if (!source || !target || source===target || source===MISSING_TRANSLATION) return;
     const current=priorities.get(source) ?? -1;
     if (priority < current || (priority === current && ambiguous.has(source))) return;
     if (priority > current) {ambiguous.delete(source);phrases.set(source,target);priorities.set(source,priority);}
@@ -84,12 +85,10 @@
     if (ref===null || ref===undefined) return "";
     if (typeof ref==="string") {
       const row=catalog.get(ref);
-      if (!row) {
-        if (/^(?:CUSTOM|UI):/.test(ref)) throw new Error("Missing authored V2 key: "+ref);
-        return /^(?:UNIT|SKILL|ABILITY|EQUIP):/.test(ref)?ref.slice(ref.indexOf(":")+1):ref;
-      }
-      // Missing official source text is an accepted source gap; retain an ID.
-      const value=row[lang]?.trim()?row[lang]:row.en || row.zh_TW || ref.slice(ref.indexOf(":")+1);
+      if (!row) return /^(?:CUSTOM|UI|UNIT|SKILL|ABILITY|EQUIP|LABYRINTH|V2):/.test(ref) ? MISSING_TRANSLATION : ref;
+      // Compact catalogs may omit fields for languages outside the current view.
+      const localized = row[lang] ?? row.en ?? row.zh_TW;
+      const value = localized?.trim() ? localized : MISSING_TRANSLATION;
       return value.replace(/\\+n/g,"\n");
     }
     if (ref.parts) return ref.parts.map(p=>render(p,lang)).join("");
@@ -105,7 +104,12 @@
     throw new Error("Unknown V2 text reference");
   }
   function text(ref) {
-    const zh=render(ref,"zh_TW");pair(zh,render(ref,locale),2);return zh;
+    const source = render(ref,"zh_TW");
+    const localized = render(ref,locale);
+    // A placeholder is shared across keys and cannot identify a translation.
+    if (source === MISSING_TRANSLATION) return localized;
+    pair(source,localized,2);
+    return source;
   }
   const catalogPromises={};
   function loadCatalog(name) {
