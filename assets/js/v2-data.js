@@ -367,6 +367,24 @@
       {icon:r.icon,'名稱':text(r.nameKey),__v2:{nameKey:r.nameKey}}]));
     return {gear,abilities};
   }
+  const specConditionOperators = {
+    AND: {zh_TW:"且", en:"and", th:"และ", jp:"かつ"},
+    OR: {zh_TW:"或", en:"or", th:"หรือ", jp:"または"}
+  };
+  function specConditionText(condition) {
+    const {kind, value, join, secondaryKind, secondaryValue} = condition;
+    const label = (type, code) => render({
+      templateKey:"CUSTOM:V2_ABILITY_CONDITION_JOIN",
+      args:[{key:"CUSTOM:ABILITY_CONDITION_TYPE_"+type}, {key:"CUSTOM:"+type+"_"+code}]
+    }, locale);
+    const primary = label(kind, value);
+    if (!secondaryKind || secondaryKind === "NONE") return primary;
+    const secondary = label(secondaryKind, secondaryValue);
+    const operator = specConditionOperators[join]?.[locale] ?? MISSING_TRANSLATION;
+    const conditions = kind === "CATEGORY" && secondaryKind === "ELEMENT" && specConditionOperators[join]
+      ? [secondary, primary] : [primary, secondary];
+    return conditions.join(" "+operator+" ");
+  }
   async function equipment() {
     return (await data("equipment")).equipment.map(x=>{
       const out={id:x.equipCode,"裝備名稱":text(x.nameKey),"裝備星級":x.starGrade,
@@ -382,15 +400,20 @@
         "每次升級時間增加":e.dimension==="DURATION"?seconds(e.upgradeStep):"-"}));
       if(x.specPlus) {
         const sp=x.specPlus, special={};
+        const conditions = new Set();
         sp.specialOptions.forEach((s,i)=>{
           const ref=s.descriptionBindings?{key:s.descriptionKey,bindings:s.descriptionBindings}:s.descriptionKey;
           if(s.descriptionKey) special["敘述"]=(special["敘述"]?special["敘述"]+"\n":"")+text(ref);
           special["觸發機率"]=range(s.triggerChance);
-          s.conditionKeys.forEach((c,j)=>special["條件"+(i?""+(i+1)+""+(j+1):j?j+1:"")]=text(c));
+          for (const condition of s.conditionKeys) conditions.add(text(condition));
+          for (const condition of s.conditions ?? []) conditions.add(specConditionText(condition));
           const e=s.effect;
           special["觸發效果"+(i?i+1:"")]={"觸發機率":range(e.chance),"每次升級觸發機率增加":percent(e.chanceUpgrade),
             "效果":text(e.nameKey),"係數":range(e.magnitudeRange),"每次升級係數增加":range({min:e.magnitudeUpgrade,max:e.magnitudeUpgrade,unit:e.magnitudeRange.unit}),
             "時間":range(e.durationRange),"每次升級時間增加":seconds(e.durationUpgradeSeconds)};
+        });
+        [...conditions].forEach((condition,index)=>{
+          special["條件"+(index ? index+1 : "")] = condition;
         });
         out["Spec+"]={"名稱":text(sp.nameKey),"基本效果":Object.fromEntries(sp.basicOptions.map(e=>
           [text(e.optionKey),{"係數":range(e.valueRange),"每次升級增加":range({min:e.upgradeStep,max:e.upgradeStep,unit:e.valueRange.unit})}])),"特殊效果":special};
