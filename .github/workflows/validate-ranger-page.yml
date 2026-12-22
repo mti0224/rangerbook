@@ -12,7 +12,6 @@ on:
       - "assets/js/ranger-animation-gif*.js"
       - "assets/css/ranger-animation-viewer.css"
       - "assets/vendor/gifenc/**"
-      - "assets/js/ranger-animation-horizontal-projectile-rule.js"
       - "assets/js/ranger-animation-projectile-data.js"
       - "assets/js/ranger-animation-projectile-engine.js"
       - "assets/js/ranger-animation-projectile-engine-adapter.js"
@@ -29,7 +28,6 @@ on:
       - "tests/ranger-animation-projectile-*.test.js"
       - "tests/ranger-animation-native-playback.test.js"
       - "tests/ranger-animation-plist-recovery.test.js"
-      - "tests/ranger-animation-horizontal-projectile-rule.test.js"
       - "tests/ranger-animation-simulation-bridge.test.js"
       - "tests/ranger-animation-hit-effect-timing.test.js"
       - "tests/ranger-animation-gif.cjs"
@@ -56,7 +54,6 @@ jobs:
           node --check assets/js/ranger-animation-viewer.js
           node --check assets/js/ranger-animation-gif.js
           node --check assets/js/ranger-animation-gif-worker.js
-          node --check assets/js/ranger-animation-horizontal-projectile-rule.js
           node --check assets/js/ranger-animation-projectile-data.js
           node --check assets/js/ranger-animation-projectile-engine.js
           node --check assets/js/ranger-animation-projectile-engine-adapter.js
@@ -79,7 +76,6 @@ jobs:
           node --test tests/ranger-animation-plist-recovery.test.js
           node --test tests/ranger-animation-identity.test.js
           node --test tests/ranger-animation-projectile-*.test.js
-          node --test tests/ranger-animation-horizontal-projectile-rule.test.js
           node --test tests/ranger-animation-simulation-bridge.test.js tests/ranger-animation-hit-effect-timing.test.js
       - name: Validate GIF download in browser (pull requests)
         if: github.event_name == 'pull_request'
