@@ -3463,5 +3463,257 @@
     "en": "Team analysis",
     "th": "วิเคราะห์ทีม",
     "jp": "チーム分析"
+  },
+  {
+    "key": "UI:analysis.similarity.title",
+    "zh_TW": "傳奇隊伍相似度",
+    "en": "Legend team similarity",
+    "th": "ความคล้ายกับทีมระดับตำนาน",
+    "jp": "レジェンドチーム類似度"
+  },
+  {
+    "key": "UI:analysis.similarity.helpOpen",
+    "zh_TW": "查看傳奇隊伍相似度說明",
+    "en": "About Legend team similarity",
+    "th": "ดูคำอธิบายความคล้ายกับทีมระดับตำนาน",
+    "jp": "レジェンドチーム類似度の説明を見る"
+  },
+  {
+    "key": "UI:analysis.similarity.loading",
+    "zh_TW": "正在比對傳奇隊伍…",
+    "en": "Comparing with Legend teams…",
+    "th": "กำลังเปรียบเทียบกับทีมระดับตำนาน…",
+    "jp": "レジェンドチームと比較中…"
+  },
+  {
+    "key": "UI:analysis.similarity.error",
+    "zh_TW": "無法載入傳奇隊伍資料，其他分析不受影響。",
+    "en": "Legend team data could not be loaded. Other analysis is unaffected.",
+    "th": "โหลดข้อมูลทีมระดับตำนานไม่ได้ การวิเคราะห์อื่นไม่ได้รับผลกระทบ",
+    "jp": "レジェンドチームのデータを読み込めません。他の分析には影響ありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.empty",
+    "zh_TW": "這個隊伍沒有可比對的角色。",
+    "en": "This team has no Rangers to compare.",
+    "th": "ทีมนี้ไม่มี Ranger ให้เปรียบเทียบ",
+    "jp": "このチームには比較できるレンジャーがいません。"
+  },
+  {
+    "key": "UI:analysis.similarity.guildwar",
+    "zh_TW": "公會戰進攻隊伍的角色數量與常用角色不同，不適用這項比較。",
+    "en": "Guild War attack teams use a different team size and different popular Rangers, so this comparison does not apply.",
+    "th": "ทีมบุกสงครามกิลด์มีจำนวนและ Ranger ยอดนิยมต่างกัน จึงไม่ใช้การเปรียบเทียบนี้",
+    "jp": "ギルド戦の攻撃チームは人数もよく使われるレンジャーも異なるため、この比較の対象外です。"
+  },
+  {
+    "key": "UI:analysis.similarity.total",
+    "zh_TW": "總相似度",
+    "en": "Overall similarity",
+    "th": "ความคล้ายโดยรวม",
+    "jp": "総合類似度"
+  },
+  {
+    "key": "UI:analysis.similarity.reference",
+    "zh_TW": "傳奇中位數 %N1",
+    "en": "Legend median %N1",
+    "th": "ค่ามัธยฐานระดับตำนาน %N1",
+    "jp": "レジェンド中央値 %N1"
+  },
+  {
+    "key": "UI:analysis.similarity.scope",
+    "zh_TW": "比對傳奇段位 %N1 支 PvP 防守隊伍",
+    "en": "Compared with %N1 Legend league PvP defense teams",
+    "th": "เทียบกับทีมป้องกัน PvP ระดับตำนาน %N1 ทีม",
+    "jp": "レジェンドのPvP防衛チーム%N1組と比較"
+  },
+  {
+    "key": "UI:analysis.similarity.scopeSelf",
+    "zh_TW": "比對傳奇段位 %N1 支 PvP 防守隊伍（已排除此玩家）",
+    "en": "Compared with %N1 Legend league PvP defense teams (this player excluded)",
+    "th": "เทียบกับทีมป้องกัน PvP ระดับตำนาน %N1 ทีม (ไม่รวมผู้เล่นคนนี้)",
+    "jp": "レジェンドのPvP防衛チーム%N1組と比較（このプレイヤーを除く）"
+  },
+  {
+    "key": "UI:analysis.similarity.part.ranger",
+    "zh_TW": "角色",
+    "en": "Rangers",
+    "th": "Ranger",
+    "jp": "レンジャー"
+  },
+  {
+    "key": "UI:analysis.similarity.part.talent",
+    "zh_TW": "才能",
+    "en": "Talents",
+    "th": "พรสวรรค์",
+    "jp": "才能"
+  },
+  {
+    "key": "UI:analysis.similarity.part.level",
+    "zh_TW": "等級",
+    "en": "Level",
+    "th": "เลเวล",
+    "jp": "レベル"
+  },
+  {
+    "key": "UI:analysis.similarity.part.gear",
+    "zh_TW": "裝備",
+    "en": "Equipment",
+    "th": "อุปกรณ์",
+    "jp": "装備"
+  },
+  {
+    "key": "UI:analysis.similarity.activation",
+    "zh_TW": "高級效果啟用",
+    "en": "Active advanced effects",
+    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน",
+    "jp": "発動中の上級効果"
+  },
+  {
+    "key": "UI:analysis.similarity.activationReference",
+    "zh_TW": "傳奇平均 %N1",
+    "en": "Legend average %N1",
+    "th": "ค่าเฉลี่ยระดับตำนาน %N1",
+    "jp": "レジェンド平均 %N1"
+  },
+  {
+    "key": "UI:analysis.similarity.inactive",
+    "zh_TW": "未啟用的裝備（%N1）",
+    "en": "Inactive equipment (%N1)",
+    "th": "อุปกรณ์ที่เอฟเฟกต์ไม่ทำงาน (%N1)",
+    "jp": "上級効果が未発動の装備（%N1）"
+  },
+  {
+    "key": "UI:analysis.similarity.allActive",
+    "zh_TW": "所有裝備都已啟用高級效果。",
+    "en": "Every item has an active advanced effect.",
+    "th": "อุปกรณ์ทุกชิ้นมีเอฟเฟกต์ขั้นสูงทำงาน",
+    "jp": "すべての装備で上級効果が発動しています。"
+  },
+  {
+    "key": "UI:analysis.similarity.nearest",
+    "zh_TW": "最像的傳奇隊伍（第 %N1 名）",
+    "en": "Most similar Legend team (rank %N1)",
+    "th": "ทีมระดับตำนานที่คล้ายที่สุด (อันดับ %N1)",
+    "jp": "最も近いレジェンドチーム（%N1位）"
+  },
+  {
+    "key": "UI:analysis.similarity.extra",
+    "zh_TW": "只有此玩家使用的角色",
+    "en": "Only used by this player",
+    "th": "Ranger ที่มีเฉพาะผู้เล่นคนนี้",
+    "jp": "このプレイヤーだけが使用"
+  },
+  {
+    "key": "UI:analysis.similarity.state.same",
+    "zh_TW": "相同",
+    "en": "Same",
+    "th": "เหมือนกัน",
+    "jp": "同じ"
+  },
+  {
+    "key": "UI:analysis.similarity.state.version",
+    "zh_TW": "進化版本不同",
+    "en": "Different evolution",
+    "th": "ร่างวิวัฒนาการต่างกัน",
+    "jp": "進化段階が異なる"
+  },
+  {
+    "key": "UI:analysis.similarity.state.missing",
+    "zh_TW": "缺少",
+    "en": "Missing",
+    "th": "ไม่มี",
+    "jp": "未編成"
+  },
+  {
+    "key": "UI:analysis.similarity.state.extra",
+    "zh_TW": "傳奇隊伍未使用",
+    "en": "Not in the Legend team",
+    "th": "ไม่มีในทีมระดับตำนาน",
+    "jp": "レジェンドチームに未編成"
+  },
+  {
+    "key": "UI:analysis.similarity.below",
+    "zh_TW": "低於傳奇標準的角色（%N1）",
+    "en": "Rangers below the Legend standard (%N1)",
+    "th": "Ranger ที่ต่ำกว่ามาตรฐานระดับตำนาน (%N1)",
+    "jp": "レジェンド基準に届かないレンジャー（%N1）"
+  },
+  {
+    "key": "UI:analysis.similarity.noneBelow",
+    "zh_TW": "才能與等級都達到傳奇標準。",
+    "en": "Talents and levels meet the Legend standard.",
+    "th": "พรสวรรค์และเลเวลถึงมาตรฐานระดับตำนาน",
+    "jp": "才能とレベルはレジェンド基準に達しています。"
+  },
+  {
+    "key": "UI:analysis.similarity.belowTalent",
+    "zh_TW": "才能階段 %N1（傳奇標準 %N2）",
+    "en": "Talent stage %N1 (Legend standard %N2)",
+    "th": "พรสวรรค์ขั้น %N1 (มาตรฐานระดับตำนาน %N2)",
+    "jp": "才能段階 %N1（レジェンド基準 %N2）"
+  },
+  {
+    "key": "UI:analysis.similarity.belowLevel",
+    "zh_TW": "等級 %N1（傳奇標準 %N2）",
+    "en": "Level %N1 (Legend standard %N2)",
+    "th": "เลเวล %N1 (มาตรฐานระดับตำนาน %N2)",
+    "jp": "レベル %N1（レジェンド基準 %N2）"
+  },
+  {
+    "key": "UI:analysis.similarity.help.aboutTitle",
+    "zh_TW": "比對方式",
+    "en": "How it works",
+    "th": "วิธีเปรียบเทียบ",
+    "jp": "比較方法"
+  },
+  {
+    "key": "UI:analysis.similarity.help.aboutBody",
+    "zh_TW": "與 PvP 傳奇段位玩家的防守隊伍比較，總分為角色 70% 加裝備 30%。分數代表配置與養成有多接近，不代表隊伍強度。",
+    "en": "Teams are compared with the defense teams of Legend league PvP players. The total is 70% Rangers and 30% equipment. It shows how close the setup and growth are, not how strong the team is.",
+    "th": "เทียบกับทีมป้องกันของผู้เล่น PvP ระดับตำนาน คะแนนรวมคือ Ranger 70% และอุปกรณ์ 30% คะแนนนี้บอกว่าการจัดทีมและการพัฒนาใกล้เคียงแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
+    "jp": "PvPレジェンドのプレイヤーの防衛チームと比較します。総合点はレンジャー70%、装備30%です。編成と育成の近さを示すもので、チームの強さではありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.roleTitle",
+    "zh_TW": "角色（70%）",
+    "en": "Rangers (70%)",
+    "th": "Ranger (70%)",
+    "jp": "レンジャー（70%）"
+  },
+  {
+    "key": "UI:analysis.similarity.help.roleBody",
+    "zh_TW": "取最像的 5 支傳奇隊伍平均。每隻角色相同佔 60%、才能階段佔 30%、等級佔 10%；同角色但進化版本不同，只得一半分數。才能與等級以該角色在傳奇段位的中位數為標準，沒有才能的角色不扣分。",
+    "en": "Averaged over the 5 most similar Legend teams. For each Ranger, a match is worth 60%, talent stage 30% and level 10%. The same Ranger in a different evolution earns half. Talent and level are judged against the Legend median for that Ranger; Rangers without talents are not penalized.",
+    "th": "เฉลี่ยจากทีมระดับตำนานที่คล้ายที่สุด 5 ทีม แต่ละ Ranger คิดจากการตรงกัน 60% ขั้นพรสวรรค์ 30% และเลเวล 10% Ranger เดียวกันแต่คนละร่างวิวัฒนาการได้ครึ่งคะแนน พรสวรรค์และเลเวลเทียบกับค่ามัธยฐานระดับตำนานของ Ranger นั้น และไม่หักคะแนน Ranger ที่ไม่มีพรสวรรค์",
+    "jp": "最も近いレジェンドチーム5組の平均です。各レンジャーは一致60%、才能段階30%、レベル10%で評価し、進化段階だけが異なる場合は半分の点数になります。才能とレベルはそのレンジャーのレジェンド中央値が基準で、才能のないレンジャーは減点しません。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.gearTitle",
+    "zh_TW": "裝備（30%）",
+    "en": "Equipment (30%)",
+    "th": "อุปกรณ์ (30%)",
+    "jp": "装備（30%）"
+  },
+  {
+    "key": "UI:analysis.similarity.help.gearBody",
+    "zh_TW": "依效果比對，不看裝備名稱。高級效果成功啟用佔 40%、基本效果相似佔 40%、高級效果種類相同佔 20%。比對對象是同角色、同部位在傳奇段位最常見的 3 種組合。",
+    "en": "Compared by effect, not by item name. An active advanced effect is worth 40%, similar basic effects 40% and the same kind of advanced effect 20%. Items are compared with the 3 most common Legend league setups for the same Ranger and slot.",
+    "th": "เทียบจากเอฟเฟกต์ ไม่ใช่ชื่ออุปกรณ์ เอฟเฟกต์ขั้นสูงที่ทำงาน 40% เอฟเฟกต์พื้นฐานที่คล้ายกัน 40% และเอฟเฟกต์ขั้นสูงชนิดเดียวกัน 20% โดยเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดในระดับตำนานของ Ranger และช่องเดียวกัน",
+    "jp": "装備名ではなく効果で比較します。上級効果の発動が40%、基本効果の近さが40%、上級効果の種類の一致が20%です。同じレンジャー・同じ部位でレジェンドに多い3つの組み合わせと比べます。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.referenceTitle",
+    "zh_TW": "傳奇中位數",
+    "en": "Legend median",
+    "th": "ค่ามัธยฐานระดับตำนาน",
+    "jp": "レジェンド中央値"
+  },
+  {
+    "key": "UI:analysis.similarity.help.referenceBody",
+    "zh_TW": "直線標示傳奇玩家彼此比較的中位數。傳奇玩家之間也不會完全相同，所以不需要達到 100%。",
+    "en": "The line marks the median when Legend league players are compared with each other. Even they do not match fully, so 100% is not the goal.",
+    "th": "เส้นแสดงค่ามัธยฐานเมื่อเทียบผู้เล่นระดับตำนานกันเอง แม้แต่ทีมเหล่านั้นก็ไม่เหมือนกันทั้งหมด จึงไม่จำเป็นต้องได้ 100%",
+    "jp": "線はレジェンド同士を比較したときの中央値です。レジェンド同士でも完全には一致しないため、100%を目指す必要はありません。"
   }
 ]

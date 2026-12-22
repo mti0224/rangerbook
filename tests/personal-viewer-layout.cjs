@@ -35,7 +35,7 @@ test('existing five-slot cards and A/B headers have separate row heights', () =>
 test('personal viewer uses full-width unit detail below cards without changing standard query mode', () => {
   assert.match(viewer, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*!important/);
   assert.match(personalJs, /if \(personalMode\)/);
-  assert.match(personalJs, /RangerbookTeamAnalysis\?\.setUnits\(units\)/);
+  assert.match(personalJs, /RangerbookTeamAnalysis\?\.setUnits\(units,/);
 });
 
 

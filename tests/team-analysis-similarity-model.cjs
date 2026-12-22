@@ -1,0 +1,82 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const js=n=>require(path.join(__dirname,'../assets/js',n));
+const {create}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js'),O=js('team-analysis-overview-model.js');
+const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
+const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
+  stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
+const rangers=[...Array(14)].map((_,i)=>ranger('r'+i));
+rangers.push(ranger('base',{starGrade:8,evolutionTargets:[{rangerCode:'hyper'}]}),ranger('hyper',{starGrade:8,evolution:'HYPER'}),ranger('plain',{talents:null}));
+rangers.push(ranger('mage',{stats:{attack:{physical:5,magical:10}}}));
+const gear=(code,basic,star=8,condition={kind:'rangerType',value:'AGI'})=>({equipCode:code,starGrade:star,normalOptions:basic.map(c=>({optionKey:K(c)})),
+  highLevelOptions:star>6?{targetCondition:condition,defaultOption:{optionKey:K('PRD_SPE_MUL')},switchOptions:[{optionKey:K('HP_MUL')}]}:null});
+const B=['CLN_SKLAVD_PROB_MUL','PRD_SPE_MUL'];
+const equipment=[gear('fan',['ALL_ATK_MUL',...B]),gear('sword',['GATK_MUL',...B]),gear('rod',['HP_MUL',...B]),gear('low',['ALL_ATK_MUL',...B],6),gear('wrong',['ALL_ATK_MUL',...B],8,{kind:'rangerType',value:'INT'})];
+const effects=[{attributeId:1,optionKey:K('PRD_SPE_MUL')},{attributeId:2,optionKey:K('HP_MUL')}];
+const catalogs={rangers,equipment,effects,abilities:[]},helpers={advanced:A.create(catalogs).advanced,limits:O.limits};
+const item=(code='fan',attr=1,live=false)=>({itemCode:code,attr4No:code==='low'?0:attr,attr4Value:-18,attr4Unit:'PERCENT',...(live?{attr4Condition:equipment.find(g=>g.equipCode===code).highLevelOptions?.targetCondition}:{})});
+const unit=(unitCode,o={},live=false)=>({unitCode,level:180,talentGrade:4,equipMap:{WEAPON:item(o.gear,o.attr,live),ARMOR:item(o.gear,o.attr,live),ACC:item(o.gear,o.attr,live)},...o.unit});
+const team=(codes,o,live)=>codes.map(c=>unit(c,o,live)),ten=[...Array(10)].map((_,i)=>'r'+i);
+const legend=(rank,codes)=>({rank,detailKey:'k'+rank,teams:{pvpteam:team(codes)}});
+const swap=(...x)=>[...ten.slice(0,10-x.length),...x];
+const players=[legend(1,ten),legend(2,swap('r10')),legend(3,swap('r11')),legend(4,swap('r12')),legend(5,swap('r13')),legend(6,swap('hyper')),{rank:7,teams:{pvpteam:team(ten.slice(0,4))}}];
+const model=create(catalogs,helpers,players);
+assert.equal(model.legends.length,6,'incomplete defence teams are not samples');
+const evaluate=(m,units)=>m.evaluate(units.map(m.read),-1);
+const live=(codes,o)=>team(codes,o,true),gearScore=o=>evaluate(model,live(ten,o)).parts.gear;
+
+// Nearest five: one 10/10 and four 9/10 line-ups, everything else at the legend standard.
+const full=evaluate(model,live(ten));
+close(full.parts.ranger,.92);close(full.parts.gear,1);close(full.parts.talent,1);close(full.total,.7*.92+.3);
+assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
+
+// Equipment is compared by effect: names never matter and a physical-only Ranger treats both attack options alike.
+close(gearScore({gear:'sword'}),1,'GATK equals ALL_ATK for physical-only Rangers');
+close(gearScore({gear:'rod'}),.4*2/3+.6,'two of three basic effects');
+close(gearScore({attr:2}),.8,'active, but another kind of advanced effect');
+close(gearScore({gear:'low'}),.4,'six stars or lower cap at the basic score');
+close(gearScore({gear:'wrong'}),.4,'unmet trigger condition caps at the basic score');
+const read=code=>model.read(unit(code,{gear:'sword'},true),0).items[0].basic;
+assert.ok(read('r0').includes('ALL_ATK_MUL')&&read('mage').includes('GATK_MUL'),'mixed attackers keep separate options');
+const bare=live(ten);bare[0].equipMap={};
+close(evaluate(model,bare).parts.gear,24/27);assert.equal(evaluate(model,bare).activation.inactive[0].reason,'unequipped');
+const unknown=live(ten);unknown[0].equipMap.WEAPON.itemCode='future-item';
+close(evaluate(model,unknown).parts.gear,1,'missing source data is not penalized');
+assert.equal(evaluate(model,unknown).activation.total,29);
+
+// Growth: 60 match, 30 talent, 10 level, each relative to the legend standard.
+close(evaluate(model,live(ten,{unit:{talentGrade:2}})).total,.7*.92*.85+.3);
+close(evaluate(model,live(ten,{unit:{level:90}})).total,.7*.92*.95+.3);
+const plain=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('plain'))));
+close(evaluate(plain,live(swap('plain'),{unit:{talentGrade:0}})).total,.7*(.9*.7+.1)+.3,'Rangers without talents are not penalized');
+
+// Another evolution of the same Ranger earns half a match.
+const evolved=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('hyper'))));
+const versions=evolved.analyze(live(swap('base')),{});
+close(versions.parts.ranger,.95);assert.equal(versions.nearest.units.at(-1).state,'version');
+
+// Results describe the nearest line-up, own-only Rangers and values below the standard.
+const mixed=live(['r0','r1','r2','r3','r4','r5','r6','r7','r8','mage'],{});mixed[0].talentGrade=1;mixed[1].level=100;
+const result=model.analyze(mixed,{});
+assert.equal(result.nearest.rank,1);assert.deepEqual(result.nearest.extra.map(x=>x.code),['mage']);
+assert.deepEqual(result.nearest.units.filter(x=>x.state==='missing').map(x=>x.unit.code),['r9']);
+assert.deepEqual(result.below.map(x=>[x.unit.code,x.talent,x.level]),[['r0',4,null],['r1',null,180]]);
+assert.equal(result.self,false);assert.equal(result.sampleCount,6);
+
+// The searched player's own snapshot never counts as a match, also after a build change.
+const own=model.analyze(live(ten),{pvpteam:live(ten)});
+assert.equal(own.self,true);assert.equal(own.sampleCount,5);assert.notEqual(own.nearest.rank,1);
+const teams={team1:team(swap('r10','r11')),team2:team(swap('r12','r13')),team3:team(swap('mage')),pvpteam:team(ten)};
+const known=create(catalogs,helpers,[{rank:1,teams},...players.slice(1)]);
+const changed=live(ten,{gear:'rod'});
+assert.equal(known.analyze(changed,{...teams,pvpteam:changed}).self,true);
+assert.equal(known.analyze(changed,{pvpteam:changed}).self,false,'one shared line-up is not proof of identity');
+assert.equal(evaluate(model,[]).total,0);
+const reference=model.reference();assert.ok(reference.total>0&&reference.total<1);close(reference.activation,1);
+
+const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/locales/sitewide-overrides.json'))),view=fs.readFileSync(path.join(__dirname,'../assets/js/team-analysis-similarity.js'),'utf8');
+const keys=rows.filter(r=>r.key.startsWith('UI:analysis.similarity.'));
+assert.ok(keys.length>30);assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
+for(const r of keys)for(const l of ['zh_TW','en','th','jp']){assert.ok(r[l]?.trim(),r.key+' '+l);
+  assert.deepEqual((r[l].match(/%N\d/g)||[]).sort(),(r.zh_TW.match(/%N\d/g)||[]).sort(),r.key+' '+l);}
+for(const [,id] of view.matchAll(/(?<!\.)\b[tf]\('([a-zA-Z.]+)'[,)]/g)) assert.ok(keys.some(r=>r.key==='UI:analysis.similarity.'+id),'missing '+id);
+console.log('TEAM_SIMILARITY_MODEL_OK effects, activation, growth, evolution, self exclusion and four locales');

@@ -320,7 +320,7 @@
   function renderTeam() {
     const key = teamSelect.value || "pvpteam";
     const units = currentUnits();
-    window.RangerbookTeamAnalysis?.setUnits(units);
+    window.RangerbookTeamAnalysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams});
     teamTitle.textContent = localized(TEAM_LABELS[key] || key);
     selectedUnitIndex = -1;
 
