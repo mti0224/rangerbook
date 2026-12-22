@@ -52,7 +52,9 @@
   const cache = new Map(), catalog = new Map(), phrases = new Map(), ambiguous = new Set(), priorities = new Map();
   const normalized = s => String(s || "").replace(/\\+n/g," ").replace(/\s+/g," ").trim();
   const types = {STR:"力量型",AGI:"敏捷型",INT:"智慧型"};
-  const elements = {NONE:"無",FIRE:"火",WATER:"水",TREE:"木",LIGHT:"光",DARK:"暗"};
+  const elements = {NONE:"無",FIRE:"火",WATER:"水",TREE:"木",LIGHT:"光",DARK:"暗",
+    // Localized by CUSTOM:RANGER_TYPE_boss_1 / boss_2.
+    BOSS_1:"EVA使徒",BOSS_2:"EVA使徒"};
   const speeds = {VERYFAST:"非常快",FAST:"快",NORMAL:"普通",SLOW:"慢",VERYSLOW:"非常慢"};
   const number = n => String(Math.round(Number(n)*1000)/1000);
   function pair(source, target, priority=0) {
