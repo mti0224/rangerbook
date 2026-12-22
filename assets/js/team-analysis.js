@@ -28,11 +28,7 @@
         </div>`;
       helpDialog.querySelector('.ta-help-close').addEventListener('click',closeHelp);
       helpDialog.addEventListener('close',() => document.documentElement.classList.remove('ta-help-open'));
-      helpDialog.addEventListener('click',event => {
-        if (event.target !== helpDialog) return;
-        const bounds = helpDialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeHelp();
-      });
+      window.RangerbookDialog.dismissOutside(helpDialog,closeHelp);
       document.body.appendChild(helpDialog);
     }
     if (!helpDialog.open) {
@@ -167,6 +163,7 @@
         '<button type="button" class="ta-help-close" aria-label="'+escape(closeText)+'">×</button></header>'+
         '<div class="ta-help-content"><p>'+escape(t('role.help'))+'</p></div>';
       roleHelpDialog.querySelector('button').addEventListener('click',()=>roleHelpDialog.close());
+      window.RangerbookDialog.dismissOutside(roleHelpDialog);
       document.body.appendChild(roleHelpDialog);
     }
     roleHelpDialog.showModal();

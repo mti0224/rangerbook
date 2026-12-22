@@ -123,6 +123,7 @@
       <button type="button" class="ta-help-close" aria-label="${escape(window.RangerbookI18n?.t('copy.close','關閉') || '關閉')}">×</button></header>
       <div class="ta-help-content">${body}</div>`;
     element.querySelector('button').addEventListener('click',() => element.close());
+    window.RangerbookDialog.dismissOutside(element);
     document.body.appendChild(element);
     return element;
   }

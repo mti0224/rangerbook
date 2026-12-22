@@ -149,6 +149,14 @@ for(const g of catalogs.equipment) {
   assert.ok((await page.locator('.ta-sim-leagues tbody tr').nth(1).innerText()).includes('—'),'a league with too few teams has no median');
   assert.ok(!/league\.|analysis\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
+  // Every help dialog closes from outside its box, but not from inside it.
+  for(const opener of ['[data-similarity-league-help]','[data-similarity-help]','[data-equipment-help]']) {
+   await page.locator(opener).click();
+   await page.locator('.ta-help-dialog[open] h2').click();
+   assert.equal(await page.locator('.ta-help-dialog[open]').count(),1,opener+' stays open when clicked inside');
+   await page.mouse.click(4,4);
+   assert.equal(await page.locator('.ta-help-dialog[open]').count(),0,opener+' closes when clicked outside');
+  }
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),6);
   assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),12);
@@ -271,6 +279,16 @@ for(const g of catalogs.equipment) {
    assert.equal(await page.locator('.ta-role-stat').count(),10);
   }
   assert.equal(legendCalls,before,'personal teams do not load legend data');
+  // The analysis is embedded in the personal teams page: clicks around the frame also dismiss its help.
+  await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<body style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:850px;border:0"></iframe></body>'}));
+  await page.goto(base+'/embed-host/',{waitUntil:'domcontentloaded'});
+  const embedded=page.frameLocator('iframe');
+  for(const opener of ['[data-equipment-help]','[data-role-help]']) for(const y of [20,90]) {
+   await embedded.locator(opener).click();
+   await embedded.locator('.ta-help-dialog[open]').waitFor();
+   await page.mouse.click(20,y);
+   await embedded.locator('.ta-help-dialog[open]').waitFor({state:'detached'});
+  }
   assert.equal(errors.length,0,errors.join('\n'));
   await context.close();console.log('TEAM_ANALYSIS_BROWSER_OK',locale);
  } finally {await browser.close();}
