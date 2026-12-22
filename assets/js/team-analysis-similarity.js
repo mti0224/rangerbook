@@ -18,6 +18,8 @@
   const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
   const RANGES = [0,100,30,10];
+  // Help sections: text key, title key and number of paragraphs.
+  const HELP = [['total','total',3],['ranger','part.ranger',1],['talent','part.talent',2],['level','part.level',2],['gear','part.gear',3],['reference','help.referenceTitle',1]];
   let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
 
   function model(catalogs,helpers) {
@@ -125,8 +127,8 @@
     return element;
   }
   function showHelp() {
-    help ||= dialog('taSimilarityHelpTitle',t('title'),['about','role','gear','reference'].map(k =>
-      `<section><h3>${escape(t('help.'+k+'Title'))}</h3><p>${escape(t('help.'+k+'Body'))}</p></section>`).join(''));
+    help ||= dialog('taSimilarityHelpTitle',t('title'),HELP.map(([key,title,lines]) =>
+      `<section><h3>${escape(t(title))}</h3>${Array.from({length:lines},(_,i) => `<p>${escape(t(`help.${key}${i+1}`))}</p>`).join('')}</section>`).join(''));
     help.showModal();
   }
   async function showLeagueHelp(similarity) {
