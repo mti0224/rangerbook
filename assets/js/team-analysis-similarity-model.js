@@ -3,8 +3,10 @@
   'use strict';
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5;
   const TOTAL = {role:.7,gear:.3};
-  const ROLE = {ranger:.6,talent:.3,level:.1};
-  const GEAR = {active:.4,basic:.4,kind:.2};
+  const ROLE = {ranger:.5,talent:.2,level:.3};
+  const GEAR = {active:.25,basic:.35,kind:.2,skill:.1,spec:.1};
+  // These belong to the Ranger, not to one slot: any of its three items may supply them.
+  const SHARED = ['kind','skill','spec'];
   const OTHER_VERSION = .5;
   const mean = a => a.length ? a.reduce((x,y) => x+y,0)/a.length : null;
   const middle = a => {const s=[...a].sort((x,y) => x-y),i=s.length>>1;return !s.length ? null : s.length%2 ? s[i] : (s[i-1]+s[i])/2;};
@@ -35,13 +37,27 @@
       const definition = gear.get(itemCode(equipped(unit,slot)));
       const basic = definition ? [...new Set(definition.normalOptions.map(o => sameEffect(o.optionKey,ranger)))].sort() : null;
       const kind = state.ok ? sameEffect(state.optionKey,ranger) : '';
-      return {slot,reason:state.reason,active:state.ok,basic,kind,signature:basic && basic.join('+')+'|'+kind};
+      const usable = ranger?.skillSet && new Set(ranger.skillSet.flatMap(x => (x.effects || []).map(e => e.effectCode)));
+      // Skill+ only strengthens an effect that the Ranger's own skills already have.
+      const skill = (definition?.skillPlus || []).filter(x => !usable || usable.has(x.effectCode)).map(x => x.effectCode+'/'+x.dimension);
+      const special = definition?.specPlus;
+      const spec = special ? [...(special.basicOptions || []).map(o => sameEffect(o.optionKey,ranger)),
+        ...(special.specialOptions || []).map(o => o.effect?.effectCode).filter(Boolean)] : [];
+      return {slot,reason:state.reason,active:state.ok,basic,kind,skill,spec};
+    }
+    /* Advanced effects stack, so each copy counts once. Skill+ and Spec+ only need to be
+       present, so duplicates add nothing. `unknown` counts items without source data. */
+    function pool(items) {
+      const all = key => [...new Set(items.flatMap(i => i[key]))].sort();
+      const missing = items.filter(i => !i.basic && i.reason === 'pending').length;
+      return {kind:{effects:items.map(i => i.kind).filter(Boolean).sort(),unknown:items.filter(i => i.reason === 'pending').length},
+        skill:{effects:all('skill'),unknown:missing},spec:{effects:all('spec'),unknown:missing}};
     }
     function read(unit,index) {
-      const ranger = rangers.get(unit.unitCode);
+      const ranger = rangers.get(unit.unitCode), items = SLOTS.map(slot => readItem(unit,slot,ranger));
       return {index,code:unit.unitCode,family:family(unit.unitCode),ranger,hasTalent:Boolean(ranger?.talents),
         talent:number(unit.talentGrade),level:number(unit.level ?? unit.unitLevel),
-        items:SLOTS.map(slot => readItem(unit,slot,ranger))};
+        items,pool:pool(items)};
     }
     // Public snapshots omit the trigger condition; the catalog defines it per item.
     const withCondition = unit => ({...unit,equipMap:Object.fromEntries(SLOTS.map(slot => {
@@ -59,7 +75,8 @@
     const push = (map,key,value) => {if (!map.has(key)) map.set(key,[]);map.get(key).push(value);};
     legends.forEach((legend,owner) => legend.units.forEach(u => {
       push(users,u.code,{owner,talent:u.talent,level:u.level});
-      for (const item of u.items) if (item.basic) push(builds,u.code+'/'+item.slot,{owner,item});
+      for (const item of u.items) if (item.basic) push(builds,u.code+'/'+item.slot,{owner,effects:item.basic});
+      for (const key of SHARED) if (!u.pool[key].unknown) push(builds,u.code+'/'+key,{owner,effects:u.pool[key].effects});
     }));
     const cache = new Map();
     const cached = (key,exclude,make) => {
@@ -71,12 +88,13 @@
       const rows = (users.get(code) || []).filter(x => x.owner !== exclude);
       return {count:rows.length,talent:lowerMedian(rows.map(x => x.talent)),level:lowerMedian(rows.map(x => x.level))};
     });
-    const popular = (code,slot,exclude) => cached('b'+code+'/'+slot,exclude,() => {
+    // The three most common effect sets among legend users, per slot or for the whole Ranger.
+    const popular = (code,key,exclude) => cached('b'+code+'/'+key,exclude,() => {
       const found = new Map();
-      for (const {owner,item} of builds.get(code+'/'+slot) || []) if (owner !== exclude) {
-        const row = found.get(item.signature) || {item,count:0};row.count++;found.set(item.signature,row);
+      for (const {owner,effects} of builds.get(code+'/'+key) || []) if (owner !== exclude) {
+        const id = effects.join('+'), row = found.get(id) || {effects,count:0};row.count++;found.set(id,row);
       }
-      return [...found.values()].sort((a,b) => b.count-a.count).slice(0,3).map(x => x.item);
+      return [...found.values()].sort((a,b) => b.count-a.count).slice(0,3).map(x => x.effects);
     });
 
     /* The searched player may be in the snapshot. Identify that record from the teams
@@ -106,12 +124,28 @@
       return {talent:unit.hasTalent ? s.talent === 0 ? 1 : Math.min(1,unit.talent/(s.talent ?? 4)) : null,
         level:cap ? Math.min(1,unit.level/cap) : 0};
     }
-    function itemScore(item,candidates) {
-      if (!item.basic) return 0;
-      return Math.max(0,...candidates.map(c => {
-        const shared = item.basic.filter(x => c.basic.includes(x)).length/Math.max(item.basic.length,c.basic.length,1);
-        return GEAR.basic*shared+GEAR.active*item.active+GEAR.kind*(item.active && item.kind === c.kind);
-      }));
+    // Counts every wanted effect at most once per copy that the player owns.
+    function shared(own,wanted) {
+      const left = [...own];
+      return wanted.filter(x => {const i=left.indexOf(x);if (i >= 0) left.splice(i,1);return i >= 0;}).length;
+    }
+    /* null = not applicable. When legends usually have no such effect on this Ranger, or the
+       source data is missing, its weight goes to the other parts instead of counting as zero. */
+    function sharedScore(unit,key,exclude) {
+      const {effects,unknown} = unit.pool[key], candidates = popular(unit.code,key,exclude);
+      if (!candidates[0]?.length) return null;
+      const scores = candidates.filter(c => c.length > unknown).map(c => Math.min(1,shared(effects,c)/(c.length-unknown)));
+      return scores.length ? Math.max(...scores) : null;
+    }
+    function gearParts(unit,exclude) {
+      const known = unit.items.filter(i => i.reason !== 'pending');
+      const basic = i => !i.basic ? 0 : Math.max(0,...popular(unit.code,i.slot,exclude).map(c => shared(i.basic,c)/Math.max(i.basic.length,c.length,1)));
+      return {active:mean(known.map(i => Number(i.active))),basic:mean(known.map(basic)),
+        ...Object.fromEntries(SHARED.map(key => [key,sharedScore(unit,key,exclude)]))};
+    }
+    function gearScoreOf(parts) {
+      const used = Object.keys(GEAR).filter(k => parts[k] !== null);
+      return used.length ? used.reduce((n,k) => n+GEAR[k]*parts[k],0)/used.reduce((n,k) => n+GEAR[k],0) : null;
     }
     function evaluate(team,exclude) {
       const grown = new Map(team.map(u => [u,growth(u,exclude)]));
@@ -124,12 +158,8 @@
         .sort((a,b) => b.overlap-a.overlap).slice(0,NEAREST);
       const pairs = nearest.flatMap(n => n.pairs);
       const role = mean(nearest.map(n => n.pairs.reduce((sum,p) => sum+p.weight*credit(p.unit),0)/TEAM_SIZE)) ?? 0;
-      const scores = [];
-      for (const unit of team) if (standard(unit.code,exclude).count >= MIN_USERS) for (const item of unit.items) {
-        // Missing source data is reported separately and never counted against a player.
-        if (item.reason !== 'pending') scores.push(itemScore(item,popular(unit.code,item.slot,exclude)));
-      }
-      const gearScore = mean(scores);
+      const equipment = team.filter(unit => standard(unit.code,exclude).count >= MIN_USERS).map(unit => gearParts(unit,exclude));
+      const gearScore = mean(equipment.map(gearScoreOf).filter(x => x !== null));
       const items = team.flatMap(unit => unit.items.map(item => ({unit,slot:item.slot,active:item.active,reason:item.reason})));
       const known = items.filter(x => x.reason !== 'pending');
       return {
@@ -138,6 +168,7 @@
           talent:mean(pairs.map(p => grown.get(p.unit).talent).filter(x => x !== null)),
           level:mean(pairs.map(p => grown.get(p.unit).level)),gear:gearScore},
         activation:{active:known.filter(x => x.active).length,total:known.length,inactive:items.filter(x => !x.active)},
+        gearParts:Object.fromEntries(Object.keys(GEAR).map(k => [k,mean(equipment.map(x => x[k]).filter(x => x !== null))])),
         nearest:nearest[0]
       };
     }
