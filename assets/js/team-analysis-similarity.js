@@ -32,7 +32,7 @@
   function meter(id,label,value,reference) {
     const width = Math.max(0,Math.min(100,(value ?? 0)*100)), mark = Math.max(0,Math.min(100,(reference ?? 0)*100));
     return `<div class="ta-sim-meter" data-similarity-part="${id}"><div class="ta-dist-row-heading"><span class="ta-dist-label">${escape(label)}</span>
-      <span class="ta-dist-value"><strong>${percent(value)}</strong> · ${escape(f('reference',percent(reference)))}</span></div>
+      <span class="ta-dist-value">${id === 'total' ? '' : `<strong>${percent(value)}</strong> · `}${escape(f('reference',percent(reference)))}</span></div>
       <div class="ta-sim-track" role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}">
         <span class="ta-dist-fill" style="width:${width}%"></span><i class="ta-sim-mark" style="left:${mark}%" aria-hidden="true"></i></div></div>`;
   }
