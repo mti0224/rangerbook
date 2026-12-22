@@ -16,8 +16,10 @@ const cases = [
   [{currentEnchant:6}, "main", "max"],
   [{currentEnchant:5,currentAdvancedEnchant:3}, "unlimit", "3"],
   [{currentAdvancedEnchant:5}, "unlimit", "max"],
-  [{currentAdvancedEnchant:0,attr4No:110006}, "unlimit", "0"],
-  [{currentEnchant:5,currentAdvancedEnchant:0,attr4No:110006}, "unlimit", "0"],
+  [{currentEnchant:5,currentAdvancedEnchant:0,attr4No:110006}, "main", "max"],
+  [{currentEnchant:5,currentAdvancedEnchant:0,currentSkillPlusEnchant:0,currentSpecialEnchant:0,attr4No:160013,attr4ValueGrade:6}, "main", "max"],
+  [{currentEnchant:5,currentAdvancedEnchant:0,currentSkillPlusEnchant:0,currentSpecialEnchant:0}, "main", "max"],
+  [{currentEnchant:4,currentAdvancedEnchant:0,attr4No:110006}, "main", "4"],
   [{currentEnchant:5,currentAdvancedEnchant:5,currentSkillPlusEnchant:3}, "skillplus", "3"],
   [{currentAdvancedEnchant:5,currentSkillPlusEnchant:5,currentSpecialEnchant:0}, "skillplus", "max"],
   [{currentSpecialEnchant:4,currentSkillPlusEnchant:5,currentAdvancedEnchant:5}, "specialized", "4"],
@@ -30,7 +32,7 @@ for (const [input,kind,value] of cases) {
   assert.ok(helper.upgradeBadge(input).includes(filename));
   assert.ok(fs.existsSync(path.join(root,"assets/main_icon",filename)),filename);
 }
-for (const input of [null,"eq_test",{}, {currentAdvancedEnchant:0}, {currentEnchant:null},{currentEnchant:-1}, {currentSpecialEnchant:99}]) {
+for (const input of [null,"eq_test",{}, {currentAdvancedEnchant:0}, {currentAdvancedEnchant:0,attr4No:110006}, {currentEnchant:null},{currentEnchant:-1}, {currentSpecialEnchant:99}]) {
   assert.equal(helper.upgradeBadge(input),"");
 }
 // All three renderers use the same helper for both overview and detail.
