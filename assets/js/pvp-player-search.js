@@ -43,7 +43,9 @@
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
   const ABILITY_ICON = (icon) => `https://rangers.lerico.net/res/ability_icon/${encodeURIComponent(icon)}`;
-  const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png`;
+  const NO_AWAKE_ICON = "../../assets/main_icon/skill_icon_unawake.png";
+  const LEONARD_ICON = "../../assets/main_icon/com_icon_leonard_point.png";
+  const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png${Number(grade) === 0 ? '?v=20261222-icons1' : ''}`;
   const STAR_LAYER = (level, star) => `../../assets/star_layer/com_level${level}_star${String(star).padStart(2, "0")}.png`;
   const NONE_CODE = "__NONE__";
   const SLOT_LABELS = { WEAPON: "武器", ARMOR: "防具", ACC: "飾品" };
@@ -236,7 +238,7 @@
 
   function abilityInfo(unit) {
     const code = String(unit?.awakeAbilityCode || "").trim();
-    if (!code) return { name: personalMode ? pt("noAwakened","未設定覺醒能力") : "未設定覺醒能力", icon: "" };
+    if (!code || code === NONE_CODE) return { name: personalMode ? pt("noAwakened","未設定覺醒能力") : "未設定覺醒能力", icon: "" };
     const info = abilityMap[code] || {};
     return {
       name: window.RangerbookI18n?.lookup("ABILITY", code + "_nm", info["名稱"] || code) || info["名稱"] || code,
@@ -256,7 +258,7 @@
     return {
       name: personalMode ? (grade === 0 ? pt("talentLocked","未解放才能") : pf("talentStage", [grade], "才能解放階段 %N1"))
         : (grade === 0 ? "未解放才能" : `才能解放階段 ${grade}`),
-      icon: grade > 0 ? TALENT_ICON(grade) : "",
+      icon: TALENT_ICON(grade),
       badge: String(grade),
     };
   }
@@ -282,7 +284,8 @@
       : formatNumber(unit.leonardPoint);
     const ability = abilityInfo(unit);
     const talent = talentInfo(unit);
-    const abilityIcon = ability.icon ? ABILITY_ICON(ability.icon) : "";
+    const abilityCode = String(unit?.awakeAbilityCode || "").trim();
+    const abilityIcon = !abilityCode || abilityCode === NONE_CODE ? NO_AWAKE_ICON : (ability.icon ? ABILITY_ICON(ability.icon) : "");
 
     unitDetail.innerHTML = `
       <div class="pvp-player-unit-detail-card">
@@ -294,7 +297,7 @@
           </div>
         </div>
         <div class="pvp-player-extra-list">
-          ${extraDetailItem(personalMode ? pt("leonard","Leonard 點數") : "Leonard 點數", leonardPoint, "", "L")}
+          ${extraDetailItem(personalMode ? pt("leonard","Leonard 點數") : "Leonard 點數", leonardPoint, LEONARD_ICON, "L")}
           ${extraDetailItem(personalMode ? pt("awakened","覺醒能力") : "覺醒能力", ability.name, abilityIcon)}
           ${extraDetailItem(personalMode ? pt("talent","解放才能") : "解放才能", talent.name, talent.icon, talent.badge)}
         </div>

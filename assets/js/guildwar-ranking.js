@@ -13,7 +13,8 @@
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
   const ABILITY_ICON = (icon) => `https://rangers.lerico.net/res/ability_icon/${encodeURIComponent(icon)}`;
-  const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png`;
+  const NO_AWAKE_ICON = "../../assets/main_icon/skill_icon_unawake.png";
+  const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png${Number(grade) === 0 ? '?v=20261222-icons1' : ''}`;
   const STAR_LAYER = (level, star) => `../../assets/star_layer/com_level${level}_star${String(star).padStart(2, "0")}.png`;
   const NONE_CODE = "__NONE__";
   const EFFECT_VISIBLE_MS = 5000;
@@ -287,7 +288,7 @@
 
   function abilityInfo(unit) {
     const code = String(unit?.awakeAbilityCode || "").trim();
-    if (!code) return { name: "未設定覺醒能力", icon: "" };
+    if (!code || code === NONE_CODE) return { name: "未設定覺醒能力", icon: "" };
     const info = abilityMap[code] || {};
     return { name: window.RangerbookI18n?.display?.(info,"nameKey",info["名稱"] || code) || info["名稱"] || code, icon: info.icon || String(unit?.awakeAbilityIcon || "").trim() };
   }
@@ -317,7 +318,8 @@
     const code = String(unit.unitCode || "");
     const ability = abilityInfo(unit);
     const talent = talentInfo(unit);
-    const abilityIcon = ability.icon ? ABILITY_ICON(ability.icon) : "";
+    const abilityCode = String(unit?.awakeAbilityCode || "").trim();
+    const abilityIcon = !abilityCode || abilityCode === NONE_CODE ? NO_AWAKE_ICON : (ability.icon ? ABILITY_ICON(ability.icon) : "");
     target.innerHTML = `
       <div class="pvp-player-unit-detail-card">
         <div class="pvp-player-unit-detail-head">

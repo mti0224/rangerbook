@@ -11,7 +11,8 @@
   const RANGER_DETAIL = (id) => `../../ranger/ranger/${encodeURIComponent(id)}`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
   const ABILITY_ICON = (icon) => `https://rangers.lerico.net/res/ability_icon/${encodeURIComponent(icon)}`;
-  const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png`;
+  const NO_AWAKE_ICON = "../../assets/main_icon/skill_icon_unawake.png";
+  const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png${Number(grade) === 0 ? '?v=20261222-icons1' : ''}`;
   const SLOT_LABELS = {
     WEAPON: "武器",
     ARMOR: "防具",
@@ -333,7 +334,7 @@
     }
 
     return `<div class="pvp-option-list">${items.map((item) => {
-      const code = String(item.code || NONE_CODE);
+      const code = String(item.code ?? NONE_CODE) || NONE_CODE;
       const rate = Math.max(0, Math.min(100, Number(item.rate) || 0));
       const isNone = code === NONE_CODE;
       let name;
@@ -343,7 +344,8 @@
       if (kind === "ability") {
         const info = abilityInfo(code);
         name = info.name;
-        if (info.icon) icon = ABILITY_ICON(info.icon);
+        if (isNone) icon = NO_AWAKE_ICON;
+        else if (info.icon) icon = ABILITY_ICON(info.icon);
       } else if (kind === "talent") {
         const info = talentInfo(code);
         name = info.name;

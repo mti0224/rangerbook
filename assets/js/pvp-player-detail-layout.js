@@ -18,7 +18,6 @@
 
     const talentText = talentItem.querySelector(":scope > div > strong")?.textContent?.trim() || "";
     const hasTalent = talentText
-      && talentText !== "未解放才能"
       && talentText !== "才能解放狀態無資料";
 
     if (hasTalent) {
@@ -57,7 +56,13 @@
       const value = leonardItem.querySelector(":scope > div > strong")?.textContent?.trim() || "-";
       const line = document.createElement("span");
       line.className = "pvp-player-leonard-line";
-      line.textContent = `雷納德點數：${value === "-" ? "-" : `${value}點`}`;
+      const icon = leonardItem.querySelector(":scope > img");
+      if (icon) {
+        const marker = icon.cloneNode(true);
+        marker.className = "pvp-player-leonard-icon";
+        line.appendChild(marker);
+      }
+      line.append(document.createTextNode(`雷納德點數：${value === "-" ? "-" : `${value}點`}`));
       headCopy.appendChild(line);
       leonardItem.remove();
     }
