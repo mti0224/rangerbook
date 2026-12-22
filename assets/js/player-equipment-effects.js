@@ -42,10 +42,8 @@
     // A recorded fourth option establishes that advanced enhancement is unlocked.
     if (advanced === 0 && Number(equipment.attr4No) > 0) return { kind: "unlimit", value: "0" };
     if (base !== null && base <= 6) {
-      const exp = level(equipment.currentExp);
-      const maxExp = level(equipment.maxExp);
-      const maxEnchant = level(equipment.maxEnchant);
-      const isMax = base === 6 || (base === 5 && maxEnchant === 5 && maxExp !== null && maxExp > 0 && exp !== null && exp >= maxExp);
+      // Basic +5 is the maximum; +6 remains accepted for older data.
+      const isMax = base >= 5;
       return { kind: "main", value: isMax ? "max" : String(base) };
     }
     return null;
