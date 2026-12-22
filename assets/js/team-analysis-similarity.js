@@ -125,8 +125,8 @@
     return element;
   }
   function showHelp() {
-    help ||= dialog('taSimilarityHelpTitle',t('title'),['about','role','gear','reference'].map(k =>
-      `<section><h3>${escape(t('help.'+k+'Title'))}</h3><p>${escape(t('help.'+k+'Body'))}</p></section>`).join(''));
+    help ||= dialog('taSimilarityHelpTitle',t('title'),[['total','total'],['ranger','part.ranger'],['talent','part.talent'],['level','part.level'],['gear','part.gear'],['reference','help.referenceTitle']].map(([k,title]) =>
+      `<section data-similarity-help-section="${k}"><h3>${escape(t(title))}</h3>${t('help.'+k).split('\n').map(line => `<p>${escape(line)}</p>`).join('')}</section>`).join(''));
     help.showModal();
   }
   async function showLeagueHelp(similarity) {

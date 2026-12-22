@@ -3696,46 +3696,39 @@
     "jp": "レベル %N1（レジェンド基準 %N2）"
   },
   {
-    "key": "UI:analysis.similarity.help.aboutTitle",
-    "zh_TW": "比對方式",
-    "en": "How it works",
-    "th": "วิธีเปรียบเทียบ",
-    "jp": "比較方法"
+    "key": "UI:analysis.similarity.help.total",
+    "zh_TW": "總相似度＝角色配置 50%＋裝備 50%，比較對象是傳奇段位玩家的 PvP 防守隊伍。\n角色配置取最像的 5 支傳奇隊伍平均。每隻對上的角色，角色相同佔 50%、等級佔 30%、才能佔 20%；沒有對上的角色得 0 分。\n分數代表配置與養成有多接近傳奇玩家，不代表隊伍強度。",
+    "en": "Overall similarity = 50% Ranger setup + 50% equipment, compared with the PvP defense teams of Legend league players.\nThe Ranger setup is averaged over the 5 most similar Legend teams. For each matched Ranger, the match is worth 50%, level 30% and talent 20%. Unmatched Rangers score 0.\nThe score shows how close the setup and growth are to Legend players, not how strong the team is.",
+    "th": "ความคล้ายโดยรวม = การจัด Ranger 50% + อุปกรณ์ 50% โดยเทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน\nการจัด Ranger เฉลี่ยจากทีมระดับตำนานที่คล้ายที่สุด 5 ทีม Ranger แต่ละตัวที่ตรงกันคิดจากการตรงกัน 50% เลเวล 30% และพรสวรรค์ 20% ตัวที่ไม่ตรงได้ 0 คะแนน\nคะแนนบอกว่าการจัดทีมและการพัฒนาใกล้เคียงผู้เล่นระดับตำนานแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
+    "jp": "総合類似度＝レンジャー編成50%＋装備50%で、レジェンドのプレイヤーのPvP防衛チームと比較します。\nレンジャー編成は最も近いレジェンドチーム5組の平均です。一致したレンジャーごとに、一致50%、レベル30%、才能20%で評価し、一致しないレンジャーは0点です。\n編成と育成がレジェンドにどれだけ近いかを示すもので、チームの強さではありません。"
   },
   {
-    "key": "UI:analysis.similarity.help.aboutBody",
-    "zh_TW": "與 PvP 傳奇段位玩家的防守隊伍比較，總分為角色 50% 加裝備 50%。分數代表配置與養成有多接近，不代表隊伍強度。",
-    "en": "Teams are compared with the defense teams of Legend league PvP players. The total is 50% Rangers and 50% equipment. It shows how close the setup and growth are, not how strong the team is.",
-    "th": "เทียบกับทีมป้องกันของผู้เล่น PvP ระดับตำนาน คะแนนรวมคือ Ranger 50% และอุปกรณ์ 50% คะแนนนี้บอกว่าการจัดทีมและการพัฒนาใกล้เคียงแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
-    "jp": "PvPレジェンドのプレイヤーの防衛チームと比較します。総合点はレンジャー50%、装備50%です。編成と育成の近さを示すもので、チームの強さではありません。"
+    "key": "UI:analysis.similarity.help.ranger",
+    "zh_TW": "最像的 5 支傳奇隊伍中，相同角色比例的平均。同角色但進化版本不同，算半隻。",
+    "en": "The average share of matching Rangers in the 5 most similar Legend teams. The same Ranger in a different evolution counts as half.",
+    "th": "ค่าเฉลี่ยสัดส่วน Ranger ที่ตรงกันในทีมระดับตำนานที่คล้ายที่สุด 5 ทีม Ranger เดียวกันแต่คนละร่างวิวัฒนาการนับเป็นครึ่งตัว",
+    "jp": "最も近いレジェンドチーム5組で、同じレンジャーが占める割合の平均です。進化段階だけが異なる場合は半分として数えます。"
   },
   {
-    "key": "UI:analysis.similarity.help.roleTitle",
-    "zh_TW": "角色（50%）",
-    "en": "Rangers (50%)",
-    "th": "Ranger (50%)",
-    "jp": "レンジャー（50%）"
+    "key": "UI:analysis.similarity.help.talent",
+    "zh_TW": "才能階段除以傳奇玩家使用該角色時的才能中位數，達到中位數就是 100%。\n只計算有對上最像的 5 支傳奇隊伍的角色，沒有才能的角色不計算。",
+    "en": "Talent stage divided by the median talent stage of Legend players using that Ranger. Reaching the median gives 100%.\nOnly Rangers matched in the 5 most similar Legend teams count. Rangers without talents are left out.",
+    "th": "ขั้นพรสวรรค์หารด้วยค่ามัธยฐานของผู้เล่นระดับตำนานที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%\nนับเฉพาะ Ranger ที่ตรงกับทีมระดับตำนานที่คล้ายที่สุด 5 ทีม และไม่นับ Ranger ที่ไม่มีพรสวรรค์",
+    "jp": "才能段階を、そのレンジャーを使うレジェンドの才能中央値で割った値です。中央値に達すると100%になります。\n最も近いレジェンドチーム5組と一致したレンジャーだけが対象で、才能のないレンジャーは含みません。"
   },
   {
-    "key": "UI:analysis.similarity.help.roleBody",
-    "zh_TW": "取最像的 5 支傳奇隊伍平均。每隻角色相同佔 50%、等級佔 30%、才能階段佔 20%；同角色但進化版本不同，只得一半分數。才能與等級以該角色在傳奇段位的中位數為標準，沒有才能的角色不扣分。",
-    "en": "Averaged over the 5 most similar Legend teams. For each Ranger, a match is worth 50%, level 30% and talent stage 20%. The same Ranger in a different evolution earns half. Talent and level are judged against the Legend median for that Ranger; Rangers without talents are not penalized.",
-    "th": "เฉลี่ยจากทีมระดับตำนานที่คล้ายที่สุด 5 ทีม แต่ละ Ranger คิดจากการตรงกัน 50% เลเวล 30% และขั้นพรสวรรค์ 20% Ranger เดียวกันแต่คนละร่างวิวัฒนาการได้ครึ่งคะแนน พรสวรรค์และเลเวลเทียบกับค่ามัธยฐานระดับตำนานของ Ranger นั้น และไม่หักคะแนน Ranger ที่ไม่มีพรสวรรค์",
-    "jp": "最も近いレジェンドチーム5組の平均です。各レンジャーは一致50%、レベル30%、才能段階20%で評価し、進化段階だけが異なる場合は半分の点数になります。才能とレベルはそのレンジャーのレジェンド中央値が基準で、才能のないレンジャーは減点しません。"
+    "key": "UI:analysis.similarity.help.level",
+    "zh_TW": "等級除以傳奇玩家使用該角色時的等級中位數，達到中位數就是 100%。\n同樣只計算有對上的角色，所以角色分數低時，等級仍可能是 100%。",
+    "en": "Level divided by the median level of Legend players using that Ranger. Reaching the median gives 100%.\nAgain only matched Rangers count, so level can be 100% even when the Ranger score is low.",
+    "th": "เลเวลหารด้วยค่ามัธยฐานของผู้เล่นระดับตำนานที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%\nนับเฉพาะ Ranger ที่ตรงกันเช่นกัน เลเวลจึงอาจเป็น 100% แม้คะแนน Ranger จะต่ำ",
+    "jp": "レベルを、そのレンジャーを使うレジェンドのレベル中央値で割った値です。中央値に達すると100%になります。\nこちらも一致したレンジャーだけが対象なので、レンジャーの点数が低くてもレベルが100%になることがあります。"
   },
   {
-    "key": "UI:analysis.similarity.help.gearTitle",
-    "zh_TW": "裝備（50%）",
-    "en": "Equipment (50%)",
-    "th": "อุปกรณ์ (50%)",
-    "jp": "装備（50%）"
-  },
-  {
-    "key": "UI:analysis.similarity.help.gearBody",
-    "zh_TW": "依效果比對，不看裝備名稱。基本效果相似佔 35%、高級效果成功啟用佔 25%、高級效果種類佔 20%、Skill+ 佔 10%、Spec+ 佔 10%。基本效果依部位比對；高級效果種類、Skill+ 與 Spec+ 不分部位，同一隻角色的任一件裝備持有即可。比對對象是同角色在傳奇段位最常見的 3 種組合。Skill+ 只計算該角色技能用得到的效果；傳奇玩家在該角色上通常沒有的項目不計分，比重分給其他項目。",
-    "en": "Compared by effect, not by item name. Similar basic effects are worth 35%, active advanced effects 25%, the kind of advanced effect 20%, Skill+ 10% and Spec+ 10%. Basic effects are compared slot by slot. The kind of advanced effect, Skill+ and Spec+ may be on any item the Ranger wears. The comparison uses the 3 most common Legend league setups for the same Ranger. Skill+ counts only effects that the Ranger's skills use. Anything Legend players usually do not have on that Ranger is not scored, and its weight goes to the other parts.",
-    "th": "เทียบจากเอฟเฟกต์ ไม่ใช่ชื่ออุปกรณ์ เอฟเฟกต์พื้นฐานที่คล้ายกัน 35% เอฟเฟกต์ขั้นสูงที่ทำงาน 25% ชนิดของเอฟเฟกต์ขั้นสูง 20% Skill+ 10% และ Spec+ 10% เอฟเฟกต์พื้นฐานเทียบตามช่อง ส่วนชนิดของเอฟเฟกต์ขั้นสูง Skill+ และ Spec+ อยู่บนอุปกรณ์ชิ้นใดของ Ranger ตัวเดียวกันก็ได้ โดยเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดในระดับตำนานของ Ranger เดียวกัน Skill+ นับเฉพาะเอฟเฟกต์ที่สกิลของ Ranger นั้นใช้ได้ รายการที่ผู้เล่นระดับตำนานมักไม่มีบน Ranger นั้นจะไม่คิดคะแนน และกระจายน้ำหนักไปยังรายการอื่น",
-    "jp": "装備名ではなく効果で比較します。基本効果の近さが35%、上級効果の発動が25%、上級効果の種類が20%、Skill+が10%、Spec+が10%です。基本効果は部位ごとに比べます。上級効果の種類、Skill+、Spec+は、同じレンジャーのどの部位の装備にあっても構いません。同じレンジャーでレジェンドに多い3つの組み合わせと比べます。Skill+はそのレンジャーのスキルで使う効果だけを数えます。レジェンドがそのレンジャーに通常持たせていない項目は採点せず、比重を他の項目に振り分けます。"
+    "key": "UI:analysis.similarity.help.gear",
+    "zh_TW": "依效果比對，不看裝備名稱：基本效果 35%、高級效果成功啟用 25%、高級效果種類 20%、Skill+ 10%、Spec+ 10%。\n除了高級效果是否啟用，其他都與傳奇玩家在同角色上最常見的 3 種組合比較。基本效果依部位比對；高級效果種類、Skill+ 與 Spec+ 不分部位，同一隻角色的任一件裝備持有即可。\nSkill+ 只計算該角色技能用得到的效果。傳奇玩家在該角色上通常沒有的項目不計分，比重分給其他項目。少於 5 位傳奇玩家使用的角色不列入。",
+    "en": "Compared by effect, not by item name: basic effects 35%, active advanced effects 25%, kind of advanced effect 20%, Skill+ 10% and Spec+ 10%.\nExcept for whether advanced effects are active, everything is compared with the 3 most common Legend setups for the same Ranger. Basic effects are compared slot by slot. The kind of advanced effect, Skill+ and Spec+ may be on any item the Ranger wears.\nSkill+ counts only effects that the Ranger's skills use. Anything Legend players usually do not have on that Ranger is not scored, and its weight goes to the other parts. Rangers used by fewer than 5 Legend players are left out.",
+    "th": "เทียบจากเอฟเฟกต์ ไม่ใช่ชื่ออุปกรณ์ ได้แก่ เอฟเฟกต์พื้นฐาน 35% เอฟเฟกต์ขั้นสูงที่ทำงาน 25% ชนิดของเอฟเฟกต์ขั้นสูง 20% Skill+ 10% และ Spec+ 10%\nนอกจากการทำงานของเอฟเฟกต์ขั้นสูง ทุกรายการเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดในระดับตำนานของ Ranger เดียวกัน เอฟเฟกต์พื้นฐานเทียบตามช่อง ส่วนชนิดของเอฟเฟกต์ขั้นสูง Skill+ และ Spec+ อยู่บนอุปกรณ์ชิ้นใดของ Ranger ตัวเดียวกันก็ได้\nSkill+ นับเฉพาะเอฟเฟกต์ที่สกิลของ Ranger นั้นใช้ได้ รายการที่ผู้เล่นระดับตำนานมักไม่มีบน Ranger นั้นจะไม่คิดคะแนน และกระจายน้ำหนักไปยังรายการอื่น ไม่นับ Ranger ที่มีผู้เล่นระดับตำนานใช้น้อยกว่า 5 คน",
+    "jp": "装備名ではなく効果で比較します。基本効果35%、上級効果の発動25%、上級効果の種類20%、Skill+10%、Spec+10%です。\n上級効果の発動以外は、同じレンジャーでレジェンドに多い3つの組み合わせと比べます。基本効果は部位ごとに比べ、上級効果の種類、Skill+、Spec+は、同じレンジャーのどの部位の装備にあっても構いません。\nSkill+はそのレンジャーのスキルで使う効果だけを数えます。レジェンドがそのレンジャーに通常持たせていない項目は採点せず、比重を他の項目に振り分けます。使用するレジェンドが5人未満のレンジャーは含みません。"
   },
   {
     "key": "UI:analysis.similarity.help.referenceTitle",
@@ -3745,7 +3738,7 @@
     "jp": "レジェンド中央値"
   },
   {
-    "key": "UI:analysis.similarity.help.referenceBody",
+    "key": "UI:analysis.similarity.help.reference",
     "zh_TW": "直線標示傳奇玩家彼此比較的中位數。傳奇玩家之間也不會完全相同，所以不需要達到 100%。",
     "en": "The line marks the median when Legend league players are compared with each other. Even they do not match fully, so 100% is not the goal.",
     "th": "เส้นแสดงค่ามัธยฐานเมื่อเทียบผู้เล่นระดับตำนานกันเอง แม้แต่ทีมเหล่านั้นก็ไม่เหมือนกันทั้งหมด จึงไม่จำเป็นต้องได้ 100%",
