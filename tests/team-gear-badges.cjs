@@ -9,7 +9,9 @@ vm.runInNewContext(fs.readFileSync(path.join(root, "assets/js/player-equipment-e
 const helper = window.RangerbookPlayerEquipment;
 const cases = [
   [{currentEnchant:0}, "main", "0"],
-  [{currentEnchant:5}, "main", "5"],
+  ...[1, 2, 3, 4].map(n => [{currentEnchant:n}, "main", String(n)]),
+  [{currentEnchant:5}, "main", "max"],
+  [{currentEnchant:"5",currentExp:0,maxExp:1}, "main", "max"],
   [{currentEnchant:5,maxEnchant:5,currentExp:1,maxExp:1}, "main", "max"],
   [{currentEnchant:6}, "main", "max"],
   [{currentEnchant:5,currentAdvancedEnchant:3}, "unlimit", "3"],
