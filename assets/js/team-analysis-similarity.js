@@ -12,7 +12,8 @@
   const percent = value => value === null || !Number.isFinite(value) ? '—' : Math.round(value*100)+'%';
   const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
-  let modelPromise, loadedAt = 0, help;
+  const RANGES = [0,100,30,10];
+  let modelPromise, loadedAt = 0, help, range = 0;
 
   function model(catalogs,helpers) {
     if (!modelPromise || Date.now()-loadedAt > REFRESH_MS) {
@@ -46,11 +47,17 @@
   const section = (id,title,body,open) => `<details class="ta-sim-section" data-similarity-section="${id}"${open ? ' open' : ''}><summary>${escape(title)}</summary>${body}</details>`;
   const note = text => `<p class="ta-note">${escape(text)}</p>`;
 
-  function resultHtml(result) {
-    const {parts,reference:r,activation,nearest,below} = result;
+  function nearestHtml(nearest) {
+    if (!nearest.units.length) return note(t('rangeEmpty'));
     const styles = {same:'ta-pass',version:'ta-sim-version',missing:'ta-fail'};
-    const near = `<div class="ta-member-grid">${nearest.units.map(x => card(x.unit,x.own,t('state.'+x.state),styles[x.state])).join('')}</div>`+
+    return `<p class="ta-note">${escape(f('nearestRank',nearest.rank,nearest.sampleCount))}</p><div class="ta-member-grid">${nearest.units.map(x => card(x.unit,x.own,t('state.'+x.state),styles[x.state])).join('')}</div>`+
       (nearest.extra.length ? `<h4>${escape(t('extra'))}</h4><div class="ta-member-grid">${nearest.extra.map(u => card(u,u,t('state.extra'))).join('')}</div>` : '');
+  }
+  function resultHtml(result) {
+    const {parts,reference:r,activation,below} = result;
+    const near = `<label class="ta-sim-range"><span>${escape(t('range'))}</span><select data-similarity-range>${RANGES.map(n =>
+      `<option value="${n}"${n === range ? ' selected' : ''}>${escape(n ? f('rangeTop',n) : t('rangeAll'))}</option>`).join('')}</select></label>
+      <div data-similarity-nearest>${nearestHtml(result.nearestWithin(range))}</div>`;
     const inactive = activation.inactive.length ? `<ul class="ta-sim-list">${activation.inactive.map(x =>
       `<li><button type="button" data-analysis-unit="${x.unit.index}"><strong>${escape(nameOf(x.unit))}</strong><span>${escape(shared('tab.'+x.slot))}</span><small>${escape(shared('reason.'+x.reason))}</small></button></li>`).join('')}</ul>` : note(t('allActive'));
     const lower = below.length ? `<ul class="ta-sim-list">${below.map(x => `<li><button type="button" data-analysis-unit="${x.unit.index}"><strong>${escape(nameOf(x.unit))}</strong><small>${escape([
@@ -61,7 +68,7 @@
       <div class="ta-sim-parts">${['ranger','talent','level','gear'].map(k => meter(k,t('part.'+k),parts[k],r.parts[k])).join('')}</div>
       <div class="ta-role-stat ta-sim-activation"><span>${escape(t('activation'))}<small>${escape(f('activationReference',percent(r.activation)))}</small></span><strong>${activation.active} / ${activation.total}</strong></div>
       ${section('inactive',f('inactive',activation.inactive.length),inactive)}
-      ${section('nearest',f('nearest',nearest.rank),near,true)}
+      ${section('nearest',t('nearest'),near,true)}
       ${section('below',f('below',below.length),lower)}`;
   }
   function showHelp() {
@@ -91,7 +98,13 @@
       body.innerHTML = note(t('loading'));
       try {
         const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced,limits:window.RangerbookTeamOverviewModel.limits});
-        if (isCurrent()) body.innerHTML = resultHtml(similarity.analyze(units,context?.teams));
+        if (!isCurrent()) return;
+        const result = similarity.analyze(units,context?.teams);
+        body.innerHTML = resultHtml(result);
+        body.querySelector('[data-similarity-range]').addEventListener('change',event => {
+          range = Number(event.target.value);
+          body.querySelector('[data-similarity-nearest]').innerHTML = nearestHtml(result.nearestWithin(range));
+        });
       } catch (error) {
         if (!isCurrent()) return;
         body.innerHTML = note(t('error'));

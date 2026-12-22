@@ -3592,10 +3592,45 @@
   },
   {
     "key": "UI:analysis.similarity.nearest",
-    "zh_TW": "最像的傳奇隊伍（第 %N1 名）",
-    "en": "Most similar Legend team (rank %N1)",
-    "th": "ทีมระดับตำนานที่คล้ายที่สุด (อันดับ %N1)",
-    "jp": "最も近いレジェンドチーム（%N1位）"
+    "zh_TW": "最像的傳奇隊伍",
+    "en": "Most similar Legend team",
+    "th": "ทีมระดับตำนานที่คล้ายที่สุด",
+    "jp": "最も近いレジェンドチーム"
+  },
+  {
+    "key": "UI:analysis.similarity.nearestRank",
+    "zh_TW": "第 %N1 名的防守隊伍，從 %N2 支隊伍中選出",
+    "en": "Defense team of rank %N1, chosen from %N2 teams",
+    "th": "ทีมป้องกันของอันดับ %N1 เลือกจาก %N2 ทีม",
+    "jp": "%N1位の防衛チーム（%N2組から選出）"
+  },
+  {
+    "key": "UI:analysis.similarity.range",
+    "zh_TW": "比較範圍",
+    "en": "Compare with",
+    "th": "ขอบเขตการเปรียบเทียบ",
+    "jp": "比較範囲"
+  },
+  {
+    "key": "UI:analysis.similarity.rangeAll",
+    "zh_TW": "所有傳奇玩家",
+    "en": "All Legend players",
+    "th": "ผู้เล่นระดับตำนานทั้งหมด",
+    "jp": "すべてのレジェンドプレイヤー"
+  },
+  {
+    "key": "UI:analysis.similarity.rangeTop",
+    "zh_TW": "前 %N1 名",
+    "en": "Top %N1",
+    "th": "%N1 อันดับแรก",
+    "jp": "上位%N1名"
+  },
+  {
+    "key": "UI:analysis.similarity.rangeEmpty",
+    "zh_TW": "這個範圍沒有可比較的隊伍。",
+    "en": "No teams to compare in this range.",
+    "th": "ไม่มีทีมให้เปรียบเทียบในขอบเขตนี้",
+    "jp": "この範囲には比較できるチームがありません。"
   },
   {
     "key": "UI:analysis.similarity.extra",
