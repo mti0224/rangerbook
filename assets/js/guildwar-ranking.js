@@ -188,6 +188,13 @@
     return value === undefined ? "-" : num(value);
   }
 
+  // Cards show no line at all when the level is missing or invalid.
+  function unitLevelLine(unit) {
+    const level = Number([unit?.level, unit?.unitLevel, unit?.unitLv, unit?.rangerLevel]
+      .find((item) => item !== undefined && item !== null && item !== ""));
+    return Number.isInteger(level) && level > 0 ? `<span class="pvp-player-unit-level">Lv. ${level}</span>` : "";
+  }
+
   function starNumber(value) {
     const match = String(value ?? "").match(/\d+/);
     const star = match ? Number(match[0]) : 0;
@@ -387,10 +394,11 @@
           <div id="guildwarPlayerTeamGrid" class="pvp-player-team-grid">${currentUnits.map((unit, unitIndex) => {
             const code = String(unit.unitCode || "");
             const rangerStar = rangerStarLayer(rangerStars[code]);
-            return `<button class="pvp-player-unit-button" type="button" data-guildwar-unit-index="${unitIndex}" title="${esc(rangerName(code))}">
+            return `<button class="pvp-player-unit-button pvp-player-unit-button--level" type="button" data-guildwar-unit-index="${unitIndex}" title="${esc(rangerName(code))}">
               <span class="pvp-player-unit-image-wrap ranger-icon-portrait"><img class="pvp-player-unit-image" src="${RANGER_IMAGE(code)}" alt="" decoding="async" onerror="this.remove();">${window.RangerbookUnitIcons.element(rangerElements[code] || unit.unitElement)}${unitTalentIcon(unit)}${teamStarImage(rangerStar, "pvp-player-unit-star")}</span>
               <span class="pvp-player-unit-equipment-row">${teamEquipmentSlot(unit, "WEAPON")}${teamEquipmentSlot(unit, "ARMOR")}${teamEquipmentSlot(unit, "ACC")}</span>
               <span class="pvp-player-unit-name">${esc(rangerName(code))}</span>
+              ${unitLevelLine(unit)}
             </button>`;
           }).join("")}</div>
         </section>
