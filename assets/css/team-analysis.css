@@ -149,3 +149,30 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .ta-bar-heading { align-items:center; }
 .ta-bar-heading > strong { display:flex; align-items:center; }
 .ta-members h4 { display:flex; align-items:center; gap:.4rem; }
+
+/* Legend similarity (PvP player query only). */
+.ta-sim-total { display:flex; align-items:baseline; justify-content:space-between; gap:.7rem; }
+.ta-sim-total > span { font-size:.88rem; font-weight:750; }
+.ta-sim-total > strong { font-size:2rem; line-height:1.2; font-variant-numeric:tabular-nums; }
+.ta-sim-meter { display:grid; gap:.3rem; min-width:0; }
+.ta-sim-meter[data-similarity-part=total] .ta-dist-label { visibility:hidden; }
+.ta-sim-meter .ta-dist-value { white-space:normal; text-align:end; }
+.ta-sim-meter .ta-dist-value strong { color:var(--text); }
+.ta-sim-track { position:relative; height:.65rem; border:1px solid var(--line); border-radius:999px; background:var(--bg); }
+.ta-sim-mark { position:absolute; top:-.2rem; bottom:-.2rem; width:2px; margin-left:-1px; background:var(--text); }
+.ta-sim-parts { display:grid; gap:.7rem; margin:.8rem 0; }
+.ta-sim-activation small { display:block; margin-top:.15rem; color:var(--muted); font-size:.74rem; }
+.ta-sim-section { margin-top:.7rem; padding-top:.7rem; border-top:1px solid var(--line); }
+.ta-sim-section > summary { cursor:pointer; font-size:.85rem; font-weight:750; }
+.ta-sim-section > summary:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+.ta-sim-section > .ta-member-grid,.ta-sim-list { margin-top:.6rem; }
+.ta-sim-section h4 { margin:.9rem 0 .5rem; font-size:.82rem; }
+.team-analysis .ta-sim-static { cursor:default; }
+#pvpPlayerTeamAnalysis .ta-member.ta-sim-version { background:#fbf0d9 !important; border-color:#dcc48f !important; color:#624a14 !important; }
+html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-sim-version { background:#43391f !important; border-color:#83703f !important; color:#f1dfb3 !important; }
+.ta-sim-list { display:grid; gap:.4rem; padding:0; list-style:none; }
+#pvpPlayerTeamAnalysis .ta-sim-list button { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.15rem .6rem; width:100%; padding:.5rem .65rem; text-align:start; font:inherit;
+  border:1px solid var(--line) !important; border-radius:.6rem; background:var(--bg) !important; color:var(--text) !important; cursor:pointer; }
+.ta-sim-list strong { font-size:.82rem; overflow-wrap:anywhere; }
+.ta-sim-list span { font-size:.78rem; }
+.ta-sim-list small { grid-column:1/-1; color:var(--muted); font-size:.74rem; line-height:1.45; }

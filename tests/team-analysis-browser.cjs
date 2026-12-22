@@ -8,6 +8,8 @@ const expected={WEAPON:{FIRE:[1,2],WATER:[2,2],TREE:[1,1],LIGHT:[1,1],DARK:[0,0]
 fs.mkdirSync(path.join(root,'artifacts/filter-icons'),{recursive:true});
 const teamKeys=['pvpteam','team1','team2','team3','team4','team5','guildwar'];
 const teams=Object.fromEntries(teamKeys.map(k=>[k,units]));teams.team5=[];
+// Six ten-Ranger legend teams built from A–F plus repeated members.
+const legendPlayers=[1,2,3,4,5,6].map(rank=>({rank,detailKey:'legend-'+rank,teams:{pvpteam:[...units,...units.slice(0,4)].map(u=>({...u,talentGrade:0}))}}));
 // Use official translated Ranger names for realistic wrapping in the synthetic data.
 const realRangers=JSON.parse(fs.readFileSync(path.join(root,'res/v2/rangers.json'))).rangers;
 catalogs.rangers.forEach((r,i)=>r.nameKey=realRangers.filter(x=>x.starGrade===9)[i].nameKey);
@@ -24,7 +26,9 @@ for(const g of catalogs.equipment) {
     ? {viewport:{width:390,height:844},isMobile:true,hasTouch:true}
     : {viewport:{width:1280,height:1000}});
   await context.addInitScript(l=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme','light');},locale);
-  const errors=[];let playerCalls=0;
+  await context.route('**/res.warmycat.com/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
+  const errors=[];let playerCalls=0,legendCalls=0,legendFails=false;
+  await context.route('**/pvp-data.warmycat.com/**',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legendPlayers}});});
   await context.route(base+'/**',r=>{
    let filename=decodeURIComponent(new URL(r.request().url()).pathname);if(filename.endsWith('/'))filename+='index.html';
    if(filename==='/pwa-data.json') {
@@ -53,6 +57,7 @@ for(const g of catalogs.equipment) {
     if(uid==='qa'&&playerCalls>1) await new Promise(resolve=>setTimeout(resolve,800));
     return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:teams}});
    }
+   if(pathname.endsWith('/member/personal-teams')) return r.fulfill({json:{bound:true,teams:{...teams,team1:{A:units.slice(0,3),B:units.slice(3)}}}});
    return r.fulfill({json:{logged_in:true,role:'super_admin',account:'qa-admin'}});
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -107,17 +112,23 @@ for(const g of catalogs.equipment) {
     ({'zh-Hant':'隊伍總覽',en:'Team overview',th:'ภาพรวมทีม',jp:'チーム概要'})[locale]);
   assert.ok((await page.locator('.ta-dist-row').first().innerText()).includes('%'),
     'each category shows its count and percentage');
-  assert.equal(await page.locator('.ta-role-stat').count(),10,'role averages contain ten requested metrics');
-  assert.equal(await page.locator('.ta-role-tabs .ranger-type-icon').count(),3,'Role tabs use icons');
+  // PvP query: the legend comparison replaces the Ranger breakdown.
+  await page.locator('.ta-sim-total').waitFor();
+  assert.equal(await page.locator('.ta-role-tabs').count(),0);
+  assert.equal(await page.locator('.ta-similarity-panel h3').innerText(),
+    ({'zh-Hant':'傳奇隊伍相似度',en:'Legend team similarity',th:'ความคล้ายกับทีมระดับตำนาน',jp:'レジェンドチーム類似度'})[locale]);
+  assert.equal(await page.locator('[data-similarity-part]').count(),5,'total and four parts');
+  assert.equal(await page.locator('[data-similarity-section="nearest"] .ta-member.ta-pass').count(),6);
+  assert.equal(await page.locator('[data-similarity-section="nearest"] .ta-member.ta-fail').count(),4);
+  assert.ok(!/analysis\.|%N/.test(await page.locator('.ta-similarity-panel').innerText()),'every label is translated');
+  assert.equal(legendCalls,1,'one legend snapshot request per visit');
+  await page.locator('[data-similarity-help]').click();
+  assert.equal(await page.locator('.ta-help-dialog[open] section').count(),4);
+  await page.locator('.ta-help-dialog[open] .ta-help-close').click();
+  await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
+  assert.equal(await page.locator('#pvpPlayerSearchTeamGrid .is-selected').getAttribute('data-unit-index'),'0');
   for(const group of ['role','element'])assert.ok(await page.locator(`[data-distribution="${group}"] .ranger-category-icon`).count()>0,group+' distribution uses icons');
   assert.equal(await page.locator('.ta-bars .ranger-category-icon').count(),await page.locator('.ta-bar').count(),'Equipment categories use icons');
-  assert.ok(await page.locator('[data-role]').evaluateAll(buttons=>buttons.every(b=>b.getAttribute('aria-label')&&b.title)), 'Icon tabs retain localized names');
-
-  await page.locator('[data-role="AGI"]').click();
-  assert.equal(await page.locator('[data-role="AGI"]').getAttribute('aria-selected'),'true');
-  assert.equal(await page.locator('.ta-role-stat').count(),10);
-  await page.locator('[data-role="INT"]').click();
-  assert.equal(await page.locator('.ta-role-stat').count(),10);
   assert.equal(await page.locator('.ta-metric-list dd').nth(4).innerText(),'4%');
   assert.equal(await page.locator('.ta-metric-list dd').nth(5).innerText(),'125%');
   for(const [tab,counts] of Object.entries(expected)) {
@@ -126,8 +137,8 @@ for(const g of catalogs.equipment) {
     const row=page.locator(`[data-category="${category}"]`);
     assert.ok((await row.innerText()).includes(`${pass}/${total}`));
     await row.click();
-    assert.equal(await page.locator('.ta-member.ta-pass').count(),pass,locale+' '+tab+' '+category);
-    assert.equal(await page.locator('.ta-member.ta-fail').count(),total-pass,`${locale} ${tab} ${category}: ${await page.locator('.ta-members').innerText()} selected=${await page.locator('[data-category][aria-pressed=true]').getAttribute('data-category')}`);
+    assert.equal(await page.locator('.ta-members .ta-member.ta-pass').count(),pass,locale+' '+tab+' '+category);
+    assert.equal(await page.locator('.ta-members .ta-member.ta-fail').count(),total-pass,`${locale} ${tab} ${category}: ${await page.locator('.ta-members').innerText()} selected=${await page.locator('[data-category][aria-pressed=true]').getAttribute('data-category')}`);
     if(!total) assert.ok((await row.innerText()).includes('—'));
    }
   }
@@ -143,16 +154,16 @@ for(const g of catalogs.equipment) {
   assert.equal(await selectedCategory(),'FIRE','focus alone must not switch categories');
   await page.locator('[data-category="TREE"]').click();
   assert.equal(await selectedCategory(),'TREE');
-  assert.equal(await page.locator('.ta-member').count(),1);
+  assert.equal(await page.locator('.ta-members .ta-member').count(),1);
   await page.locator('[data-category="WATER"]').hover();
   assert.equal(await selectedCategory(),'TREE','hover must preserve the clicked selection');
   await page.locator('[data-category="FIRE"]').focus();
   await page.keyboard.press('Enter');
   assert.equal(await selectedCategory(),'FIRE','keyboard activation selects a category');
-  assert.equal(await page.locator('.ta-member').count(),2);
+  assert.equal(await page.locator('.ta-members .ta-member').count(),2);
   await page.locator('.ta-radar-target[data-metric="4"] .ta-radar-hit').hover();
   assert.ok((await page.locator('.ta-radar-tooltip').innerText()).includes('4%'));
-  await page.locator('.ta-member').first().click();
+  await page.locator('.ta-members .ta-member').first().click();
   assert.equal(await page.locator('#pvpPlayerSearchUnitDetail .pvp-player-unit-detail-card').count(),1);
   await page.locator('.ta-metric-list > div').nth(4).focus();
   assert.ok((await page.locator('.ta-radar-tooltip').innerText()).includes('4%'));
@@ -161,9 +172,11 @@ for(const g of catalogs.equipment) {
   for(const key of teamKeys) {
    await page.locator('#pvpPlayerSearchTeamSelect').selectOption(key);
    await page.locator('.ta-bar').first().waitFor();
+   if(key==='guildwar'||key==='team5') assert.equal(await page.locator('.ta-sim-total').count(),0,key+' is not compared');
+   else await page.locator('.ta-sim-total').waitFor();
    if(key==='team5') {
     assert.ok((await page.locator('.ta-bar').allInnerTexts()).every(t=>t.includes('0/0')&&t.includes('—')));
-    assert.equal(await page.locator('.ta-member').count(),0);
+    assert.equal(await page.locator('.ta-members .ta-member').count(),0);
    } else assert.equal(await page.locator('.ta-metric-list dd').nth(4).innerText(),'4%');
   }
   // The outer wrapper is transparent; each rounded panel owns its background.
@@ -187,7 +200,7 @@ for(const g of catalogs.equipment) {
     assert.ok(await page.locator('.ta-dist-track').count()>6,'mobile individual distribution bars');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${locale} ${theme} ${width} overflow`);
     assert.equal(await page.locator('#pvpPlayerSearchResult').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
-    assert.notEqual(await page.locator('.ta-pass').first().evaluate(e=>getComputedStyle(e).backgroundColor),await page.locator('.ta-fail').first().evaluate(e=>getComputedStyle(e).backgroundColor));
+    assert.notEqual(await page.locator('.ta-members .ta-pass').first().evaluate(e=>getComputedStyle(e).backgroundColor),await page.locator('.ta-members .ta-fail').first().evaluate(e=>getComputedStyle(e).backgroundColor));
    }
   }
   await page.setViewportSize({width:1280,height:1000});
@@ -205,6 +218,26 @@ for(const g of catalogs.equipment) {
    assert.ok((await page.locator('[data-category="FIRE"]').innerText()).includes('0/1'));
    assert.equal(await page.locator('.ta-metric-list dd').nth(5).innerText(),'250%');
   }
+  // A failed legend request must leave the other three panels usable.
+  legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
+  await page.locator('.ta-bar').first().waitFor();
+  await page.waitForFunction(()=>document.querySelector('.ta-sim-body .ta-note')&&!document.querySelector('.ta-sim-total'));
+  assert.equal(await page.locator('.ta-distribution-item').count(),6);
+  // Personal teams keep the existing Ranger breakdown and never request legend data.
+  legendFails=false;const before=legendCalls;
+  await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
+  await page.locator('.ta-role-stat').first().waitFor();
+  assert.equal(await page.locator('.ta-similarity-panel').count(),0);
+  assert.equal(await page.locator('.ta-role-stat').count(),10,'role averages contain ten requested metrics');
+  assert.equal(await page.locator('.ta-role-tabs .ranger-type-icon').count(),3,'Role tabs use icons');
+  assert.ok(await page.locator('[data-role]').evaluateAll(buttons=>buttons.every(b=>b.getAttribute('aria-label')&&b.title)),'Icon tabs retain localized names');
+  for(const type of ['AGI','INT']) {
+   await page.locator(`[data-role="${type}"]`).click();
+   assert.equal(await page.locator(`[data-role="${type}"]`).getAttribute('aria-selected'),'true');
+   assert.equal(await page.locator('.ta-role-stat').count(),10);
+  }
+  assert.equal(legendCalls,before,'personal teams do not load legend data');
   assert.equal(errors.length,0,errors.join('\n'));
   await context.close();console.log('TEAM_ANALYSIS_BROWSER_OK',locale);
  } finally {await browser.close();}

@@ -1,0 +1,102 @@
+/* Legend similarity panel, only on the PvP player query page. The embedded personal
+   team viewer shares that document and keeps its existing Ranger breakdown. */
+(() => {
+  'use strict';
+  if (new URLSearchParams(location.search).get('personal') === '1') return;
+  const DATA_URL = 'https://pvp-data.warmycat.com/player_teams.json';
+  const REFRESH_MS = 30*60*1000;
+  const escape = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const t = id => window.RangerbookI18n?.t('analysis.similarity.'+id) || id;
+  const shared = id => window.RangerbookI18n?.t('analysis.'+id) || id;
+  const f = (id,...args) => window.RangerbookI18n?.format('analysis.similarity.'+id,args) || id;
+  const percent = value => value === null || !Number.isFinite(value) ? '—' : Math.round(value*100)+'%';
+  const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
+  const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
+  let modelPromise, loadedAt = 0, help;
+
+  function model(catalogs,helpers) {
+    if (!modelPromise || Date.now()-loadedAt > REFRESH_MS) {
+      loadedAt = Date.now();
+      modelPromise = fetch(DATA_URL).then(response => {
+        if (!response.ok) throw new Error('player_teams HTTP '+response.status);
+        return response.json();
+      }).then(data => {
+        const result = window.RangerbookTeamSimilarityModel.create(catalogs,helpers,data.players);
+        if (!result.legends.length) throw new Error('No legend teams in snapshot');
+        return result;
+      }).catch(error => {modelPromise = null;throw error;});
+    }
+    return modelPromise;
+  }
+
+  function meter(id,label,value,reference) {
+    const width = Math.max(0,Math.min(100,(value ?? 0)*100)), mark = Math.max(0,Math.min(100,(reference ?? 0)*100));
+    return `<div class="ta-sim-meter" data-similarity-part="${id}"><div class="ta-dist-row-heading"><span class="ta-dist-label">${escape(label)}</span>
+      <span class="ta-dist-value"><strong>${percent(value)}</strong> · ${escape(f('reference',percent(reference)))}</span></div>
+      <div class="ta-sim-track" role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}">
+        <span class="ta-dist-fill" style="width:${width}%"></span><i class="ta-sim-mark" style="left:${mark}%" aria-hidden="true"></i></div></div>`;
+  }
+  function card(unit,own,note,style = '') {
+    const name = nameOf(unit), body = `<span class="pvp-player-unit-image-wrap ranger-icon-portrait"><img class="pvp-player-unit-image" src="${image(unit.code)}" alt="" loading="lazy" onerror="this.remove()">${unit.ranger ? window.RangerbookUnitIcons.element(unit.ranger) : ''}</span>
+      <span class="pvp-player-unit-name">${escape(name)}</span><small>${escape(note)}</small>`;
+    // Only this player's own Rangers can open the existing detail panel.
+    return own ? `<button type="button" class="pvp-player-unit-button ta-member ${style}" data-analysis-unit="${own.index}" title="${escape(name)}" aria-label="${escape(name+': '+note)}">${body}</button>`
+      : `<div class="pvp-player-unit-button ta-member ta-sim-static ${style}" title="${escape(name)}">${body}</div>`;
+  }
+  const section = (id,title,body,open) => `<details class="ta-sim-section" data-similarity-section="${id}"${open ? ' open' : ''}><summary>${escape(title)}</summary>${body}</details>`;
+  const note = text => `<p class="ta-note">${escape(text)}</p>`;
+
+  function resultHtml(result) {
+    const {parts,reference:r,activation,nearest,below} = result;
+    const styles = {same:'ta-pass',version:'ta-sim-version',missing:'ta-fail'};
+    const near = `<div class="ta-member-grid">${nearest.units.map(x => card(x.unit,x.own,t('state.'+x.state),styles[x.state])).join('')}</div>`+
+      (nearest.extra.length ? `<h4>${escape(t('extra'))}</h4><div class="ta-member-grid">${nearest.extra.map(u => card(u,u,t('state.extra'))).join('')}</div>` : '');
+    const inactive = activation.inactive.length ? `<ul class="ta-sim-list">${activation.inactive.map(x =>
+      `<li><button type="button" data-analysis-unit="${x.unit.index}"><strong>${escape(nameOf(x.unit))}</strong><span>${escape(shared('tab.'+x.slot))}</span><small>${escape(shared('reason.'+x.reason))}</small></button></li>`).join('')}</ul>` : note(t('allActive'));
+    const lower = below.length ? `<ul class="ta-sim-list">${below.map(x => `<li><button type="button" data-analysis-unit="${x.unit.index}"><strong>${escape(nameOf(x.unit))}</strong><small>${escape([
+      x.talent !== null ? f('belowTalent',x.unit.talent,x.talent) : '',x.level !== null ? f('belowLevel',x.unit.level,x.level) : ''].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>` : note(t('noneBelow'));
+    return `<div class="ta-sim-total"><span>${escape(t('total'))}</span><strong>${percent(result.total)}</strong></div>
+      ${meter('total',t('total'),result.total,r.total)}
+      ${note(f(result.self ? 'scopeSelf' : 'scope',result.sampleCount))}
+      <div class="ta-sim-parts">${['ranger','talent','level','gear'].map(k => meter(k,t('part.'+k),parts[k],r.parts[k])).join('')}</div>
+      <div class="ta-role-stat ta-sim-activation"><span>${escape(t('activation'))}<small>${escape(f('activationReference',percent(r.activation)))}</small></span><strong>${activation.active} / ${activation.total}</strong></div>
+      ${section('inactive',f('inactive',activation.inactive.length),inactive)}
+      ${section('nearest',f('nearest',nearest.rank),near,true)}
+      ${section('below',f('below',below.length),lower)}`;
+  }
+  function showHelp() {
+    if (!help) {
+      help = document.createElement('dialog');
+      help.className = 'ta-help-dialog';
+      help.setAttribute('aria-labelledby','taSimilarityHelpTitle');
+      help.innerHTML = `<header class="ta-help-header"><h2 id="taSimilarityHelpTitle">${escape(t('title'))}</h2>
+        <button type="button" class="ta-help-close" aria-label="${escape(window.RangerbookI18n?.t('copy.close','關閉') || '關閉')}">×</button></header>
+        <div class="ta-help-content">${['about','role','gear','reference'].map(k => `<section><h3>${escape(t('help.'+k+'Title'))}</h3><p>${escape(t('help.'+k+'Body'))}</p></section>`).join('')}</div>`;
+      help.querySelector('button').addEventListener('click',() => help.close());
+      document.body.appendChild(help);
+    }
+    help.showModal();
+  }
+
+  window.RangerbookTeamSimilarity = {
+    panel: () => `<section class="ta-panel ta-role-panel ta-similarity-panel"><div class="ta-panel-heading"><h3>${escape(t('title'))}</h3>
+      <button type="button" class="ta-help-button" data-similarity-help aria-haspopup="dialog" aria-label="${escape(t('helpOpen'))}"><span aria-hidden="true">?</span></button></div>
+      <div class="ta-sim-body" aria-live="polite"></div></section>`,
+    showHelp,
+    close() {if (help?.open) help.close();},
+    async update(host,units,context,engine,isCurrent) {
+      const body = host.querySelector('.ta-sim-body');
+      if (context?.teamKey === 'guildwar') {body.innerHTML = note(t('guildwar'));return;}
+      if (!units.length) {body.innerHTML = note(t('empty'));return;}
+      body.innerHTML = note(t('loading'));
+      try {
+        const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced,limits:window.RangerbookTeamOverviewModel.limits});
+        if (isCurrent()) body.innerHTML = resultHtml(similarity.analyze(units,context?.teams));
+      } catch (error) {
+        if (!isCurrent()) return;
+        body.innerHTML = note(t('error'));
+        console.error('Legend similarity unavailable',error);
+      }
+    }
+  };
+})();

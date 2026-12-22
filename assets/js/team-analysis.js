@@ -47,7 +47,7 @@
       const v2 = window.RangerbookV2;
       const [r,e,a,f] = await Promise.all(['rangers','equipment','abilities','equipment-effects'].map(n => v2.data(n)));
       const catalogs = {rangers:r.rangers,equipment:e.equipment,abilities:a.abilities,effects:f.effects};
-      return {
+      return {catalogs,
         analysis:window.RangerbookTeamAnalysisModel.create(catalogs),
         overview:window.RangerbookTeamOverviewModel.create(catalogs)
       };
@@ -225,10 +225,10 @@
     host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns">
       <section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>${radar()}</section>
       <section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>
-      <section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
+      ${window.RangerbookTeamSimilarity ? window.RangerbookTeamSimilarity.panel() : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
         <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
-        <div class="ta-role-body" role="tabpanel"></div></section>
+        <div class="ta-role-body" role="tabpanel"></div></section>`}
       <section class="ta-panel ta-equipment-panel"><div class="ta-panel-heading"><h3>${escape(t('equipment'))}</h3>
         <button type="button" class="ta-help-button" data-equipment-help aria-haspopup="dialog" aria-label="${escape(t('help.open'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs" role="tablist" aria-label="${escape(t('equipment'))}">${['WEAPON','ARMOR','ACC','surehit','element'].map(id => `<button type="button" id="taTab-${id}" role="tab" data-analysis-tab="${id}" aria-controls="taTabPanel">${escape(t('tab.'+id))}</button>`).join('')}</div>
@@ -255,6 +255,7 @@
   host.addEventListener('focusin',e => showRadarMetric(e.target));
   host.addEventListener('click',e => {
     if (e.target.closest('[data-equipment-help]')) {openHelp(); return;}
+    if (e.target.closest('[data-similarity-help]')) {window.RangerbookTeamSimilarity.showHelp(); return;}
     if (e.target.closest('[data-role-help]')) {showRoleHelp(); return;}
     const roleButton=e.target.closest('[data-role]');
     if(roleButton){role=roleButton.dataset.role;roleStats();return;}
@@ -283,9 +284,9 @@
     tab=tabs[next].dataset.analysisTab; bars(); tabs[next].focus();
   });
   window.RangerbookTeamAnalysis = {
-    clear() {closeHelp();if(roleHelpDialog?.open)roleHelpDialog.close();topObserver?.disconnect();
+    clear() {closeHelp();if(roleHelpDialog?.open)roleHelpDialog.close();window.RangerbookTeamSimilarity?.close();topObserver?.disconnect();
       sequence++; result=null;host.hidden=true;host.replaceChildren();},
-    async setUnits(units) {
+    async setUnits(units,context) {
       closeHelp();
       const request=++sequence;
       host.hidden=false;
@@ -296,6 +297,7 @@
         result=engine.analysis.analyze(units);
         result.overview=engine.overview.summarize(units);
         category=null;role='INT';render();
+        window.RangerbookTeamSimilarity?.update(host,units,context,engine,() => request === sequence);
       } catch (error) {
         if (request !== sequence) return;
         host.textContent=t('error');console.error('Team analysis unavailable',error);
