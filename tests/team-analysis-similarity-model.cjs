@@ -26,7 +26,7 @@ const live=(codes,o)=>team(codes,o,true),gearScore=o=>evaluate(model,live(ten,o)
 
 // Nearest five: one 10/10 and four 9/10 line-ups, everything else at the legend standard.
 const full=evaluate(model,live(ten));
-close(full.parts.ranger,.92);close(full.parts.gear,1);close(full.parts.talent,1);close(full.total,.7*.92+.3);
+close(full.parts.ranger,.92);close(full.parts.gear,1);close(full.parts.talent,1);close(full.total,.5*.92+.5);
 assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
 
 // Equipment is compared by effect: names never matter and a physical-only Ranger treats both attack options alike.
@@ -64,10 +64,10 @@ const none=evaluate(sharedModel(['fan','fan','useless']),wear(['fan','fan','fan'
 assert.equal(none.gearParts.skill,null);assert.equal(none.gearParts.spec,null);close(none.parts.gear,1,'unavailable effects hand over their weight');
 
 // Growth: 50 match, 20 talent, 30 level, each relative to the legend standard.
-close(evaluate(model,live(ten,{unit:{talentGrade:2}})).total,.7*.92*.9+.3);
-close(evaluate(model,live(ten,{unit:{level:90}})).total,.7*.92*.85+.3);
+close(evaluate(model,live(ten,{unit:{talentGrade:2}})).total,.5*.92*.9+.5);
+close(evaluate(model,live(ten,{unit:{level:90}})).total,.5*.92*.85+.5);
 const plain=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('plain'))));
-close(evaluate(plain,live(swap('plain'),{unit:{talentGrade:0}})).total,.7*(.9*.8+.1)+.3,'Rangers without talents are not penalized');
+close(evaluate(plain,live(swap('plain'),{unit:{talentGrade:0}})).total,.5*(.9*.8+.1)+.5,'Rangers without talents are not penalized');
 
 // Another evolution of the same Ranger earns half a match.
 const evolved=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('hyper'))));
@@ -101,11 +101,13 @@ assert.equal(known.analyze(changed,{pvpteam:changed}).self,false,'one shared lin
 assert.equal(evaluate(model,[]).total,0);
 const reference=model.reference();assert.ok(reference.total>0&&reference.total<1);close(reference.activation,1);
 
-// League estimate: neighbours around the score, a floor label and merged look-alike leagues.
-const leagues=Object.entries({G3:.30,G2:.40,G1:.47,D3:.55,M3:.74,M2:.79,M1:.776,L:.806}).map(([code,median])=>({code,median}));
-const league=v=>{const r=estimateLeague(v,leagues);return (r.below?'<':'')+r.codes.join('~');};
-assert.deepEqual([.1,.30,.39,.40,.6,.75,.795,.95].map(league),['<G3','G3~G2','G3~G2','G2~G1','D3~M3','M3~M2','M2~L','M2~L']);
-assert.equal(estimateLeague(.5,[]),null);assert.deepEqual(estimateLeague(.5,[{code:'L',median:.4}]),{below:false,codes:['L']});
+// League estimate: one league near a median, otherwise its neighbours; inverted medians are pooled by team count.
+const leagues=Object.entries({G3:[.30,60],G2:[.40,80],G1:[.47,90],D3:[.55,90],M3:[.74,100],M2:[.79,75],M1:[.77,25],L:[.81,198]}).map(([code,[median,count]])=>({code,median,count}));
+const league=(v,rows=leagues)=>{const r=estimateLeague(v,rows);return (r.below?'<':'')+r.codes.join('~');};
+assert.deepEqual([.1,.28,.32,.33,.38,.44,.55,.6,.72,.763,.785,.80,.95].map(v=>league(v)),['<G3','G3','G3','G3~G2','G2','G2~G1','D3','D3~M3','M3','M3~M2','M2~M1','L','L']);
+const ordered=leagues.map(l=>l.code==='M1'?{...l,median:.80}:l);
+assert.deepEqual([.785,.80,.81].map(v=>league(v,ordered)),['M2','M1','L'],'leagues separate again once their medians are in order');
+assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',median:.4,count:9}]),'L');
 close(model.score(team(ten)),full.total,'snapshot teams score like a searched team');
 
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/locales/sitewide-overrides.json'))),view=fs.readFileSync(path.join(__dirname,'../assets/js/team-analysis-similarity.js'),'utf8');

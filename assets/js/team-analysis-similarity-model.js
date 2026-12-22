@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5;
-  const TOTAL = {role:.7,gear:.3};
+  const TOTAL = {role:.5,gear:.5};
   const ROLE = {ranger:.5,talent:.2,level:.3};
   const GEAR = {active:.25,basic:.35,kind:.2,skill:.1,spec:.1};
   // These belong to the Ranger, not to one slot: any of its three items may supply them.
@@ -207,25 +207,26 @@
   }
 
   /* Estimates a league from the median overall score of each league, lowest league first.
-     Real player scores overlap widely between neighbours, so a single middle league would
-     be wrong more often than right; the estimate names the two leagues around the score.
-     Leagues whose medians nearly coincide cannot be told apart and form one group. */
-  const LEAGUE_GAP = .035;
+     A score within LEAGUE_NEAR of a median names that league; anything else names the two
+     leagues around it. A higher league can have a lower median while it has few teams. Such
+     neighbours share one median, weighted by team count, until their order is clear. */
+  const LEAGUE_NEAR = .02;
   function estimateLeague(value,leagues) {
-    const groups = leagues.map(l => ({median:l.median,codes:[l.code]}));
-    for (let i=0;i<groups.length-1;) {
-      const a = groups[i], b = groups[i+1];
-      if (b.median-a.median >= LEAGUE_GAP) {i++;continue;}
-      const n = a.codes.length, m = b.codes.length;
-      groups.splice(i,2,{median:(a.median*n+b.median*m)/(n+m),codes:[...a.codes,...b.codes]});
-      i = 0;
+    const groups = [];
+    for (const {code,median,count} of leagues) {
+      groups.push({median,count,codes:[code]});
+      while (groups.length > 1 && groups.at(-1).median <= groups.at(-2).median) {
+        const b = groups.pop(), a = groups.pop(), count = a.count+b.count;
+        groups.push({median:(a.median*a.count+b.median*b.count)/count,count,codes:[...a.codes,...b.codes]});
+      }
     }
     if (!groups.length) return null;
+    const range = codes => ({below:false,codes:codes.length > 1 ? [codes[0],codes.at(-1)] : codes});
+    const distance = g => Math.abs(g.median-value);
+    const nearest = groups.reduce((a,b) => distance(b) < distance(a) ? b : a);
+    if (distance(nearest) <= LEAGUE_NEAR+1e-9 || value > groups.at(-1).median) return range(nearest.codes);
     const next = groups.findIndex(g => value < g.median);
-    if (next === 0) return {below:true,codes:[groups[0].codes.at(-1)]};
-    const top = groups.at(-1).codes;
-    const [from,to] = next < 0 ? [top[0],top.at(-1)] : [groups[next-1].codes.at(-1),groups[next].codes[0]];
-    return {below:false,codes:from === to ? [from] : [from,to]};
+    return next === 0 ? {below:true,codes:[groups[0].codes.at(-1)]} : range([groups[next-1].codes.at(-1),groups[next].codes[0]]);
   }
   const api = {create,estimateLeague,middle,TEAM_SIZE};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

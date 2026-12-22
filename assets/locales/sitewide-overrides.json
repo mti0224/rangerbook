@@ -3704,17 +3704,17 @@
   },
   {
     "key": "UI:analysis.similarity.help.aboutBody",
-    "zh_TW": "與 PvP 傳奇段位玩家的防守隊伍比較，總分為角色 70% 加裝備 30%。分數代表配置與養成有多接近，不代表隊伍強度。",
-    "en": "Teams are compared with the defense teams of Legend league PvP players. The total is 70% Rangers and 30% equipment. It shows how close the setup and growth are, not how strong the team is.",
-    "th": "เทียบกับทีมป้องกันของผู้เล่น PvP ระดับตำนาน คะแนนรวมคือ Ranger 70% และอุปกรณ์ 30% คะแนนนี้บอกว่าการจัดทีมและการพัฒนาใกล้เคียงแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
-    "jp": "PvPレジェンドのプレイヤーの防衛チームと比較します。総合点はレンジャー70%、装備30%です。編成と育成の近さを示すもので、チームの強さではありません。"
+    "zh_TW": "與 PvP 傳奇段位玩家的防守隊伍比較，總分為角色 50% 加裝備 50%。分數代表配置與養成有多接近，不代表隊伍強度。",
+    "en": "Teams are compared with the defense teams of Legend league PvP players. The total is 50% Rangers and 50% equipment. It shows how close the setup and growth are, not how strong the team is.",
+    "th": "เทียบกับทีมป้องกันของผู้เล่น PvP ระดับตำนาน คะแนนรวมคือ Ranger 50% และอุปกรณ์ 50% คะแนนนี้บอกว่าการจัดทีมและการพัฒนาใกล้เคียงแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
+    "jp": "PvPレジェンドのプレイヤーの防衛チームと比較します。総合点はレンジャー50%、装備50%です。編成と育成の近さを示すもので、チームの強さではありません。"
   },
   {
     "key": "UI:analysis.similarity.help.roleTitle",
-    "zh_TW": "角色（70%）",
-    "en": "Rangers (70%)",
-    "th": "Ranger (70%)",
-    "jp": "レンジャー（70%）"
+    "zh_TW": "角色（50%）",
+    "en": "Rangers (50%)",
+    "th": "Ranger (50%)",
+    "jp": "レンジャー（50%）"
   },
   {
     "key": "UI:analysis.similarity.help.roleBody",
@@ -3725,10 +3725,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.gearTitle",
-    "zh_TW": "裝備（30%）",
-    "en": "Equipment (30%)",
-    "th": "อุปกรณ์ (30%)",
-    "jp": "装備（30%）"
+    "zh_TW": "裝備（50%）",
+    "en": "Equipment (50%)",
+    "th": "อุปกรณ์ (50%)",
+    "jp": "装備（50%）"
   },
   {
     "key": "UI:analysis.similarity.help.gearBody",
@@ -3802,10 +3802,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.body",
-    "zh_TW": "以總相似度落在哪兩個段位的中位數之間來預估。相鄰段位的分數有不少重疊，因此通常顯示範圍；中位數太接近的段位會合併顯示。這只是參考，不代表實際排名。",
-    "en": "The estimate shows the two leagues whose medians are on either side of the overall similarity. Scores of neighboring leagues overlap, so a range is usually shown, and leagues with nearly equal medians are combined. This is a guide, not an actual ranking.",
-    "th": "ประมาณจากค่ามัธยฐานของสองลีกที่อยู่รอบคะแนนความคล้ายโดยรวม คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงมักแสดงเป็นช่วง และรวมลีกที่ค่ามัธยฐานใกล้กันมากไว้ด้วยกัน ใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
-    "jp": "総合類似度がどの2つのリーグの中央値の間にあるかで推定します。隣り合うリーグは点数が重なるため、通常は範囲で表示し、中央値がほぼ同じリーグはまとめます。目安であり、実際の順位ではありません。"
+    "zh_TW": "總相似度與某個段位的中位數相差 2 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
+    "en": "If the overall similarity is within 2 points of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
+    "th": "หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 2 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
+    "jp": "総合類似度とあるリーグの中央値の差が2ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
   },
   {
     "key": "UI:analysis.similarity.league.scope",
