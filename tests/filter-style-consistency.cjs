@@ -87,7 +87,11 @@ async function style(page,selector,properties) {
   for(const theme of ['light','dark'])for(const width of [1200,768,375]) {
    for(const page of [ranger,gear]) {
     await page.setViewportSize({width,height:900});
-    await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+    // Reduced-motion transitions still last one frame, so let the new colors settle.
+    await page.evaluate(theme=>{
+     document.documentElement.dataset.theme=theme;
+     return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+    },theme);
     const drawer=page.locator('.site-menu-toggle');
     if(await drawer.isVisible() && await drawer.getAttribute('aria-expanded')==='true')await drawer.click();
    }
