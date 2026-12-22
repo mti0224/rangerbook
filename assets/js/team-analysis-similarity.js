@@ -3,7 +3,12 @@
 (() => {
   'use strict';
   if (new URLSearchParams(location.search).get('personal') === '1') return;
-  const DATA_URL = 'https://pvp-data.warmycat.com/player_teams.json';
+  const DATA_BASE = 'https://pvp-data.warmycat.com/player_teams', DATA_URL = DATA_BASE+'.json';
+  // Lowest first. Snapshots hold the top players of each league; no lower league is published.
+  const LEAGUES = ['GOLD_3','GOLD_2','GOLD_1','DIAMOND_3','DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','MASTER_1'];
+  const LEAGUE_MIN_TEAMS = 10;
+  // Only these line-ups follow the league medians, which are taken from PvP defence teams.
+  const LEAGUE_TEAMS = ['pvpteam','team1'];
   const REFRESH_MS = 30*60*1000;
   const escape = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = id => window.RangerbookI18n?.t('analysis.similarity.'+id) || id;
@@ -13,21 +18,55 @@
   const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
   const RANGES = [0,100,30,10];
-  let modelPromise, loadedAt = 0, help, range = 0;
+  let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
 
   function model(catalogs,helpers) {
     if (!modelPromise || Date.now()-loadedAt > REFRESH_MS) {
-      loadedAt = Date.now();
+      loadedAt = Date.now();leaguePromise = null;
       modelPromise = fetch(DATA_URL).then(response => {
         if (!response.ok) throw new Error('player_teams HTTP '+response.status);
         return response.json();
       }).then(data => {
         const result = window.RangerbookTeamSimilarityModel.create(catalogs,helpers,data.players);
         if (!result.legends.length) throw new Error('No legend teams in snapshot');
+        result.updated = data.metadata?.generatedAtUtc;
         return result;
       }).catch(error => {modelPromise = null;throw error;});
     }
     return modelPromise;
+  }
+
+  // Loaded after the main result. Yields between leagues so that the page stays responsive.
+  function leagues(similarity) {
+    if (!leaguePromise) {
+      const promise = leaguePromise = Promise.all(LEAGUES.map(code => fetch(`${DATA_BASE}_${code}.json`).then(response => {
+        if (!response.ok) throw new Error(code+' HTTP '+response.status);
+        return response.json();
+      }))).then(async snapshots => {
+        const {TEAM_SIZE,middle} = window.RangerbookTeamSimilarityModel, rows = [];
+        for (const [i,data] of snapshots.entries()) {
+          await new Promise(resolve => setTimeout(resolve));
+          const scores = (data.players || []).map(p => p?.teams?.pvpteam).filter(team => team?.length === TEAM_SIZE).map(similarity.score);
+          rows.push({code:LEAGUES[i],count:scores.length,median:scores.length < LEAGUE_MIN_TEAMS ? null : middle(scores),updated:data.metadata?.generatedAtUtc});
+        }
+        if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
+        return [...rows,{code:'LEGEND',count:similarity.legends.length,median:similarity.reference().total,updated:similarity.updated}];
+      });
+      promise.catch(() => {if (leaguePromise === promise) leaguePromise = null;});
+    }
+    return leaguePromise;
+  }
+  const leagueName = code => window.RangerbookI18n?.t(code === 'LEGEND' ? 'copy.legend' : 'league.'+code) || code;
+  function leagueText(value,rows) {
+    const estimate = window.RangerbookTeamSimilarityModel.estimateLeague(value,rows.filter(r => r.median !== null));
+    const names = estimate.codes.map(leagueName);
+    return estimate.below ? f('league.below',names[0]) : names.join('～');
+  }
+  function dateText(value) {
+    const date = new Date(value);
+    if (!value || Number.isNaN(date.getTime())) return '—';
+    const locale = {jp:'ja','zh-Hant':'zh-Hant-TW'}[window.RangerbookI18n?.locale] || window.RangerbookI18n?.locale;
+    return new Intl.DateTimeFormat(locale,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);
   }
 
   function meter(id,label,value,reference) {
@@ -53,7 +92,7 @@
     return `<p class="ta-note">${escape(f('nearestRank',nearest.rank,nearest.sampleCount))}</p><div class="ta-member-grid">${nearest.units.map(x => card(x.unit,x.own,t('state.'+x.state),styles[x.state])).join('')}</div>`+
       (nearest.extra.length ? `<h4>${escape(t('extra'))}</h4><div class="ta-member-grid">${nearest.extra.map(u => card(u,u,t('state.extra'))).join('')}</div>` : '');
   }
-  function resultHtml(result) {
+  function resultHtml(result,leagueApplies) {
     const {parts,reference:r,activation,below} = result;
     const near = `<label class="ta-sim-range"><span>${escape(t('range'))}</span><select data-similarity-range>${RANGES.map(n =>
       `<option value="${n}"${n === range ? ' selected' : ''}>${escape(n ? f('rangeTop',n) : t('rangeAll'))}</option>`).join('')}</select></label>
@@ -64,6 +103,9 @@
       x.talent !== null ? f('belowTalent',x.unit.talent,x.talent) : '',x.level !== null ? f('belowLevel',x.unit.level,x.level) : ''].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>` : note(t('noneBelow'));
     return `<div class="ta-sim-total"><span>${escape(t('total'))}</span><strong>${percent(result.total)}</strong></div>
       ${meter('total',t('total'),result.total,r.total)}
+      <div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t('league'))}
+        <button type="button" class="ta-help-button" data-similarity-league-help aria-haspopup="dialog" aria-label="${escape(t('league.open'))}"><span aria-hidden="true">?</span></button></span>
+        <strong data-similarity-league>${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>
       ${note(f(result.self ? 'scopeSelf' : 'scope',result.sampleCount))}
       <div class="ta-sim-parts">${['ranger','talent','level','gear'].map(k => meter(k,t('part.'+k),parts[k],r.parts[k])).join('')}</div>
       <div class="ta-role-stat ta-sim-activation"><span>${escape(t('activation'))}<small>${escape(f('activationReference',percent(r.activation)))}</small></span><strong>${activation.active} / ${activation.total}</strong></div>
@@ -71,18 +113,32 @@
       ${section('nearest',t('nearest'),near,true)}
       ${section('below',f('below',below.length),lower)}`;
   }
+  function dialog(id,title,body) {
+    const element = document.createElement('dialog');
+    element.className = 'ta-help-dialog';
+    element.setAttribute('aria-labelledby',id);
+    element.innerHTML = `<header class="ta-help-header"><h2 id="${id}">${escape(title)}</h2>
+      <button type="button" class="ta-help-close" aria-label="${escape(window.RangerbookI18n?.t('copy.close','關閉') || '關閉')}">×</button></header>
+      <div class="ta-help-content">${body}</div>`;
+    element.querySelector('button').addEventListener('click',() => element.close());
+    document.body.appendChild(element);
+    return element;
+  }
   function showHelp() {
-    if (!help) {
-      help = document.createElement('dialog');
-      help.className = 'ta-help-dialog';
-      help.setAttribute('aria-labelledby','taSimilarityHelpTitle');
-      help.innerHTML = `<header class="ta-help-header"><h2 id="taSimilarityHelpTitle">${escape(t('title'))}</h2>
-        <button type="button" class="ta-help-close" aria-label="${escape(window.RangerbookI18n?.t('copy.close','關閉') || '關閉')}">×</button></header>
-        <div class="ta-help-content">${['about','role','gear','reference'].map(k => `<section><h3>${escape(t('help.'+k+'Title'))}</h3><p>${escape(t('help.'+k+'Body'))}</p></section>`).join('')}</div>`;
-      help.querySelector('button').addEventListener('click',() => help.close());
-      document.body.appendChild(help);
-    }
+    help ||= dialog('taSimilarityHelpTitle',t('title'),['about','role','gear','reference'].map(k =>
+      `<section><h3>${escape(t('help.'+k+'Title'))}</h3><p>${escape(t('help.'+k+'Body'))}</p></section>`).join(''));
     help.showModal();
+  }
+  async function showLeagueHelp(similarity) {
+    leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p>${escape(t('league.body'))}</p><div data-similarity-leagues></div><p>${escape(f('league.scope',leagueName(LEAGUES[0])))}</p>`);
+    const target = leagueHelp.querySelector('[data-similarity-leagues]');
+    target.innerHTML = note(t('league.loading'));
+    leagueHelp.showModal();
+    try {
+      const rows = await leagues(similarity);
+      target.innerHTML = `<table class="ta-sim-leagues"><thead><tr>${['name','median','teams','updated'].map(k => `<th scope="col">${escape(t('league.col.'+k))}</th>`).join('')}</tr></thead>
+        <tbody>${[...rows].reverse().map(r => `<tr><th scope="row">${escape(leagueName(r.code))}</th><td>${percent(r.median)}</td><td>${r.count}</td><td>${escape(dateText(r.updated))}</td></tr>`).join('')}</tbody></table>`;
+    } catch {target.innerHTML = note(t('league.error'));}
   }
 
   window.RangerbookTeamSimilarity = {
@@ -90,7 +146,7 @@
       <button type="button" class="ta-help-button" data-similarity-help aria-haspopup="dialog" aria-label="${escape(t('helpOpen'))}"><span aria-hidden="true">?</span></button></div>
       <div class="ta-sim-body" aria-live="polite"></div></section>`,
     showHelp,
-    close() {if (help?.open) help.close();},
+    close() {for (const element of [help,leagueHelp]) if (element?.open) element.close();},
     async update(host,units,context,engine,isCurrent) {
       const body = host.querySelector('.ta-sim-body');
       if (context?.teamKey === 'guildwar') {body.innerHTML = note(t('guildwar'));return;}
@@ -100,11 +156,20 @@
         const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced,limits:window.RangerbookTeamOverviewModel.limits});
         if (!isCurrent()) return;
         const result = similarity.analyze(units,context?.teams);
-        body.innerHTML = resultHtml(result);
+        const leagueApplies = LEAGUE_TEAMS.includes(context?.teamKey) && units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
+        body.innerHTML = resultHtml(result,leagueApplies);
+        body.querySelector('[data-similarity-league-help]').addEventListener('click',() => showLeagueHelp(similarity));
         body.querySelector('[data-similarity-range]').addEventListener('change',event => {
           range = Number(event.target.value);
           body.querySelector('[data-similarity-nearest]').innerHTML = nearestHtml(result.nearestWithin(range));
         });
+        if (leagueApplies) {
+          const target = body.querySelector('[data-similarity-league]');
+          leagues(similarity).then(rows => {target.textContent = leagueText(result.total,rows);},error => {
+            target.textContent = t('league.error');
+            console.error('League medians unavailable',error);
+          });
+        }
       } catch (error) {
         if (!isCurrent()) return;
         body.innerHTML = note(t('error'));
