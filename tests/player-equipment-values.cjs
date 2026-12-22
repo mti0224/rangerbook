@@ -14,13 +14,18 @@ const unit = {unitCode:'u1535e-brown', level:240, equipMap:{
   ACC:{...equipment('eq_acc_evt_037',110015,30,'FLAT'),currentSpecialEnchant:5}
 }};
 const legacy = {...unit, equipMap:{WEAPON:{itemCode:'eq_2403_wpn_08',attr4No:110006},ARMOR:{itemCode:'eq_2404_amr_28',currentEnchant:2}}};
-const teams = Object.fromEntries(keys.map(key => [key,[unit,legacy]]));
+const baseMax = {...unit,equipMap:{
+  WEAPON:{...equipment('eq_2403_wpn_08',110006,395,'PERCENT'),currentEnchant:5,currentAdvancedEnchant:0,currentSkillPlusEnchant:0,currentSpecialEnchant:0},
+  ARMOR:equipment('eq_2404_amr_28',110017,-18,'PERCENT'),
+  ACC:{itemCode:'eq_acc_evt_037',currentEnchant:5,currentAdvancedEnchant:0,currentSkillPlusEnchant:0,currentSpecialEnchant:0}
+}};
+const teams = Object.fromEntries(keys.map(key => [key,[unit,legacy,baseMax]]));
 const metadata = {generatedAtUtc:'2026-10-16T14:00:00Z',league:'LEGEND',rankingCount:1};
 const fixtures = {
   'leaderboard.json':{metadata,players:[{rank:1,detailKey:'qa',displayName:'QA Player',score:100}]},
   'player_teams.json':{metadata,players:[{rank:1,detailKey:'qa',teams}]},
   'guildwar_ranking.json':{metadata,guilds:[{rank:1,uid:'qa-guild',guildName:'QA Guild',curMemberCount:1,maxMemberCount:50,score:100,tier:'LEGEND'}]},
-  'guildwar_data_LEGEND.json':{metadata,guilds:[{rank:1,uid:'qa-guild',guildName:'QA Guild',members:[{displayName:'QA Member',level:300,guildwar:[unit,legacy]}]}]}
+  'guildwar_data_LEGEND.json':{metadata,guilds:[{rank:1,uid:'qa-guild',guildName:'QA Guild',members:[{displayName:'QA Member',level:300,guildwar:[unit,legacy,baseMax]}]}]}
 };
 
 (async () => {
@@ -91,6 +96,10 @@ const fixtures = {
         const old=detail.locator('[data-slot="WEAPON"]');await old.click();
         assert.ok((await old.locator('.pvp-player-equipment-effect').innerText()).includes(await page.evaluate(()=>window.RangerbookI18n.t('gear.playerValuePending'))));
         assert.equal(await detail.locator('[data-slot="ARMOR"]').getAttribute('data-effect'),'');
+        await buttons.nth(2).click();
+        const basicExpected=['gear_main_upgrade_max.png','gear_unlimit_upgrade_max.png','gear_main_upgrade_max.png'];
+        assert.deepEqual(await buttons.nth(2).locator('.pvp-player-unit-equipment-upgrade').evaluateAll(imgs=>imgs.map(i=>i.src.split('/').pop())),basicExpected);
+        assert.deepEqual(await detail.locator('.pvp-player-unit-equipment-upgrade').evaluateAll(imgs=>imgs.map(i=>i.src.split('/').pop())),basicExpected);
       }
       await go('/pvp/search/');
       await page.locator('#pvpPlayerSearchInput').fill('QA');
