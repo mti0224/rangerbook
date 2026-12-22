@@ -17,6 +17,14 @@
     return normalized === "是" || normalized === "true" || normalized === "1";
   }
 
+  // Endless Tower codes carry the type: u80 is a normal enemy, u81 is a boss.
+  function isBossEnemy(enemy) {
+    const id = getId(enemy);
+    if (id.startsWith("u81")) return true;
+    if (id.startsWith("u80")) return false;
+    return isBoss(enemy?.isBoss);
+  }
+
   function getId(enemy) {
     return clean(enemy?.ranger_id || enemy?.enemy_id || enemy?.unitCode || enemy?.id || "");
   }
@@ -41,7 +49,7 @@
   }
 
   function makeTag(enemy) {
-    const boss = isBoss(enemy?.isBoss);
+    const boss = isBossEnemy(enemy);
     const span = document.createElement("span");
     span.className = boss ? "tag-inf-boss" : "tag-inf-normal";
     span.textContent = boss ? "魔王" : "一般";
@@ -68,14 +76,14 @@
 
     const modal = document.getElementById(MODAL_ID);
     const content = document.getElementById(MODAL_CONTENT_ID);
-    if (!modal || modal.hidden || !content || content.dataset[DATASET_KEY] === "1") return;
+    if (!modal || modal.hidden || !content) return;
+    // The modal element is reused for every enemy, so check its current content.
+    if (content.querySelector(".detail-tags .tag-inf-boss, .detail-tags .tag-inf-normal")) return;
 
-    const enemy = map.get(idFromImage(content));
+    // A missing image removes itself; the title still shows the enemy code.
+    const enemy = map.get(idFromImage(content) || clean(content.querySelector("#enemyModalTitle")?.textContent));
     const tags = content.querySelector(".detail-tags");
-    if (enemy && tags) {
-      tags.appendChild(makeTag(enemy));
-      content.dataset[DATASET_KEY] = "1";
-    }
+    if (enemy && tags) tags.appendChild(makeTag(enemy));
   }
 
   let timer = 0;
