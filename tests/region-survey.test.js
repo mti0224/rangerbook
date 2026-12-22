@@ -1,97 +1,55 @@
-const { test } = require("node:test");
+const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const path = require("node:path");
-const root = path.join(__dirname, "..");
-const source = fs.readFileSync(path.join(root, "assets/js/visitor-region.js"), "utf8");
-const zhUrl = "https://forms.gle/bmnE6nQPh4q5uS8z8";
-const urls = {TW:zhUrl,HK:zhUrl,MO:zhUrl,TH:"https://forms.gle/vLMRUZzNaCHXog886"};
+const root = path.join(__dirname,"..");
+const source = fs.readFileSync(path.join(root,"assets/js/visitor-region.js"),"utf8");
 
-async function simulate(country, saved, surveyPage = true, fail = false) {
-  const children = { h2: {}, p: {}, a: {} };
-  const banner = { hidden: true, querySelector: key => children[key] };
-  let domReady, requests = 0;
-  const doc = {
-    documentElement: { dataset: {}, hasAttribute: key => key === "data-rb-survey" && surveyPage },
-    cookie: "", readyState: "loading",
-    querySelectorAll: () => [],
-    querySelector: () => surveyPage ? banner : null,
-    addEventListener: (event, fn) => { if (event === "DOMContentLoaded") domReady = fn; }
-  };
+async function simulate(country, saved, sponsor = false, fail = false) {
+  let requests = 0, stored = saved;
+  const link = {attrs:{}, setAttribute(k,v){this.attrs[k]=v}, removeAttribute(k){delete this.attrs[k]}};
+  const doc = {documentElement:{dataset:{}},cookie:"",readyState:"loading",
+    querySelectorAll: selector => sponsor && selector === "[data-region-sponsor]" ? [link] : [],
+    addEventListener(){},createElement(){return {}},head:{append(){}}};
   const window = {};
-  const context = { window, document: doc, location: {pathname:"/"}, localStorage: {
-    getItem: () => saved, setItem: () => {}
-  }, fetch: async () => {
-    requests++;
-    if (fail) throw Error("network error");
-    return {ok: true, json: async () => ({country})};
-  }, setTimeout, clearTimeout, AbortController };
-  vm.runInNewContext(source, context);
-  assert.equal(banner.hidden, true, "no flash before country is known");
+  vm.runInNewContext(source,{window, document:doc, location:{pathname:sponsor?"/sponsor/":"/"},
+    localStorage:{getItem:()=>stored,setItem:(_,v)=>{stored=v}},
+    fetch:async()=>{requests++;if(fail)throw Error("network error");return {ok:true,json:async()=>({country})}},
+    setTimeout,clearTimeout,AbortController,MutationObserver:class {observe(){} disconnect(){}}});
   await window.RangerbookVisitor.countryReady;
   await window.RangerbookVisitor.ready;
-  if (domReady) await domReady();
-  return {banner, children, requests};
+  return {requests,locale:window.RangerbookVisitor.locale,link,stored};
 }
 
-test("only TW, HK, MO and TH receive the regional form, including saved languages", async () => {
-  for (const country of ["TW","TH","HK","MO","JP","US","CN","invalid",null]) {
-    for (const saved of [null,"en","zh-Hant","th","jp"]) {
-      const {banner, children, requests} = await simulate(country,saved);
-      assert.equal(requests,1);
-      assert.equal(banner.hidden,!urls[country]);
-      assert.equal(children.a.href,urls[country]);
-      if (urls[country]) {
-        assert.equal(banner.lang,country==="TH"?"th":"zh-Hant");
-        assert.ok(children.h2.textContent && children.p.textContent && children.a.textContent);
-      }
+test("survey banners, links and hooks are removed from all former pages",()=>{
+  for(const file of ["index.html","pvp/usage/index.html","ranger/ranger/index.html","assets/js/ranger.js","assets/js/visitor-region.js"]){
+    const text = fs.readFileSync(path.join(root,file),"utf8");
+    assert.doesNotMatch(text,/data-rb-survey|data-region-survey|region-survey\.css|surveyBanner|forms\.gle|surveyPage/,file);
+  }
+  assert.equal(fs.existsSync(path.join(root,"assets/css/region-survey.css")),false);
+});
+
+test("saved locale avoids survey-only country lookup; unsaved locale still uses regional defaults",async()=>{
+  for(const [country,locale] of [["TW","zh-Hant"],["HK","zh-Hant"],["MO","zh-Hant"],["TH","th"],["JP","jp"],["US","en"]]){
+    const first = await simulate(country,null);
+    assert.equal(first.requests,1);assert.equal(first.locale,locale);assert.equal(first.stored,locale);
+    for(const saved of ["zh-Hant","en","th","jp"]){
+      const other = await simulate(country,saved);
+      assert.equal(other.requests,0);assert.equal(other.locale,saved);
     }
   }
+  const failed = await simulate("TW",null,false,true);
+  assert.equal(failed.locale,"en");
 });
 
-test("network failure hides announcement and non-target pages do not add lookups", async () => {
-  const failed = await simulate("TW","th",true,true);
-  assert.equal(failed.banner.hidden,true);
-  assert.equal(failed.children.a.href,undefined);
-  const other = await simulate("TW","zh-Hant",false);
-  assert.equal(other.requests,0);
-  assert.equal(other.banner.hidden,true);
-});
-
-test("home announcement is first and PvP announcement is between filters and ranking", () => {
-  for (const file of ["index.html","pvp/usage/index.html"]) {
-    const html = fs.readFileSync(path.join(root,file),"utf8");
-    assert.match(html,/<html[^>]*data-rb-survey/);
-    assert.equal((html.match(/<section class="region-survey" data-region-survey hidden data-i18n-ignore/g) || []).length, 1);
-    if (file === "index.html") {
-      assert.match(html,/<main[^>]*>\s*<section class="region-survey" data-region-survey hidden data-i18n-ignore/);
-    } else {
-      assert.match(html,/<section class="pvp-data-controls"[^>]*>[\s\S]*?<\/section>\s*<section class="region-survey" data-region-survey hidden data-i18n-ignore/);
-      assert.ok(html.indexOf('class="region-survey"') < html.indexOf('class="pvp-data-panel pvp-usage-panel"'));
-    }
-    assert.match(html,/region-survey\.css\?v=20261207-survey1/);
-    assert.match(html,/visitor-region\.js\?v=20261207-survey2/);
-    assert.match(html,/target="_blank" rel="noopener noreferrer"/);
+test("sponsor payment routing is still country-based even with saved language",async()=>{
+  for(const [country,domain] of [["TW","payment.ecpay.com.tw"],["TH","www.paypal.com"],["JP","www.paypal.com"]]){
+    const result = await simulate(country,"zh-Hant",true);
+    assert.equal(result.requests,1);assert.equal(result.locale,"zh-Hant");
+    assert.equal(new URL(result.link.href).hostname,domain);
+    assert.equal(result.link.attrs["aria-disabled"],undefined);
   }
-});
-
-test("Ranger list opts into the shared announcement and pagination inserts above it", () => {
-  const html = fs.readFileSync(path.join(root, "ranger/ranger/index.html"), "utf8");
-  const ranger = fs.readFileSync(path.join(root, "assets/js/ranger.js"), "utf8");
-  assert.match(html,/<html[^>]*data-rb-survey/);
-  assert.equal((html.match(/<section class="region-survey" data-region-survey hidden data-i18n-ignore/g) || []).length, 1);
-  assert.match(html,/<section class="summary-bar">[\s\S]*?<\/section>\s*<section class="region-survey"[\s\S]*?<\/section>\s*<section class="ranger-list-layout">/);
-  assert.match(html,/region-survey\.css\?v=20261207-survey1/);
-  assert.match(html,/visitor-region\.js\?v=20261207-survey2/);
-  assert.match(html,/ranger\.js\?v=20261213-perf1/);
-  assert.match(ranger,/document\.querySelector\("\.summary-bar"\)\?\.insertAdjacentElement\("afterend", topBar\)/);
-});
-
-test("Ranger detail moves the same announcement into its hidden shell and before stats, not into the preview modal", () => {
-  const ranger = fs.readFileSync(path.join(root, "assets/js/ranger.js"), "utf8");
-  assert.match(ranger,/const surveyBanner = document\.querySelector\("\[data-region-survey\]"\)/);
-  assert.match(ranger,/content\.hidden = true;[\s\S]*?if \(surveyBanner\) content\.appendChild\(surveyBanner\);/);
-  assert.match(ranger,/els\.modalContent\.innerHTML = renderDetail\(row\.ranger, animationMeta\);\s*if \(isDetailPage\) \{\s*const basicSection = els\.modalContent\.querySelector\("\.ranger-stat-grid"\)\?\.closest\("\.detail-section"\);\s*if \(surveyBanner && basicSection\) basicSection\.before\(surveyBanner\);\s*mountLevelControl\(row\.ranger\);\s*revealDetailPage\(\);/);
-  assert.equal((ranger.match(/basicSection\.before\(surveyBanner\)/g) || []).length, 1);
+  const failed = await simulate("TW","zh-Hant",true,true);
+  assert.equal(new URL(failed.link.href).hostname,"www.paypal.com");
 });
