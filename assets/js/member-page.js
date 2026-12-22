@@ -85,6 +85,7 @@
   $('memberConfirmForm')?.addEventListener('submit',e=>{e.preventDefault();closeDialog({code:e.currentTarget.elements.code.value.trim()});});
   $('memberDialogCancel')?.addEventListener('click',()=>closeDialog(null));
   $('memberConfirmDialog')?.addEventListener('cancel',e=>{e.preventDefault();closeDialog(null);});
+  if($('memberConfirmDialog'))window.RangerbookDialog.dismissOutside($('memberConfirmDialog'),()=>closeDialog(null));
   $('memberDialogRecovery')?.addEventListener('click',e=>factorMode($('memberConfirmForm'),e.currentTarget));
   $('memberReauthForm').addEventListener('submit',run(async e=>{
     const form=e.currentTarget;

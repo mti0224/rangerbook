@@ -162,6 +162,14 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   assert.equal(await page.locator('#memberGoogleStatus').innerText(),email);
   assert.equal(await page.locator('#memberFactorStatus').innerText(),copy('factorConfigured',locale));
   assert.equal(await page.locator('#memberGoogleStart').innerText(),copy('replaceGoogle',locale));
+  // Clicking outside cancels without a request; dragging a selection out of the input does not.
+  await page.locator('#memberGoogleUnlink').click();await page.locator('#memberConfirmForm input').fill('123456');
+  const codeBox=await page.locator('#memberConfirmForm input').boundingBox();
+  await page.mouse.move(codeBox.x+10,codeBox.y+codeBox.height/2);await page.mouse.down();await page.mouse.move(4,4);await page.mouse.up();
+  assert.equal(await page.locator('#memberConfirmDialog').isVisible(),true);
+  await page.mouse.click(4,4);await page.locator('#memberConfirmDialog').waitFor({state:'hidden'});
+  assert.equal(await page.locator('#memberConfirmForm input').inputValue(),'');
+  assert.equal(calls.filter(x=>x.path==='/auth/google/unlink').length,0);
   await page.locator('#memberGoogleUnlink').click();await page.locator('#memberConfirmDialog').waitFor();
   await page.locator('#memberConfirmForm input').fill('123456');await page.locator('#memberConfirmForm button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#memberGoogleUnlink').hidden);

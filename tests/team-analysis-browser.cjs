@@ -149,6 +149,14 @@ for(const g of catalogs.equipment) {
   assert.ok((await page.locator('.ta-sim-leagues tbody tr').nth(1).innerText()).includes('—'),'a league with too few teams has no median');
   assert.ok(!/league\.|analysis\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
+  // Every help dialog closes from outside its box, but not from inside it.
+  for(const opener of ['[data-similarity-league-help]','[data-similarity-help]','[data-equipment-help]']) {
+   await page.locator(opener).click();
+   await page.locator('.ta-help-dialog[open] h2').click();
+   assert.equal(await page.locator('.ta-help-dialog[open]').count(),1,opener+' stays open when clicked inside');
+   await page.mouse.click(4,4);
+   assert.equal(await page.locator('.ta-help-dialog[open]').count(),0,opener+' closes when clicked outside');
+  }
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),6);
   assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),12);
