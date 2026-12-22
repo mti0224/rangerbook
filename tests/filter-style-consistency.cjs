@@ -31,7 +31,7 @@ async function style(page,selector,properties) {
   const panel=gear.locator('#gearAdvancedFilters'),toggle=gear.locator('#gearAdvancedToggleBtn');
   assert.equal(await panel.isVisible(),false);
   await toggle.click();await ranger.locator('#rangerAdvancedToggleBtn').click();
-  assert.equal(await gear.locator('#gearAdvancedFilters fieldset.gear-filter-panel > legend').count(),6,'Every Gear group, including dynamic Skill+, has a visible legend');
+  assert.equal(await gear.locator('#gearAdvancedFilters fieldset.gear-filter-panel > legend').count(),7,'Every Gear group, including dynamic Skill+, has a visible legend');
   assert.equal(await gear.locator('#gearAdvancedFilters select, #gearAdvancedFilters details').count(),0);
   for(const [page,ids] of [[ranger,['starFilter','typeFilter','elementFilter']],[gear,['gearStarFilter','gearTypeFilter','gearTriggerAttrFilter','gearTriggerTypeFilter']]]) {
    for(const id of ids) {
@@ -60,6 +60,15 @@ async function style(page,selector,properties) {
   assert.equal(await gear.locator('#gearAdvancedFilters input:checked').count(),4,'Checkbox choices and display level survive collapsing');
   await toggle.press('Enter');assert.equal(await count(),filtered);
   await gear.locator('#gearResetBtn').click();assert.equal(await count(),baseline);
+  // Option order and owner-confirmed equipment counts are the same in every language.
+  const seasons=gear.locator('#gearSeasonFilter input');
+  assert.deepEqual(await seasons.evaluateAll(inputs=>inputs.map(input=>input.value)),['newYear','summer','moon','christmas','anniversary']);
+  for(const [index,total] of [11,11,16,20,13].entries()) {
+   await seasons.nth(index).check();assert.equal(await count(),total,'Season '+index+' lists its curated equipment');await seasons.nth(index).uncheck();
+  }
+  await seasons.nth(0).check();await seasons.nth(1).check();assert.equal(await count(),22,'Multiple seasons form a union');
+  await gear.locator('#gearTypeFilter input').first().check();assert.ok(await count()<22,'Season combines with type');
+  await gear.locator('#gearResetBtn').click();assert.equal(await count(),baseline,'Reset clears the season selection');
   const effects=gear.locator('#gearBasicEffectFilter input');
   await effects.nth(0).check();const a=await count();await effects.nth(0).uncheck();
   await effects.nth(1).check();const b=await count();await effects.nth(0).check();const union=await count();
