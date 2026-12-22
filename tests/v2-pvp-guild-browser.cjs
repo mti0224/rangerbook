@@ -9,7 +9,7 @@ const fixtures={
  'player_teams.json':{metadata,players:[{rank:2,detailKey:'qa-player',teams:{pvpteam:['u1535e-brown','u1550e-moon','u1535e-brown','u1550e-moon','u1535e-brown','u1550e-moon','u1535e-brown'].map((unitCode,i)=>i===6?{unitCode}:{unitCode,level:240,talentGrade:i})}}]},
  'guildwar_ranking.json':{metadata,guilds:[{rank:1,uid:'qa-a',guildName:'QA Guild A',score:100,curMemberCount:1,maxMemberCount:50,tier:'LEGEND'},{rank:2,uid:'qa-b',guildName:'QA Guild B',score:99,curMemberCount:1,maxMemberCount:50,tier:'LEGEND'}]},
  'guildwar_usage_index_LEGEND.json':{metadata,rangers:[{rank:1,unitCode:'u1550e-moon',playerCount:2,appearanceCount:2,guildCount:2,usageRate:100}]},
- 'guildwar_data_LEGEND.json':{metadata,guilds:[{rank:2,uid:'qa-a',guildName:'QA Guild A',members:[{displayName:'QA Member A',level:300,guildwar:[{unitCode:'u1550e-moon',level:240}]}]},{rank:1,uid:'qa-b',guildName:'QA Guild B',members:[{displayName:'QA Member B',level:299,guildwar:[{unitCode:'u1550e-moon',level:240}]}]}]}
+ 'guildwar_data_LEGEND.json':{metadata,guilds:[{rank:2,uid:'qa-a',guildName:'QA Guild A',members:[{displayName:'QA Member A',level:300,guildwar:[{unitCode:'u1550e-moon',level:240},{unitCode:'u1535e-brown'}]}]},{rank:1,uid:'qa-b',guildName:'QA Guild B',members:[{displayName:'QA Member B',level:299,guildwar:[{unitCode:'u1550e-moon',level:240}]}]}]}
 };
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -58,6 +58,12 @@ const fixtures={
    await page.locator('.guildwar-member-name').first().waitFor();
    assert.equal(await page.locator('.guildwar-member-name').first().innerText(),'QA Member A','Guild identity must survive independent rank changes');
    assert.equal(await page.locator('.guildwar-member-team-button').count(),0,'Guests cannot view administrator-only teams');
+   role='admin';
+   await page.goto(base+'/guildwar/ranking/',{waitUntil:'domcontentloaded'});
+   await page.locator('.guildwar-rank-row').first().click();
+   await page.locator('.guildwar-member-team-button').first().click();
+   await page.locator('#guildwarPlayerTeamGrid .pvp-player-unit-button').first().waitFor();
+   assert.deepEqual(await page.locator('#guildwarPlayerTeamGrid .pvp-player-unit-button').evaluateAll(items=>items.map(x=>x.querySelector('.pvp-player-unit-level')?.textContent||'')),['Lv. 240',''],'Guild War cards show each known Ranger level');
    assert.deepEqual(legacy,[]);assert.deepEqual(errors,[]);
    console.log('V2_PVP_GUILD_OK '+locale+' usage/equipment/player team/guild identity/guest gate');
    await context.close();
