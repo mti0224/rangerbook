@@ -27,7 +27,7 @@
   object-fit: contain;
 }
 
-.pvp-player-leonard-line {
+.pvp-player-unit-detail-head .pvp-player-leonard-line {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -35,9 +35,11 @@
   color: var(--muted);
   font-size: 0.86rem;
 }
-.pvp-player-leonard-icon {
+.pvp-player-unit-detail-head .pvp-player-leonard-icon {
   width: 1.25rem;
   height: 1.25rem;
+  border-radius: 0;
+  background: transparent;
   object-fit: contain;
   flex: 0 0 auto;
 }
