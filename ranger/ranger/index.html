@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-rb-survey>
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <script src="../../assets/js/pwa-head.js"></script>
@@ -7,7 +7,7 @@
   <script>
     (() => {
       const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
-      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261207-survey2"><\/script>');
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261222-no-survey1"><\/script>');
     })();
   </script>
   <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
@@ -46,7 +46,7 @@
     // from an incorrect directory before that <base> becomes active.
     (function () {
       var root = window.location.pathname.indexOf("/rangerbook/") === 0 ? "/rangerbook/" : "/";
-      ["header-responsive.css?v=20260429c","mobile-interaction-fix.css?v=20260430c","theme-toggle.css?v=20260525a","game-tech.css?v=20261013-v2.5","game-tech-controls.css?v=20261010a","region-survey.css?v=20261207-survey1"].forEach(function (file) {
+      ["header-responsive.css?v=20260429c","mobile-interaction-fix.css?v=20260430c","theme-toggle.css?v=20260525a","game-tech.css?v=20261013-v2.5","game-tech-controls.css?v=20261010a"].forEach(function (file) {
         document.write('<link rel="stylesheet" href="' + root + "assets/css/" + file + '">');
       });
     })();
@@ -132,13 +132,6 @@
       </div>
     </section>
 
-    <section class="region-survey" data-region-survey hidden data-i18n-ignore aria-labelledby="regionSurveyTitle">
-      <div class="region-survey-copy">
-        <h2 id="regionSurveyTitle"></h2>
-        <p></p>
-      </div>
-      <a class="region-survey-link" target="_blank" rel="noopener noreferrer"></a>
-    </section>
 
     <section class="ranger-list-layout">
       <div id="rangerList" class="ranger-list"></div>
@@ -162,7 +155,7 @@
     }
   </script>
   <script src="../assets/js/ranger-evolution.js?v=20261025-cardsonly1" defer></script>
-  <script src="../assets/js/ranger.js?v=20261213-perf1" defer></script>
+  <script src="../assets/js/ranger.js?v=20261222-no-survey1" defer></script>
   <script>
     if (new URLSearchParams(location.search).get('detail')?.trim()) {
       document.write('<script src="../assets/js/ranger-animation-target.js" defer><\/script>\n  <script src="../assets/js/ranger-animation-hit-effect.js" defer><\/script>');
