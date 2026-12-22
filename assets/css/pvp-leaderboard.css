@@ -1,0 +1,160 @@
+/* Defense teams A and B between the player and the score.
+   Sizes follow the table's own width because the sidebar can be open or closed. */
+.pvp-leaderboard-scroll {
+  container-type: inline-size;
+}
+
+.pvp-leaderboard-table {
+  --defense-unit-size: 3rem;
+}
+
+.pvp-leaderboard-table th {
+  white-space: normal;
+}
+
+.pvp-leaderboard-table .pvp-player-main {
+  min-width: 11rem;
+}
+
+.pvp-leaderboard-table .pvp-player-name {
+  overflow-wrap: anywhere;
+}
+
+.pvp-defense-team {
+  display: grid;
+  grid-template-columns: repeat(5, var(--defense-unit-size));
+  gap: 0.45rem;
+  align-items: center;
+  min-height: var(--defense-unit-size);
+}
+
+.pvp-defense-unit {
+  display: block;
+  width: var(--defense-unit-size);
+  height: var(--defense-unit-size);
+  border-radius: 0.6rem;
+  background: var(--soft);
+  --element-icon-size: 1rem;
+}
+
+.pvp-defense-unit-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.pvp-defense-empty {
+  color: var(--muted);
+}
+
+@container (max-width: 1100px) {
+  .pvp-leaderboard-table {
+    --defense-unit-size: 2.25rem;
+  }
+
+  .pvp-leaderboard-table .pvp-player-main {
+    min-width: 9rem;
+  }
+
+  .pvp-defense-team {
+    gap: 0.35rem;
+  }
+
+  .pvp-defense-unit {
+    --element-icon-size: 0.8rem;
+  }
+}
+
+/* Narrow screens keep both teams on one line below the player details. */
+@container (max-width: 950px) {
+  .pvp-leaderboard-table,
+  .pvp-leaderboard-table tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .pvp-leaderboard-table thead {
+    display: none;
+  }
+
+  .pvp-leaderboard-table .pvp-player-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0;
+    padding: 0.75rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pvp-leaderboard-table .pvp-player-row:last-child {
+    border-bottom: 0;
+  }
+
+  body.gt-app .pvp-leaderboard-table .pvp-player-row > td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pvp-leaderboard-table .pvp-player-row > .pvp-rank-cell {
+    flex: 0 0 3.4rem;
+  }
+
+  .pvp-leaderboard-table .pvp-player-row > td:nth-child(2) {
+    flex: 1 1 calc(100% - 10.4rem);
+  }
+
+  .pvp-leaderboard-table .pvp-player-main {
+    min-width: 0;
+  }
+
+  .pvp-leaderboard-table .pvp-player-row > .pvp-score {
+    flex: 0 0 4rem;
+    text-align: right;
+  }
+
+  .pvp-leaderboard-table .pvp-player-row > .pvp-country {
+    flex: 0 0 3rem;
+    text-align: right;
+  }
+
+  .pvp-leaderboard-table .pvp-player-row > .pvp-defense-cell {
+    display: flex;
+    flex: 0 0 50%;
+    order: 1;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pvp-defense-cell::before {
+    content: attr(data-defense-team);
+    flex: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 750;
+  }
+
+  .pvp-defense-team {
+    flex: 1 1 0;
+    grid-template-columns: repeat(5, minmax(0, 2.75rem));
+    gap: 0.25rem;
+    min-width: 0;
+    min-height: 1.5rem;
+    padding-right: 0.3rem;
+  }
+
+  .pvp-defense-unit {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0.4rem;
+    --element-icon-size: 0.7rem;
+  }
+
+  .pvp-leaderboard-table .pvp-empty-row,
+  .pvp-leaderboard-table .pvp-empty-row td {
+    display: block;
+  }
+}
