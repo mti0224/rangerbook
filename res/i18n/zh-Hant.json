@@ -15934,7 +15934,7 @@
         "BUFF_FACTOR_TYPE_ANTI_AVOID": "命中率",
         "BUFF_FACTOR_TYPE_ANTI_SKILL_AVOID": "技能命中率",
         "BUFF_FACTOR_TYPE_ATK": "物理攻擊力",
-        "BUFF_FACTOR_TYPE_ATK_TOWER": "對搭攻擊力",
+        "BUFF_FACTOR_TYPE_ATK_TOWER": "對塔攻擊力",
         "BUFF_FACTOR_TYPE_NORMAL_DEF": "物理防禦力",
         "BUFF_FACTOR_TYPE_SKILL_RESIST": "技能抗性",
         "BUFF_FACTOR_TYPE_SPECIAL_DEF": "魔法防禦力",
