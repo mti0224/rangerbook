@@ -10,6 +10,10 @@ const teamKeys=['pvpteam','team1','team2','team3','team4','team5','guildwar'];
 const teams=Object.fromEntries(teamKeys.map(k=>[k,units]));teams.team5=[];
 // Six ten-Ranger legend teams built from A–F plus repeated members.
 const legendPlayers=[12,40,70,120,150,180].map(rank=>({rank,detailKey:'legend-'+rank,teams:{pvpteam:[...units,...units.slice(0,4)].map(u=>({...u,talentGrade:0}))}}));
+// Ten-Ranger teams whose lower leagues share fewer Rangers with the legend teams.
+const ten=legendPlayers[0].teams.pvpteam;
+const leagueOrder=['GOLD_3','GOLD_2','GOLD_1','DIAMOND_3','DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','MASTER_1'];
+const leaguePlayers=url=>{const step=leagueOrder.findIndex(l=>url.includes(l));return [...Array(12)].map((_,i)=>({rank:i+1,teams:{pvpteam:ten.map((u,j)=>j<step+1?u:{unitCode:'none',level:1,talentGrade:0,equipMap:{}})}}));};
 // Use official translated Ranger names for realistic wrapping in the synthetic data.
 const realRangers=JSON.parse(fs.readFileSync(path.join(root,'res/v2/rangers.json'))).rangers;
 catalogs.rangers.forEach((r,i)=>r.nameKey=realRangers.filter(x=>x.starGrade===9)[i].nameKey);
@@ -27,8 +31,9 @@ for(const g of catalogs.equipment) {
     : {viewport:{width:1280,height:1000}});
   await context.addInitScript(l=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme','light');},locale);
   await context.route('**/res.warmycat.com/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
-  const errors=[];let playerCalls=0,legendCalls=0,legendFails=false;
-  await context.route('**/pvp-data.warmycat.com/**',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legendPlayers}});});
+  const errors=[];let playerCalls=0,legendCalls=0,leagueCalls=0,legendFails=false;
+  await context.route('**/pvp-data.warmycat.com/player_teams_*',r=>{leagueCalls++;const master1=r.request().url().includes('MASTER_1');return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{generatedAtUtc:'2026-12-22T08:00:00Z'},players:master1?[]:leaguePlayers(r.request().url())}});});
+  await context.route('**/pvp-data.warmycat.com/player_teams.json',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legendPlayers}});});
   await context.route(base+'/**',r=>{
    let filename=decodeURIComponent(new URL(r.request().url()).pathname);if(filename.endsWith('/'))filename+='index.html';
    if(filename==='/pwa-data.json') {
@@ -51,11 +56,11 @@ for(const g of catalogs.equipment) {
   await context.route('**/rangers.lerico.net/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
   await context.route('**/rangerbook-auth.warmycat.com/**',async r=>{
    const pathname=new URL(r.request().url()).pathname;
-   if(pathname.includes('player-search')) return r.fulfill({json:{items:[{uid:'qa',name:'QA'},{uid:'qb',name:'QB'}],count:2}});
+   if(pathname.includes('player-search')) return r.fulfill({json:{items:[{uid:'qa',name:'QA'},{uid:'qb',name:'QB'},{uid:'qc',name:'QC'}],count:3}});
    if(pathname.includes('player-team-query')) {
     const uid=JSON.parse(r.request().postData()).uid;playerCalls++;
     if(uid==='qa'&&playerCalls>1) await new Promise(resolve=>setTimeout(resolve,800));
-    return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:teams}});
+    return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team2:ten}:teams}});
    }
    if(pathname.endsWith('/member/personal-teams')) return r.fulfill({json:{bound:true,teams:{...teams,team1:{A:units.slice(0,3),B:units.slice(3)}}}});
    return r.fulfill({json:{logged_in:true,role:'super_admin',account:'qa-admin'}});
@@ -135,6 +140,15 @@ for(const g of catalogs.equipment) {
   assert.ok(!/analysis\.|%N/.test(await nearestText()));
   assert.deepEqual(await page.locator('.ta-sim-total,.ta-sim-parts').allInnerTexts(),totals,'scores do not depend on the range');
   await rangeSelect.selectOption('0');
+  // Six Rangers cannot be compared with the league medians; the medians load on demand.
+  const notApplicable=await page.locator('[data-similarity-league]').innerText();
+  assert.equal(leagueCalls,0);
+  await page.locator('[data-similarity-league-help]').click();
+  await page.locator('.ta-help-dialog[open] .ta-sim-leagues').waitFor();
+  assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),10);assert.equal(leagueCalls,9);
+  assert.ok((await page.locator('.ta-sim-leagues tbody tr').nth(1).innerText()).includes('—'),'a league with too few teams has no median');
+  assert.ok(!/league\.|analysis\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
+  await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),4);
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
@@ -231,6 +245,10 @@ for(const g of catalogs.equipment) {
    assert.ok((await page.locator('[data-category="FIRE"]').innerText()).includes('0/1'));
    assert.equal(await page.locator('.ta-metric-list dd').nth(5).innerText(),'250%');
   }
+  await page.locator('#pvpPlayerSearchInput').fill('QC');await page.locator('.pvp-search-suggestion').nth(2).click();
+  const estimate=page.locator('[data-similarity-league]');
+  await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league]')?.textContent||''));
+  assert.notEqual(await estimate.innerText(),notApplicable);assert.ok(!/league\.|%N/.test(await estimate.innerText()));
   // A failed legend request must leave the other three panels usable.
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();

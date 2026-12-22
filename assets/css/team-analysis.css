@@ -160,6 +160,13 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .ta-sim-meter .ta-dist-value strong { color:var(--text); }
 .ta-sim-track { position:relative; height:.65rem; border:1px solid var(--line); border-radius:999px; background:var(--bg); }
 .ta-sim-mark { position:absolute; top:-.2rem; bottom:-.2rem; width:2px; margin-left:-1px; background:var(--text); }
+.ta-sim-league { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.2rem .7rem; margin-top:.6rem; }
+.ta-sim-league-label { display:inline-flex; align-items:center; gap:.2rem; font-size:.88rem; font-weight:750; }
+.ta-sim-league > strong { font-size:1.05rem; line-height:1.4; text-align:end; overflow-wrap:anywhere; }
+.ta-sim-leagues { width:100%; margin-top:.8rem; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }
+.ta-sim-leagues :is(th,td) { padding:.45rem .35rem; border-bottom:1px solid var(--line); text-align:end; }
+.ta-sim-leagues :is(th,td):first-child { text-align:start; }
+.ta-sim-leagues thead th { color:var(--muted); font-size:.76rem; }
 .ta-sim-parts { display:grid; gap:.7rem; margin:.8rem 0; }
 .ta-sim-activation small { display:block; margin-top:.15rem; color:var(--muted); font-size:.74rem; }
 .ta-sim-section { margin-top:.7rem; padding-top:.7rem; border-top:1px solid var(--line); }

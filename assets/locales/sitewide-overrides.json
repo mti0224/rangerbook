@@ -3750,5 +3750,96 @@
     "en": "The line marks the median when Legend league players are compared with each other. Even they do not match fully, so 100% is not the goal.",
     "th": "เส้นแสดงค่ามัธยฐานเมื่อเทียบผู้เล่นระดับตำนานกันเอง แม้แต่ทีมเหล่านั้นก็ไม่เหมือนกันทั้งหมด จึงไม่จำเป็นต้องได้ 100%",
     "jp": "線はレジェンド同士を比較したときの中央値です。レジェンド同士でも完全には一致しないため、100%を目指す必要はありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.league",
+    "zh_TW": "預估段位",
+    "en": "Estimated league",
+    "th": "ลีกโดยประมาณ",
+    "jp": "推定リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.open",
+    "zh_TW": "查看各段位的中位數",
+    "en": "View the median of each league",
+    "th": "ดูค่ามัธยฐานของแต่ละลีก",
+    "jp": "各リーグの中央値を見る"
+  },
+  {
+    "key": "UI:analysis.similarity.league.loading",
+    "zh_TW": "計算中…",
+    "en": "Calculating…",
+    "th": "กำลังคำนวณ…",
+    "jp": "計算中…"
+  },
+  {
+    "key": "UI:analysis.similarity.league.unavailable",
+    "zh_TW": "此隊伍不適用",
+    "en": "Not available for this team",
+    "th": "ไม่รองรับทีมนี้",
+    "jp": "このチームは対象外"
+  },
+  {
+    "key": "UI:analysis.similarity.league.error",
+    "zh_TW": "暫時無法取得段位資料",
+    "en": "League data is unavailable right now",
+    "th": "ยังโหลดข้อมูลลีกไม่ได้ในขณะนี้",
+    "jp": "リーグのデータを取得できません"
+  },
+  {
+    "key": "UI:analysis.similarity.league.below",
+    "zh_TW": "%N1 以下",
+    "en": "Below %N1",
+    "th": "ต่ำกว่า %N1",
+    "jp": "%N1 未満"
+  },
+  {
+    "key": "UI:analysis.similarity.league.title",
+    "zh_TW": "各段位的總相似度中位數",
+    "en": "Median overall similarity by league",
+    "th": "ค่ามัธยฐานความคล้ายโดยรวมของแต่ละลีก",
+    "jp": "リーグ別の総合類似度の中央値"
+  },
+  {
+    "key": "UI:analysis.similarity.league.body",
+    "zh_TW": "以總相似度落在哪兩個段位的中位數之間來預估。相鄰段位的分數有不少重疊，因此通常顯示範圍；中位數太接近的段位會合併顯示。這只是參考，不代表實際排名。",
+    "en": "The estimate shows the two leagues whose medians are on either side of the overall similarity. Scores of neighboring leagues overlap, so a range is usually shown, and leagues with nearly equal medians are combined. This is a guide, not an actual ranking.",
+    "th": "ประมาณจากค่ามัธยฐานของสองลีกที่อยู่รอบคะแนนความคล้ายโดยรวม คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงมักแสดงเป็นช่วง และรวมลีกที่ค่ามัธยฐานใกล้กันมากไว้ด้วยกัน ใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
+    "jp": "総合類似度がどの2つのリーグの中央値の間にあるかで推定します。隣り合うリーグは点数が重なるため、通常は範囲で表示し、中央値がほぼ同じリーグはまとめます。目安であり、実際の順位ではありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.league.scope",
+    "zh_TW": "中位數取自各段位排行榜上玩家的 PvP 防守隊伍，因此只預估 PvP 防守隊伍與隊伍 1。%N1 以下沒有資料。",
+    "en": "Medians come from the PvP defense teams of players on each league's leaderboard, so only the PvP defense team and Team 1 are estimated. There is no data below %N1.",
+    "th": "ค่ามัธยฐานมาจากทีมป้องกัน PvP ของผู้เล่นบนตารางอันดับของแต่ละลีก จึงประมาณเฉพาะทีมป้องกัน PvP และทีม 1 ไม่มีข้อมูลของลีกที่ต่ำกว่า %N1",
+    "jp": "中央値は各リーグのランキングに載っているプレイヤーのPvP防衛チームから算出するため、推定の対象はPvP防衛チームとチーム1だけです。%N1より下のデータはありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.name",
+    "zh_TW": "段位",
+    "en": "League",
+    "th": "ลีก",
+    "jp": "リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.median",
+    "zh_TW": "中位數",
+    "en": "Median",
+    "th": "ค่ามัธยฐาน",
+    "jp": "中央値"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.teams",
+    "zh_TW": "隊伍數",
+    "en": "Teams",
+    "th": "จำนวนทีม",
+    "jp": "チーム数"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.updated",
+    "zh_TW": "資料更新時間",
+    "en": "Data updated",
+    "th": "อัปเดตข้อมูล",
+    "jp": "データ更新"
   }
 ]

@@ -201,9 +201,33 @@
           .map(({unit,standard:s}) => ({unit,talent:unit.hasTalent && unit.talent < s.talent ? s.talent : null,level:unit.level < s.level ? s.level : null}))
           .filter(x => x.talent !== null || x.level !== null)};
     }
-    return {analyze,reference,evaluate,legends,read};
+    // Overall score of a team from another league's snapshot.
+    const score = units => evaluate(units.map(withCondition).map(read),-1).total;
+    return {analyze,reference,evaluate,score,legends,read};
   }
-  const api = {create,TEAM_SIZE};
+
+  /* Estimates a league from the median overall score of each league, lowest league first.
+     Real player scores overlap widely between neighbours, so a single middle league would
+     be wrong more often than right; the estimate names the two leagues around the score.
+     Leagues whose medians nearly coincide cannot be told apart and form one group. */
+  const LEAGUE_GAP = .035;
+  function estimateLeague(value,leagues) {
+    const groups = leagues.map(l => ({median:l.median,codes:[l.code]}));
+    for (let i=0;i<groups.length-1;) {
+      const a = groups[i], b = groups[i+1];
+      if (b.median-a.median >= LEAGUE_GAP) {i++;continue;}
+      const n = a.codes.length, m = b.codes.length;
+      groups.splice(i,2,{median:(a.median*n+b.median*m)/(n+m),codes:[...a.codes,...b.codes]});
+      i = 0;
+    }
+    if (!groups.length) return null;
+    const next = groups.findIndex(g => value < g.median);
+    if (next === 0) return {below:true,codes:[groups[0].codes.at(-1)]};
+    const top = groups.at(-1).codes;
+    const [from,to] = next < 0 ? [top[0],top.at(-1)] : [groups[next-1].codes.at(-1),groups[next].codes[0]];
+    return {below:false,codes:from === to ? [from] : [from,to]};
+  }
+  const api = {create,estimateLeague,middle,TEAM_SIZE};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.RangerbookTeamSimilarityModel = api;
 })();

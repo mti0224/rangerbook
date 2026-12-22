@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const js=n=>require(path.join(__dirname,'../assets/js',n));
-const {create}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js'),O=js('team-analysis-overview-model.js');
+const {create,estimateLeague}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js'),O=js('team-analysis-overview-model.js');
 const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
 const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
   stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
@@ -100,6 +100,13 @@ assert.equal(known.analyze(changed,{...teams,pvpteam:changed}).self,true);
 assert.equal(known.analyze(changed,{pvpteam:changed}).self,false,'one shared line-up is not proof of identity');
 assert.equal(evaluate(model,[]).total,0);
 const reference=model.reference();assert.ok(reference.total>0&&reference.total<1);close(reference.activation,1);
+
+// League estimate: neighbours around the score, a floor label and merged look-alike leagues.
+const leagues=Object.entries({G3:.30,G2:.40,G1:.47,D3:.55,M3:.74,M2:.79,M1:.776,L:.806}).map(([code,median])=>({code,median}));
+const league=v=>{const r=estimateLeague(v,leagues);return (r.below?'<':'')+r.codes.join('~');};
+assert.deepEqual([.1,.30,.39,.40,.6,.75,.795,.95].map(league),['<G3','G3~G2','G3~G2','G2~G1','D3~M3','M3~M2','M2~L','M2~L']);
+assert.equal(estimateLeague(.5,[]),null);assert.deepEqual(estimateLeague(.5,[{code:'L',median:.4}]),{below:false,codes:['L']});
+close(model.score(team(ten)),full.total,'snapshot teams score like a searched team');
 
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/locales/sitewide-overrides.json'))),view=fs.readFileSync(path.join(__dirname,'../assets/js/team-analysis-similarity.js'),'utf8');
 const keys=rows.filter(r=>r.key.startsWith('UI:analysis.similarity.'));
