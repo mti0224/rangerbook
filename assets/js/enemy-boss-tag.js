@@ -17,11 +17,12 @@
     return normalized === "是" || normalized === "true" || normalized === "1";
   }
 
-  // Endless Tower codes carry the type: u80 is a normal enemy, u81 is a boss.
+  // Enemy codes carry the type. Endless Tower: u80 / u81, Advent: u82 / u85,
+  // Labyrinth: u40 / g9 (normal / boss).
   function isBossEnemy(enemy) {
     const id = getId(enemy);
-    if (id.startsWith("u81")) return true;
-    if (id.startsWith("u80")) return false;
+    if (/^(?:u81|u85|g9)/.test(id)) return true;
+    if (/^(?:u80|u82|u40)/.test(id)) return false;
     return isBoss(enemy?.isBoss);
   }
 
