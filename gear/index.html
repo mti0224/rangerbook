@@ -78,6 +78,16 @@
             <legend data-i18n="ranger.type">類型</legend>
             <div id="gearTypeFilter" class="gear-checkbox-grid gear-type-grid"></div>
           </fieldset>
+          <fieldset class="ranger-filter-options gear-filter-panel">
+            <legend data-i18n="site.gear.season">季節分類</legend>
+            <div id="gearSeasonFilter" class="gear-checkbox-grid gear-season-grid">
+              <label class="gear-checkbox ranger-filter-option"><input type="checkbox" value="newYear"><span data-i18n="site.gear.season.newYear">新年</span></label>
+              <label class="gear-checkbox ranger-filter-option"><input type="checkbox" value="summer"><span data-i18n="site.gear.season.summer">夏日玩水趣</span></label>
+              <label class="gear-checkbox ranger-filter-option"><input type="checkbox" value="moon"><span data-i18n="site.gear.season.moon">賞月</span></label>
+              <label class="gear-checkbox ranger-filter-option"><input type="checkbox" value="christmas"><span data-i18n="site.gear.season.christmas">聖誕節</span></label>
+              <label class="gear-checkbox ranger-filter-option"><input type="checkbox" value="anniversary"><span data-i18n="site.gear.season.anniversary">週年限定</span></label>
+            </div>
+          </fieldset>
         </div>
 
         <fieldset class="ranger-filter-options gear-filter-panel gear-basic-filter-panel">
@@ -139,7 +149,7 @@
   <script>
     RangerbookAdminCompat.loadScripts([
       "../assets/js/gear-detail.js?v=20261202-skill-duration1",
-      "../assets/js/gear.js?v=20261108-filter-icons1",
+      "../assets/js/gear.js?v=20261222-season1",
       "../assets/js/card-tag-colors.js",
       "../assets/js/gear-detail-scroll-guard.js",
       "../assets/js/gear-page-mode.js?v=20261013-v2.5",

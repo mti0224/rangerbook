@@ -3883,5 +3883,47 @@
     "en": "Defense Team",
     "th": "ทีมป้องกัน",
     "jp": "防衛チーム"
+  },
+  {
+    "key": "UI:site.gear.season",
+    "zh_TW": "季節分類",
+    "en": "Season",
+    "th": "เทศกาล",
+    "jp": "シーズン"
+  },
+  {
+    "key": "UI:site.gear.season.newYear",
+    "zh_TW": "新年",
+    "en": "New Year",
+    "th": "ปีใหม่",
+    "jp": "新年"
+  },
+  {
+    "key": "UI:site.gear.season.summer",
+    "zh_TW": "夏日玩水趣",
+    "en": "Summer Water Play",
+    "th": "เล่นน้ำฤดูร้อน",
+    "jp": "夏の水遊び"
+  },
+  {
+    "key": "UI:site.gear.season.moon",
+    "zh_TW": "賞月",
+    "en": "Moon Viewing",
+    "th": "ชมจันทร์",
+    "jp": "お月見"
+  },
+  {
+    "key": "UI:site.gear.season.christmas",
+    "zh_TW": "聖誕節",
+    "en": "Christmas",
+    "th": "คริสต์มาส",
+    "jp": "クリスマス"
+  },
+  {
+    "key": "UI:site.gear.season.anniversary",
+    "zh_TW": "週年限定",
+    "en": "Anniversary Limited",
+    "th": "ฉลองครบรอบ",
+    "jp": "周年限定"
   }
 ]

@@ -4,6 +4,38 @@
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
   const ATTR_OPTIONS = ["火", "水", "木", "光", "暗"];
   const TYPECLASS_OPTIONS = ["智慧型", "敏捷型", "力量型"];
+  // Curated by the site owner. Codes, not names, so every language matches;
+  // new seasonal equipment has to be added here by hand.
+  const SEASON_GEAR = {
+    newYear: [
+      "eq_wpn_evt_047", "eq_2301_wpn_07", "eq_2401_wpn_08", "eq_amr_evt_047", "eq_amr_evt_067",
+      "eq_amr_evt_127", "eq_2401_amr_08", "eq_2501_amr_08", "eq_acc_evt_047", "eq_2401_acc_08",
+      "eq_2601_acc_08"
+    ],
+    summer: [
+      "eq_wpn_evt_117", "eq_wpn_evt_118", "eq_2507_wpn_08", "eq_2607_wpn_09", "eq_amr_evt_117",
+      "eq_amr_evt_118", "eq_2607_amr_19", "eq_acc_evt_117", "eq_acc_evt_118", "eq_2407_acc_08",
+      "eq_2607_acc_29"
+    ],
+    moon: [
+      "eq_wpn_evt_057", "eq_wpn_evt_096", "eq_2209_wpn_07", "eq_2309_wpn_08", "eq_2409_wpn_08",
+      "eq_2609_wpn_09", "eq_amr_evt_057", "eq_amr_evt_096", "eq_2309_amr_18", "eq_2609_amr_19",
+      "eq_acc_evt_057", "eq_acc_evt_067", "eq_acc_evt_096", "eq_2309_acc_08", "eq_2509_acc_08",
+      "eq_2609_acc_29"
+    ],
+    christmas: [
+      "eq_wpn_evt_037", "eq_wpn_evt_105", "eq_wpn_evt_106", "eq_wpn_evt_126", "eq_wpn_evt_127",
+      "eq_2212_wpn_07", "eq_wpn_evt_138", "eq_2512_wpn_38", "eq_2612_wpn_39", "eq_amr_evt_037",
+      "eq_amr_evt_105", "eq_amr_evt_106", "eq_amr_evt_138", "eq_2412_amr_38", "eq_2612_amr_49",
+      "eq_acc_evt_037", "eq_acc_evt_105", "eq_acc_evt_106", "eq_acc_evt_138", "eq_2612_acc_59"
+    ],
+    anniversary: [
+      "eq_2309_amr_08", "eq_2403_wpn_08", "eq_2403_amr_08", "eq_2403_acc_08", "eq_2409_acc_08",
+      "eq_2503_wpn_08", "eq_2503_amr_08", "eq_2503_acc_08", "eq_2509_amr_18", "eq_2603_wpn_08",
+      "eq_2603_amr_18", "eq_2603_acc_28", "eq_2609_wpn_39"
+    ]
+  };
+  const SEASON_BY_GEAR = new Map(Object.entries(SEASON_GEAR).flatMap(([season, ids]) => ids.map((id) => [id, season])));
   const ADMIN_MODE_KEY = "rangerbook-admin-mode";
   const MISSING_GEAR_ICON_KEY = "rangerbook-missing-gear-icons";
 
@@ -24,6 +56,7 @@
   const advancedFilters = $("gearAdvancedFilters");
   const starFilter = $("gearStarFilter");
   const typeFilter = $("gearTypeFilter");
+  const seasonFilter = $("gearSeasonFilter");
   const basicEffectFilter = $("gearBasicEffectFilter");
   const triggerAttrFilter = $("gearTriggerAttrFilter");
   const triggerTypeFilter = $("gearTriggerTypeFilter");
@@ -411,6 +444,7 @@
     const query = normalizeSearch(searchInput?.value || "");
     const stars = getSelectedValues(starFilter);
     const types = getSelectedValues(typeFilter);
+    const seasons = getSelectedValues(seasonFilter);
     const basicEffects = getSelectedValues(basicEffectFilter);
     const skillPlusEffects = getSelectedValues(skillPlusFilter);
     const triggerAttrs = getSelectedValues(triggerAttrFilter);
@@ -423,6 +457,7 @@
       if (query && !row.search.includes(query)) return false;
       if (stars.size && !stars.has(scalarText(gear?.["裝備星級"]))) return false;
       if (types.size && !types.has(getType(gear))) return false;
+      if (seasons.size && !seasons.has(SEASON_BY_GEAR.get(getId(gear)))) return false;
       if (!matchEffectKeys(getFilterBasicKeys(gear), basicEffects, state.basicMode)) return false;
       if (!matchEffectKeys(getSkillPlusKeys(gear), skillPlusEffects, "OR")) return false;
 
@@ -547,7 +582,7 @@
 
   function clearAll() {
     if (searchInput) searchInput.value = "";
-    [starFilter, typeFilter, basicEffectFilter, skillPlusFilter, triggerAttrFilter, triggerTypeFilter].forEach((container) => {
+    [starFilter, typeFilter, seasonFilter, basicEffectFilter, skillPlusFilter, triggerAttrFilter, triggerTypeFilter].forEach((container) => {
       container?.querySelectorAll("input[type='checkbox']").forEach((input) => { input.checked = false; });
     });
     state.basicMode = "OR";
@@ -580,7 +615,7 @@
 
   searchInput?.addEventListener("input", applyFilters);
   advancedToggleBtn?.addEventListener("click", toggleAdvancedFilters);
-  [starFilter, typeFilter, basicEffectFilter, triggerAttrFilter, triggerTypeFilter].forEach((container) => {
+  [starFilter, typeFilter, seasonFilter, basicEffectFilter, triggerAttrFilter, triggerTypeFilter].forEach((container) => {
     container?.addEventListener("change", applyFilters);
   });
   basicModeOr?.addEventListener("click", () => setBasicMode("OR"));
