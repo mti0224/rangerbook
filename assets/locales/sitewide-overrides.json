@@ -3925,5 +3925,33 @@
     "en": "Anniversary Limited",
     "th": "ฉลองครบรอบ",
     "jp": "周年限定"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.1",
+    "zh_TW": "你現在可以在PvP角色使用率的個別Ranger資訊中直接查看裝備效果",
+    "en": "You can now view equipment effects directly in individual Ranger details on the PvP usage rate page.",
+    "th": "ตอนนี้สามารถดูเอฟเฟกต์อุปกรณ์ได้โดยตรงในข้อมูลของเรนเจอร์แต่ละตัวบนหน้าอัตราการใช้งาน PvP",
+    "jp": "PvP使用率ページの各レンジャーの詳細情報から、装備効果を直接確認できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.2",
+    "zh_TW": "PvP排行榜現在會呈現各個玩家的防守隊伍",
+    "en": "The PvP rankings now display each player's defense team.",
+    "th": "ตอนนี้อันดับ PvP จะแสดงทีมป้องกันของผู้เล่นแต่ละคน",
+    "jp": "PvPランキングに各プレイヤーの防衛チームが表示されるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.3",
+    "zh_TW": "隊伍檢視頁面現在會直接顯示角色與裝備的強化等級",
+    "en": "The team view now displays Ranger and equipment enhancement levels directly.",
+    "th": "หน้าดูทีมจะแสดงระดับการอัปเกรดของเรนเจอร์และอุปกรณ์โดยตรง",
+    "jp": "チーム閲覧ページにレンジャーと装備の強化レベルが直接表示されるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.4",
+    "zh_TW": "裝備篩選新增「季節性」篩選，你可以更快速地找到節慶裝備",
+    "en": "Added a Seasonal equipment filter to help you find holiday equipment more quickly.",
+    "th": "เพิ่มตัวกรองอุปกรณ์ตามฤดูกาล เพื่อให้ค้นหาอุปกรณ์เทศกาลได้รวดเร็วยิ่งขึ้น",
+    "jp": "装備の絞り込みに「季節限定」を追加し、イベント装備をより素早く探せるようになりました。"
   }
 ]
