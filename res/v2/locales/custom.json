@@ -1149,7 +1149,7 @@
     },
     {
         "key": "CUSTOM:BUFF_FACTOR_TYPE_ATK_TOWER",
-        "zh_TW": "對搭攻擊力",
+        "zh_TW": "對塔攻擊力",
         "en": "Tower ATK",
         "th": "พลังโจมตีป้อม",
         "jp": "タワー攻撃力"
