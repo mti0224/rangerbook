@@ -8,8 +8,6 @@
   const EFFECT_DICT_URL = "../../res/effect_dict.json";
   const REFRESH_MS = 5 * 60 * 1000;
   const TEAM_REFRESH_MS = 30 * 60 * 1000;
-  // pvpteam lists defense team A first, then team B.
-  const DEFENSE_TEAM_SIZE = 5;
   const EFFECT_VISIBLE_MS = 5000;
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
@@ -143,7 +141,7 @@
     ].some((value) => String(value ?? "").toLowerCase().includes(query)));
 
     if (!filtered.length) {
-      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="6">找不到符合條件的玩家。</td></tr>`;
+      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="5">找不到符合條件的玩家。</td></tr>`;
       return;
     }
 
@@ -153,7 +151,7 @@
         <tr class="pvp-player-row" data-player-rank="${escapeHtml(player.rank)}" data-player-key="${escapeHtml(player.detailKey || "")}" tabindex="0" role="button" aria-label="${escapeHtml(window.RangerbookI18n.format("site.pvp.viewTeam",[name],`查看 ${name} 的隊伍`))}">
           <td class="pvp-rank-cell"><span class="pvp-rank-medal">${escapeHtml(player.rank)}</span>${rankDelta(player)}</td>
           <td><div class="pvp-player-main"><div><div class="pvp-player-name">${escapeHtml(name)}</div><div class="pvp-player-sub">${levelHtml(player.level, player.displayLevel, player.nationalFlag)}</div></div></div></td>
-          ${defenseTeamCells(player)}
+          ${defenseTeamCell(player)}
           <td class="pvp-score">${escapeHtml(formatNumber(player.score))}</td>
           <td class="pvp-country">${escapeHtml(player.nationalFlag || "-")}</td>
         </tr>`;
@@ -166,15 +164,13 @@
     return `<span class="pvp-defense-unit ranger-icon-portrait" title="${escapeHtml(name)}"><img class="pvp-defense-unit-image" src="${RANGER_IMAGE(code)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async">${window.RangerbookUnitIcons.element(rangerElementByCode[code] || unit.unitElement)}</span>`;
   }
 
-  function defenseTeamCells(player) {
+  // pvpteam lists defense team A first, then team B; keep that order.
+  function defenseTeamCell(player) {
     const units = teamUnits(findPlayerDetail(player), "pvpteam");
-    return ["A", "B"].map((team, index) => {
-      const members = units.slice(index * DEFENSE_TEAM_SIZE, (index + 1) * DEFENSE_TEAM_SIZE);
-      const content = members.length
-        ? members.map(defenseUnitHtml).join("")
-        : `<span class="pvp-defense-empty">${playerTeamLoadedAt ? "—" : ""}</span>`;
-      return `<td class="pvp-defense-cell" data-defense-team="${team}"><div class="pvp-defense-team">${content}</div></td>`;
-    }).join("");
+    const content = units.length
+      ? units.map(defenseUnitHtml).join("")
+      : `<span class="pvp-defense-empty">${playerTeamLoadedAt ? "—" : ""}</span>`;
+    return `<td class="pvp-defense-cell"><div class="pvp-defense-team">${content}</div></td>`;
   }
 
   async function loadDefenseTeams() {

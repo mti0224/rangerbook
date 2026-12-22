@@ -3878,17 +3878,10 @@
     "jp": "データ更新"
   },
   {
-    "key": "UI:site.pvp.defenseTeamA",
-    "zh_TW": "防守隊伍 A",
-    "en": "Defense Team A",
-    "th": "ทีมป้องกัน A",
-    "jp": "防衛チームA"
-  },
-  {
-    "key": "UI:site.pvp.defenseTeamB",
-    "zh_TW": "防守隊伍 B",
-    "en": "Defense Team B",
-    "th": "ทีมป้องกัน B",
-    "jp": "防衛チームB"
+    "key": "UI:site.pvp.defenseTeam",
+    "zh_TW": "防守隊伍",
+    "en": "Defense Team",
+    "th": "ทีมป้องกัน",
+    "jp": "防衛チーム"
   }
 ]

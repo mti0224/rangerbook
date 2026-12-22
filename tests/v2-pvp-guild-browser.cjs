@@ -38,10 +38,9 @@ const fixtures={
    assert.ok(!/NaN|Infinity|%(?:N\d*|d)/.test(await page.locator('#pvpUsageModalContent').innerText()));
    await page.goto(base+'/pvp/leaderboard/',{waitUntil:'domcontentloaded'});
    await page.locator('.pvp-defense-unit').first().waitFor();
-   const defense=await page.evaluate(()=>[...document.querySelectorAll('.pvp-player-row')].map(row=>[...row.querySelectorAll('.pvp-defense-cell')].map(cell=>[cell.dataset.defenseTeam,cell.querySelectorAll('.pvp-defense-unit').length,cell.innerText.trim()])));
-   assert.deepEqual(defense,[[['A',5,''],['B',2,'']],[['A',0,'—'],['B',0,'—']]],'Defense teams split 5/5 and never fall back to another player by rank');
-   const heads=await page.locator('.pvp-leaderboard-table th').allInnerTexts();
-   assert.deepEqual(heads.slice(2,4),{'zh-Hant':['防守隊伍 A','防守隊伍 B'],en:['Defense Team A','Defense Team B'],th:['ทีมป้องกัน A','ทีมป้องกัน B'],jp:['防衛チームA','防衛チームB']}[locale]);
+   const defense=await page.evaluate(()=>[...document.querySelectorAll('.pvp-player-row')].map(row=>[row.querySelectorAll('.pvp-defense-unit').length,row.querySelector('.pvp-defense-cell').innerText.trim()]));
+   assert.deepEqual(defense,[[7,''],[0,'—']],'Defense teams stay in one column and never fall back to another player by rank');
+   assert.equal((await page.locator('.pvp-leaderboard-table th').nth(2).innerText()).trim(),{'zh-Hant':'防守隊伍',en:'Defense Team',th:'ทีมป้องกัน',jp:'防衛チーム'}[locale]);
    await page.locator('.pvp-player-row').first().click();
    await page.locator('#pvpPlayerTeamGrid .pvp-player-unit-button').first().waitFor();
    assert.ok((await page.locator('#pvpPlayerTeamGrid').innerText()).includes(expected));
