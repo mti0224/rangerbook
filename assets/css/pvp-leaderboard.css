@@ -43,6 +43,23 @@
   object-fit: contain;
 }
 
+.pvp-defense-unit > .pvp-player-unit-talent-corner {
+  width: 38%;
+  height: auto;
+}
+
+.pvp-defense-level {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .pvp-defense-empty {
   color: var(--muted);
 }
@@ -64,6 +81,10 @@
 
   .pvp-defense-team {
     gap: 0.35rem;
+  }
+
+  .pvp-defense-level {
+    font-size: 0.62rem;
   }
 
   .pvp-defense-unit {
@@ -142,5 +163,22 @@
   .pvp-leaderboard-table .pvp-empty-row,
   .pvp-leaderboard-table .pvp-empty-row td {
     display: block;
+  }
+}
+
+/* Phones: five Rangers per line keeps the level text readable. */
+@container (max-width: 480px) {
+  .pvp-defense-team {
+    grid-template-columns: repeat(5, minmax(0, 3.25rem));
+    justify-content: space-between;
+    gap: 0.6rem 0.35rem;
+  }
+
+  .pvp-defense-unit {
+    --element-icon-size: 0.95rem;
+  }
+
+  .pvp-defense-level {
+    font-size: 0.7rem;
   }
 }
