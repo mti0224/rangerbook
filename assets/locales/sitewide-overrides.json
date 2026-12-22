@@ -3802,10 +3802,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.body",
-    "zh_TW": "總相似度與某個段位的中位數相差 2 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
-    "en": "If the overall similarity is within 2 points of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
-    "th": "หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 2 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
-    "jp": "総合類似度とあるリーグの中央値の差が2ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
+    "zh_TW": "總相似度與某個段位的中位數相差 1 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
+    "en": "If the overall similarity is within 1 point of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
+    "th": "หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 1 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
+    "jp": "総合類似度とあるリーグの中央値の差が1ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
   },
   {
     "key": "UI:analysis.similarity.league.scope",
