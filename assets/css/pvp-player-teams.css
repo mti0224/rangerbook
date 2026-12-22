@@ -283,6 +283,26 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   font-weight: 800;
 }
 
+/* Cards with a level line below the Ranger name. */
+.pvp-player-team-grid:has(> .pvp-player-unit-button--level) {
+  grid-auto-rows: 13.2rem;
+}
+
+.pvp-player-unit-button--level {
+  grid-template-rows: 6rem 2.7rem 1.1rem 0.95rem;
+  height: 13.2rem;
+}
+
+.pvp-player-unit-level {
+  grid-column: 1;
+  grid-row: 4;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .pvp-player-unit-detail-empty,
 .pvp-player-team-empty {
   display: grid;

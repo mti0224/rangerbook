@@ -161,7 +161,7 @@
   function defenseUnitHtml(unit) {
     const code = String(unit.unitCode || "");
     const name = rangerName(code);
-    return `<span class="pvp-defense-unit ranger-icon-portrait" title="${escapeHtml(name)}"><img class="pvp-defense-unit-image" src="${RANGER_IMAGE(code)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async">${window.RangerbookUnitIcons.element(rangerElementByCode[code] || unit.unitElement)}</span>`;
+    return `<span class="pvp-defense-member"><span class="pvp-defense-unit ranger-icon-portrait" title="${escapeHtml(name)}"><img class="pvp-defense-unit-image" src="${RANGER_IMAGE(code)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async">${window.RangerbookUnitIcons.element(rangerElementByCode[code] || unit.unitElement)}${unitTalentCorner(unit)}</span>${unitLevelLine(unit, "pvp-defense-level")}</span>`;
   }
 
   // pvpteam lists defense team A first, then team B; keep that order.
@@ -231,6 +231,13 @@
     const value = [unit?.level, unit?.unitLevel, unit?.unitLv, unit?.rangerLevel]
       .find((item) => item !== undefined && item !== null && item !== "");
     return value === undefined ? "-" : formatNumber(value);
+  }
+
+  // Cards show no line at all when the level is missing or invalid.
+  function unitLevelLine(unit, className) {
+    const level = Number([unit?.level, unit?.unitLevel, unit?.unitLv, unit?.rangerLevel]
+      .find((item) => item !== undefined && item !== null && item !== ""));
+    return Number.isInteger(level) && level > 0 ? `<span class="${className}">Lv. ${level}</span>` : "";
   }
 
   function equipmentObject(unit, slot) {
@@ -372,10 +379,11 @@
     target.innerHTML = units.map((unit, index) => {
       const code = String(unit.unitCode || "");
       const rangerStar = rangerStarLayer(rangerStarByCode[code]);
-      return `<button class="pvp-player-unit-button" type="button" data-unit-index="${index}" title="${escapeHtml(rangerName(code))}">
+      return `<button class="pvp-player-unit-button pvp-player-unit-button--level" type="button" data-unit-index="${index}" title="${escapeHtml(rangerName(code))}">
         <span class="pvp-player-unit-image-wrap ranger-icon-portrait"><img class="pvp-player-unit-image" src="${RANGER_IMAGE(code)}" alt="" decoding="async" onerror="this.remove();">${window.RangerbookUnitIcons.element(rangerElementByCode[code] || unit.unitElement)}${unitTalentCorner(unit)}${teamStarImage(rangerStar, "pvp-player-unit-star")}</span>
         <span class="pvp-player-unit-equipment-row">${teamEquipmentSlot(unit, "WEAPON")}${teamEquipmentSlot(unit, "ARMOR")}${teamEquipmentSlot(unit, "ACC")}</span>
         <span class="pvp-player-unit-name">${escapeHtml(rangerName(code))}</span>
+        ${unitLevelLine(unit, "pvp-player-unit-level")}
       </button>`;
     }).join("");
     renderUnitDetail(null);
