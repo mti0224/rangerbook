@@ -9,7 +9,7 @@ fs.mkdirSync(path.join(root,'artifacts/filter-icons'),{recursive:true});
 const teamKeys=['pvpteam','team1','team2','team3','team4','team5','guildwar'];
 const teams=Object.fromEntries(teamKeys.map(k=>[k,units]));teams.team5=[];
 // Six ten-Ranger legend teams built from A–F plus repeated members.
-const legendPlayers=[1,2,3,4,5,6].map(rank=>({rank,detailKey:'legend-'+rank,teams:{pvpteam:[...units,...units.slice(0,4)].map(u=>({...u,talentGrade:0}))}}));
+const legendPlayers=[12,40,70,120,150,180].map(rank=>({rank,detailKey:'legend-'+rank,teams:{pvpteam:[...units,...units.slice(0,4)].map(u=>({...u,talentGrade:0}))}}));
 // Use official translated Ranger names for realistic wrapping in the synthetic data.
 const realRangers=JSON.parse(fs.readFileSync(path.join(root,'res/v2/rangers.json'))).rangers;
 catalogs.rangers.forEach((r,i)=>r.nameKey=realRangers.filter(x=>x.starGrade===9)[i].nameKey);
@@ -122,6 +122,19 @@ for(const g of catalogs.equipment) {
   assert.equal(await page.locator('[data-similarity-section="nearest"] .ta-member.ta-fail').count(),4);
   assert.ok(!/analysis\.|%N/.test(await page.locator('.ta-similarity-panel').innerText()),'every label is translated');
   assert.equal(legendCalls,1,'one legend snapshot request per visit');
+  const rangeSelect=page.locator('[data-similarity-range]'),nearestText=()=>page.locator('[data-similarity-nearest]').innerText();
+  assert.equal(await rangeSelect.inputValue(),'0','all Legend players by default');
+  assert.equal(await rangeSelect.locator('option').count(),4);
+  const totals=await page.locator('.ta-sim-total,.ta-sim-parts').allInnerTexts();
+  for(const [value,count] of [['100',3],['30',1]]) {
+   await rangeSelect.selectOption(value);
+   assert.ok((await nearestText()).includes('12')&&(await nearestText()).includes(String(count)),locale+' range '+value);
+  }
+  await rangeSelect.selectOption('10');
+  assert.equal(await page.locator('[data-similarity-nearest] .ta-member').count(),0,'an empty range shows a message');
+  assert.ok(!/analysis\.|%N/.test(await nearestText()));
+  assert.deepEqual(await page.locator('.ta-sim-total,.ta-sim-parts').allInnerTexts(),totals,'scores do not depend on the range');
+  await rangeSelect.selectOption('0');
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),4);
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();

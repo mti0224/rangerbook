@@ -168,6 +168,8 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .ta-sim-section > .ta-member-grid,.ta-sim-list { margin-top:.6rem; }
 .ta-sim-section h4 { margin:.9rem 0 .5rem; font-size:.82rem; }
 #pvpPlayerTeamAnalysis [data-similarity-section] .ta-member { border-radius:.65rem !important; }
+.ta-sim-range { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; margin-top:.6rem; font-size:.82rem; }
+.ta-sim-range select { flex:1 1 10rem; min-width:0; max-width:18rem; }
 .team-analysis .ta-sim-static { cursor:default; }
 #pvpPlayerTeamAnalysis .ta-member.ta-sim-version { background:#fbf0d9 !important; border-color:#dcc48f !important; color:#624a14 !important; }
 html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-sim-version { background:#43391f !important; border-color:#83703f !important; color:#f1dfb3 !important; }

@@ -62,6 +62,14 @@ assert.deepEqual(result.nearest.units.filter(x=>x.state==='missing').map(x=>x.un
 assert.deepEqual(result.below.map(x=>[x.unit.code,x.talent,x.level]),[['r0',4,null],['r1',null,180]]);
 assert.equal(result.self,false);assert.equal(result.sampleCount,6);
 
+// A rank range changes only the displayed line-up and still excludes the searched player.
+const ranged=model.analyze(live(swap('r12'),{gear:'rod'}),{});
+assert.deepEqual([0,100,3].map(n=>[ranged.nearestWithin(n).rank,ranged.nearestWithin(n).sampleCount]),[[4,6],[4,6],[1,3]]);
+assert.deepEqual(ranged.nearestWithin(3).extra.map(x=>x.code),['r12']);
+const top=model.analyze(live(ten),{pvpteam:live(ten)});
+assert.equal(top.nearestWithin(3).sampleCount,2);assert.notEqual(top.nearestWithin(3).rank,1);
+assert.equal(top.nearestWithin(1).units.length,0,'only the searched player is in range');
+
 // The searched player's own snapshot never counts as a match, also after a build change.
 const own=model.analyze(live(ten),{pvpteam:live(ten)});
 assert.equal(own.self,true);assert.equal(own.sampleCount,5);assert.notEqual(own.nearest.rank,1);

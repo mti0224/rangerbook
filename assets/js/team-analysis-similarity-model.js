@@ -154,13 +154,18 @@
     }
     function analyze(units,teams) {
       const team = units.map(read), self = findSelf(units,teams), result = evaluate(team,self);
-      const {legend,pairs,extra} = result.nearest || {legend:{units:[]},pairs:[],extra:team};
-      const paired = new Map(pairs.map(p => [p.legendIndex,p]));
-      return {...result,self:self >= 0,sampleCount:legends.length-(self >= 0),reference:reference(),
-        nearest:{rank:legend.rank,extra,units:legend.units.map((u,i) => {
+      // Ranks limit only which line-up is shown; every score keeps using all legend teams.
+      const nearestWithin = limit => {
+        const candidates = legends.filter((l,i) => i !== self && (!limit || l.rank <= limit));
+        const {legend,pairs,extra} = candidates.map(l => match(team,l)).sort((a,b) => b.overlap-a.overlap)[0] || {legend:{units:[]},pairs:[],extra:team};
+        const paired = new Map(pairs.map(p => [p.legendIndex,p]));
+        return {rank:legend.rank,sampleCount:candidates.length,extra,units:legend.units.map((u,i) => {
           const p = paired.get(i);
           return {unit:u,own:p?.unit || null,state:!p ? 'missing' : p.weight === 1 ? 'same' : 'version'};
-        })},
+        })};
+      };
+      return {...result,self:self >= 0,sampleCount:legends.length-(self >= 0),reference:reference(),
+        nearest:nearestWithin(0),nearestWithin,
         below:team.map(unit => ({unit,standard:standard(unit.code,self)})).filter(({unit,standard:s}) => s.count >= MIN_USERS)
           .map(({unit,standard:s}) => ({unit,talent:unit.hasTalent && unit.talent < s.talent ? s.talent : null,level:unit.level < s.level ? s.level : null}))
           .filter(x => x.talent !== null || x.level !== null)};
