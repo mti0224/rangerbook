@@ -30,6 +30,11 @@ console.log(`FAST_DATA_OK ${rangers.length} faithful details; max ${max} formatt
 const fast=n=>read('res/v2/fast/'+n+'.json');
 assert.deepEqual(fast('units').rangers,read('res/v2/ranger-index.json').rangers);
 assert.deepEqual(fast('usage-labels').gear,read('res/v2/equipment-name-index.json').equipment);
+const gear=fast('gear'),gearTerms=new Set(gear.locales.map(row=>row.key));
+assert.deepEqual(gear.equipment,read('res/v2/equipment.json').equipment);
+const officialKeys=new Set(read('res/v2/locales/official.json').map(row=>row.key));
+for(const [,key] of JSON.stringify(gear.equipment).matchAll(/"((?:UNIT|SKILL|ABILITY|EQUIP):[^"]+)"/g))
+  assert.ok(gearTerms.has(key) || !officialKeys.has(key),'Gear popup term missing: '+key);
 const {records,words}=fast('search');
 assert.deepEqual(records.map(r=>r.id),rangers.map(r=>r.rangerCode));
 assert.ok(records.every(r=>r.fields.every(i=>typeof words[i]==='string')));

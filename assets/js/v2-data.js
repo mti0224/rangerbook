@@ -385,8 +385,16 @@
       ? [secondary, primary] : [primary, secondary];
     return conditions.join(" "+operator+" ");
   }
+  // Usage pages load Ranger names only, so gear comes with the terms it needs.
+  async function gearBundle() {
+    if (!unitPage) return data("equipment");
+    const bundle=await data("fast/gear").catch(()=>null);
+    if (bundle) {includeTerms(bundle.locales);return bundle;}
+    const [full]=await Promise.all([data("equipment"),loadCatalog("official-full")]);
+    return full;
+  }
   async function equipment() {
-    return (await data("equipment")).equipment.map(x=>{
+    return (await gearBundle()).equipment.map(x=>{
       const out={id:x.equipCode,"裝備名稱":text(x.nameKey),"裝備星級":x.starGrade,
         "裝備種類":text("CUSTOM:EQUIP_TYPE_"+x.equipType),
         "基本效果":Object.fromEntries(x.normalOptions.map(e=>[text(e.optionKey),range(e.range)])),"高級效果":{},"Skill+":[],"Spec+":{}};
