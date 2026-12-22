@@ -31,10 +31,10 @@ assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
 
 // Equipment is compared by effect: names never matter and a physical-only Ranger treats both attack options alike.
 close(gearScore({gear:'sword'}),1,'GATK equals ALL_ATK for physical-only Rangers');
-close(gearScore({gear:'rod'}),.4*2/3+.6,'two of three basic effects');
-close(gearScore({attr:2}),.8,'active, but another kind of advanced effect');
-close(gearScore({gear:'low'}),.4,'six stars or lower cap at the basic score');
-close(gearScore({gear:'wrong'}),.4,'unmet trigger condition caps at the basic score');
+close(gearScore({gear:'rod'}),(.35*2/3+.45)/.8,'two of three basic effects');
+close(gearScore({attr:2}),.6/.8,'active, but another kind of advanced effect');
+close(gearScore({gear:'low'}),.35/.8,'six stars or lower cap at the basic score');
+close(gearScore({gear:'wrong'}),.35/.8,'unmet trigger condition caps at the basic score');
 const read=code=>model.read(unit(code,{gear:'sword'},true),0).items[0].basic;
 assert.ok(read('r0').includes('ALL_ATK_MUL')&&read('mage').includes('GATK_MUL'),'mixed attackers keep separate options');
 const bare=live(ten);bare[0].equipMap={};
@@ -43,11 +43,31 @@ const unknown=live(ten);unknown[0].equipMap.WEAPON.itemCode='future-item';
 close(evaluate(model,unknown).parts.gear,1,'missing source data is not penalized');
 assert.equal(evaluate(model,unknown).activation.total,29);
 
-// Growth: 60 match, 30 talent, 10 level, each relative to the legend standard.
-close(evaluate(model,live(ten,{unit:{talentGrade:2}})).total,.7*.92*.85+.3);
-close(evaluate(model,live(ten,{unit:{level:90}})).total,.7*.92*.95+.3);
+// Advanced effects, Skill+ and Spec+ are shared by the Ranger's three items; basic effects stay per slot.
+const stun={effectCode:'SKILLEFF_STUN',dimension:'DURATION'},heal={effectCode:'SKILLEFF_HEAL',dimension:'MAGNITUDE'};
+const special={basicOptions:[{optionKey:K('CRI_PROB_MUL')}],specialOptions:[{effect:{effectCode:'SKILLEFF_DMG_SKILL'}}]};
+const plus=[{...gear('skill',['ALL_ATK_MUL',...B]),skillPlus:[stun]},{...gear('spec',['ALL_ATK_MUL',...B]),specPlus:special},{...gear('useless',['ALL_ATK_MUL',...B]),skillPlus:[heal]}];
+const plusCatalogs={...catalogs,equipment:[...equipment,...plus],rangers:rangers.map(r=>({...r,skillSet:[{effects:[{effectCode:'SKILLEFF_STUN'}]}]}))};
+const plusHelpers={...helpers,advanced:A.create(plusCatalogs).advanced};
+const wear=(codes,attrs=[1,1,2])=>ten.map(c=>({unitCode:c,level:180,talentGrade:4,equipMap:Object.fromEntries(['WEAPON','ARMOR','ACC'].map((s,i)=>
+  [s,codes[i]&&{itemCode:codes[i],attr4No:attrs[i],attr4Value:-18,attr4Unit:'PERCENT',attr4Condition:{kind:'rangerType',value:'AGI'}}]))}));
+const sharedModel=codes=>create(plusCatalogs,plusHelpers,[...Array(6)].map((_,i)=>({rank:i+1,teams:{pvpteam:wear(codes)}})));
+const pooled=sharedModel(['skill','spec','fan']),parts=(...x)=>evaluate(pooled,wear(...x)).gearParts;
+for(const other of [['skill','spec','fan'],['fan','skill','spec'],['spec','fan','skill']]) close(evaluate(pooled,wear(other)).parts.gear,1,'effects may sit on any slot');
+close(evaluate(pooled,wear(['skill','spec','fan'],[2,1,1])).parts.gear,1,'advanced effects may sit on any slot');
+close(evaluate(pooled,wear(['fan','fan','fan'])).parts.gear,.8,'no Skill+ and no Spec+');
+close(evaluate(pooled,wear(['skill','skill','skill'])).parts.gear,.9,'duplicates never score twice');
+close(parts(['skill','spec','fan'],[1,1,1]).kind,2/3,'each advanced effect counts once per copy');
+close(parts(['useless','spec','fan']).skill,0,'Skill+ for a skill the Ranger lacks is no match');
+close(parts(['skill','spec','future-item']).kind,1,'unknown items are not penalized');
+const none=evaluate(sharedModel(['fan','fan','useless']),wear(['fan','fan','fan']));
+assert.equal(none.gearParts.skill,null);assert.equal(none.gearParts.spec,null);close(none.parts.gear,1,'unavailable effects hand over their weight');
+
+// Growth: 50 match, 20 talent, 30 level, each relative to the legend standard.
+close(evaluate(model,live(ten,{unit:{talentGrade:2}})).total,.7*.92*.9+.3);
+close(evaluate(model,live(ten,{unit:{level:90}})).total,.7*.92*.85+.3);
 const plain=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('plain'))));
-close(evaluate(plain,live(swap('plain'),{unit:{talentGrade:0}})).total,.7*(.9*.7+.1)+.3,'Rangers without talents are not penalized');
+close(evaluate(plain,live(swap('plain'),{unit:{talentGrade:0}})).total,.7*(.9*.8+.1)+.3,'Rangers without talents are not penalized');
 
 // Another evolution of the same Ranger earns half a match.
 const evolved=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('hyper'))));
