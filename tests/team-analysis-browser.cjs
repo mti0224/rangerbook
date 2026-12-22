@@ -279,6 +279,16 @@ for(const g of catalogs.equipment) {
    assert.equal(await page.locator('.ta-role-stat').count(),10);
   }
   assert.equal(legendCalls,before,'personal teams do not load legend data');
+  // The analysis is embedded in the personal teams page: clicks around the frame also dismiss its help.
+  await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<body style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:850px;border:0"></iframe></body>'}));
+  await page.goto(base+'/embed-host/',{waitUntil:'domcontentloaded'});
+  const embedded=page.frameLocator('iframe');
+  for(const opener of ['[data-equipment-help]','[data-role-help]']) for(const y of [20,90]) {
+   await embedded.locator(opener).click();
+   await embedded.locator('.ta-help-dialog[open]').waitFor();
+   await page.mouse.click(20,y);
+   await embedded.locator('.ta-help-dialog[open]').waitFor({state:'detached'});
+  }
   assert.equal(errors.length,0,errors.join('\n'));
   await context.close();console.log('TEAM_ANALYSIS_BROWSER_OK',locale);
  } finally {await browser.close();}

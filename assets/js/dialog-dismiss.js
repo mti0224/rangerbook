@@ -13,6 +13,13 @@
       if (pressedOutside && isOutside(event)) close();
       pressedOutside = false;
     });
+    // Personal teams embed the analysis in a same-origin frame, so the page
+    // around that frame is outside the dialog too.
+    if (window.parent !== window) {
+      try {
+        window.parent.document.addEventListener('pointerdown', () => { if (dialog.open) close(); });
+      } catch { /* A cross-origin parent cannot be observed. */ }
+    }
   }
   window.RangerbookDialog = { dismissOutside };
 })();
