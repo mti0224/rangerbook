@@ -103,9 +103,18 @@ const waitControlled=p=>p.waitForFunction(()=>!!navigator.serviceWorker.controll
   // Background update checks must not erase the close-other-windows guidance.
   await page.evaluate(()=>window.RangerbookPwa.checkUpdate());
   assert.match(await page.locator('.rb-pwa-status').innerText(),/Close other/);
-  await second.close();await page.reload();await waitControlled(page);
+  // Accepting an update keeps the choices made on the current page. This page has
+  // no remote images, whose open requests would delay the worker handover.
+  await second.close();await page.goto(base+'/ranger/stats/');await waitControlled(page);
+  const metric=page.locator('#statsTrendMetricSelect'),type=page.locator('.stats-type-button[data-type="智慧"]');
+  await metric.locator('option:nth-child(3)').waitFor({state:'attached'});
+  await type.click();await page.locator('#statsTrendPanel summary').click();await metric.selectOption({index:2});
+  const chosen=await metric.inputValue();
   await page.waitForFunction(()=>document.querySelector('.rb-pwa-status button')?.textContent==='Update and reload');
   await Promise.all([page.waitForNavigation(),page.locator('.rb-pwa-status button').first().click()]);await waitControlled(page);
+  await page.waitForFunction(()=>document.querySelector('.stats-type-button.active')?.dataset.type==='智慧');
+  assert.equal(await metric.inputValue(),chosen,'Filters survive Update and reload');assert.ok(await metric.isVisible());
+  await page.goto(base+'/settings/');await waitControlled(page);await page.evaluate(()=>window.RangerbookI18n.ready);
   const keys=await page.evaluate(()=>caches.keys());assert.ok(keys.some(x=>x.includes('upgrade-browser-fixture')));assert.ok(!keys.some(x=>x.includes(release.appVersion)));
   const urls=await page.evaluate(async()=>{const out=[];for(const n of await caches.keys())for(const r of await (await caches.open(n)).keys())out.push(r.url);return out;});
   assert.ok(!urls.some(x=>/auth|admin|session|payment/.test(x)));assert.ok(urls.every(x=>x.startsWith(base+'/')));

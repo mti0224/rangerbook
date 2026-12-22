@@ -26,7 +26,9 @@
   let snapshots = [];
   let rangerNames = {};
   let rangerOptions = [];
-  let selectedIds = [];
+  // Characters chosen for comparison survive a reload of this page.
+  const keptIds = window.RangerbookFilterState?.keep("rangers", () => selectedIds);
+  let selectedIds = Array.isArray(keptIds) ? keptIds.slice(0, MAX_SELECTED) : [];
   let pointsBySeries = [];
 
   function setStatus(message = "", error = false) {
