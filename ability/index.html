@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <script src="../assets/js/pwa-head.js"></script>
+  <script src="../assets/js/filter-state.js?v=20261222-1"></script>
 
   <script>
     (() => {
@@ -71,13 +72,6 @@
       </label>
 
       <label>
-        <span data-i18n="ability.mode">場合</span>
-        <select id="modeFilter">
-          <option value="" data-i18n="ranger.all">全部</option>
-        </select>
-      </label>
-
-      <label>
         <span data-i18n="ability.condition">條件</span>
         <select id="conditionFilter">
           <option value="" data-i18n="ranger.all">全部</option>
@@ -113,7 +107,7 @@
   <script src="../assets/js/admin-auth-compat.js"></script>
   <script>
     RangerbookAdminCompat.loadScripts([
-      "../assets/js/ability.js?v=20261013-v2.5",
+      "../assets/js/ability.js?v=20261222-nomode1",
       "../assets/js/ability-detail-table-fix.js"
     ]).catch(console.error);
   </script>

@@ -15,7 +15,6 @@
   const searchInput = $("searchInput");
   const categoryFilter = $("categoryFilter");
   const timingFilter = $("timingFilter");
-  const modeFilter = $("modeFilter");
   const conditionFilter = $("conditionFilter");
   const resetBtn = $("resetBtn");
   const abilityList = $("abilityList");
@@ -146,7 +145,6 @@
   function buildFilters() {
     const allEffects = state.rows.flatMap(row => row.effects);
     fillSelect(timingFilter, uniqueSorted(allEffects.map(effect => effect["發動時機"])));
-    fillSelect(modeFilter, uniqueSorted(allEffects.map(effect => effect["場合"])));
     fillSelect(conditionFilter, uniqueSorted(allEffects.map(effect => effect["條件"])));
   }
 
@@ -154,7 +152,6 @@
     const q = searchInput.value.trim().toLowerCase();
     const category = categoryFilter.value;
     const timing = timingFilter.value;
-    const mode = modeFilter.value;
     const condition = conditionFilter.value;
 
     state.filtered = state.rows.filter(row => {
@@ -163,7 +160,6 @@
       if (q && !row.searchBlob.includes(q)) return false;
       if (category && row.tag.filterValue !== category) return false;
       if (timing && !effects.some(effect => effect["發動時機"] === timing)) return false;
-      if (mode && !effects.some(effect => effect["場合"] === mode)) return false;
       if (condition && !effects.some(effect => effect["條件"] === condition)) return false;
 
       return true;
@@ -325,7 +321,7 @@
     }
   }
 
-  [searchInput, categoryFilter, timingFilter, modeFilter, conditionFilter].forEach(el => {
+  [searchInput, categoryFilter, timingFilter, conditionFilter].forEach(el => {
     el.addEventListener("input", applyFilters);
     el.addEventListener("change", applyFilters);
   });
@@ -334,7 +330,6 @@
     searchInput.value = "";
     categoryFilter.value = "";
     timingFilter.value = "";
-    modeFilter.value = "";
     conditionFilter.value = "";
     applyFilters();
   });
