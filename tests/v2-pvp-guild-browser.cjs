@@ -5,8 +5,8 @@ const base=process.env.AUDIT_BASE_URL||'http://127.0.0.1:4187';
 const metadata={generatedAtUtc:'2026-10-12T14:04:22Z',league:'LEGEND',rankingCount:2,sampleCount:2,guildCount:2};
 const fixtures={
  'usage.json':{metadata,rangers:[{rank:1,rangerId:'u1535e-brown',name:'Obsolete fixture name',star:'9星',type:'力量型',element:'光',playerCount:2,appearanceCount:2,usageRate:100,equipmentUsage:{WEAPON:[{code:'eq_2507_wpn_08',count:2,rate:100}],ARMOR:[],ACC:[]},awakeningUsage:[{code:'aab601_clone2',count:2,rate:100}],talentUsage:[],equipmentCombinationUsage:[]}]},
- 'leaderboard.json':{metadata,players:[{rank:1,detailKey:'qa-player',displayName:'QA Player',score:100,level:300}]},
- 'player_teams.json':{metadata,players:[{rank:1,detailKey:'qa-player',teams:{pvpteam:[{unitCode:'u1535e-brown',level:240}]}}]},
+ 'leaderboard.json':{metadata,players:[{rank:1,detailKey:'qa-player',displayName:'QA Player',score:100,level:300},{rank:2,detailKey:'qa-missing',displayName:'QA No Team',score:90,level:300}]},
+ 'player_teams.json':{metadata,players:[{rank:2,detailKey:'qa-player',teams:{pvpteam:['u1535e-brown','u1550e-moon','u1535e-brown','u1550e-moon','u1535e-brown','u1550e-moon','u1535e-brown'].map(unitCode=>({unitCode,level:240}))}}]},
  'guildwar_ranking.json':{metadata,guilds:[{rank:1,uid:'qa-a',guildName:'QA Guild A',score:100,curMemberCount:1,maxMemberCount:50,tier:'LEGEND'},{rank:2,uid:'qa-b',guildName:'QA Guild B',score:99,curMemberCount:1,maxMemberCount:50,tier:'LEGEND'}]},
  'guildwar_usage_index_LEGEND.json':{metadata,rangers:[{rank:1,unitCode:'u1550e-moon',playerCount:2,appearanceCount:2,guildCount:2,usageRate:100}]},
  'guildwar_data_LEGEND.json':{metadata,guilds:[{rank:2,uid:'qa-a',guildName:'QA Guild A',members:[{displayName:'QA Member A',level:300,guildwar:[{unitCode:'u1550e-moon',level:240}]}]},{rank:1,uid:'qa-b',guildName:'QA Guild B',members:[{displayName:'QA Member B',level:299,guildwar:[{unitCode:'u1550e-moon',level:240}]}]}]}
@@ -37,6 +37,10 @@ const fixtures={
    await usage.click();await page.locator('#pvpUsageModal:not([hidden]) .pvp-equipment-card').first().waitFor();
    assert.ok(!/NaN|Infinity|%(?:N\d*|d)/.test(await page.locator('#pvpUsageModalContent').innerText()));
    await page.goto(base+'/pvp/leaderboard/',{waitUntil:'domcontentloaded'});
+   await page.locator('.pvp-defense-unit').first().waitFor();
+   const defense=await page.evaluate(()=>[...document.querySelectorAll('.pvp-player-row')].map(row=>[row.querySelectorAll('.pvp-defense-unit').length,row.querySelector('.pvp-defense-cell').innerText.trim()]));
+   assert.deepEqual(defense,[[7,''],[0,'—']],'Defense teams stay in one column and never fall back to another player by rank');
+   assert.equal((await page.locator('.pvp-leaderboard-table th').nth(2).innerText()).trim(),{'zh-Hant':'防守隊伍',en:'Defense Team',th:'ทีมป้องกัน',jp:'防衛チーム'}[locale]);
    await page.locator('.pvp-player-row').first().click();
    await page.locator('#pvpPlayerTeamGrid .pvp-player-unit-button').first().waitFor();
    assert.ok((await page.locator('#pvpPlayerTeamGrid').innerText()).includes(expected));

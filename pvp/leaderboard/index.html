@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261010a">
   <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261014-toggle1">
   <link rel="stylesheet" href="../../assets/css/ranger-unit-icons.css?v=20261108-3">
+  <link rel="stylesheet" href="../../assets/css/pvp-leaderboard.css?v=20261222-defense1">
 </head>
 <body class="gt-app" data-pvp-page="leaderboard">
   <div id="site-header"></div>
@@ -69,12 +70,13 @@
 
     <section class="pvp-data-panel">
       <div id="pvpLeaderboardStatus" class="pvp-status">排行榜資料載入中…</div>
-      <div class="pvp-table-scroll">
-        <table class="pvp-table">
+      <div class="pvp-table-scroll pvp-leaderboard-scroll">
+        <table class="pvp-table pvp-leaderboard-table">
           <thead>
             <tr>
               <th>排名</th>
               <th>玩家</th>
+              <th data-i18n="site.pvp.defenseTeam">防守隊伍</th>
               <th>分數</th>
               <th>國家/地區</th>
             </tr>
@@ -99,7 +101,7 @@
   <script src="../../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
   <script src="../../assets/js/site.js?v=20261014-toggle1"></script>
   <script src="../../assets/js/pvp-league-switcher.js?v=20261013-v2.5" defer></script>
-  <script src="../../assets/js/pvp-leaderboard.js?v=20261222-gear-badges1" defer></script>
+  <script src="../../assets/js/pvp-leaderboard.js?v=20261222-defense1" defer></script>
   <script src="../../assets/js/pvp-player-detail-layout.js?v=20261222-icons1" defer></script>
 </body>
 </html>

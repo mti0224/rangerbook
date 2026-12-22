@@ -7,6 +7,7 @@
   const ABILITY_DATA_URL = "../../res/%E8%83%BD%E5%8A%9B.json";
   const EFFECT_DICT_URL = "../../res/effect_dict.json";
   const REFRESH_MS = 5 * 60 * 1000;
+  const TEAM_REFRESH_MS = 30 * 60 * 1000;
   const EFFECT_VISIBLE_MS = 5000;
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
@@ -41,6 +42,9 @@
 
   let players = [];
   let playerTeamPayload = {};
+  let playerTeamPromise = null;
+  let playerTeamLoadedAt = 0;
+  let rangerDataPromise = null;
   let supportDataPromise = null;
   let gearNameByCode = {};
   let rangerNameByCode = {};
@@ -137,7 +141,7 @@
     ].some((value) => String(value ?? "").toLowerCase().includes(query)));
 
     if (!filtered.length) {
-      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="4">找不到符合條件的玩家。</td></tr>`;
+      elements.body.innerHTML = `<tr class="pvp-empty-row"><td colspan="5">找不到符合條件的玩家。</td></tr>`;
       return;
     }
 
@@ -147,10 +151,37 @@
         <tr class="pvp-player-row" data-player-rank="${escapeHtml(player.rank)}" data-player-key="${escapeHtml(player.detailKey || "")}" tabindex="0" role="button" aria-label="${escapeHtml(window.RangerbookI18n.format("site.pvp.viewTeam",[name],`查看 ${name} 的隊伍`))}">
           <td class="pvp-rank-cell"><span class="pvp-rank-medal">${escapeHtml(player.rank)}</span>${rankDelta(player)}</td>
           <td><div class="pvp-player-main"><div><div class="pvp-player-name">${escapeHtml(name)}</div><div class="pvp-player-sub">${levelHtml(player.level, player.displayLevel, player.nationalFlag)}</div></div></div></td>
+          ${defenseTeamCell(player)}
           <td class="pvp-score">${escapeHtml(formatNumber(player.score))}</td>
-          <td>${escapeHtml(player.nationalFlag || "-")}</td>
+          <td class="pvp-country">${escapeHtml(player.nationalFlag || "-")}</td>
         </tr>`;
     }).join("");
+  }
+
+  function defenseUnitHtml(unit) {
+    const code = String(unit.unitCode || "");
+    const name = rangerName(code);
+    return `<span class="pvp-defense-unit ranger-icon-portrait" title="${escapeHtml(name)}"><img class="pvp-defense-unit-image" src="${RANGER_IMAGE(code)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async">${window.RangerbookUnitIcons.element(rangerElementByCode[code] || unit.unitElement)}</span>`;
+  }
+
+  // pvpteam lists defense team A first, then team B; keep that order.
+  function defenseTeamCell(player) {
+    const units = teamUnits(findPlayerDetail(player), "pvpteam");
+    const content = units.length
+      ? units.map(defenseUnitHtml).join("")
+      : `<span class="pvp-defense-empty">${playerTeamLoadedAt ? "—" : ""}</span>`;
+    return `<td class="pvp-defense-cell"><div class="pvp-defense-team">${content}</div></td>`;
+  }
+
+  async function loadDefenseTeams() {
+    if (playerTeamLoadedAt && Date.now() - playerTeamLoadedAt >= TEAM_REFRESH_MS) playerTeamPromise = null;
+    if (playerTeamPromise) return;
+    try {
+      await Promise.all([loadPlayerTeams(), loadRangerData()]);
+      renderRows();
+    } catch (error) {
+      console.error("PvP defense teams load failed", error);
+    }
   }
 
   function normalizeUnits(value) {
@@ -375,10 +406,12 @@
         const byKey = source.find((item) => String(item?.detailKey || "") === String(player.detailKey));
         if (byKey) return byKey;
       }
+      // Ranks can move between the two files, so never match a keyed player by rank.
+      if (player.detailKey) return null;
       return source.find((item) => Number(item?.rank) === Number(player.rank)) || null;
     }
     if (typeof source === "object") {
-      if (player.detailKey && source[player.detailKey]) return source[player.detailKey];
+      if (player.detailKey) return source[player.detailKey] || null;
       return Object.values(source).find((item) => Number(item?.rank) === Number(player.rank)) || null;
     }
     return null;
@@ -400,21 +433,26 @@
     }
   }
 
-  function loadSupportData() {
-    if (supportDataPromise) return supportDataPromise;
-    supportDataPromise = Promise.all([
-      fetch(`${PLAYER_TEAMS_URL}`).then((res) => {
-        if (!res.ok) throw new Error(`player_teams HTTP ${res.status}`);
-        return res.json();
-      }),
-      fetch(ID_DICT_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})),
-      fetch(RANGER_DATA_URL).then((res) => res.ok ? res.json() : []).catch(() => ([])),
-      fetch(GEAR_DATA_URL).then((res) => res.ok ? res.json() : []).catch(() => ([])),
-      fetch(ABILITY_DATA_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})),
-      fetch(EFFECT_DICT_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})),
-    ]).then(([teamPayload, idDict, rangerRows, gearRows, abilityRows, effectRows]) => {
-      playerTeamPayload = teamPayload && typeof teamPayload === "object" ? teamPayload : {};
-      gearNameByCode = Object.fromEntries(Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)]));
+  function loadPlayerTeams() {
+    if (playerTeamPromise) return playerTeamPromise;
+    const request = fetch(PLAYER_TEAMS_URL).then(async (res) => {
+      if (!res.ok) throw new Error(`player_teams HTTP ${res.status}`);
+      // The league switcher already parses this large file; reuse its result.
+      const payload = await window.RANGERBOOK_PVP_PLAYER_TEAMS_DATA_PROMISE || await res.json();
+      playerTeamPayload = payload && typeof payload === "object" ? payload : {};
+      playerTeamLoadedAt = Date.now();
+      return playerTeamPayload;
+    }).catch((error) => {
+      if (playerTeamPromise === request) playerTeamPromise = null;
+      throw error;
+    });
+    playerTeamPromise = request;
+    return request;
+  }
+
+  function loadRangerData() {
+    if (rangerDataPromise) return rangerDataPromise;
+    rangerDataPromise = fetch(RANGER_DATA_URL).then((res) => res.ok ? res.json() : []).catch(() => ([])).then((rangerRows) => {
       rangerNameByCode = Object.fromEntries((Array.isArray(rangerRows) ? rangerRows : [])
         .map((row) => [String(row?.id || row?.ranger_id || ""), String(row?.name || row?.["Ranger名稱"] || row?.id || row?.ranger_id || "")])
         .filter(([code]) => code));
@@ -423,12 +461,25 @@
       rangerStarByCode = Object.fromEntries((Array.isArray(rangerRows) ? rangerRows : [])
         .map((row) => [String(row?.id || row?.ranger_id || ""), String(row?.star || row?.["Ranger星數"] || "")])
         .filter(([code]) => code));
+    });
+    return rangerDataPromise;
+  }
+
+  function loadSupportData() {
+    if (supportDataPromise) return supportDataPromise;
+    supportDataPromise = Promise.all([
+      loadRangerData(),
+      fetch(ID_DICT_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})),
+      fetch(GEAR_DATA_URL).then((res) => res.ok ? res.json() : []).catch(() => ([])),
+      fetch(ABILITY_DATA_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})),
+      fetch(EFFECT_DICT_URL).then((res) => res.ok ? res.json() : {}).catch(() => ({})),
+    ]).then(([, idDict, gearRows, abilityRows, effectRows]) => {
+      gearNameByCode = Object.fromEntries(Object.entries(idDict || {}).map(([name, code]) => [String(code), String(name)]));
       gearStarByCode = Object.fromEntries((Array.isArray(gearRows) ? gearRows : [])
         .map((row) => [String(row?.id || row?.gear_id || row?.code || ""), String(row?.["裝備星級"] || row?.["星數"] || row?.star || "")])
         .filter(([code]) => code));
       abilityMap = abilityRows && typeof abilityRows === "object" ? abilityRows : {};
       effectMap = parseEffectMap(effectRows);
-      return playerTeamPayload;
     }).catch((error) => {
       supportDataPromise = null;
       throw error;
@@ -446,7 +497,7 @@
     document.body.classList.add("modal-open");
     elements.modalContent.innerHTML = `<div class="pvp-status">玩家隊伍資料載入中…</div>`;
     try {
-      await loadSupportData();
+      await Promise.all([loadPlayerTeams(), loadSupportData()]);
       const detail = findPlayerDetail(player);
       if (!detail) {
         elements.modalContent.innerHTML = `<header class="pvp-player-team-header" data-player-rank="${escapeHtml(player.rank)}"><h2 id="pvpPlayerTeamModalTitle">${escapeHtml(playerName(player))}</h2><p>排名 #${escapeHtml(player.rank)} · ${escapeHtml(formatNumber(player.score))} 分</p></header><div class="pvp-player-unit-detail-empty">這名玩家的隊伍詳細資料尚未產生，請等待下一次完整 PvP 資料更新。</div>`;
@@ -479,6 +530,7 @@
       renderMetadata(data.metadata || {});
       renderRows();
       setStatus();
+      loadDefenseTeams();
     } catch (error) {
       console.error("PvP leaderboard load failed", error);
       setStatus("排行榜資料尚未產生，或目前無法載入。", true);
