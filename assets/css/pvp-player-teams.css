@@ -198,7 +198,8 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.32rem;
+  padding-top: 0.22rem;
   width: min(100%, 6.8rem);
   min-width: 0;
 }
@@ -209,8 +210,8 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   width: 100%;
   aspect-ratio: 1 / 1;
   min-width: 0;
-  overflow: hidden;
-  border-radius: 0.55rem;
+  overflow: visible;
+  border-radius: 0.32rem;
   background: var(--soft);
 }
 
@@ -402,4 +403,46 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   .pvp-player-team-toolbar label {
     width: 100%;
   }
+}
+
+/* Original equipment enhancement sprites overlap the top-right of each tile. */
+.pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-upgrade {
+  position: absolute;
+  top: -12%;
+  right: -5%;
+  width: auto;
+  max-width: 80%;
+  height: 45%;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.pvp-player-equipment-item > .pvp-player-equipment-detail-slot {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.pvp-player-equipment-item .pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-image {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: transparent;
+}
+.pvp-player-equipment-item .pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-star {
+  width: 100%;
+  height: 0.58rem;
+  border-radius: 0;
+  background: transparent;
+}
+.pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-star {
+  bottom: 0;
+  height: 24%;
+}
+.pvp-player-equipment-item .pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-upgrade {
+  width: auto;
+  height: 45%;
+  max-width: 80%;
+  border-radius: 0;
+  background: transparent;
 }
