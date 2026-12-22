@@ -39,6 +39,8 @@
     for (const [kind, n] of stages) {
       if (n !== null && n > 0 && n <= 5) return { kind, value: n === 5 ? "max" : String(n) };
     }
+    // A recorded fourth option establishes that advanced enhancement is unlocked.
+    if (advanced === 0 && Number(equipment.attr4No) > 0) return { kind: "unlimit", value: "0" };
     if (base !== null && base <= 6) {
       const exp = level(equipment.currentExp);
       const maxExp = level(equipment.maxExp);
@@ -46,9 +48,6 @@
       const isMax = base === 6 || (base === 5 && maxEnchant === 5 && maxExp !== null && maxExp > 0 && exp !== null && exp >= maxExp);
       return { kind: "main", value: isMax ? "max" : String(base) };
     }
-    // Only the advanced level and an actual advanced option are known in
-    // older snapshots. Retain that real value; otherwise leave the badge out.
-    if (advanced === 0 && Number(equipment.attr4No) > 0) return { kind: "unlimit", value: "0" };
     return null;
   }
   function upgradeBadge(equipment) {

@@ -15,6 +15,7 @@ const cases = [
   [{currentEnchant:5,currentAdvancedEnchant:3}, "unlimit", "3"],
   [{currentAdvancedEnchant:5}, "unlimit", "max"],
   [{currentAdvancedEnchant:0,attr4No:110006}, "unlimit", "0"],
+  [{currentEnchant:5,currentAdvancedEnchant:0,attr4No:110006}, "unlimit", "0"],
   [{currentEnchant:5,currentAdvancedEnchant:5,currentSkillPlusEnchant:3}, "skillplus", "3"],
   [{currentAdvancedEnchant:5,currentSkillPlusEnchant:5,currentSpecialEnchant:0}, "skillplus", "max"],
   [{currentSpecialEnchant:4,currentSkillPlusEnchant:5,currentAdvancedEnchant:5}, "specialized", "4"],
