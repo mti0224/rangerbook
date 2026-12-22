@@ -4,15 +4,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const root = path.join(__dirname, '..');
+require('./team-gear-badges.cjs');
 const base = 'https://equipment-test.invalid';
 const keys = ['pvpteam', 'team1', 'team2', 'team3', 'team4', 'team5', 'guildwar'];
 const equipment = (code, attr4No, attr4Value, attr4Unit) => ({itemCode:code, attr4No, attr4Value, attr4Unit, attr4ValueGrade:9, currentAdvancedEnchant:5});
 const unit = {unitCode:'u1535e-brown', level:240, equipMap:{
   WEAPON:equipment('eq_2403_wpn_08',110006,395,'PERCENT'),
-  ARMOR:equipment('eq_2404_amr_28',110017,-18,'PERCENT'),
-  ACC:equipment('eq_acc_evt_037',110015,30,'FLAT')
+  ARMOR:{...equipment('eq_2404_amr_28',110017,-18,'PERCENT'),currentSkillPlusEnchant:3},
+  ACC:{...equipment('eq_acc_evt_037',110015,30,'FLAT'),currentSpecialEnchant:5}
 }};
-const legacy = {...unit, equipMap:{WEAPON:{itemCode:'eq_2403_wpn_08',attr4No:110006}}};
+const legacy = {...unit, equipMap:{WEAPON:{itemCode:'eq_2403_wpn_08',attr4No:110006},ARMOR:{itemCode:'eq_2404_amr_28',currentEnchant:2}}};
 const teams = Object.fromEntries(keys.map(key => [key,[unit,legacy]]));
 const metadata = {generatedAtUtc:'2026-10-16T14:00:00Z',league:'LEGEND',rankingCount:1};
 const fixtures = {
@@ -61,6 +62,18 @@ const fixtures = {
       }
       async function check(detail, buttons) {
         await buttons.first().click();
+        const expectedBadges=['gear_unlimit_upgrade_max.png','gear_skillplus_upgrade_3.png','gear_specialized_upgrade_max.png'];
+        const overview=buttons.first().locator('.pvp-player-unit-equipment-upgrade');
+        const badges=detail.locator('.pvp-player-unit-equipment-upgrade');
+        await overview.nth(2).waitFor();
+        await badges.nth(2).waitFor();
+        await page.waitForFunction(()=>[...document.querySelectorAll('.pvp-player-unit-equipment-upgrade')].every(i=>i.complete&&i.naturalWidth>0));
+        assert.deepEqual(await overview.evaluateAll(imgs=>imgs.map(i=>i.src.split('/').pop())),expectedBadges);
+        assert.deepEqual(await badges.evaluateAll(imgs=>imgs.map(i=>i.src.split('/').pop())),expectedBadges);
+        for (const group of [overview,badges]) {
+          const bounds=await group.evaluateAll(imgs=>imgs.map(i=>{const a=i.getBoundingClientRect(),b=i.parentElement.getBoundingClientRect();return {loaded:i.complete&&i.naturalWidth>0,height:a.height,top:a.top-b.top,right:a.right-b.right}}));
+          for(const box of bounds)assert.ok(box.loaded&&box.height>0&&box.top<0&&box.right>0,JSON.stringify(box));
+        }
         for (const [slot,value] of [['WEAPON','395%'],['ARMOR','-18%'],['ACC','30']]) {
           const item=detail.locator(`[data-slot="${slot}"]`);
           await item.click();
@@ -72,6 +85,9 @@ const fixtures = {
           assert.ok((await effect.innerText()).startsWith(label));
         }
         await buttons.nth(1).click();
+        assert.equal(await buttons.nth(1).locator('.pvp-player-unit-equipment-upgrade').count(),1);
+        assert.ok((await buttons.nth(1).locator('.pvp-player-unit-equipment-upgrade').getAttribute('src')).endsWith('gear_main_upgrade_2.png'));
+        assert.equal(await detail.locator('[data-slot="WEAPON"] .pvp-player-unit-equipment-upgrade').count(),0);
         const old=detail.locator('[data-slot="WEAPON"]');await old.click();
         assert.ok((await old.locator('.pvp-player-equipment-effect').innerText()).includes(await page.evaluate(()=>window.RangerbookI18n.t('gear.playerValuePending'))));
         assert.equal(await detail.locator('[data-slot="ARMOR"]').getAttribute('data-effect'),'');

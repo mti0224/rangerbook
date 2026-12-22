@@ -243,7 +243,7 @@
     const icon = isNone
       ? `<span class="pvp-player-unit-equipment-image pvp-player-unit-equipment-empty" aria-hidden="true">—</span>`
       : `<img class="pvp-player-unit-equipment-image" src="${GEAR_ICON(code)}" alt="" decoding="async" onerror="this.remove();">`;
-    return `<span class="pvp-player-unit-equipment-slot" title="${esc(SLOT_LABELS[slot])}：${esc(name)}">${icon}${teamStarImage(starSrc, "pvp-player-unit-equipment-star")}</span>`;
+    return `<span class="pvp-player-unit-equipment-slot" title="${esc(SLOT_LABELS[slot])}：${esc(name)}">${icon}${teamStarImage(starSrc, "pvp-player-unit-equipment-star")}${isNone ? "" : window.RangerbookPlayerEquipment.upgradeBadge(equipmentObject(unit, slot))}</span>`;
   }
 
 
@@ -254,7 +254,7 @@
     const effect = isNone ? "" : window.RangerbookPlayerEquipment.effectText(equipmentObject(unit, slot), effectMap);
     const icon = isNone
       ? `<span class="pvp-player-equipment-empty-icon" aria-hidden="true">—</span>`
-      : `<img src="${GEAR_ICON(code)}" alt="" decoding="async" onerror="this.remove();">`;
+      : `<span class="pvp-player-unit-equipment-slot pvp-player-equipment-detail-slot"><img class="pvp-player-unit-equipment-image" src="${GEAR_ICON(code)}" alt="" decoding="async" onerror="this.remove();">${teamStarImage(normalStarLayer(gearStars[code]), "pvp-player-unit-equipment-star")}${window.RangerbookPlayerEquipment.upgradeBadge(equipmentObject(unit, slot))}</span>`;
     return `<div class="pvp-player-equipment-item" data-slot="${slot}" data-effect="${esc(effect)}">${icon}<div><span>${SLOT_LABELS[slot]}</span><strong title="${esc(name)}">${esc(name)}</strong></div></div>`;
   }
 
