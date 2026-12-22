@@ -361,7 +361,7 @@
         : `<span class="pvp-option-icon pvp-option-icon-empty${kind === "talent" ? " pvp-option-icon-talent" : ""}" aria-hidden="true">${escapeHtml(badge || "—")}</span>`;
 
       return `
-        <div class="pvp-option-row">
+        <div class="pvp-option-row"${kind === "gear" && !isNone ? ` data-gear-code="${escapeHtml(code)}" role="button" tabindex="0"` : ""}>
           ${iconHtml}
           <div class="pvp-option-main">
             <div class="pvp-option-title">${escapeHtml(name)}</div>

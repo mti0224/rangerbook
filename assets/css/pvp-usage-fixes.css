@@ -292,3 +292,25 @@ body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(4) { w
   body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr > td { width: auto; }
   body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span { display: inline; }
 }
+
+/* Equipment in the Ranger popup opens the gear popup on top of it. */
+.pvp-usage-modal [data-gear-code] {
+  cursor: pointer;
+}
+
+.pvp-usage-modal [data-gear-code]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.6rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-modal [data-gear-code]:hover :is(.pvp-option-title, strong[title]) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+#gearModal.modal-backdrop {
+  z-index: 1750 !important;
+}

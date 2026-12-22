@@ -25,6 +25,11 @@ export async function buildFastData(root) {
   }))});
   const byAbility=new Map(abilities.abilities.map(row=>[row.abilityCode,row]));
   const byKey=new Map(official.map(row=>[row.key,row]));
+  const references=(value,found=new Set())=>{
+    if(typeof value==='string' && /^(UNIT|SKILL|ABILITY|EQUIP):/.test(value))found.add(value);
+    else if(value && typeof value==='object')for(const child of Object.values(value))references(child,found);
+    return found;
+  };
   const nameKeys=new Set(rangers.rangers.map(row=>row.nameKey));
   await write('ranger-list',{schemaVersion:2,rangers:rangers.rangers.map(row=>({
     rangerCode:row.rangerCode,nameKey:row.nameKey,starGrade:row.starGrade,evolution:row.evolution,
@@ -39,6 +44,9 @@ export async function buildFastData(root) {
     const abilityLabels=abilities.abilities.map(({abilityCode,icon,nameKey})=>({abilityCode,icon,nameKey}));
     const labels=new Set([...gear,...abilityLabels].map(r=>r.nameKey));
     await write('usage-labels',{schemaVersion:2,gear,abilities:abilityLabels,locales:official.filter(r=>labels.has(r.key))});
+    // Gear popup on the usage pages: every item plus only the terms it refers to.
+    const equipment=(await read('equipment')).equipment, gearTerms=references(equipment);
+    await write('gear',{schemaVersion:2,equipment,locales:official.filter(r=>gearTerms.has(r.key))});
     const {buildSearch}=await import('./build-search.mjs');
     await buildSearch(root,write);
     const maze=await read('stages/labyrinth');
@@ -60,11 +68,6 @@ export async function buildFastData(root) {
       if(!graph.has(from))graph.set(from,new Set());graph.get(from).add(to);
     }
   }
-  const references=(value,found=new Set())=>{
-    if(typeof value==='string' && /^(UNIT|SKILL|ABILITY|EQUIP):/.test(value))found.add(value);
-    else if(value && typeof value==='object')for(const child of Object.values(value))references(child,found);
-    return found;
-  };
   let total=0,max=0;
   for(const row of byId.values()) {
     const related=new Set([row.rangerCode]),queue=[row.rangerCode];
