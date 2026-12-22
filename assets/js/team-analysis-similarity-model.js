@@ -210,7 +210,7 @@
      A score within LEAGUE_NEAR of a median names that league; anything else names the two
      leagues around it. A higher league can have a lower median while it has few teams. Such
      neighbours share one median, weighted by team count, until their order is clear. */
-  const LEAGUE_NEAR = .02;
+  const LEAGUE_NEAR = .01;
   function estimateLeague(value,leagues) {
     const groups = [];
     for (const {code,median,count} of leagues) {
