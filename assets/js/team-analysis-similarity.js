@@ -9,9 +9,6 @@
   // Legend is split by rank, lowest ranks first like the leagues.
   const LEGEND_RANKS = [[101,200],[51,100],[1,50]];
   const LEAGUE_MIN_TEAMS = 10;
-  // League medians are taken from PvP defence teams, so only that team is estimated.
-  // Players may attack with any of teams 1 to 5.
-  const LEAGUE_TEAM = 'pvpteam';
   const REFRESH_MS = 30*60*1000;
   const escape = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = id => window.RangerbookI18n?.t('analysis.similarity.'+id) || id;
@@ -167,7 +164,8 @@
         const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced,limits:window.RangerbookTeamOverviewModel.limits});
         if (!isCurrent()) return;
         const result = similarity.analyze(units,context?.teams);
-        const leagueApplies = context?.teamKey === LEAGUE_TEAM && units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
+        // The medians come from full PvP defence teams; a smaller team always scores lower.
+        const leagueApplies = units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
         body.innerHTML = resultHtml(result,leagueApplies);
         body.querySelector('[data-similarity-league-help]').addEventListener('click',() => showLeagueHelp(similarity));
         body.querySelector('[data-similarity-range]').addEventListener('change',event => {
