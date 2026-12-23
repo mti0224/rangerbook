@@ -3865,10 +3865,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.scope",
-    "zh_TW": "中位數取自各段位排行榜上玩家的 PvP 防守隊伍，因此只預估 PvP 防守隊伍與隊伍 1。%N1 以下沒有資料。",
-    "en": "Medians come from the PvP defense teams of players on each league's leaderboard, so only the PvP defense team and Team 1 are estimated. There is no data below %N1.",
-    "th": "ค่ามัธยฐานมาจากทีมป้องกัน PvP ของผู้เล่นบนตารางอันดับของแต่ละลีก จึงประมาณเฉพาะทีมป้องกัน PvP และทีม 1 ไม่มีข้อมูลของลีกที่ต่ำกว่า %N1",
-    "jp": "中央値は各リーグのランキングに載っているプレイヤーのPvP防衛チームから算出するため、推定の対象はPvP防衛チームとチーム1だけです。%N1より下のデータはありません。"
+    "zh_TW": "中位數取自各段位排行榜上玩家的 PvP 防守隊伍，因此只預估 PvP 防守隊伍。%N1 以下沒有資料。",
+    "en": "Medians come from the PvP defense teams of players on each league's leaderboard, so only the PvP defense team is estimated. There is no data below %N1.",
+    "th": "ค่ามัธยฐานมาจากทีมป้องกัน PvP ของผู้เล่นบนตารางอันดับของแต่ละลีก จึงประมาณเฉพาะทีมป้องกัน PvP ไม่มีข้อมูลของลีกที่ต่ำกว่า %N1",
+    "jp": "中央値は各リーグのランキングに載っているプレイヤーのPvP防衛チームから算出するため、推定の対象はPvP防衛チームだけです。%N1より下のデータはありません。"
   },
   {
     "key": "UI:analysis.similarity.league.col.name",

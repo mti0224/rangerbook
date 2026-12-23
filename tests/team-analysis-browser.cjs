@@ -60,7 +60,7 @@ for(const g of catalogs.equipment) {
    if(pathname.includes('player-team-query')) {
     const uid=JSON.parse(r.request().postData()).uid;playerCalls++;
     if(uid==='qa'&&playerCalls>1) await new Promise(resolve=>setTimeout(resolve,800));
-    return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team2:ten}:teams}});
+    return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team1:ten,team2:ten}:teams}});
    }
    if(pathname.endsWith('/member/personal-teams')) return r.fulfill({json:{bound:true,teams:{...teams,team1:{A:units.slice(0,3),B:units.slice(3)}}}});
    return r.fulfill({json:{logged_in:true,role:'super_admin',account:'qa-admin'}});
@@ -259,6 +259,11 @@ for(const g of catalogs.equipment) {
   const estimate=page.locator('[data-similarity-league]');
   await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league]')?.textContent||''));
   assert.notEqual(await estimate.innerText(),notApplicable);assert.ok(!/league\.|%N/.test(await estimate.innerText()));
+  // Only the PvP defence team is estimated; the other teams keep their similarity score.
+  for(const key of ['team1','team2']) {
+   await page.locator('#pvpPlayerSearchTeamSelect').selectOption(key);await page.locator('.ta-sim-total').waitFor();
+   assert.equal(await estimate.innerText(),notApplicable,key+' has no estimate');
+  }
   // A failed legend request must leave the other three panels usable.
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
