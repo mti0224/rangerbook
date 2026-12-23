@@ -6,9 +6,12 @@
   const DATA_BASE = 'https://pvp-data.warmycat.com/player_teams', DATA_URL = DATA_BASE+'.json';
   // Lowest first. Snapshots hold the top players of each league; no lower league is published.
   const LEAGUES = ['GOLD_3','GOLD_2','GOLD_1','DIAMOND_3','DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','MASTER_1'];
+  // Legend is split by rank, lowest ranks first like the leagues.
+  const LEGEND_RANKS = [[101,200],[51,100],[1,50]];
   const LEAGUE_MIN_TEAMS = 10;
-  // Only these line-ups follow the league medians, which are taken from PvP defence teams.
-  const LEAGUE_TEAMS = ['pvpteam','team1'];
+  // League medians are taken from PvP defence teams, so only that team is estimated.
+  // Players may attack with any of teams 1 to 5.
+  const LEAGUE_TEAM = 'pvpteam';
   const REFRESH_MS = 30*60*1000;
   const escape = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = id => window.RangerbookI18n?.t('analysis.similarity.'+id) || id;
@@ -17,9 +20,9 @@
   const percent = value => value === null || !Number.isFinite(value) ? '—' : Math.round(value*100)+'%';
   const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
-  const RANGES = [0,100,30,10];
+  const RANGES = [0,100,50,10];
   // Help sections: text key, title key and number of paragraphs.
-  const HELP = [['total','total',3],['ranger','part.ranger',1],['talent','part.talent',2],['level','part.level',2],['gear','part.gear',3],['reference','help.referenceTitle',1]];
+  const HELP = [['total','total',4],['ranger','part.ranger',1],['talent','part.talent',2],['level','part.level',2],['gear','part.gear',3],['reference','help.referenceTitle',1]];
   let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
 
   function model(catalogs,helpers) {
@@ -52,13 +55,18 @@
           rows.push({code:LEAGUES[i],count:scores.length,median:scores.length < LEAGUE_MIN_TEAMS ? null : middle(scores),updated:data.metadata?.generatedAtUtc});
         }
         if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
-        return [...rows,{code:'LEGEND',count:similarity.legends.length,median:similarity.reference().total,updated:similarity.updated}];
+        return [...rows,...similarity.legendMedians(LEGEND_RANKS).map(({from,to,count,median}) => (
+          {code:`LEGEND_${from}_${to}`,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated:similarity.updated}))];
       });
       promise.catch(() => {if (leaguePromise === promise) leaguePromise = null;});
     }
     return leaguePromise;
   }
-  const leagueName = code => window.RangerbookI18n?.t(code === 'LEGEND' ? 'copy.legend' : 'league.'+code) || code;
+  function leagueName(code) {
+    if (!code.startsWith('LEGEND_')) return window.RangerbookI18n?.t('league.'+code) || code;
+    const [from,to] = code.split('_').slice(1);
+    return from === '1' ? f('league.legendTop',to) : f('league.legendRanks',from,to);
+  }
   function leagueText(value,rows) {
     const estimate = window.RangerbookTeamSimilarityModel.estimateLeague(value,rows.filter(r => r.median !== null));
     const names = estimate.codes.map(leagueName);
@@ -159,7 +167,7 @@
         const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced,limits:window.RangerbookTeamOverviewModel.limits});
         if (!isCurrent()) return;
         const result = similarity.analyze(units,context?.teams);
-        const leagueApplies = LEAGUE_TEAMS.includes(context?.teamKey) && units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
+        const leagueApplies = context?.teamKey === LEAGUE_TEAM && units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
         body.innerHTML = resultHtml(result,leagueApplies);
         body.querySelector('[data-similarity-league-help]').addEventListener('click',() => showLeagueHelp(similarity));
         body.querySelector('[data-similarity-range]').addEventListener('change',event => {

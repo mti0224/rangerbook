@@ -1,7 +1,8 @@
-/* Pure legend-team similarity. Compares a team with LEGEND PvP defence teams. */
+/* Pure legend-team similarity. Compares a team with the PvP defence teams of the
+   highest-ranked LEGEND players. */
 (() => {
   'use strict';
-  const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5;
+  const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5, TOP_RANK = 50;
   const TOTAL = {role:.5,gear:.5};
   const ROLE = {ranger:.5,talent:.2,level:.3};
   const GEAR = {active:.25,basic:.35,kind:.2,skill:.1,spec:.1};
@@ -78,20 +79,23 @@
       for (const item of u.items) if (item.basic) push(builds,u.code+'/'+item.slot,{owner,effects:item.basic});
       for (const key of SHARED) if (!u.pool[key].unknown) push(builds,u.code+'/'+key,{owner,effects:u.pool[key].effects});
     }));
+    const top = legends.map(l => l.rank <= TOP_RANK);
     const cache = new Map();
     const cached = (key,exclude,make) => {
       if (exclude >= 0) return make();
       if (!cache.has(key)) cache.set(key,make());
       return cache.get(key);
     };
+    // Rangers that too few top players use are compared with their users in the whole league.
     const standard = (code,exclude) => cached('s'+code,exclude,() => {
-      const rows = (users.get(code) || []).filter(x => x.owner !== exclude);
-      return {count:rows.length,talent:lowerMedian(rows.map(x => x.talent)),level:lowerMedian(rows.map(x => x.level))};
+      const all = (users.get(code) || []).filter(x => x.owner !== exclude), best = all.filter(x => top[x.owner]);
+      const topOnly = best.length >= MIN_USERS, rows = topOnly ? best : all;
+      return {topOnly,count:rows.length,talent:lowerMedian(rows.map(x => x.talent)),level:lowerMedian(rows.map(x => x.level))};
     });
     // The three most common effect sets among legend users, per slot or for the whole Ranger.
     const popular = (code,key,exclude) => cached('b'+code+'/'+key,exclude,() => {
-      const found = new Map();
-      for (const {owner,effects} of builds.get(code+'/'+key) || []) if (owner !== exclude) {
+      const found = new Map(), {topOnly} = standard(code,exclude);
+      for (const {owner,effects} of builds.get(code+'/'+key) || []) if (owner !== exclude && (!topOnly || top[owner])) {
         const id = effects.join('+'), row = found.get(id) || {effects,count:0};row.count++;found.set(id,row);
       }
       return [...found.values()].sort((a,b) => b.count-a.count).slice(0,3).map(x => x.effects);
@@ -154,7 +158,7 @@
         return g.talent === null ? (ROLE.ranger+ROLE.level*g.level)/(ROLE.ranger+ROLE.level)
           : ROLE.ranger+ROLE.talent*g.talent+ROLE.level*g.level;
       };
-      const nearest = legends.filter((_,i) => i !== exclude).map(l => match(team,l))
+      const nearest = legends.filter((_,i) => i !== exclude && top[i]).map(l => match(team,l))
         .sort((a,b) => b.overlap-a.overlap).slice(0,NEAREST);
       const pairs = nearest.flatMap(n => n.pairs);
       const role = mean(nearest.map(n => n.pairs.reduce((sum,p) => sum+p.weight*credit(p.unit),0)/TEAM_SIZE)) ?? 0;
@@ -172,10 +176,16 @@
         nearest:nearest[0]
       };
     }
-    let baseline;
+    let baseline, evaluated;
+    const legendResults = () => evaluated ||= legends.map((l,i) => evaluate(l.units,i));
+    // Medians of separate rank ranges, both ends included.
+    const legendMedians = ranges => ranges.map(([from,to]) => {
+      const scores = legendResults().filter((_,i) => legends[i].rank >= from && legends[i].rank <= to).map(r => r.total);
+      return {from,to,count:scores.length,median:middle(scores)};
+    });
     function reference() {
       if (!baseline) {
-        const rows = legends.map((l,i) => evaluate(l.units,i));
+        const rows = legendResults().filter((_,i) => top[i]);
         const mid = pick => middle(rows.map(pick).filter(x => x !== null));
         baseline = {total:mid(r => r.total),
           parts:Object.fromEntries(['ranger','talent','level','gear'].map(k => [k,mid(r => r.parts[k])])),
@@ -185,7 +195,7 @@
     }
     function analyze(units,teams) {
       const team = units.map(read), self = findSelf(units,teams), result = evaluate(team,self);
-      // Ranks limit only which line-up is shown; every score keeps using all legend teams.
+      // Ranks limit only which line-up is shown; every score keeps using the top players.
       const nearestWithin = limit => {
         const candidates = legends.filter((l,i) => i !== self && (!limit || l.rank <= limit));
         const {legend,pairs,extra} = candidates.map(l => match(team,l)).sort((a,b) => b.overlap-a.overlap)[0] || {legend:{units:[]},pairs:[],extra:team};
@@ -195,7 +205,8 @@
           return {unit:u,own:p?.unit || null,state:!p ? 'missing' : p.weight === 1 ? 'same' : 'version'};
         })};
       };
-      return {...result,self:self >= 0,sampleCount:legends.length-(self >= 0),reference:reference(),
+      const excluded = Boolean(top[self]);
+      return {...result,self:excluded,sampleCount:top.filter(Boolean).length-excluded,reference:reference(),
         nearest:nearestWithin(0),nearestWithin,
         below:team.map(unit => ({unit,standard:standard(unit.code,self)})).filter(({unit,standard:s}) => s.count >= MIN_USERS)
           .map(({unit,standard:s}) => ({unit,talent:unit.hasTalent && unit.talent < s.talent ? s.talent : null,level:unit.level < s.level ? s.level : null}))
@@ -203,7 +214,7 @@
     }
     // Overall score of a team from another league's snapshot.
     const score = units => evaluate(units.map(withCondition).map(read),-1).total;
-    return {analyze,reference,evaluate,score,legends,read};
+    return {analyze,reference,legendMedians,evaluate,score,legends,read};
   }
 
   /* Estimates a league from the median overall score of each league, lowest league first.
