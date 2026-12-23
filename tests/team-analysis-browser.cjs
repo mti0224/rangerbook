@@ -259,10 +259,11 @@ for(const g of catalogs.equipment) {
   const estimate=page.locator('[data-similarity-league]');
   await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league]')?.textContent||''));
   assert.notEqual(await estimate.innerText(),notApplicable);assert.ok(!/league\.|%N/.test(await estimate.innerText()));
-  // Only the PvP defence team is estimated; the other teams keep their similarity score.
+  // Teams 1 to 5 use the same medians, so the same line-up gets the same estimate.
+  const defence=await estimate.innerText();
   for(const key of ['team1','team2']) {
-   await page.locator('#pvpPlayerSearchTeamSelect').selectOption(key);await page.locator('.ta-sim-total').waitFor();
-   assert.equal(await estimate.innerText(),notApplicable,key+' has no estimate');
+   await page.locator('#pvpPlayerSearchTeamSelect').selectOption(key);
+   await page.waitForFunction(text=>document.querySelector('[data-similarity-league]')?.textContent===text,defence);
   }
   // A failed legend request must leave the other three panels usable.
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});

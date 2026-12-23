@@ -3816,10 +3816,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.unavailable",
-    "zh_TW": "此隊伍不適用",
-    "en": "Not available for this team",
-    "th": "ไม่รองรับทีมนี้",
-    "jp": "このチームは対象外"
+    "zh_TW": "需滿 10 隻角色",
+    "en": "Needs 10 Rangers",
+    "th": "ต้องมี Ranger ครบ 10 ตัว",
+    "jp": "レンジャー10体が必要"
   },
   {
     "key": "UI:analysis.similarity.league.error",
@@ -3865,10 +3865,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.scope",
-    "zh_TW": "中位數取自各段位排行榜上玩家的 PvP 防守隊伍，因此只預估 PvP 防守隊伍。%N1 以下沒有資料。",
-    "en": "Medians come from the PvP defense teams of players on each league's leaderboard, so only the PvP defense team is estimated. There is no data below %N1.",
-    "th": "ค่ามัธยฐานมาจากทีมป้องกัน PvP ของผู้เล่นบนตารางอันดับของแต่ละลีก จึงประมาณเฉพาะทีมป้องกัน PvP ไม่มีข้อมูลของลีกที่ต่ำกว่า %N1",
-    "jp": "中央値は各リーグのランキングに載っているプレイヤーのPvP防衛チームから算出するため、推定の対象はPvP防衛チームだけです。%N1より下のデータはありません。"
+    "zh_TW": "中位數只取自各段位排行榜上玩家的 PvP 防守隊伍，隊伍 1～5 也以此預估。未滿 10 隻角色的隊伍不預估。%N1 以下沒有資料。",
+    "en": "Medians come only from the PvP defense teams of players on each league's leaderboard. Teams 1–5 are estimated against them too. Teams with fewer than 10 Rangers are not estimated. There is no data below %N1.",
+    "th": "ค่ามัธยฐานมาจากทีมป้องกัน PvP ของผู้เล่นบนตารางอันดับของแต่ละลีกเท่านั้น และใช้ประมาณทีม 1–5 ด้วย ไม่ประมาณทีมที่มี Ranger ไม่ครบ 10 ตัว ไม่มีข้อมูลของลีกที่ต่ำกว่า %N1",
+    "jp": "中央値は各リーグのランキングに載っているプレイヤーのPvP防衛チームだけから算出し、チーム1～5の推定にも使います。レンジャーが10体未満のチームは推定しません。%N1より下のデータはありません。"
   },
   {
     "key": "UI:analysis.similarity.league.col.name",

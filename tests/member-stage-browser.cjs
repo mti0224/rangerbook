@@ -88,9 +88,12 @@ async function main(){
       assert.equal(await page.locator('#adminPersonalBoundLabel').innerText(),'Synthetic');
       assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/24 09:02:03/);
       const banner=await page.locator('.member-banner').boundingBox();
-      for(const target of [page.locator('#adminPersonalAccountCard'),iframe,viewer.locator('.pvp-player-team-pane')]){
+      for(const target of [page.locator('#adminPersonalAccountCard'),iframe,viewer.locator('.pvp-player-team-layout')]){
         const box=await target.boundingBox();assert.ok(Math.abs(box.x-banner.x)<=1&&Math.abs(box.width-banner.width)<=1,'Bound content matches banner edges');
       }
+      const pane=await viewer.locator('.pvp-player-team-pane').boundingBox(),detail=await viewer.locator('.pvp-player-unit-detail').boundingBox();
+      if(banner.width>740)assert.ok(detail.x>=pane.x+pane.width&&Math.abs(detail.y-pane.y)<=1,'Ranger details sit to the right of the team');
+      else assert.ok(detail.y>=pane.y+pane.height&&Math.abs(detail.x-pane.x)<=1,'Ranger details follow the team on narrow screens');
       assert.equal(await viewer.locator('#pvpPlayerSearchSelection').isVisible(),false,'No separate My teams card');
       assert.equal(await viewer.locator('h3#personalTeamHeading').innerText(),copy('yourTeams'));
       assert.equal(await viewer.locator('#pvpPlayerSearchTeamSelect').getAttribute('aria-labelledby'),'personalTeamHeading');
