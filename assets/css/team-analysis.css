@@ -166,6 +166,8 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .ta-sim-leagues { width:100%; margin-top:.8rem; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }
 .ta-sim-leagues :is(th,td) { padding:.45rem .35rem; border-bottom:1px solid var(--line); text-align:end; }
 .ta-sim-leagues :is(th,td):first-child { text-align:start; }
+.ta-sim-leagues :is(td,thead th) { white-space:nowrap; }
+.ta-sim-leagues tbody th { text-wrap:balance; }
 .ta-sim-leagues thead th { color:var(--muted); font-size:.76rem; }
 .ta-sim-parts { display:grid; gap:.7rem; margin:.8rem 0; }
 .ta-sim-activation small { display:block; margin-top:.15rem; color:var(--muted); font-size:.74rem; }
