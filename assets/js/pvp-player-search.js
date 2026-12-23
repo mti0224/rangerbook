@@ -344,12 +344,7 @@
     teamGrid.innerHTML = units.map((unit, index) => {
       const code = String(unit?.unitCode || "");
       const rangerStar = rangerStarLayer(rangerStarByCode[code]);
-      const personalTeam = personalMode && /^team[1-5]$/.test(key);
-      const aCount = Array.isArray(playerPayload?.teams?.[key]?.A) ? playerPayload.teams[key].A.length : 0;
-      const sideHeading = personalTeam && (index === 0 || index === aCount)
-        ? `<h4 class="pvp-personal-side-heading">${escapeHtml(pf("side",[index < aCount ? "A" : "B"], "%N1 隊"))}</h4>`
-        : "";
-      return `${sideHeading}<button class="pvp-player-unit-button pvp-player-unit-button--level" type="button" data-unit-index="${index}" title="${escapeHtml(rangerName(code))}">
+      return `<button class="pvp-player-unit-button pvp-player-unit-button--level" type="button" data-unit-index="${index}" title="${escapeHtml(rangerName(code))}">
         <span class="pvp-player-unit-image-wrap ranger-icon-portrait">
           <img class="pvp-player-unit-image" src="${RANGER_IMAGE(code)}" alt="" decoding="async" onerror="this.remove();">${window.RangerbookUnitIcons.element(rangerElementByCode[code] || unit.unitElement)}
           ${unitTalentCorner(unit)}

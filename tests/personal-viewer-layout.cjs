@@ -25,15 +25,14 @@ test('embedded viewer removes independent sidebar and header offsets', () => {
   assert.match(viewer, /display:\s*none\s*!important/);
 });
 
-test('existing five-slot cards and A/B headers have separate row heights', () => {
-  assert.match(viewer, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(viewer, /grid-auto-rows:\s*auto\s*!important/);
-  assert.match(viewer, /\.pvp-personal-side-heading/);
-  assert.match(viewer, /grid-column:\s*1\s*\/\s*-1/);
+test('all personal teams use the card grid of the query page without A/B headers', () => {
+  assert.doesNotMatch(viewer, /\.pvp-player-team-grid|side-heading/);
+  assert.doesNotMatch(personalJs, /side-heading/);
 });
 
-test('personal viewer uses full-width unit detail below cards without changing standard query mode', () => {
-  assert.match(viewer, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*!important/);
+test('unit detail sits beside the cards like in standard query mode', () => {
+  assert.doesNotMatch(viewer, /\.pvp-player-team-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(viewer, /min-width:\s*741px[^{]*\{[^}]*\.pvp-player-team-layout\s*\{[^}]*minmax\(290px/);
   assert.match(personalJs, /if \(personalMode\)/);
   assert.match(personalJs, /RangerbookTeamAnalysis\?\.setUnits\(units,/);
 });
