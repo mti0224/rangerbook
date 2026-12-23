@@ -650,7 +650,9 @@
   function reportPersonalHeight() {
     if (!personalMode || window.parent === window) return;
     window.requestAnimationFrame(() => {
-      const height = Math.min(9000, Math.max(320, Math.ceil(document.documentElement.scrollHeight + 12)));
+      // The document is never shorter than the frame, so measure the page to let the frame shrink.
+      const bottom = page.getBoundingClientRect().bottom + window.scrollY;
+      const height = Math.min(9000, Math.max(320, Math.ceil(bottom + 12)));
       window.parent.postMessage({ type: "rangerbook-personal-viewer-height", height }, window.location.origin);
     });
   }
