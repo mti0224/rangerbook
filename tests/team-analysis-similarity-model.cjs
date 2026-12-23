@@ -110,6 +110,16 @@ assert.deepEqual([.785,.80,.81,.77].map(v=>league(v,ordered)),['M2','M1','L','M3
 assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',median:.4,count:9}]),'L');
 close(model.score(team(ten)),full.total,'snapshot teams score like a searched team');
 
+// Scores use the top 50 only; Rangers that fewer than five of them use fall back to the whole league.
+const other=['r10','r11','r12','r13','hyper','mage','plain','r0','r1','r2'],lower=[...Array(6)].map((_,i)=>({rank:101+i,teams:{pvpteam:team(other,{gear:'rod',unit:{talentGrade:2,level:120}})}}));
+const split=create(catalogs,helpers,[...[...Array(6)].map((_,i)=>legend(i+45,ten)),...lower]);
+assert.equal(split.analyze(live(ten,{gear:'rod'}),{}).sampleCount,6);close(evaluate(split,live(ten)).total,1,'lower ranks do not change the standard');
+const outside=evaluate(split,live(other,{gear:'rod',unit:{talentGrade:2,level:120}}));
+close(outside.parts.ranger,.3,'only top teams are matched');close(outside.parts.gear,(7+3*(.35*2/3+.45)/.8)/10,'unused Rangers follow the whole league');
+assert.deepEqual(split.legendMedians([0,100,50]).map(x=>[x.limit,x.count]),[[0,12],[100,6],[50,6]]);
+close(split.reference().total,1);close(split.legendMedians([50])[0].median,1);assert.ok(split.legendMedians([0])[0].median<1);
+assert.equal(split.analyze(live(other,{gear:'rod',unit:{talentGrade:2,level:120}}),{}).self,false,'a lower-ranked player is not in the compared group');
+
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/locales/sitewide-overrides.json'))),view=fs.readFileSync(path.join(__dirname,'../assets/js/team-analysis-similarity.js'),'utf8');
 const keys=rows.filter(r=>r.key.startsWith('UI:analysis.similarity.'));
 assert.ok(keys.length>30);assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);

@@ -3515,24 +3515,24 @@
   },
   {
     "key": "UI:analysis.similarity.reference",
-    "zh_TW": "傳奇中位數 %N1",
-    "en": "Legend median %N1",
-    "th": "ค่ามัธยฐานระดับตำนาน %N1",
-    "jp": "レジェンド中央値 %N1"
+    "zh_TW": "傳奇前 50 名中位數 %N1",
+    "en": "Legend top 50 median %N1",
+    "th": "ค่ามัธยฐานตำนาน 50 อันดับแรก %N1",
+    "jp": "レジェンド上位50名の中央値 %N1"
   },
   {
     "key": "UI:analysis.similarity.scope",
-    "zh_TW": "比對傳奇段位 %N1 支 PvP 防守隊伍",
-    "en": "Compared with %N1 Legend league PvP defense teams",
-    "th": "เทียบกับทีมป้องกัน PvP ระดับตำนาน %N1 ทีม",
-    "jp": "レジェンドのPvP防衛チーム%N1組と比較"
+    "zh_TW": "比對傳奇前 50 名的 %N1 支 PvP 防守隊伍",
+    "en": "Compared with %N1 PvP defense teams of the Legend top 50",
+    "th": "เทียบกับทีมป้องกัน PvP %N1 ทีมของระดับตำนาน 50 อันดับแรก",
+    "jp": "レジェンド上位50名のPvP防衛チーム%N1組と比較"
   },
   {
     "key": "UI:analysis.similarity.scopeSelf",
-    "zh_TW": "比對傳奇段位 %N1 支 PvP 防守隊伍（已排除此玩家）",
-    "en": "Compared with %N1 Legend league PvP defense teams (this player excluded)",
-    "th": "เทียบกับทีมป้องกัน PvP ระดับตำนาน %N1 ทีม (ไม่รวมผู้เล่นคนนี้)",
-    "jp": "レジェンドのPvP防衛チーム%N1組と比較（このプレイヤーを除く）"
+    "zh_TW": "比對傳奇前 50 名的 %N1 支 PvP 防守隊伍（已排除此玩家）",
+    "en": "Compared with %N1 PvP defense teams of the Legend top 50 (this player excluded)",
+    "th": "เทียบกับทีมป้องกัน PvP %N1 ทีมของระดับตำนาน 50 อันดับแรก (ไม่รวมผู้เล่นคนนี้)",
+    "jp": "レジェンド上位50名のPvP防衛チーム%N1組と比較（このプレイヤーを除く）"
   },
   {
     "key": "UI:analysis.similarity.part.ranger",
@@ -3571,10 +3571,10 @@
   },
   {
     "key": "UI:analysis.similarity.activationReference",
-    "zh_TW": "傳奇平均 %N1",
-    "en": "Legend average %N1",
-    "th": "ค่าเฉลี่ยระดับตำนาน %N1",
-    "jp": "レジェンド平均 %N1"
+    "zh_TW": "傳奇前 50 名平均 %N1",
+    "en": "Legend top 50 average %N1",
+    "th": "ค่าเฉลี่ยตำนาน 50 อันดับแรก %N1",
+    "jp": "レジェンド上位50名の平均 %N1"
   },
   {
     "key": "UI:analysis.similarity.inactive",
@@ -3697,20 +3697,27 @@
   },
   {
     "key": "UI:analysis.similarity.help.total1",
-    "zh_TW": "總相似度＝角色配置 50%＋裝備 50%，比較對象是傳奇段位玩家的 PvP 防守隊伍。",
-    "en": "Overall similarity = 50% Ranger setup + 50% equipment, compared with the PvP defense teams of Legend league players.",
-    "th": "ความคล้ายโดยรวม = การจัด Ranger 50% + อุปกรณ์ 50% โดยเทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน",
-    "jp": "総合類似度＝レンジャー編成50%＋装備50%で、レジェンドのプレイヤーのPvP防衛チームと比較します。"
+    "zh_TW": "總相似度＝角色配置 50%＋裝備 50%，比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。",
+    "en": "Overall similarity = 50% Ranger setup + 50% equipment, compared with the PvP defense teams of the Legend top 50.",
+    "th": "ความคล้ายโดยรวม = การจัด Ranger 50% + อุปกรณ์ 50% โดยเทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก",
+    "jp": "総合類似度＝レンジャー編成50%＋装備50%で、レジェンド上位50名のPvP防衛チームと比較します。"
   },
   {
     "key": "UI:analysis.similarity.help.total2",
-    "zh_TW": "角色配置取最像的 5 支傳奇隊伍平均。每隻對上的角色，角色相同佔 50%、等級佔 30%、才能佔 20%；沒有對上的角色得 0 分。",
-    "en": "The Ranger setup is averaged over the 5 most similar Legend teams. For each matched Ranger, the match is worth 50%, level 30% and talent 20%. Unmatched Rangers score 0.",
-    "th": "การจัด Ranger เฉลี่ยจากทีมระดับตำนานที่คล้ายที่สุด 5 ทีม Ranger แต่ละตัวที่ตรงกันคิดจากการตรงกัน 50% เลเวล 30% และพรสวรรค์ 20% ตัวที่ไม่ตรงได้ 0 คะแนน",
-    "jp": "レンジャー編成は最も近いレジェンドチーム5組の平均です。一致したレンジャーごとに、一致50%、レベル30%、才能20%で評価し、一致しないレンジャーは0点です。"
+    "zh_TW": "角色配置取前 50 名中最像的 5 支隊伍平均。每隻對上的角色，角色相同佔 50%、等級佔 30%、才能佔 20%；沒有對上的角色得 0 分。",
+    "en": "The Ranger setup is averaged over the 5 most similar teams of the top 50. For each matched Ranger, the match is worth 50%, level 30% and talent 20%. Unmatched Rangers score 0.",
+    "th": "การจัด Ranger เฉลี่ยจาก 5 ทีมที่คล้ายที่สุดใน 50 อันดับแรก Ranger แต่ละตัวที่ตรงกันคิดจากการตรงกัน 50% เลเวล 30% และพรสวรรค์ 20% ตัวที่ไม่ตรงได้ 0 คะแนน",
+    "jp": "レンジャー編成は上位50名のうち最も近い5組の平均です。一致したレンジャーごとに、一致50%、レベル30%、才能20%で評価し、一致しないレンジャーは0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.total3",
+    "zh_TW": "某隻角色在前 50 名中少於 5 人使用時，該角色的才能、等級與裝備改與全部傳奇玩家比較。",
+    "en": "When fewer than 5 of the top 50 use a Ranger, its talent, level and equipment are compared with all Legend players instead.",
+    "th": "หากมีผู้เล่นใน 50 อันดับแรกใช้ Ranger ตัวใดน้อยกว่า 5 คน จะเทียบพรสวรรค์ เลเวล และอุปกรณ์ของตัวนั้นกับผู้เล่นระดับตำนานทั้งหมดแทน",
+    "jp": "上位50名のうち使用者が5人未満のレンジャーは、才能・レベル・装備をレジェンド全体と比較します。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.total4",
     "zh_TW": "分數代表配置與養成有多接近傳奇玩家，不代表隊伍強度。",
     "en": "The score shows how close the setup and growth are to Legend players, not how strong the team is.",
     "th": "คะแนนบอกว่าการจัดทีมและการพัฒนาใกล้เคียงผู้เล่นระดับตำนานแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
@@ -3718,31 +3725,31 @@
   },
   {
     "key": "UI:analysis.similarity.help.ranger1",
-    "zh_TW": "最像的 5 支傳奇隊伍中，相同角色比例的平均。同角色但進化版本不同，算半隻。",
-    "en": "The average share of matching Rangers in the 5 most similar Legend teams. The same Ranger in a different evolution counts as half.",
-    "th": "ค่าเฉลี่ยสัดส่วน Ranger ที่ตรงกันในทีมระดับตำนานที่คล้ายที่สุด 5 ทีม Ranger เดียวกันแต่คนละร่างวิวัฒนาการนับเป็นครึ่งตัว",
-    "jp": "最も近いレジェンドチーム5組で、同じレンジャーが占める割合の平均です。進化段階だけが異なる場合は半分として数えます。"
+    "zh_TW": "前 50 名中最像的 5 支隊伍，相同角色比例的平均。同角色但進化版本不同，算半隻。",
+    "en": "The average share of matching Rangers in the 5 most similar teams of the top 50. The same Ranger in a different evolution counts as half.",
+    "th": "ค่าเฉลี่ยสัดส่วน Ranger ที่ตรงกันใน 5 ทีมที่คล้ายที่สุดของ 50 อันดับแรก Ranger เดียวกันแต่คนละร่างวิวัฒนาการนับเป็นครึ่งตัว",
+    "jp": "上位50名のうち最も近い5組で、同じレンジャーが占める割合の平均です。進化段階だけが異なる場合は半分として数えます。"
   },
   {
     "key": "UI:analysis.similarity.help.talent1",
-    "zh_TW": "才能階段除以傳奇玩家使用該角色時的才能中位數，達到中位數就是 100%。",
-    "en": "Talent stage divided by the median talent stage of Legend players using that Ranger. Reaching the median gives 100%.",
-    "th": "ขั้นพรสวรรค์หารด้วยค่ามัธยฐานของผู้เล่นระดับตำนานที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%",
-    "jp": "才能段階を、そのレンジャーを使うレジェンドの才能中央値で割った値です。中央値に達すると100%になります。"
+    "zh_TW": "才能階段除以前 50 名玩家使用該角色時的才能中位數，達到中位數就是 100%。",
+    "en": "Talent stage divided by the median talent stage of top 50 players using that Ranger. Reaching the median gives 100%.",
+    "th": "ขั้นพรสวรรค์หารด้วยค่ามัธยฐานของผู้เล่น 50 อันดับแรกที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%",
+    "jp": "才能段階を、そのレンジャーを使う上位50名の才能中央値で割った値です。中央値に達すると100%になります。"
   },
   {
     "key": "UI:analysis.similarity.help.talent2",
-    "zh_TW": "只計算有對上最像的 5 支傳奇隊伍的角色，沒有才能的角色不計算。",
-    "en": "Only Rangers matched in the 5 most similar Legend teams count. Rangers without talents are left out.",
-    "th": "นับเฉพาะ Ranger ที่ตรงกับทีมระดับตำนานที่คล้ายที่สุด 5 ทีม และไม่นับ Ranger ที่ไม่มีพรสวรรค์",
-    "jp": "最も近いレジェンドチーム5組と一致したレンジャーだけが対象で、才能のないレンジャーは含みません。"
+    "zh_TW": "只計算有對上這 5 支隊伍的角色，沒有才能的角色不計算。",
+    "en": "Only Rangers matched in those 5 teams count. Rangers without talents are left out.",
+    "th": "นับเฉพาะ Ranger ที่ตรงกับ 5 ทีมนี้ และไม่นับ Ranger ที่ไม่มีพรสวรรค์",
+    "jp": "この5組と一致したレンジャーだけが対象で、才能のないレンジャーは含みません。"
   },
   {
     "key": "UI:analysis.similarity.help.level1",
-    "zh_TW": "等級除以傳奇玩家使用該角色時的等級中位數，達到中位數就是 100%。",
-    "en": "Level divided by the median level of Legend players using that Ranger. Reaching the median gives 100%.",
-    "th": "เลเวลหารด้วยค่ามัธยฐานของผู้เล่นระดับตำนานที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%",
-    "jp": "レベルを、そのレンジャーを使うレジェンドのレベル中央値で割った値です。中央値に達すると100%になります。"
+    "zh_TW": "等級除以前 50 名玩家使用該角色時的等級中位數，達到中位數就是 100%。",
+    "en": "Level divided by the median level of top 50 players using that Ranger. Reaching the median gives 100%.",
+    "th": "เลเวลหารด้วยค่ามัธยฐานของผู้เล่น 50 อันดับแรกที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%",
+    "jp": "レベルを、そのレンジャーを使う上位50名のレベル中央値で割った値です。中央値に達すると100%になります。"
   },
   {
     "key": "UI:analysis.similarity.help.level2",
@@ -3760,10 +3767,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.gear2",
-    "zh_TW": "除了高級效果是否啟用，其他都與傳奇玩家在同角色上最常見的 3 種組合比較。基本效果依部位比對；高級效果種類、Skill+ 與 Spec+ 不分部位，同一隻角色的任一件裝備持有即可。",
-    "en": "Except for whether advanced effects are active, everything is compared with the 3 most common Legend setups for the same Ranger. Basic effects are compared slot by slot. The kind of advanced effect, Skill+ and Spec+ may be on any item the Ranger wears.",
-    "th": "นอกจากการทำงานของเอฟเฟกต์ขั้นสูง ทุกรายการเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดในระดับตำนานของ Ranger เดียวกัน เอฟเฟกต์พื้นฐานเทียบตามช่อง ส่วนชนิดของเอฟเฟกต์ขั้นสูง Skill+ และ Spec+ อยู่บนอุปกรณ์ชิ้นใดของ Ranger ตัวเดียวกันก็ได้",
-    "jp": "上級効果の発動以外は、同じレンジャーでレジェンドに多い3つの組み合わせと比べます。基本効果は部位ごとに比べ、上級効果の種類、Skill+、Spec+は、同じレンジャーのどの部位の装備にあっても構いません。"
+    "zh_TW": "除了高級效果是否啟用，其他都與前 50 名玩家在同角色上最常見的 3 種組合比較。基本效果依部位比對；高級效果種類、Skill+ 與 Spec+ 不分部位，同一隻角色的任一件裝備持有即可。",
+    "en": "Except for whether advanced effects are active, everything is compared with the 3 most common top 50 setups for the same Ranger. Basic effects are compared slot by slot. The kind of advanced effect, Skill+ and Spec+ may be on any item the Ranger wears.",
+    "th": "นอกจากการทำงานของเอฟเฟกต์ขั้นสูง ทุกรายการเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดใน 50 อันดับแรกของ Ranger เดียวกัน เอฟเฟกต์พื้นฐานเทียบตามช่อง ส่วนชนิดของเอฟเฟกต์ขั้นสูง Skill+ และ Spec+ อยู่บนอุปกรณ์ชิ้นใดของ Ranger ตัวเดียวกันก็ได้",
+    "jp": "上級効果の発動以外は、同じレンジャーで上位50名に多い3つの組み合わせと比べます。基本効果は部位ごとに比べ、上級効果の種類、Skill+、Spec+は、同じレンジャーのどの部位の装備にあっても構いません。"
   },
   {
     "key": "UI:analysis.similarity.help.gear3",
@@ -3774,17 +3781,17 @@
   },
   {
     "key": "UI:analysis.similarity.help.referenceTitle",
-    "zh_TW": "傳奇中位數",
-    "en": "Legend median",
-    "th": "ค่ามัธยฐานระดับตำนาน",
-    "jp": "レジェンド中央値"
+    "zh_TW": "傳奇前 50 名中位數",
+    "en": "Legend top 50 median",
+    "th": "ค่ามัธยฐานตำนาน 50 อันดับแรก",
+    "jp": "レジェンド上位50名の中央値"
   },
   {
     "key": "UI:analysis.similarity.help.reference1",
-    "zh_TW": "直線標示傳奇玩家彼此比較的中位數。傳奇玩家之間也不會完全相同，所以不需要達到 100%。",
-    "en": "The line marks the median when Legend league players are compared with each other. Even they do not match fully, so 100% is not the goal.",
-    "th": "เส้นแสดงค่ามัธยฐานเมื่อเทียบผู้เล่นระดับตำนานกันเอง แม้แต่ทีมเหล่านั้นก็ไม่เหมือนกันทั้งหมด จึงไม่จำเป็นต้องได้ 100%",
-    "jp": "線はレジェンド同士を比較したときの中央値です。レジェンド同士でも完全には一致しないため、100%を目指す必要はありません。"
+    "zh_TW": "直線標示傳奇前 50 名玩家彼此比較的中位數。他們之間也不會完全相同，所以不需要達到 100%。",
+    "en": "The line marks the median when Legend top 50 players are compared with each other. Even they do not match fully, so 100% is not the goal.",
+    "th": "เส้นแสดงค่ามัธยฐานเมื่อเทียบผู้เล่นระดับตำนาน 50 อันดับแรกกันเอง แม้แต่ทีมเหล่านั้นก็ไม่เหมือนกันทั้งหมด จึงไม่จำเป็นต้องได้ 100%",
+    "jp": "線はレジェンド上位50名同士を比較したときの中央値です。上位同士でも完全には一致しないため、100%を目指す必要はありません。"
   },
   {
     "key": "UI:analysis.similarity.league",
@@ -3829,6 +3836,20 @@
     "jp": "%N1 未満"
   },
   {
+    "key": "UI:analysis.similarity.league.legendAll",
+    "zh_TW": "傳奇（全部）",
+    "en": "Legend (all)",
+    "th": "ตำนาน (ทั้งหมด)",
+    "jp": "レジェンド（全体）"
+  },
+  {
+    "key": "UI:analysis.similarity.league.legendTop",
+    "zh_TW": "傳奇（前 %N1 名）",
+    "en": "Legend (top %N1)",
+    "th": "ตำนาน (%N1 อันดับแรก)",
+    "jp": "レジェンド（上位%N1名）"
+  },
+  {
     "key": "UI:analysis.similarity.league.title",
     "zh_TW": "各段位的總相似度中位數",
     "en": "Median overall similarity by league",
@@ -3837,10 +3858,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.body",
-    "zh_TW": "總相似度與某個段位的中位數相差 1 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
-    "en": "If the overall similarity is within 1 point of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
-    "th": "หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 1 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
-    "jp": "総合類似度とあるリーグの中央値の差が1ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
+    "zh_TW": "所有段位都與傳奇前 50 名比較。傳奇（全部）包含前 100 名，前 100 名也包含前 50 名。總相似度與某個段位的中位數相差 1 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
+    "en": "Every league is compared with the Legend top 50. Legend (all) includes the top 100, which includes the top 50. If the overall similarity is within 1 point of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
+    "th": "ทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก ตำนาน (ทั้งหมด) รวม 100 อันดับแรก และ 100 อันดับแรกรวม 50 อันดับแรก หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 1 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
+    "jp": "すべてのリーグをレジェンド上位50名と比較します。レジェンド（全体）には上位100名が、上位100名には上位50名が含まれます。総合類似度とあるリーグの中央値の差が1ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
   },
   {
     "key": "UI:analysis.similarity.league.scope",

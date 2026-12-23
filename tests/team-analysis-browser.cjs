@@ -131,7 +131,7 @@ for(const g of catalogs.equipment) {
   assert.equal(await rangeSelect.inputValue(),'0','all Legend players by default');
   assert.equal(await rangeSelect.locator('option').count(),4);
   const totals=await page.locator('.ta-sim-total,.ta-sim-parts').allInnerTexts();
-  for(const [value,count] of [['100',3],['30',1]]) {
+  for(const [value,count] of [['100',3],['50',1]]) {
    await rangeSelect.selectOption(value);
    assert.ok((await nearestText()).includes('12')&&(await nearestText()).includes(String(count)),locale+' range '+value);
   }
@@ -145,7 +145,7 @@ for(const g of catalogs.equipment) {
   assert.equal(leagueCalls,0);
   await page.locator('[data-similarity-league-help]').click();
   await page.locator('.ta-help-dialog[open] .ta-sim-leagues').waitFor();
-  assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),10);assert.equal(leagueCalls,9);
+  assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);assert.equal(leagueCalls,9);
   assert.ok((await page.locator('.ta-sim-leagues tbody tr').nth(1).innerText()).includes('—'),'a league with too few teams has no median');
   assert.ok(!/league\.|analysis\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
@@ -159,7 +159,7 @@ for(const g of catalogs.equipment) {
   }
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),6);
-  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),12);
+  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),13);
   assert.ok(!/analysis\.|help\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
