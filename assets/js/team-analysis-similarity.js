@@ -6,8 +6,8 @@
   const DATA_BASE = 'https://pvp-data.warmycat.com/player_teams', DATA_URL = DATA_BASE+'.json';
   // Lowest first. Snapshots hold the top players of each league; no lower league is published.
   const LEAGUES = ['GOLD_3','GOLD_2','GOLD_1','DIAMOND_3','DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','MASTER_1'];
-  // Legend rank limits, lowest median first; 0 is the whole league.
-  const LEGEND_LIMITS = [0,100,50];
+  // Legend is split by rank, lowest ranks first like the leagues.
+  const LEGEND_RANKS = [[101,200],[51,100],[1,50]];
   const LEAGUE_MIN_TEAMS = 10;
   // League medians are taken from PvP defence teams, so only that team is estimated.
   // Players may attack with any of teams 1 to 5.
@@ -55,8 +55,8 @@
           rows.push({code:LEAGUES[i],count:scores.length,median:scores.length < LEAGUE_MIN_TEAMS ? null : middle(scores),updated:data.metadata?.generatedAtUtc});
         }
         if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
-        return [...rows,...similarity.legendMedians(LEGEND_LIMITS).map(({limit,count,median}) => (
-          {code:'LEGEND_'+limit,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated:similarity.updated}))];
+        return [...rows,...similarity.legendMedians(LEGEND_RANKS).map(({from,to,count,median}) => (
+          {code:`LEGEND_${from}_${to}`,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated:similarity.updated}))];
       });
       promise.catch(() => {if (leaguePromise === promise) leaguePromise = null;});
     }
@@ -64,8 +64,8 @@
   }
   function leagueName(code) {
     if (!code.startsWith('LEGEND_')) return window.RangerbookI18n?.t('league.'+code) || code;
-    const limit = Number(code.slice(7));
-    return limit ? f('league.legendTop',limit) : t('league.legendAll');
+    const [from,to] = code.split('_').slice(1);
+    return from === '1' ? f('league.legendTop',to) : f('league.legendRanks',from,to);
   }
   function leagueText(value,rows) {
     const estimate = window.RangerbookTeamSimilarityModel.estimateLeague(value,rows.filter(r => r.median !== null));

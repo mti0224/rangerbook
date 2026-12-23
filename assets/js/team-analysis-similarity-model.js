@@ -178,10 +178,10 @@
     }
     let baseline, evaluated;
     const legendResults = () => evaluated ||= legends.map((l,i) => evaluate(l.units,i));
-    // Medians of the whole league and of its best ranks. The groups include one another.
-    const legendMedians = limits => limits.map(limit => {
-      const scores = legendResults().filter((_,i) => !limit || legends[i].rank <= limit).map(r => r.total);
-      return {limit,count:scores.length,median:middle(scores)};
+    // Medians of separate rank ranges, both ends included.
+    const legendMedians = ranges => ranges.map(([from,to]) => {
+      const scores = legendResults().filter((_,i) => legends[i].rank >= from && legends[i].rank <= to).map(r => r.total);
+      return {from,to,count:scores.length,median:middle(scores)};
     });
     function reference() {
       if (!baseline) {

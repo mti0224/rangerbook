@@ -3836,11 +3836,11 @@
     "jp": "%N1 未満"
   },
   {
-    "key": "UI:analysis.similarity.league.legendAll",
-    "zh_TW": "傳奇（全部）",
-    "en": "Legend (all)",
-    "th": "ตำนาน (ทั้งหมด)",
-    "jp": "レジェンド（全体）"
+    "key": "UI:analysis.similarity.league.legendRanks",
+    "zh_TW": "傳奇（%N1～%N2 名）",
+    "en": "Legend (ranks %N1–%N2)",
+    "th": "ตำนาน (อันดับ %N1–%N2)",
+    "jp": "レジェンド（%N1～%N2位）"
   },
   {
     "key": "UI:analysis.similarity.league.legendTop",
@@ -3858,10 +3858,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.body",
-    "zh_TW": "所有段位都與傳奇前 50 名比較。傳奇（全部）包含前 100 名，前 100 名也包含前 50 名。總相似度與某個段位的中位數相差 1 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
-    "en": "Every league is compared with the Legend top 50. Legend (all) includes the top 100, which includes the top 50. If the overall similarity is within 1 point of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
-    "th": "ทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก ตำนาน (ทั้งหมด) รวม 100 อันดับแรก และ 100 อันดับแรกรวม 50 อันดับแรก หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 1 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
-    "jp": "すべてのリーグをレジェンド上位50名と比較します。レジェンド（全体）には上位100名が、上位100名には上位50名が含まれます。総合類似度とあるリーグの中央値の差が1ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
+    "zh_TW": "所有段位都與傳奇前 50 名比較。傳奇依名次分成三組，各自計算中位數。總相似度與某個段位的中位數相差 1 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
+    "en": "Every league is compared with the Legend top 50. Legend is split into three rank groups with their own medians. If the overall similarity is within 1 point of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
+    "th": "ทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก ระดับตำนานแบ่งตามอันดับเป็นสามกลุ่ม แต่ละกลุ่มมีค่ามัธยฐานของตัวเอง หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 1 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
+    "jp": "すべてのリーグをレジェンド上位50名と比較します。レジェンドは順位で3つに分け、それぞれ中央値を計算します。総合類似度とあるリーグの中央値の差が1ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
   },
   {
     "key": "UI:analysis.similarity.league.scope",

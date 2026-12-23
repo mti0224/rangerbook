@@ -116,8 +116,8 @@ const split=create(catalogs,helpers,[...[...Array(6)].map((_,i)=>legend(i+45,ten
 assert.equal(split.analyze(live(ten,{gear:'rod'}),{}).sampleCount,6);close(evaluate(split,live(ten)).total,1,'lower ranks do not change the standard');
 const outside=evaluate(split,live(other,{gear:'rod',unit:{talentGrade:2,level:120}}));
 close(outside.parts.ranger,.3,'only top teams are matched');close(outside.parts.gear,(7+3*(.35*2/3+.45)/.8)/10,'unused Rangers follow the whole league');
-assert.deepEqual(split.legendMedians([0,100,50]).map(x=>[x.limit,x.count]),[[0,12],[100,6],[50,6]]);
-close(split.reference().total,1);close(split.legendMedians([50])[0].median,1);assert.ok(split.legendMedians([0])[0].median<1);
+assert.deepEqual(split.legendMedians([[101,200],[51,100],[1,50]]).map(x=>[x.from,x.to,x.count]),[[101,200,6],[51,100,0],[1,50,6]]);
+close(split.reference().total,1);close(split.legendMedians([[1,50]])[0].median,1);assert.ok(split.legendMedians([[101,200]])[0].median<1);
 assert.equal(split.analyze(live(other,{gear:'rod',unit:{talentGrade:2,level:120}}),{}).self,false,'a lower-ranked player is not in the compared group');
 
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/locales/sitewide-overrides.json'))),view=fs.readFileSync(path.join(__dirname,'../assets/js/team-analysis-similarity.js'),'utf8');
