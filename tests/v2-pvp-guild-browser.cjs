@@ -68,6 +68,11 @@ async function gearPopup(page,ranger,id) {
    await page.locator('.pvp-defense-unit').first().waitFor();
    const defense=await page.evaluate(()=>[...document.querySelectorAll('.pvp-player-row')].map(row=>[row.querySelectorAll('.pvp-defense-unit').length,row.querySelector('.pvp-defense-empty')?.textContent||'']));
    assert.deepEqual(defense,[[7,''],[0,'—']],'Defense teams stay in one column and never fall back to another player by rank');
+   await page.locator('.pvp-player-row').first().hover();
+   for(const theme of ['light','dark']){
+    const cells=await page.evaluate(async value=>{const root=document.documentElement,old=root.dataset.theme;root.dataset.theme=value;await new Promise(done=>setTimeout(done,400));const colors=[...document.querySelectorAll('.pvp-player-row > td')].map(x=>getComputedStyle(x).backgroundColor);if(old===undefined)delete root.dataset.theme;else root.dataset.theme=old;return colors},theme);
+    assert.ok(cells.length&&cells.every(color=>color==='rgba(0, 0, 0, 0)'),`Leaderboard cells show the row colour in the ${theme} theme`);
+   }
    assert.equal((await page.locator('.pvp-leaderboard-table th').nth(2).innerText()).trim(),{'zh-Hant':'防守隊伍',en:'Defense Team',th:'ทีมป้องกัน',jp:'防衛チーム'}[locale]);
    assert.deepEqual(await page.locator('.pvp-defense-member').evaluateAll(items=>items.map(x=>[x.querySelector('.pvp-defense-level')?.textContent||'',x.querySelectorAll('.pvp-player-unit-talent-corner').length])),
     [['Lv. 240',0],['Lv. 240',1],['Lv. 240',1],['Lv. 240',1],['Lv. 240',1],['Lv. 240',0],['',0]],'Levels and talents follow each Ranger; missing values stay blank');
