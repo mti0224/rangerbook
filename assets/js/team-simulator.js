@@ -40,8 +40,8 @@
   let model, rangerList, gearList, selected = -1, teamsPromise, clearTimer;
 
   function setStatus(text = '',type = '') {
-    $('tsStatus').textContent = text;
-    $('tsStatus').className = `ts-status ${type}`.trim();
+    // Shown on the page and in the Ranger dialog, which covers the page.
+    document.querySelectorAll('[data-ts-status]').forEach(el => {el.textContent = !el.closest('dialog') || $('tsDetail').open ? text : '';el.className = `ts-status ${type}`.trim();});
   }
 
   /* ---------- data ---------- */
@@ -49,7 +49,7 @@
     if (!details.has(code)) details.set(code,(async () => {
       const {ranger:record,abilities} = await V2.singleRanger(code);
       const bundle = await V2.data('fast/ranger/'+encodeURIComponent(code));
-      return {ranger:bundle.rangers[0],record,abilities};
+      return {ranger:bundle.rangers[0],record,abilities,abilityRows:bundle.abilities};
     })().catch(error => {details.delete(code);throw error;}));
     const loaded = await details.get(code);
     details.set(code,loaded);
@@ -68,14 +68,13 @@
 
   /* The team stays in this tab only, so a reload keeps it and closing the tab removes it. */
   function save() {
-    try {sessionStorage.setItem(STORE,JSON.stringify({selected,units}));} catch (_) {/* Storage is optional. */}
+    try {sessionStorage.setItem(STORE,JSON.stringify({units}));} catch (_) {/* Storage is optional. */}
   }
   async function restore() {
     let stored;
     try {stored = JSON.parse(sessionStorage.getItem(STORE));} catch (_) {return;}
     if (!Array.isArray(stored?.units)) return;
     await placeAll(stored.units);
-    if (units[stored.selected]) selected = stored.selected;
   }
   async function placeAll(values) {
     const loaded = await Promise.all(values.slice(0,TEAM_SIZE).map(value => value?.code ? loadRanger(value.code).catch(() => null) : null));
@@ -209,12 +208,17 @@
       (ranger.talents ? section(ui('copy.talents'),talentHtml(result)) : '')+
       ((ranger.abilityCodes || []).length || unit.awake ? section(ui('ability.title'),abilityHtml(unit,ranger)) : '');
   }
+  function renderAnalysis() {
+    const view = window.RangerbookTeamAnalysis, slots = units.flatMap((unit,i) => unit ? [i] : []);
+    if (!slots.length) return view.clear();
+    const team = slots.map(i => units[i]), loaded = team.map(detail);
+    view.show(model.analyzeTeam(team,loaded.map(d => d.ranger),loaded.flatMap(d => d.abilityRows)),i => openDetail(slots[i]));
+  }
   function render({settings = true} = {}) {
     const unit = units[selected];
-    if (!unit) selected = -1;
     renderTeam();
-    $('tsDetail').hidden = !unit;
-    $('tsHint').hidden = Boolean(unit);
+    // While the dialog is open the analysis is behind it; closing the dialog updates it.
+    if (!$('tsDetail').open) renderAnalysis();
     if (unit) {
       const result = model.calculate(unit,detail(unit).ranger);
       if (settings) renderSettings(unit,result);
@@ -223,6 +227,21 @@
     save();
   }
 
+  function openDetail(index,view = 'data') {
+    selected = index;
+    showView(view);
+    render();
+    const dialog = $('tsDetail');
+    if (!dialog.open) {dialog.showModal();document.body.classList.add('modal-open');}
+    $('tsSettings').scrollTop = $('tsData').scrollTop = 0;
+  }
+  function closedDetail() {
+    const index = selected;
+    selected = -1;
+    document.body.classList.remove('modal-open');
+    render();
+    $('tsGrid').querySelector(`[data-slot-index="${index}"]`)?.focus({preventScroll:true});
+  }
   // Narrow screens show the settings and the values one at a time.
   function showView(view) {
     $('tsDetail').dataset.view = view;
@@ -237,7 +256,7 @@
     dialog.setAttribute('data-i18n-ignore','');
     dialog.innerHTML = `<header class="ts-dialog-head"><h2>${escape(title)}</h2><button type="button" class="ts-close" aria-label="${escape(ui('copy.close'))}">×</button></header><div class="ts-dialog-body">${body}</div>`;
     dialog.querySelector('.ts-close').addEventListener('click',() => dialog.close());
-    dialog.addEventListener('close',() => {document.body.classList.remove('modal-open');dialog.remove();});
+    dialog.addEventListener('close',() => {document.body.classList.toggle('modal-open',$('tsDetail').open);dialog.remove();});
     window.RangerbookDialog.dismissOutside(dialog);
     document.body.append(dialog);
     document.body.classList.add('modal-open');
@@ -278,7 +297,7 @@
           const {ranger} = await loadRanger(code);
           // Changing the Ranger keeps the equipment that is already in the slot.
           units[index] = {...model.newUnit(ranger),gear:units[index]?.gear || {}};
-          selected = index;setStatus();showView('settings');render();
+          setStatus();openDetail(index,'settings');
         } catch (error) {console.error(error);setStatus(t('loadFailed'),'error');}
       }});
   }
@@ -313,7 +332,6 @@
         dialog.close();setStatus(t('loading'));
         try {
           const imported = team.units.map(model.importUnit), failed = await placeAll(imported.map(x => x.value));
-          selected = units.findIndex(Boolean);
           render();
           setStatus([f('imported',label(team.key)),imported.some(x => x.missing.length) ? t('importGrades') : '',failed ? f('importFailed',failed) : ''].filter(Boolean).join(' '),failed ? 'error' : 'success');
         } catch (error) {console.error(error);setStatus(t('loadFailed'),'error');}
@@ -323,10 +341,6 @@
       body.innerHTML = `<p role="alert">${escape(error.message || t('loadFailed'))}</p>`;
     }
   }
-  function openHelp() {
-    openDialog(t('helpTitle'),`<ul class="ts-help">${['helpFormat','helpInactive','helpBattle','helpStages','helpLevels'].map(key => `<li>${escape(t(key))}</li>`).join('')}</ul>`);
-  }
-
   /* ---------- events ---------- */
   function change(element,final) {
     const unit = units[selected], {field,gearSlot} = element.dataset;
@@ -354,8 +368,7 @@
       const index = Number(event.target.closest('[data-slot-index]')?.dataset.slotIndex ?? NaN);
       if (!Number.isInteger(index)) return;
       if (!units[index]) return pickRanger(index);
-      selected = index;render();
-      $('tsGrid').querySelector(`[data-slot-index="${index}"]`)?.focus({preventScroll:true});
+      openDetail(index);
     });
     $('tsSettings').addEventListener('input',event => change(event.target,false));
     $('tsSettings').addEventListener('change',event => change(event.target,true));
@@ -366,11 +379,13 @@
       if (action === 'pick-ranger') pickRanger(selected);
       else if (action === 'pick-gear') pickGear(gearSlot);
       else if (action === 'remove-gear') {delete units[selected].gear[gearSlot];render();}
-      else if (action === 'remove-ranger') {units[selected] = null;render();}
+      else if (action === 'remove-ranger') {units[selected] = null;$('tsDetail').close();}
     });
     $('tsViews').addEventListener('click',event => {const view = event.target.closest('[data-view]')?.dataset.view;if (view) showView(view);});
     $('tsImport').addEventListener('click',openImport);
-    $('tsHelp').addEventListener('click',openHelp);
+    $('tsDetailClose').addEventListener('click',() => $('tsDetail').close());
+    $('tsDetail').addEventListener('close',closedDetail);
+    window.RangerbookDialog.dismissOutside($('tsDetail'));
     const clear = $('tsClear'), reset = () => {clearTimeout(clearTimer);delete clear.dataset.armed;clear.textContent = t('clear');};
     clear.addEventListener('click',() => {
       if (clear.dataset.armed) {reset();units.fill(null);setStatus();render();return;}
