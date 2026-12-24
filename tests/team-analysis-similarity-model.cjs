@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const js=n=>require(path.join(__dirname,'../assets/js',n));
-const {create,estimateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js'),O=js('team-analysis-overview-model.js');
+const {create,estimateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
 const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
 const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
   stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
@@ -12,7 +12,7 @@ const gear=(code,basic,star=8,condition={kind:'rangerType',value:'AGI'})=>({equi
 const B=['CLN_SKLAVD_PROB_MUL','PRD_SPE_MUL'];
 const equipment=[gear('fan',['ALL_ATK_MUL',...B]),gear('sword',['GATK_MUL',...B]),gear('rod',['HP_MUL',...B]),gear('low',['ALL_ATK_MUL',...B],6),gear('wrong',['ALL_ATK_MUL',...B],8,{kind:'rangerType',value:'INT'})];
 const effects=[{attributeId:1,optionKey:K('PRD_SPE_MUL')},{attributeId:2,optionKey:K('HP_MUL')}];
-const catalogs={rangers,equipment,effects,abilities:[]},helpers={advanced:A.create(catalogs).advanced,limits:O.limits};
+const catalogs={rangers,equipment,effects,abilities:[]},helpers={advanced:A.create(catalogs).advanced};
 const item=(code='fan',attr=1,live=false)=>({itemCode:code,attr4No:code==='low'?0:attr,attr4Value:-18,attr4Unit:'PERCENT',currentAdvancedEnchant:5,attr4ValueGrade:9,currentSkillPlusEnchant:5,currentSpecialEnchant:3,...(live?{attr4Condition:equipment.find(g=>g.equipCode===code).highLevelOptions?.targetCondition}:{})});
 const unit=(unitCode,o={},live=false)=>({unitCode,level:180,talentGrade:4,equipMap:Object.fromEntries(['WEAPON','ARMOR','ACC'].map(s=>[s,{...item(o.gear,o.attr,live),...o.grow}])),...o.unit});
 const team=(codes,o,live)=>codes.map(c=>unit(c,o,live)),ten=[...Array(10)].map((_,i)=>'r'+i);
@@ -30,15 +30,17 @@ const full=of();
 close(full.parts.lineup,.92);for(const part of ['ranger','gear','fit']) close(full.parts[part],1,part);close(full.total,.15*.92+.85);
 assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
 
-// Growth: each detail is relative to the average of the top legends.
+// Ranger growth has fixed steps; equipment growth is relative to the average of the top legends.
 const uniform=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,ten)));
 const lose=(o,points,message)=>close(1-of(o,uniform).total,points/100,message);
-lose({unit:{talentGrade:2}},3.5,'half of the talents');
-lose({unit:{level:144}},13/2,'only the part above 60% of the level cap counts');lose({unit:{level:60}},13);
+for(const [stage,value] of [[0,0],[1,.4],[2,.5],[3,.6],[4,1]]) lose({unit:{talentGrade:stage}},7*(1-value),'talent '+stage);
+for(const [level,value] of [[1,.4],[164,.4],[165,.55],[169,.55],[170,.7],[174,.7],[175,.85],[179,.85],[180,1]]) lose({unit:{level}},13*(1-value),'nine-star level '+level);
+for(const code of ['hyper','ultra']) for(const [level,value] of [[1,.1],[140,.1],[141,.3],[220,.3],[221,.6],[239,.6],[240,1]])
+  close(evaluate(uniform,live(Array(10).fill(code),{unit:{level}})).details.level,value,code+' level '+level);
 lose({grow:{currentAdvancedEnchant:0}},8);lose({grow:{attr4ValueGrade:0}},5);lose({grow:{currentSkillPlusEnchant:0}},3);lose({grow:{currentSpecialEnchant:0}},4);
 assert.ok(of({grow:{currentSpecialEnchant:5}},uniform).total<=1+1e-9,'more than the legend average earns nothing extra');
 const classOf=code=>evaluate(uniform,live(Array(10).fill(code))).details.class;
-for(const [code,value] of [['hyper',.4],['ultra',.35],['base',.15],['low7',0]]) close(classOf(code),value,code);
+for(const [code,value] of [['hyper',.4],['ultra',.4],['base',.15],['low7',0]]) close(classOf(code),value,code);
 
 // Effects: names never matter and a physical-only Ranger treats both attack options alike.
 const fit=o=>of(o).parts.fit;
