@@ -83,6 +83,10 @@ for(const g of catalogs.equipment) {
   }
   await page.locator('#pvpPlayerSearchInput').fill('QA');await page.locator('.pvp-search-suggestion').first().click();
   await page.locator('.ta-bar').first().waitFor();
+  // The list stays closed when the field regains focus or the keyboard repeats the chosen word.
+  await page.locator('#pvpPlayerSearchInput').evaluate(e=>{e.blur();e.focus();e.dispatchEvent(new InputEvent('input',{bubbles:true}));});
+  await page.waitForTimeout(400);assert.equal(await page.locator('#pvpPlayerSearchSuggestions').isVisible(),false);
+  await page.locator('#pvpPlayerSearchInput').evaluate(e=>e.blur());
   if(process.env.QA_TOUCH) {
    assert.ok(await page.evaluate(()=>matchMedia('(hover: none) and (pointer: coarse)').matches));
    for(const theme of ['light','dark']) for(const width of [390,320]) {

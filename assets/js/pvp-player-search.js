@@ -476,6 +476,10 @@
     playerPayload = null;
     window.RangerbookTeamAnalysis?.clear();
     if (!gidMode()) input.value = item.name || "";
+    // A search still waiting or running must not open the list again.
+    window.clearTimeout(searchTimer);
+    ++searchSequence;
+    chosenText = input.value;
     closeSuggestions();
 
     selectedName.textContent = item.name || "未公開名稱";
@@ -514,11 +518,12 @@
   }
 
   input.addEventListener("input", () => {
+    // Some keyboards report the finished word once more after a player is chosen.
+    if (selectedPlayer && input.value === chosenText) return;
     ++searchSequence;
     window.clearTimeout(searchTimer);
     searchItems = [];
-    const currentName = selectedPlayer?.name || "";
-    if (selectedPlayer && (gidMode() || input.value !== currentName)) {
+    if (selectedPlayer) {
       selectedPlayer = null;
       playerQuerySequence++;
       playerPayload = null;
@@ -548,7 +553,7 @@
   });
 
   input.addEventListener("focus", () => {
-    if (input.value.trim() && searchItems.length) {
+    if (!selectedPlayer && input.value.trim() && searchItems.length) {
       renderSuggestions(searchItems);
     }
   });

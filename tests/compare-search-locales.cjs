@@ -55,6 +55,11 @@ assert.deepEqual(index.map(row => row.rangerCode).sort(), fullIds.sort(), "searc
       await page.waitForFunction(count => document.querySelectorAll("#compareLeftSuggestions .compare-suggestion").length === count, expectedBrown.length);
       assert.deepEqual((await list.locator(".compare-suggestion").evaluateAll(nodes => nodes.map(node => node.dataset.id))).sort(), expectedBrown);
       assert.ok(await list.evaluate(el => el.scrollHeight > el.clientHeight), "all matches remain reachable by scrolling");
+      // Clicking elsewhere closes the list; returning to the field shows it again.
+      await page.locator("h1").first().click();
+      assert.equal(await list.isVisible(), false, "a click elsewhere closes the list");
+      await left.click();
+      await list.locator(".compare-suggestion").first().waitFor();
       const target = index.find(row => row.rangerCode === "u1631e-sally");
       // Each official language alias selects the same character on every site locale.
       for (const language of languages) {

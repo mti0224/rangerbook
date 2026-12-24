@@ -158,7 +158,9 @@
     const {ranger} = detail(unit), max = window.RangerbookTeamOverviewModel.limits(ranger)?.max || 1;
     const awakenings = model.awakenings(ranger);
     const talentRows = Array.from({length:MAX_TALENT+1},(_,i) => ({value:i,name:i ? uf('dynamic.talentStage',[i]) : ui('dynamic.talentLocked'),icon:talentIcon(i)}));
-    const focus = document.activeElement?.dataset?.field && [document.activeElement.dataset.field,document.activeElement.dataset.gearSlot || ''];
+    // On phones and tablets, focusing a select opens its menu again right after a choice.
+    const active = document.activeElement, reopens = active?.tagName === 'SELECT' && matchMedia('(pointer: coarse)').matches;
+    const focus = active?.dataset?.field && !reopens && [active.dataset.field,active.dataset.gearSlot || ''];
     $('tsSettings').innerHTML = `<header class="ts-ranger-head"><span class="pvp-player-detail-portrait ranger-icon-portrait"><img src="${rangerImage(unit.code)}" alt="">${icons.element(ranger.elementType)}</span>
         <div class="ts-ranger-name">${icons.category('type',ranger.roleType)}<h3>${escape(game(ranger.nameKey))}</h3></div>
         <div class="ts-gear-actions"><button type="button" class="ts-button" data-action="pick-ranger">${escape(t('change'))}</button><button type="button" class="ts-button" data-action="remove-ranger">${escape(t('remove'))}</button></div></header>
