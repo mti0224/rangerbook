@@ -193,19 +193,10 @@ body.gt-app :is(.endless-stage-card,.endless-entry-card,.labyrinth-stage-card,
   background: var(--gt-row-hover) !important;
   border-color: var(--gt-control-border) !important;
 }
-body.gt-app :is(.endless-stage-table th,.labyrinth-score-table thead th,
-  .compare-table th,.stats-table th,.skill-effect-table thead th,.ability-effect-table thead th,
-  .gear-effect-table thead th,.enemy-skill-effect-table thead th) {
-  background: var(--gt-table-heading) !important;
-  color: var(--muted) !important;
-  border-color: var(--line) !important;
-}
 body.gt-app :is(.endless-line-stat,.extreme-gimmick-timing span) {
   background: var(--gt-control-subtle) !important;
 }
-html[data-theme="dark"] body.gt-app :is(.ranger-category-box,.ranger-ability-list,.ranger-talent-list,
-  .endless-table-wrap,.labyrinth-score-table,.enemy-skill-effect-table,
-  .enemy-skill-meta-table,.ability-effect-table,.skill-effect-table,.skill-meta-table) {
+html[data-theme="dark"] body.gt-app :is(.ranger-category-box,.ranger-ability-list,.ranger-talent-list) {
   background: var(--gt-inset) !important;
   border-color: var(--line) !important;
 }
@@ -258,4 +249,81 @@ html[data-theme="dark"] body.gt-app .admin-tabs button.active {
 html[data-theme="dark"] body.gt-app :is(.pagination-actions button,.pagination-bar button):hover:not(:disabled) {
   background: var(--gt-control-hover) !important;
   color: var(--gt-control-text) !important;
+}
+
+/* Shared table style: a tinted heading, one thin line between rows, no outer frame or column lines.
+   Applies to every table, so new tables need only their own column widths and spacing. */
+html[data-theme] body.gt-app {
+  --gt-table-head-bg: var(--gt-inset);
+}
+/* These cards already use the inset color, so the heading needs the next step up. */
+html[data-theme] body.gt-app :is(.ranger-category-box,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card,.ability-effect,.talent-effect) {
+  --gt-table-head-bg: var(--gt-table-heading);
+}
+html[data-theme] body.gt-app table {
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-collapse: collapse;
+  background: transparent !important;
+  color: var(--text);
+}
+html[data-theme] body.gt-app table :is(th,td) {
+  border-color: var(--line) !important;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+/* PvP tables turn into stacked rows on narrow screens and draw the same line on the row itself. */
+html[data-theme] body.gt-app table:not(.pvp-table) :is(th,td) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html[data-theme] body.gt-app table :is(thead th,.compare-skill-subhead :is(th,td),.talent-boost-icon-row td),
+html[data-theme] body.gt-app .ranger-ranking-table-head {
+  background: var(--gt-table-head-bg) !important;
+  color: var(--muted) !important;
+  font-weight: 700;
+}
+html[data-theme] body.gt-app :is(.compare-table,.endless-stage-info-table) tr:not(.compare-skill-subhead) th {
+  color: var(--muted) !important;
+  font-weight: 700;
+}
+html[data-theme] body.gt-app :is(.skill-effect-table,.enemy-skill-effect-table,.ability-effect-table,.ability-detail-effect-table,.stats-table) tbody th {
+  font-weight: 400;
+}
+html[data-theme] body.gt-app :is(.skill-effect-table,.skill-meta-table,.enemy-skill-effect-table,.enemy-skill-meta-table,
+  .ability-effect-table,.ability-detail-effect-table,.talent-main-table,.talent-main-effect-table,.talent-boost-table,
+  .gear-effect-table,.labyrinth-score-table) :is(th,td) {
+  padding: .5rem .6rem;
+  font-size: .9rem;
+}
+html[data-theme] body.gt-app .endless-stage-info-table th:first-child {
+  padding-left: .85rem;
+}
+html[data-theme] body.gt-app :is(.compare-section > h3,.stats-section > h2) {
+  background: var(--gt-table-heading) !important;
+  color: var(--text) !important;
+}
+/* Cells are transparent, so a long row label must wrap instead of running under the next column. */
+html[data-theme] body.gt-app :is(.compare-table,.stats-table) tbody th {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+}
+/* Cards draw their own divider or edge below a table, so its last row needs no line. */
+html[data-theme] body.gt-app :is(.ranger-category-box,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card) table > tbody > tr:last-child > :is(th,td),
+html[data-theme] body.gt-app :is(.ranger-category-box,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card) table td[rowspan],
+html[data-theme] body.gt-app table:is(.compare-table,.stats-table,.endless-stage-table) > tbody > tr:last-child > :is(th,td) {
+  border-bottom: 0 !important;
+}
+html[data-theme] body.gt-app .hs-production-line-panel .endless-table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+html[data-theme] body.gt-app .compare-table :is(th,td).compare-better {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+}
+html[data-theme="dark"] body.gt-app .compare-table :is(th,td).compare-better {
+  background: #382c20 !important;
+  color: #f0d49c !important;
 }
