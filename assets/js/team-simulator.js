@@ -36,8 +36,8 @@
     return shown.length ? `<span class="ts-bonus">(${escape(shown.join(' '))})</span>` : '';
   };
 
-  // Equipment slots whose settings are folded, for every Ranger alike.
-  const folded = new Set();
+  // Equipment settings start folded. The slots opened here stay open for every Ranger.
+  const opened = new Set();
   const units = Array(TEAM_SIZE).fill(null), details = new Map();
   let model, rangerList, gearList, selected = -1, teamsPromise, importedTeams, clearTimer;
 
@@ -70,13 +70,13 @@
 
   /* The team stays in this tab only, so a reload keeps it and closing the tab removes it. */
   function save() {
-    try {sessionStorage.setItem(STORE,JSON.stringify({units,folded:[...folded]}));} catch (_) {/* Storage is optional. */}
+    try {sessionStorage.setItem(STORE,JSON.stringify({units,opened:[...opened]}));} catch (_) {/* Storage is optional. */}
   }
   async function restore() {
     let stored;
     try {stored = JSON.parse(sessionStorage.getItem(STORE));} catch (_) {return;}
     if (!Array.isArray(stored?.units)) return;
-    if (Array.isArray(stored.folded)) SLOTS.filter(slot => stored.folded.includes(slot)).forEach(slot => folded.add(slot));
+    if (Array.isArray(stored.opened)) SLOTS.filter(slot => stored.opened.includes(slot)).forEach(slot => opened.add(slot));
     await placeAll(stored.units);
   }
   async function placeAll(values) {
@@ -113,6 +113,9 @@
   /* ---------- settings ---------- */
   const options = (rows,value) => rows.map(([key,label]) => `<option value="${escape(key)}"${String(key) === String(value) ? ' selected' : ''}>${escape(label)}</option>`).join('');
   const select = (field,label,rows,value,slot = '') => `<label class="ts-field"><span>${escape(label)}</span><select data-field="${field}"${slot ? ` data-gear-slot="${slot}"` : ''}>${options(rows,value)}</select></label>`;
+  // Icons with a radio button below; the name of the chosen one stands beside the label.
+  const iconChoice = (field,label,rows,value) => `<fieldset class="ts-field ts-icon-field"><legend>${escape(label)} <strong>${escape(rows.find(row => row.value === value)?.name)}</strong></legend>
+    <span class="ts-icon-options">${rows.map(row => `<label class="ts-icon-option" title="${escape(row.name)}">${row.icon ? `<img src="${escape(row.icon)}" alt="">` : '<span class="ts-icon-none" aria-hidden="true">—</span>'}<input type="radio" name="ts-${field}" value="${escape(row.value)}" data-field="${field}" aria-label="${escape(row.name)}"${row.value === value ? ' checked' : ''}></label>`).join('')}</span></fieldset>`;
   const enhanceRows = Array.from({length:MAX_ENCHANT+1},(_,i) => [i,i === MAX_ENCHANT ? 'Max' : '+'+i]);
   const gradeRows = Array.from({length:MAX_GRADE},(_,i) => [i+1,'Lv. '+(i+1)]);
   const line = (label,value,active,note = '') => `<li class="ts-effect${active ? '' : ' ts-off'}"><span>${escape(label)}</span><strong>${escape(value)}</strong>${note ? `<small>${escape(note)}</small>` : ''}</li>`;
@@ -138,8 +141,8 @@
       skill.map(e => line(`${game('CUSTOM:'+e.effectCode)}（${ui(e.dimension === 'DURATION' ? 'table.effectiveDuration' : 'table.coefficient')}）`,signed(e.value,e.unit),e.active,e.active ? '' : offNote('reasonSkill'))).join('')));
     if (spec) html.push(block('Spec+',level('spec')+grade('specBasic','specBasicLevel')+(spec.rolls ? grade('specSpecial','specSpecialLevel') : ''),
       spec.basic.map(e => line(game(e.optionKey),signed(e.value,e.unit),true)).join('')+specialText(spec).map(text => `<li class="ts-effect ts-effect-text">${escape(text)}</li>`).join('')));
-    return `<section class="ts-gear"><header class="ts-gear-head">${gearThumb(unit,slot,effects)}<h4><button type="button" class="ts-fold" data-action="fold-gear" data-gear-slot="${slot}" aria-expanded="${!folded.has(slot)}" aria-controls="tsGear-${slot}"><span><small>${escape(label)}</small><strong>${escape(game(gear.nameKey))}</strong></span></button></h4>
-      <div class="ts-gear-actions"><button type="button" class="ts-button" data-action="pick-gear" data-gear-slot="${slot}">${escape(t('change'))}</button><button type="button" class="ts-button" data-action="remove-gear" data-gear-slot="${slot}">${escape(t('remove'))}</button></div></header><div id="tsGear-${slot}"${folded.has(slot) ? ' hidden' : ''}>${html.join('')}</div></section>`;
+    return `<section class="ts-gear"><header class="ts-gear-head">${gearThumb(unit,slot,effects)}<h4><button type="button" class="ts-fold" data-action="fold-gear" data-gear-slot="${slot}" aria-expanded="${opened.has(slot)}" aria-controls="tsGear-${slot}"><span><small>${escape(label)}</small><strong>${escape(game(gear.nameKey))}</strong></span></button></h4>
+      <div class="ts-gear-actions"><button type="button" class="ts-button" data-action="pick-gear" data-gear-slot="${slot}">${escape(t('change'))}</button><button type="button" class="ts-button" data-action="remove-gear" data-gear-slot="${slot}">${escape(t('remove'))}</button></div></header><div id="tsGear-${slot}"${opened.has(slot) ? '' : ' hidden'}>${html.join('')}</div></section>`;
   }
   function specialText(spec) {
     return spec.special.map(e => {
@@ -154,17 +157,17 @@
   function renderSettings(unit,result) {
     const {ranger} = detail(unit), max = window.RangerbookTeamOverviewModel.limits(ranger)?.max || 1;
     const awakenings = ranger.awakeningAbilities || [];
-    const talentRows = Array.from({length:MAX_TALENT+1},(_,i) => [i,i ? uf('dynamic.talentStage',[i]) : ui('dynamic.talentLocked')]);
+    const talentRows = Array.from({length:MAX_TALENT+1},(_,i) => ({value:i,name:i ? uf('dynamic.talentStage',[i]) : ui('dynamic.talentLocked'),icon:talentIcon(i)}));
     const focus = document.activeElement?.dataset?.field && [document.activeElement.dataset.field,document.activeElement.dataset.gearSlot || ''];
     $('tsSettings').innerHTML = `<header class="ts-ranger-head"><span class="pvp-player-detail-portrait ranger-icon-portrait"><img src="${rangerImage(unit.code)}" alt="">${icons.element(ranger.elementType)}</span>
-        <div><h3>${escape(game(ranger.nameKey))}</h3><span class="ts-ranger-tags">${icons.category('type',ranger.roleType)}${starImage(ranger,'ts-star')}</span></div>
+        <div class="ts-ranger-name">${icons.category('type',ranger.roleType)}<h3>${escape(game(ranger.nameKey))}</h3></div>
         <div class="ts-gear-actions"><button type="button" class="ts-button" data-action="pick-ranger">${escape(t('change'))}</button><button type="button" class="ts-button" data-action="remove-ranger">${escape(t('remove'))}</button></div></header>
       <div class="ts-fields ts-ranger-fields">
         <label class="ts-field ts-level"><span>${escape(ui('copy.level'))}（1–${max}）</span><span class="ts-level-inputs"><input type="range" min="1" max="${max}" value="${unit.level}" data-field="unitLevel" aria-label="${escape(ui('copy.level'))}"><input type="number" min="1" max="${max}" value="${unit.level}" data-field="unitLevelNumber" aria-label="${escape(ui('copy.level'))}"></span></label>
-        ${ranger.talents ? select('talent',t('talentStage'),talentRows,unit.talent) : `<p class="ts-field ts-note">${escape(t('noTalent'))}</p>`}
-        ${awakenings.length ? select('awake',ui('copy.awakened.abilities'),[['',t('awakeNone')],...awakenings.map(a => [a.abilityCode,abilityName(unit,a.abilityCode)])],unit.awake) : `<p class="ts-field ts-note">${escape(t('noAwake'))}</p>`}
+        ${ranger.talents ? iconChoice('talent',t('talentStage'),talentRows,unit.talent) : `<p class="ts-field ts-note">${escape(t('noTalent'))}</p>`}
+        ${awakenings.length ? iconChoice('awake',ui('copy.awakened.abilities'),[{value:'',name:t('awakeNone')},...awakenings.map(a => ({value:a.abilityCode,name:abilityName(unit,a.abilityCode),icon:abilityIcon(detail(unit).abilities[a.abilityCode]?.icon)}))],unit.awake) : `<p class="ts-field ts-note">${escape(t('noAwake'))}</p>`}
       </div>${SLOTS.map(slot => gearSettings(unit,slot,result.gear[slot])).join('')}`;
-    if (focus) [...$('tsSettings').querySelectorAll('[data-field]')].find(el => el.dataset.field === focus[0] && (el.dataset.gearSlot || '') === focus[1])?.focus({preventScroll:true});
+    if (focus) [...$('tsSettings').querySelectorAll('[data-field]')].find(el => el.dataset.field === focus[0] && (el.type !== 'radio' || el.checked) && (el.dataset.gearSlot || '') === focus[1])?.focus({preventScroll:true});
   }
 
   /* ---------- calculated values ---------- */
@@ -186,10 +189,9 @@
       ${effects.map((e,i) => `<tr><td>${escape(game('CUSTOM:'+e.effect.effectCode))}</td><td>${cell(group[i]?.['係數'],bonusHtml([[e.magnitude,'PERCENT']]))}</td><td>${cell(group[i]?.['有效時間'],bonusHtml([[e.duration,'SECOND']]))}</td></tr>`).join('')}</tbody></table></div></article>`;
   }
   function talentHtml(result) {
-    const rows = [...result.majors.map(m => ({step:m.talentStep,active:m.active,text:[game(m.descriptionKey || m.activationConditionKey),
-      `${ui('table.probability')} ${plain(m.activationChancePercent)}%`,m.effects.map(e => game(e.localizedEffect)).join('、')].filter(Boolean).join('｜')})),
+    const rows = [...result.majors.map(m => ({step:m.talentStep,active:m.active,text:game(m.descriptionKey)})),
       ...result.enhancements.map(e => ({step:e.talentStep,active:e.active,text:game(e.localizedEffect)}))].sort((a,b) => a.step-b.step);
-    return `<ul class="ts-talents">${rows.map(r => `<li class="${r.active ? '' : 'ts-off'}"><img src="${talentIcon(r.step)}" alt="${escape(uf('dynamic.talentStage',[r.step]))}"><span>${escape(r.text)}${r.active ? '' : `<small>${escape(offNote('reasonTalent'))}</small>`}</span></li>`).join('')}</ul>`;
+    return `<ul class="ts-talents ts-talent-list">${rows.map(r => `<li class="${r.active ? '' : 'ts-off'}"><img src="${talentIcon(r.step)}" alt="${escape(uf('dynamic.talentStage',[r.step]))}"><span>${escape(r.text)}${r.active ? '' : `<small>${escape(offNote('reasonTalent'))}</small>`}</span></li>`).join('')}</ul>`;
   }
   function abilityHtml(unit,ranger) {
     const {abilities} = detail(unit), codes = [...(ranger.abilityCodes || []),...(unit.awake ? [unit.awake] : [])];
@@ -313,7 +315,7 @@
         `<label class="ts-check"><input type="checkbox" data-filter="usable"><span>${escape(t('usableOnly'))}</span></label>`,
       test:({item},v) => (!v.star || item.starGrade === Number(v.star)) && (!v.condition || item.highLevelOptions?.targetCondition?.value === v.condition) && (!v.usable || usable(item)),
       card:({item,code,name}) => `<button type="button" class="ts-choice${item.highLevelOptions && !usable(item) ? ' ts-off' : ''}" data-code="${escape(code)}" title="${escape(name)}"><span class="ts-choice-image"><img src="${gearIcon(code)}" alt="" loading="lazy">${starImage(item,'pvp-player-unit-star')}</span><span>${escape(name)}</span><small>${escape(conditionText(item.highLevelOptions?.targetCondition))}</small></button>`,
-      choose:code => {unit.gear[slot] = model.newGear(code);folded.delete(slot);render();}});
+      choose:code => {unit.gear[slot] = model.newGear(code);render();}});
   }
 
   /* ---------- import ---------- */
@@ -384,8 +386,8 @@
       if (action === 'pick-ranger') pickRanger(selected);
       else if (action === 'pick-gear') pickGear(gearSlot);
       else if (action === 'fold-gear') {
-        const open = folded.delete(gearSlot);
-        if (!open) folded.add(gearSlot);
+        const open = !opened.delete(gearSlot);
+        if (open) opened.add(gearSlot);
         button.setAttribute('aria-expanded',open);
         $('tsGear-'+gearSlot).hidden = !open;
         save();

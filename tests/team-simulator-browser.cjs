@@ -75,7 +75,10 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       const rate=page.locator('#tsData .ts-skill').first().locator('dd').first();
       assert.equal(await rate.textContent(),'30%(+15%)');
       assert.equal(await rate.locator('.ts-bonus').evaluate(e=>getComputedStyle(e).color),'rgb(200, 30, 30)');
-      await page.locator('[data-field=talent]').selectOption('0');
+      assert.equal(await page.locator('#tsSettings [data-field=talent]').count(),5);assert.equal(await page.locator('#tsSettings .ts-ranger-head').locator('img[src*=star_layer]').count(),0);
+      // The major talent shows the game's own sentence only.
+      assert.doesNotMatch(await page.locator('#tsData .ts-talent-list li').first().innerText(),/｜/);
+      await page.locator('[data-field=talent][value="0"]').check();
       assert.equal(await rate.textContent(),'30%');
       assert.equal(await page.locator('#tsData .ts-talents .ts-off').count(),4);
       const hp=page.locator('[data-stat=hp] dd'),before=await hp.textContent();
@@ -90,10 +93,12 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       }
       await page.locator('[data-field=unitLevelNumber]').fill('');await page.locator('[data-field=unitLevelNumber]').fill('999');await page.keyboard.press('Tab');
       assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'180');assert.equal(await hp.textContent(),before);
-      await page.locator('[data-field=awake]').selectOption('aab218_revive');assert.equal(await page.locator('#tsData .ts-talents em').count(),1);
+      await page.locator('[data-field=awake][value=aab218_revive]').check();assert.equal(await page.locator('#tsData .ts-talents em').count(),1);
       // INT weapon works on this Ranger, an AGI armour does not.
       await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.locator('.ts-picker .ts-search').waitFor();
       await page.locator('.ts-picker [data-filter=star]').selectOption('9');await page.locator('.ts-picker [data-code=eq_2612_wpn_39]').click();
+      const fold=page.locator('[data-action=fold-gear][data-gear-slot=WEAPON]'),body=page.locator('#tsGear-WEAPON');
+      assert.equal(await body.isVisible(),false,'equipment starts folded');await fold.click();
       const option='EQUIP:GEAR_FILTER_SKL_PROB_MUL_nm';
       await page.locator('[data-field=option][data-gear-slot=WEAPON]').selectOption(option);assert.equal(await rate.textContent(),'30%(+40%)');
       await page.locator('[data-field="grade:advanced"]').selectOption('1');assert.equal(await rate.textContent(),'30%(+31%)');
@@ -120,15 +125,9 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       // A reload keeps the team.
       await page.reload();await analysis.locator('.ta-columns').waitFor();
       await page.locator('[data-slot-index="3"]').click();await page.locator('#tsDetail').waitFor();assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'2');
-      // Folding hides one item's settings only. A reload keeps it, a new item opens it again.
-      const fold=page.locator('[data-action=fold-gear][data-gear-slot=WEAPON]'),body=page.locator('#tsGear-WEAPON');
-      assert.equal(await body.isVisible(),true);await fold.click();
-      assert.deepEqual([await fold.getAttribute('aria-expanded'),await body.isVisible(),await page.locator('#tsGear-ARMOR').isVisible(),await page.locator('#tsDetail').isVisible()],['false',false,true,true]);
-      await page.keyboard.press('Escape');await page.locator('#tsDetail').waitFor({state:'hidden'});
-      await page.reload();await analysis.locator('.ta-columns').waitFor();await page.locator('[data-slot-index="3"]').click();await page.locator('#tsDetail').waitFor();
-      assert.equal(await body.isVisible(),false);await fold.click();assert.equal(await body.isVisible(),true);await fold.click();
-      await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.locator('.ts-picker [data-code]').first().click();
-      assert.equal(await body.isVisible(),true);await fold.click();
+      // A reload keeps the opened item, and folding hides one item's settings only.
+      assert.deepEqual([await fold.getAttribute('aria-expanded'),await body.isVisible(),await page.locator('#tsGear-ARMOR').isVisible()],['true',true,false]);
+      await fold.click();assert.deepEqual([await body.isVisible(),await page.locator('#tsDetail').isVisible()],[false,true]);
       // Import: every own team except the guild war team, and nothing is written.
       await page.keyboard.press('Escape');await page.locator('#tsDetail').waitFor({state:'hidden'});
       await page.locator('#tsImport').click();await page.locator('[data-team]').first().waitFor();
@@ -137,7 +136,9 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await analysis.locator('.ta-sim-total').waitFor();assert.ok(parseInt(await score())>parseInt(one),'three legend Rangers score higher than one');
       await page.locator('[data-slot-index="0"]').click();await page.locator('#tsDetail').waitFor();
       assert.equal(await body.isVisible(),false,'folding applies to every Ranger');await fold.click();
-      assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'171');assert.equal(await page.locator('[data-field=awake]').inputValue(),'aab218_revive');
+      const columns=await page.locator('#tsData .ts-table').evaluateAll(n=>n.map(x=>[...x.querySelectorAll('th')].map(h=>Math.round(h.getBoundingClientRect().width)).join()));
+      assert.ok(columns.length>1&&new Set(columns).size===1,columns.join(' '));
+      assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'171');assert.equal(await page.locator('[data-field=awake]:checked').inputValue(),'aab218_revive');
       assert.equal(await page.locator('[data-field="grade:advanced"][data-gear-slot=WEAPON]').inputValue(),'9');
       assert.ok(calls.every(c=>c.startsWith('GET ')||c.startsWith('OPTIONS ')),calls.join());
       const text=await page.locator('main').innerText();
@@ -170,7 +171,9 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.locator('#tsImport').click();await page.locator('[data-team=pvpteam]').click();await page.locator('.ta-columns').waitFor();
       await page.waitForLoadState('networkidle');await page.screenshot({path:path.join(shots,name+'.png'),fullPage:true});
       await page.locator('[data-slot-index="0"]').click();await page.waitForTimeout(800);if(await page.locator('#tsViews').isVisible())await page.locator('#tsViews [data-view=settings]').click();
-      await page.locator('[data-action=fold-gear][data-gear-slot=WEAPON]').click();await page.screenshot({path:path.join(shots,name+'-dialog.png')});
+      await page.screenshot({path:path.join(shots,name+'-dialog.png')});
+      if(await page.locator('#tsViews').isVisible())await page.locator('#tsViews [data-view=data]').click();
+      await page.locator('#tsData .ts-skill').first().scrollIntoViewIfNeeded();await page.locator('#tsData').evaluate(e=>{e.scrollTop=e.querySelector('.ts-skill').offsetTop-120;});await page.waitForTimeout(300);await page.screenshot({path:path.join(shots,name+'-data.png')});
       if(name==='desktop-zh'){await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.waitForTimeout(1500);await page.screenshot({path:path.join(shots,'picker-zh.png')});}
       await context.close();
     }

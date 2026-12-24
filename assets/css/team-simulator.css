@@ -36,8 +36,7 @@ body.gt-app .ts-empty-slot { display:flex; flex-direction:column; align-items:ce
 .ts-ranger-head .pvp-player-detail-portrait { width:4.5rem; height:4.5rem; margin:0; }
 .ts-ranger-head .pvp-player-detail-portrait > img:first-child { width:100%; height:100%; object-fit:contain; border-radius:.7rem; background:var(--soft); }
 .ts-ranger-head h3, #tsData > h3 { margin:0; font-size:1.1rem; overflow-wrap:anywhere; }
-.ts-ranger-tags { display:flex; align-items:center; gap:.5rem; margin-top:.3rem; }
-.ts-star { height:1.1rem; width:auto; }
+.ts-ranger-name { display:flex; align-items:center; gap:.5rem; min-width:0; }
 .ts-gear-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.35rem; }
 .ts-gear { margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line); }
 .ts-gear-empty { display:flex; align-items:center; justify-content:space-between; }
@@ -57,6 +56,15 @@ body.gt-app .ts-fold:hover { background:var(--gt-control-hover); }
 .ts-field { display:grid; gap:.2rem; min-width:0; font-size:.78rem; }
 .ts-field > span:first-child { color:var(--muted); }
 .ts-field :is(select,input[type=number]), .ts-picker-filters :is(select,input[type=search]) { width:100%; min-width:0; min-height:2.4rem; padding:.3rem .5rem; border:1px solid var(--gt-control-border,var(--line)); border-radius:.5rem; background:var(--panel); color:var(--text); font:inherit; font-size:.88rem; }
+.ts-icon-field { grid-column:1/-1; margin:0; padding:0; border:0; }
+.ts-icon-field legend { margin-bottom:.35rem; padding:0; color:var(--muted); }
+.ts-icon-field legend strong { margin-inline-start:.35rem; color:var(--text); }
+.ts-icon-options { display:flex; flex-wrap:wrap; gap:.4rem; }
+.ts-icon-option { display:grid; justify-items:center; gap:.3rem; min-width:3.1rem; padding:.4rem; border:1px solid var(--line); border-radius:.6rem; background:var(--bg); cursor:pointer; }
+.ts-icon-option:has(:checked) { border-color:var(--primary); background:var(--gt-control-selected); }
+.ts-icon-option:has(:focus-visible) { outline:2px solid var(--primary); outline-offset:2px; }
+.ts-icon-option > :is(img,.ts-icon-none) { display:grid; place-items:center; width:2.2rem; height:2.2rem; object-fit:contain; color:var(--muted); }
+.ts-icon-option input[type=radio] { width:1rem; height:1rem; min-height:0; margin:0; padding:0; outline:0; }
 .ts-level { grid-column:1/-1; }
 .ts-level-inputs { display:grid; grid-template-columns:minmax(0,1fr) 5rem; align-items:center; gap:.7rem; }
 /* Without the shared input padding the thumb reaches both ends of the track. */
@@ -77,13 +85,17 @@ body.gt-app .ts-detail .ts-level input[type=range] { width:100%; margin:0; paddi
 .ts-skill { margin-top:.7rem; padding:.7rem; border:1px solid var(--line); border-radius:.7rem; }
 .ts-skill h5 { margin:0 0 .5rem; font-size:.9rem; }
 .ts-table-wrap { margin-top:.6rem; overflow-x:auto; }
-.ts-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+.ts-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.82rem; }
 .ts-table :is(th,td) { padding:.4rem .45rem; border-bottom:1px solid var(--line); text-align:start; vertical-align:top; }
-.ts-table th { color:var(--muted); font-weight:700; white-space:nowrap; }
-.ts-table td:first-child { min-width:7rem; }
+/* Fixed shares keep the columns of every skill in line. */
+.ts-table th { color:var(--muted); font-weight:700; }
+.ts-table th:first-child { width:41%; }
+.ts-table th:last-child { width:24%; }
+.ts-table td { overflow-wrap:anywhere; }
 .ts-value { font-variant-numeric:tabular-nums; }
 .ts-talents { display:grid; gap:.6rem; margin:0; padding:0; list-style:none; font-size:.85rem; }
 .ts-talents li { display:grid; grid-template-columns:2rem minmax(0,1fr); align-items:start; gap:.6rem; }
+.ts-talent-list li { align-items:center; }
 .ts-talents img { width:2rem; height:2rem; object-fit:contain; }
 .ts-talents small { display:block; color:var(--muted); line-height:1.45; }
 .ts-talents em { margin-inline-start:.4rem; padding:.05rem .4rem; border-radius:.35rem; background:var(--soft); font-size:.72rem; font-style:normal; }
