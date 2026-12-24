@@ -94,6 +94,10 @@ assert.deepEqual(team.overview.distribution.talent.map(t=>[t.key,t.count]),[['0'
 
 const unitRow={unitCode:'x'};
 assert.deepEqual(Model.importableTeams({guildwar:[unitRow],pvpteam:[],team1:[unitRow],team2:{A:[unitRow],B:[unitRow]}}).map(t=>[t.key,t.units.length]),[['team1',1],['team2',2]]);
+// Only nine-star Rangers awaken, and the first ability applies without a known choice.
+const firstAwake=tree.awakeningAbilities[0].abilityCode,secondAwake=tree.awakeningAbilities[1].abilityCode;
+assert.deepEqual([undefined,'nope',secondAwake].map(awake=>model.cleanUnit({awake,gear:{}},tree).awake),[firstAwake,firstAwake,secondAwake]);
+assert.equal(model.newUnit(tree).awake,firstAwake);assert.equal(model.newUnit({...tree,starGrade:8}).awake,'');
 assert.equal(model.cleanUnit({level:999,talent:9,awake:'nope',gear:{ARMOR:{code:'eq_wpn_test_9999'}}},tree).level,180);
 // An exported unit carries everything that the legend comparison reads from the member API.
 const exported=model.exportUnit(state),sent={...source};
