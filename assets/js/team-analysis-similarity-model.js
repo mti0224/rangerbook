@@ -166,7 +166,7 @@
         .sort((a,b) => b.overlap-a.overlap).slice(0,NEAREST);
       const filled = Math.min(1,team.length/TEAM_SIZE);
       const fits = [team.map(u => basicScore(u,exclude)),team.map(u => kindScore(u,exclude))].map(a => mean(a.filter(x => x !== null))).filter(x => x !== null);
-      const details = {...relative(team),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 0)*filled};
+      const details = {...relative(team),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 1)*filled};
       const parts = Object.fromEntries(Object.entries(WEIGHTS).map(([part,weights]) => {
         const keys = Object.keys(weights);
         return [part,sum(keys.map(k => weights[k]*details[k]))/sum(Object.values(weights))];

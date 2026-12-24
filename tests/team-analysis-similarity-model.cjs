@@ -53,6 +53,8 @@ close(evaluate(model,bare).parts.gear,.9);close(evaluate(model,bare).parts.fit,.
 const unknown=live(ten);unknown[0].equipMap.WEAPON.itemCode='future-item';
 close(evaluate(model,unknown).parts.fit,1,'missing source data is not penalized');close(evaluate(model,unknown).parts.gear,1);
 assert.equal(evaluate(model,unknown).activation.total,29);
+const unread=live(ten);for(const u of unread) for(const g of Object.values(u.equipMap)) g.itemCode='future-item';
+close(evaluate(model,unread).parts.fit,1,'a team without any source data is not penalized either');
 // Advanced effects may sit on any slot, and each copy counts once.
 const wear=attrs=>ten.map(c=>{const u=unit(c,{},true);['WEAPON','ARMOR','ACC'].forEach((s,i)=>{u.equipMap[s].attr4No=attrs[i];});return u;});
 const pooled=create(catalogs,helpers,[...Array(6)].map((_,i)=>({rank:i+1,teams:{pvpteam:wear([1,1,2])}})));
