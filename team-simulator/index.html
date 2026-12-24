@@ -34,7 +34,8 @@
   <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261014-toggle1">
   <link rel="stylesheet" href="../assets/css/pvp-player-teams.css?v=20261222-level1">
   <link rel="stylesheet" href="../assets/css/ranger-unit-icons.css?v=20261108-3">
-  <link rel="stylesheet" href="../assets/css/team-simulator.css?v=20261224-simulator1">
+  <link rel="stylesheet" href="../assets/css/team-analysis.css?v=20261224-gear6b">
+  <link rel="stylesheet" href="../assets/css/team-simulator.css?v=20261224-simulator3">
 </head>
 <body class="gt-app">
   <div id="site-header"></div>
@@ -46,37 +47,45 @@
     </section>
     <p id="tsGate" class="ts-panel" data-i18n="simulator.loading">載入中…</p>
     <div id="teamSimulator" class="team-simulator" hidden>
-      <p id="tsStatus" class="ts-status" role="status" aria-live="polite"></p>
+      <p id="tsStatus" class="ts-status" data-ts-status role="status" aria-live="polite"></p>
       <div id="tsContent" hidden>
         <section class="ts-panel">
           <header class="ts-toolbar">
             <h2 data-i18n="simulator.team">模擬隊伍</h2>
             <button type="button" id="tsImport" class="ts-button" data-i18n="simulator.import">匯入我的隊伍</button>
             <button type="button" id="tsClear" class="ts-button" data-i18n-ignore><span data-i18n="simulator.clear">清空隊伍</span></button>
-            <button type="button" id="tsHelp" class="ts-button" data-i18n="simulator.help">計算說明</button>
           </header>
           <div id="tsGrid" class="pvp-player-team-grid" data-i18n-ignore></div>
-          <p id="tsHint" class="ts-note" data-i18n="simulator.hint">點擊上方的角色，調整條件並查看數據。</p>
+          <p id="tsHint" class="ts-note" data-i18n="simulator.hint">點擊角色可調整條件並查看數據。</p>
         </section>
-        <div id="tsDetail" class="ts-detail" data-view="data" data-i18n-ignore hidden>
-          <div id="tsViews" class="ts-views">
-            <button type="button" class="ts-button" data-view="data" data-i18n="simulator.data" aria-pressed="true">角色數據</button>
-            <button type="button" class="ts-button" data-view="settings" data-i18n="simulator.settings" aria-pressed="false">調整條件</button>
-          </div>
-          <section id="tsSettings" class="ts-panel"></section>
-          <section id="tsData" class="ts-panel"></section>
-        </div>
+        <section id="pvpPlayerTeamAnalysis" class="team-analysis" data-i18n-ignore hidden></section>
       </div>
+      <dialog id="tsDetail" class="ts-dialog ts-detail" data-view="settings" aria-labelledby="tsDetailTitle">
+        <header class="ts-dialog-head">
+          <h2 id="tsDetailTitle" data-i18n="simulator.detail">角色設定</h2>
+          <button type="button" id="tsDetailClose" class="ts-close" data-i18n-aria-label="copy.close" aria-label="關閉">×</button>
+        </header>
+        <div id="tsViews" class="ts-views">
+          <button type="button" class="ts-button" data-view="settings" data-i18n="simulator.settings" aria-pressed="true">調整條件</button>
+          <button type="button" class="ts-button" data-view="data" data-i18n="simulator.data" aria-pressed="false">角色數據</button>
+        </div>
+        <p class="ts-status" data-ts-status role="status" aria-live="polite"></p>
+        <div class="ts-detail-panels" data-i18n-ignore>
+          <section id="tsSettings"></section>
+          <section id="tsData"></section>
+        </div>
+      </dialog>
     </div>
   </main>
-  <script src="../assets/js/v2-data.js?v=20261224-simulator1"></script>
+  <script src="../assets/js/v2-data.js?v=20261224-simulator3"></script>
   <script src="../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
-  <script src="../assets/js/site.js?v=20261224-simulator1"></script>
+  <script src="../assets/js/site.js?v=20261224-simulator3"></script>
   <script src="../assets/js/admin-auth.js"></script>
   <script src="../assets/js/dialog-dismiss.js?v=20261222-dismiss1"></script>
   <script src="../assets/js/team-analysis-model.js?v=20261018-singlehit1"></script>
   <script src="../assets/js/team-analysis-overview-model.js?v=20261018-overview1"></script>
-  <script src="../assets/js/team-simulator-model.js?v=20261224-simulator1"></script>
-  <script src="../assets/js/team-simulator.js?v=20261224-simulator2"></script>
+  <script src="../assets/js/team-simulator-model.js?v=20261224-simulator3"></script>
+  <script src="../assets/js/team-analysis.js?v=20261224-simulator3"></script>
+  <script src="../assets/js/team-simulator.js?v=20261224-simulator3"></script>
 </body>
 </html>

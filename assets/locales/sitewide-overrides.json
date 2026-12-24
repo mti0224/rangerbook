@@ -4039,13 +4039,6 @@
     "jp": "もう一度押すと空になります"
   },
   {
-    "key": "UI:simulator.help",
-    "zh_TW": "計算說明",
-    "en": "How values are calculated",
-    "th": "คำอธิบายการคำนวณ",
-    "jp": "計算について"
-  },
-  {
     "key": "UI:simulator.addRanger",
     "zh_TW": "新增角色",
     "en": "Add Ranger",
@@ -4061,10 +4054,10 @@
   },
   {
     "key": "UI:simulator.hint",
-    "zh_TW": "點擊上方的角色，調整條件並查看數據。",
-    "en": "Select a Ranger above to adjust it and see its stats.",
-    "th": "เลือกเรนเจอร์ด้านบนเพื่อปรับเงื่อนไขและดูค่าสถานะ",
-    "jp": "上のレンジャーを選ぶと、条件の調整とデータの確認ができます。"
+    "zh_TW": "點擊角色可調整條件並查看數據。",
+    "en": "Select a Ranger to adjust it and see its stats.",
+    "th": "เลือกเรนเจอร์เพื่อปรับเงื่อนไขและดูค่าสถานะ",
+    "jp": "レンジャーを選ぶと、条件の調整とデータの確認ができます。"
   },
   {
     "key": "UI:simulator.chooseRanger",
@@ -4333,48 +4326,6 @@
     "jp": "%N1体のレンジャーを読み込めませんでした。"
   },
   {
-    "key": "UI:simulator.helpTitle",
-    "zh_TW": "計算說明",
-    "en": "How values are calculated",
-    "th": "คำอธิบายการคำนวณ",
-    "jp": "計算について"
-  },
-  {
-    "key": "UI:simulator.helpFormat",
-    "zh_TW": "數值以「原始數值(+N)」呈現。原始數值是角色在目前等級的數值，紅字是裝備與才能的加成。",
-    "en": "Values are shown as \"original (+N)\". The original is the Ranger's value at the current level; the red part comes from equipment and talents.",
-    "th": "ค่าจะแสดงเป็น \"ค่าเดิม(+N)\" ค่าเดิมคือค่าของเรนเจอร์ที่เลเวลปัจจุบัน ส่วนตัวอักษรสีแดงคือโบนัสจากอุปกรณ์และพรสวรรค์",
-    "jp": "数値は「元の値(+N)」で表示します。元の値は現在のレベルでの値、赤字は装備と才能による加算です。"
-  },
-  {
-    "key": "UI:simulator.helpInactive",
-    "zh_TW": "變暗的效果無法觸發，不計入數據。例如角色不符合高級效果的條件，或技能沒有 Skill+ 對應的效果。",
-    "en": "Dimmed effects cannot work and are not counted, for example when the Ranger does not meet a High-Level Option's condition or has no skill effect that matches Skill+.",
-    "th": "เอฟเฟกต์ที่จางลงจะไม่ทำงานและไม่ถูกนำมาคำนวณ เช่น เรนเจอร์ไม่ตรงเงื่อนไขของตัวเลือกขั้นสูง หรือสกิลไม่มีเอฟเฟกต์ที่ตรงกับ Skill+",
-    "jp": "暗く表示された効果は発動せず、データに含まれません。上級オプションの条件を満たさない場合や、Skill+に対応するスキル効果がない場合などです。"
-  },
-  {
-    "key": "UI:simulator.helpBattle",
-    "zh_TW": "需要在戰鬥中達成條件的才能、Spec+特殊效果、能力與隊伍能力只列出內容，不計入數據。",
-    "en": "Talents, Spec+ Special Options, abilities and team abilities that depend on the battle are listed but not counted.",
-    "th": "พรสวรรค์ ตัวเลือกพิเศษของ Spec+ ความสามารถ และความสามารถทีมที่ขึ้นกับการต่อสู้จะแสดงไว้เท่านั้น ไม่ถูกนำมาคำนวณ",
-    "jp": "戦闘中の条件で発動する才能、Spec+の特殊オプション、アビリティ、チームアビリティは内容のみ表示し、データに含みません。"
-  },
-  {
-    "key": "UI:simulator.helpStages",
-    "zh_TW": "強化有先後順序：前一階段達到 Max 才能強化下一階段，調整時會自動帶入。",
-    "en": "Enhancement stages open in order: each needs the previous one at Max. The page adjusts them for you.",
-    "th": "การเสริมพลังมีลำดับ ต้องให้ขั้นก่อนหน้าเป็น Max ก่อนจึงเสริมขั้นถัดไปได้ ระบบจะปรับให้อัตโนมัติ",
-    "jp": "強化には順番があり、前の段階がMaxになると次の段階を強化できます。調整時は自動で反映されます。"
-  },
-  {
-    "key": "UI:simulator.helpLevels",
-    "zh_TW": "效果等級 Lv. 1 為該效果的最低初始值，Lv. 10 為最高初始值。",
-    "en": "Effect level 1 is the lowest starting value of an effect and level 10 the highest.",
-    "th": "ระดับเอฟเฟกต์ Lv. 1 คือค่าเริ่มต้นต่ำสุด และ Lv. 10 คือค่าเริ่มต้นสูงสุด",
-    "jp": "効果レベルはLv. 1が初期値の最低、Lv. 10が最高です。"
-  },
-  {
     "key": "UI:simulator.settings",
     "zh_TW": "調整條件",
     "en": "Adjust",
@@ -4387,5 +4338,12 @@
     "en": "Team simulator | LINE Rangers Database",
     "th": "จำลองทีม | LINE Rangers Database",
     "jp": "チームシミュレーター｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:simulator.detail",
+    "zh_TW": "角色設定",
+    "en": "Ranger setup",
+    "th": "ตั้งค่าเรนเจอร์",
+    "jp": "レンジャー設定"
   }
 ]

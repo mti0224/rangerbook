@@ -205,7 +205,41 @@
         })}));
       return {stats,others,skills,gear,majors,enhancements};
     }
-    return {newUnit,newGear,cleanUnit,importUnit,setLevel,calculate,advancedOptions,stagesOf,gear:code => equipment.get(code)};
+    /* The team analysis of the simulated team. The analysis models read player data, so every slot
+       becomes one player unit with a code of its own: the same Ranger can appear twice with
+       different equipment. All values are the calculated ones, including Spec+ basic options. */
+    function analyzeTeam(units,rangers,abilities = []) {
+      const results = units.map((unit,i) => calculate(unit,rangers[i]));
+      const total = (result,...ids) => ids.reduce((n,id) => {const row = result.stats.find(s => s.id === id);return row ? n+row.base+row.bonus : n;},0);
+      const other = (result,code) => result.others.find(o => effectCode(o.optionKey) === code)?.bonus || 0;
+      const specPoints = (result,code) => SLOTS.flatMap(slot => result.gear[slot]?.spec?.basic || [])
+        .filter(e => effectCode(e.optionKey) === code).reduce((n,e) => n+e.value,0);
+      const members = rangers.map((ranger,i) => ({...ranger,rangerCode:'slot'+i,stats:{...ranger.stats,
+        skillDodgeChancePercent:Number(ranger.stats.skillDodgeChancePercent || 0)+specPoints(results[i],'SKLAVD_PROB_MUL'),
+        skillResistancePercent:Number(ranger.stats.skillResistancePercent || 0)+specPoints(results[i],'SKLRE_PROB_MUL')}}));
+      const sources = units.map((unit,i) => ({unitCode:'slot'+i,level:unit.level,talentGrade:unit.talent,awakeAbilityCode:unit.awake,
+        equipMap:Object.fromEntries(SLOTS.filter(slot => results[i].gear[slot]).map(slot => {
+          const {gear,basic,advanced} = results[i].gear[slot];
+          return [slot,{itemCode:gear.equipCode,normalOptions:basic.map(({optionKey,value,unit}) => ({optionKey,value,unit})),
+            ...(advanced ? {attr4No:1,attr4OptionKey:advanced.optionKey,attr4Condition:advanced.condition,attr4Value:advanced.value,attr4Unit:advanced.unit} : {})}];
+        }))}));
+      const team = {rangers:members,equipment:catalogs.equipment,effects:[],abilities};
+      const result = analysis.create(team).analyze(sources), summary = overview.create(team).summarize(sources);
+      // The cards show the real Ranger, not the code made up above.
+      for (const rows of Object.values(result.tabs)) for (const row of rows) for (const entry of row.entries) entry.unit = {unitCode:units[entry.index].code};
+      const values = results.map(r => ({attack:total(r,'physicalAttack','magicAttack'),hp:total(r,'hp'),range:total(r,'attackRange'),
+        resistance:total(r,'skillResistance'),evade:total(r,'skillDodge'),surehit:other(r,'CLN_SKLAVD_PROB_MUL'),invalid:other(r,'FIX_SKLAVD_PROB_MUL'),
+        penetration:other(r,'SKLPNT_PROB_MUL'),mineral:total(r,'mineralCost'),respawn:total(r,'respawn')}));
+      const mean = (rows,field) => rows.length ? rows.reduce((n,row) => n+row[field],0)/rows.length : null;
+      summary.overall = {mineral:mean(values,'mineral'),respawn:mean(values,'respawn')};
+      for (const [role,row] of Object.entries(summary.roles)) {
+        const own = values.filter((_,i) => rangers[i].roleType === role);
+        row.stats = Object.fromEntries(Object.keys(row.stats).map(field => [field,mean(own,field)]));
+      }
+      result.overview = summary;
+      return result;
+    }
+    return {newUnit,newGear,cleanUnit,importUnit,setLevel,calculate,analyzeTeam,advancedOptions,stagesOf,gear:code => equipment.get(code)};
   }
   // Every team that belongs to the member, except the guild war team.
   function importableTeams(teams) {

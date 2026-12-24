@@ -1868,7 +1868,7 @@
     "analysis.role.metric.range": "ระยะโจมตี",
     "analysis.role.metric.resistance": "ต้านทานสกิล",
     "analysis.role.metric.evade": "โอกาสหลบสกิล",
-    "analysis.role.metric.surehit": "อัตราโจมตีสกิลแบบ必中",
+    "analysis.role.metric.surehit": "อัตราโจมตีโดนแน่นอนของทักษะ",
     "analysis.role.metric.invalid": "โอกาสทำให้การโจมตีสกิลไร้ผล",
     "analysis.role.metric.penetration": "อัตราทะลุสกิล",
     "analysis.role.metric.mineral": "ค่าแร่ในการผลิต",

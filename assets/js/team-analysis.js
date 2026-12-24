@@ -7,7 +7,7 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = id => window.RangerbookI18n?.t('analysis.'+id) || id;
   const percent = value => `${Number(value.toFixed(2))}%`;
-  let modelPromise, sequence = 0, result, tab = 'WEAPON', category, role = 'INT';
+  let modelPromise, openUnit, sequence = 0, result, tab = 'WEAPON', category, role = 'INT';
   let topObserver, roleHelpDialog;
   let helpDialog;
   function closeHelp() {
@@ -261,7 +261,8 @@
     selectCategory(e.target);
     showRadarMetric(e.target);
     const member=e.target.closest('[data-analysis-unit]');
-    if (member) document.querySelector(`#pvpPlayerSearchTeamGrid [data-unit-index="${member.dataset.analysisUnit}"]`)?.click();
+    if (member && openUnit) openUnit(Number(member.dataset.analysisUnit));
+    else if (member) document.querySelector(`#pvpPlayerSearchTeamGrid [data-unit-index="${member.dataset.analysisUnit}"]`)?.click();
   });
   host.addEventListener('keydown',e => {
     const roleButton=e.target.closest('[data-role]');
@@ -283,6 +284,13 @@
   window.RangerbookTeamAnalysis = {
     clear() {closeHelp();if(roleHelpDialog?.open)roleHelpDialog.close();window.RangerbookTeamSimilarity?.close();topObserver?.disconnect();
       sequence++; result=null;host.hidden=true;host.replaceChildren();},
+    // A result calculated by the page itself (team simulator). The selected type stays.
+    async show(value,open) {
+      const request=++sequence;
+      await window.RangerbookI18n?.ready;
+      if (request !== sequence) return;
+      result=value;openUnit=open;category=null;render();
+    },
     async setUnits(units,context) {
       closeHelp();
       const request=++sequence;

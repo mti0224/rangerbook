@@ -62,7 +62,12 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.locator('[data-slot-index="3"]').click();
       const box=page.locator('.ts-picker');await box.waitFor();
       await box.locator('[data-filter=star]').selectOption('9');await box.locator('[data-filter=element]').selectOption('TREE');
+      const analysis=page.locator('#pvpPlayerTeamAnalysis');assert.equal(await analysis.isVisible(),false);
+      assert.equal(await page.locator('#tsHelp').count(),0);
+      // The team card keeps its distance from the page title, with and without a status line.
+      assert.ok(await page.evaluate(()=>document.querySelector('#tsContent').getBoundingClientRect().top-document.querySelector('.page-title').getBoundingClientRect().bottom)>=15);
       await box.locator('[data-code="u1661e-ur2"]').click();await page.locator('#tsDetail').waitFor();
+      assert.equal(await page.locator('#tsDetail').evaluate(d=>d.matches(':modal')),true);
       const rate=page.locator('#tsData .ts-skill').first().locator('dd').first();
       assert.equal(await rate.textContent(),'30%(+15%)');
       assert.equal(await rate.locator('.ts-bonus').evaluate(e=>getComputedStyle(e).color),'rgb(200, 30, 30)');
@@ -89,39 +94,55 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.locator('.ts-picker [data-filter=usable]').uncheck();await page.locator('.ts-picker [data-code=eq_2612_amr_49]').click();
       assert.equal(await page.locator('.is-selected .pvp-player-unit-equipment-slot.ts-off').count(),1);
       assert.ok(await page.locator('.ts-effect.ts-off').count()>=1);
+      // Closing the dialog shows the same sections as the team analysis page.
+      const evade=await page.locator('[data-stat=skillDodge] dd').textContent();
+      await page.locator('#tsDetailClose').click();await analysis.locator('.ta-columns').waitFor();
+      assert.deepEqual(await analysis.locator('.ta-panel').evaluateAll(n=>n.map(x=>x.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);
+      const total=evade.match(/[\d.]+/g).reduce((a,b)=>a+Number(b),0);
+      assert.equal(await analysis.locator('.ta-role-stat').nth(4).locator('strong').textContent(),`${Number(total.toFixed(2))}%`);
+      await analysis.locator('[data-analysis-unit="0"]').click();await page.locator('#tsDetail').waitFor();
+      await page.mouse.click(3,3);await page.locator('#tsDetail').waitFor({state:'hidden'});
       // A reload keeps the team.
-      await page.reload();await page.locator('#tsDetail').waitFor();
-      assert.equal(await page.locator('[data-slot-index="3"].is-selected').count(),1);assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'2');
+      await page.reload();await analysis.locator('.ta-columns').waitFor();
+      await page.locator('[data-slot-index="3"]').click();await page.locator('#tsDetail').waitFor();assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'2');
       // Import: every own team except the guild war team, and nothing is written.
+      await page.keyboard.press('Escape');await page.locator('#tsDetail').waitFor({state:'hidden'});
       await page.locator('#tsImport').click();await page.locator('[data-team]').first().waitFor();
       assert.deepEqual(await page.locator('[data-team]').evaluateAll(n=>n.map(x=>x.dataset.team)),['pvpteam','team1']);
       await page.locator('[data-team=team1]').click();await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===7);
+      await analysis.locator('.ta-columns').waitFor();await page.locator('[data-slot-index="0"]').click();await page.locator('#tsDetail').waitFor();
       assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'171');assert.equal(await page.locator('[data-field=awake]').inputValue(),'aab218_revive');
       assert.equal(await page.locator('[data-field="grade:advanced"][data-gear-slot=WEAPON]').inputValue(),'9');
       assert.ok(calls.every(c=>c.startsWith('GET ')||c.startsWith('OPTIONS ')),calls.join());
       const text=await page.locator('main').innerText();
       assert.doesNotMatch(text,/simulator\.|undefined|NaN|\[object|%N\d|<#/,locale);
       if(locale!=='zh-Hant'&&locale!=='jp')assert.doesNotMatch(text,/[一-鿿]/,locale+': '+text.match(/.*[一-鿿].*/)?.[0]);
+      assert.equal(await page.locator('#tsDetail [data-ts-status]').textContent(),'');
+      const wide=()=>page.locator('.ts-detail-panels > section').evaluateAll(n=>n.every(x=>x.scrollWidth<=x.clientWidth+1));
       for(const [width,theme] of [[1280,'light'],[768,'dark'],[390,'light'],[320,'dark']]) {
         await page.setViewportSize({width,height:900});await page.evaluate(v=>document.documentElement.dataset.theme=v,theme);
-        assert.ok(await fits(page),`${locale} ${width}`);
+        assert.ok(await fits(page),`${locale} ${width}`);assert.ok(await wide(),`${locale} ${width} dialog`);
         if(width<=900)for(const view of ['settings','data']) {
           await page.locator(`#tsViews [data-view=${view}]`).click();
           assert.deepEqual([await page.locator('#tsSettings').isVisible(),await page.locator('#tsData').isVisible()],[view==='settings',view==='data']);
-          assert.ok(await fits(page),`${locale} ${width} ${view}`);
+          assert.ok(await wide(),`${locale} ${width} ${view}`);
         }
       }
-      await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),7);
+      // Removing the Ranger closes the dialog.
+      await page.locator('#tsViews [data-view=settings]').click();await page.locator('[data-action=remove-ranger]').click();await page.locator('#tsDetail').waitFor({state:'hidden'});
+      assert.equal(await page.locator('.ts-empty-slot').count(),8);
+      await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),8);
       await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),10);
+      assert.equal(await analysis.isVisible(),false);
       assert.deepEqual(errors,[]);await context.close();console.log('TEAM_SIMULATOR_OK',locale);
     }));
     const none=await open(browser,{bound:false});await none.page.locator('#tsContent').waitFor();await none.page.locator('#tsImport').click();
     await none.page.locator('.ts-dialog a[href$="/personal-teams/"]').waitFor();await none.context.close();
     if(shots)for(const [name,options] of [['desktop-zh',{viewport:{width:1360,height:1000}}],['mobile-dark-zh',{viewport:{width:390,height:844},theme:'dark'}],['desktop-en',{viewport:{width:1360,height:1000},locale:'en'}]]) {
       const {context,page}=await open(browser,{...options,real:true});await page.locator('#tsContent').waitFor();
-      await page.locator('#tsImport').click();await page.locator('[data-team=pvpteam]').click();await page.locator('#tsDetail').waitFor();
+      await page.locator('#tsImport').click();await page.locator('[data-team=pvpteam]').click();await page.locator('.ta-columns').waitFor();
       await page.waitForLoadState('networkidle');await page.screenshot({path:path.join(shots,name+'.png'),fullPage:true});
-      if(name==='mobile-dark-zh'){await page.locator('#tsViews [data-view=settings]').click();await page.screenshot({path:path.join(shots,'mobile-settings-zh.png'),fullPage:true});}
+      await page.locator('[data-slot-index="0"]').click();await page.waitForTimeout(800);await page.screenshot({path:path.join(shots,name+'-dialog.png')});
       if(name==='desktop-zh'){await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.waitForTimeout(1500);await page.screenshot({path:path.join(shots,'picker-zh.png')});}
       await context.close();
     }
