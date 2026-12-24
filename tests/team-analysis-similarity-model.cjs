@@ -33,14 +33,15 @@ assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
 // Ranger growth has fixed steps; equipment growth is relative to the average of the top legends.
 const uniform=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,ten)));
 const lose=(o,points,message)=>close(1-of(o,uniform).total,points/100,message);
-for(const [stage,value] of [[0,0],[1,.4],[2,.5],[3,.6],[4,1]]) lose({unit:{talentGrade:stage}},7*(1-value),'talent '+stage);
-for(const [level,value] of [[1,.4],[164,.4],[165,.55],[169,.55],[170,.7],[174,.7],[175,.85],[179,.85],[180,1]]) lose({unit:{level}},13*(1-value),'nine-star level '+level);
+for(const [stage,value] of [[0,0],[1,.4],[2,.5],[3,.6],[4,1]]) lose({unit:{talentGrade:stage}},10*(1-value),'talent '+stage);
+for(const [level,value] of [[1,.4],[164,.4],[165,.55],[169,.55],[170,.7],[174,.7],[175,.85],[179,.85],[180,1]]) lose({unit:{level}},20*(1-value),'nine-star level '+level);
 for(const code of ['hyper','ultra']) for(const [level,value] of [[1,.1],[140,.1],[141,.3],[220,.3],[221,.6],[239,.6],[240,1]])
-  close(evaluate(uniform,live(Array(10).fill(code),{unit:{level}})).details.level,value,code+' level '+level);
-lose({grow:{currentAdvancedEnchant:0}},8);lose({grow:{attr4ValueGrade:0}},5);lose({grow:{currentSkillPlusEnchant:0}},3);lose({grow:{currentSpecialEnchant:0}},4);
+  close(evaluate(uniform,live(Array(10).fill(code),{unit:{level}})).details.level,.4*value,code+' level '+level);
+lose({grow:{currentAdvancedEnchant:0}},5);lose({grow:{attr4ValueGrade:0}},4);lose({grow:{currentSkillPlusEnchant:0}},4);lose({grow:{currentSpecialEnchant:0}},4);
 assert.ok(of({grow:{currentSpecialEnchant:5}},uniform).total<=1+1e-9,'more than the legend average earns nothing extra');
-const classOf=code=>evaluate(uniform,live(Array(10).fill(code))).details.class;
-for(const [code,value] of [['hyper',.4],['ultra',.4],['base',.15],['low7',0]]) close(classOf(code),value,code);
+const levelOf=(code,level)=>evaluate(uniform,live(Array(10).fill(code),{unit:{level}})).details.level;
+for(const [code,value] of [['r0',1],['hyper',.4],['ultra',.4],['base',.15],['low7',0]]) close(levelOf(code,240),value,'the class limits the level points of '+code);
+close(levelOf('r0',160),levelOf('hyper',240),'a nine-star Ranger at 160 equals a Hyper one at 240');
 
 // Effects: names never matter and a physical-only Ranger treats both attack options alike.
 const fit=o=>of(o).parts.fit;
