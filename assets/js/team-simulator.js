@@ -113,9 +113,9 @@
   /* ---------- settings ---------- */
   const options = (rows,value) => rows.map(([key,label]) => `<option value="${escape(key)}"${String(key) === String(value) ? ' selected' : ''}>${escape(label)}</option>`).join('');
   const select = (field,label,rows,value,slot = '') => `<label class="ts-field"><span>${escape(label)}</span><select data-field="${field}"${slot ? ` data-gear-slot="${slot}"` : ''}>${options(rows,value)}</select></label>`;
-  // Icons with a radio button below; the name of the chosen one stands beside the label.
-  const iconChoice = (field,label,rows,value) => `<fieldset class="ts-field ts-icon-field"><legend>${escape(label)} <strong>${escape(rows.find(row => row.value === value)?.name)}</strong></legend>
-    <span class="ts-icon-options">${rows.map(row => `<label class="ts-icon-option" title="${escape(row.name)}">${row.icon ? `<img src="${escape(row.icon)}" alt="">` : '<span class="ts-icon-none" aria-hidden="true">—</span>'}<input type="radio" name="ts-${field}" value="${escape(row.value)}" data-field="${field}" aria-label="${escape(row.name)}"${row.value === value ? ' checked' : ''}></label>`).join('')}</span></fieldset>`;
+  // Icons with a radio button on the left; each name is a tooltip and the accessible label.
+  const iconChoice = (field,label,rows,value) => `<fieldset class="ts-field ts-icon-field"><legend>${escape(label)}</legend>
+    <span class="ts-icon-options">${rows.map(row => `<label class="ts-icon-option" title="${escape(row.name)}"><input type="radio" name="ts-${field}" value="${escape(row.value)}" data-field="${field}" aria-label="${escape(row.name)}"${row.value === value ? ' checked' : ''}><img src="${escape(row.icon)}" alt=""></label>`).join('')}</span></fieldset>`;
   const enhanceRows = Array.from({length:MAX_ENCHANT+1},(_,i) => [i,i === MAX_ENCHANT ? 'Max' : '+'+i]);
   const gradeRows = Array.from({length:MAX_GRADE},(_,i) => [i+1,'Lv. '+(i+1)]);
   const line = (label,value,active,note = '') => `<li class="ts-effect${active ? '' : ' ts-off'}"><span>${escape(label)}</span><strong>${escape(value)}</strong>${note ? `<small>${escape(note)}</small>` : ''}</li>`;
@@ -156,7 +156,7 @@
   }
   function renderSettings(unit,result) {
     const {ranger} = detail(unit), max = window.RangerbookTeamOverviewModel.limits(ranger)?.max || 1;
-    const awakenings = ranger.awakeningAbilities || [];
+    const awakenings = model.awakenings(ranger);
     const talentRows = Array.from({length:MAX_TALENT+1},(_,i) => ({value:i,name:i ? uf('dynamic.talentStage',[i]) : ui('dynamic.talentLocked'),icon:talentIcon(i)}));
     // On phones and tablets, focusing a select opens its menu again right after a choice.
     const active = document.activeElement, reopens = active?.tagName === 'SELECT' && matchMedia('(pointer: coarse)').matches;
@@ -167,7 +167,7 @@
       <div class="ts-fields ts-ranger-fields">
         <label class="ts-field ts-level"><span>${escape(ui('copy.level'))}（1–${max}）</span><span class="ts-level-inputs"><input type="range" min="1" max="${max}" value="${unit.level}" data-field="unitLevel" aria-label="${escape(ui('copy.level'))}"><input type="number" min="1" max="${max}" value="${unit.level}" data-field="unitLevelNumber" aria-label="${escape(ui('copy.level'))}"></span></label>
         ${ranger.talents ? iconChoice('talent',t('talentStage'),talentRows,unit.talent) : `<p class="ts-field ts-note">${escape(t('noTalent'))}</p>`}
-        ${awakenings.length ? iconChoice('awake',ui('copy.awakened.abilities'),[{value:'',name:t('awakeNone')},...awakenings.map(a => ({value:a.abilityCode,name:abilityName(unit,a.abilityCode),icon:abilityIcon(detail(unit).abilities[a.abilityCode]?.icon)}))],unit.awake) : `<p class="ts-field ts-note">${escape(t('noAwake'))}</p>`}
+        ${awakenings.length ? iconChoice('awake',ui('copy.awakened.abilities'),awakenings.map(a => ({value:a.abilityCode,name:abilityName(unit,a.abilityCode),icon:abilityIcon(detail(unit).abilities[a.abilityCode]?.icon)})),unit.awake) : ''}
       </div>${SLOTS.map(slot => gearSettings(unit,slot,result.gear[slot])).join('')}`;
     if (focus) [...$('tsSettings').querySelectorAll('[data-field]')].find(el => el.dataset.field === focus[0] && (el.type !== 'radio' || el.checked) && (el.dataset.gearSlot || '') === focus[1])?.focus({preventScroll:true});
   }

@@ -4179,20 +4179,6 @@
     "jp": "このレンジャーに才能はありません"
   },
   {
-    "key": "UI:simulator.awakeNone",
-    "zh_TW": "未設定",
-    "en": "Not set",
-    "th": "ไม่ได้ตั้งค่า",
-    "jp": "未設定"
-  },
-  {
-    "key": "UI:simulator.noAwake",
-    "zh_TW": "此角色沒有覺醒能力",
-    "en": "This Ranger has no awakened abilities",
-    "th": "เรนเจอร์นี้ไม่มีความสามารถปลุกพลัง",
-    "jp": "このレンジャーに覚醒アビリティはありません"
-  },
-  {
     "key": "UI:simulator.enhance.basic",
     "zh_TW": "基本強化",
     "en": "Basic enhancement",
