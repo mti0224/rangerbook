@@ -3,9 +3,9 @@
 (() => {
   'use strict';
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5, TOP_RANK = 50;
-  /* Points of each detail; 100 in total. Weights were tuned on teams of every league. */
-  const WEIGHTS = {ranger:{level:20,talent:10},gear:{enhance:5,active:8,grade:4,skill:4,spec:4},lineup:{lineup:15},fit:{fit:30}};
-  const MAX = {enhance:5,grade:9,skill:5,spec:5};
+  /* Points of each detail; 100 in total. */
+  const WEIGHTS = {ranger:{level:20,talent:10},gear:{active:6,enhance:6,skillActive:3,skill:3,hasSpec:3,spec:4},lineup:{lineup:15},fit:{fit:30}};
+  const MAX_ENCHANT = 5;
   // Share of the talent points for each unlocked stage.
   const TALENT = [0,.4,.5,.6,1];
   /* Share of the level points from each level on. Levels get much harder to gain near the cap,
@@ -50,13 +50,13 @@
       const definition = gear.get(itemCode(equipped(unit,slot)));
       const basic = definition ? [...new Set(definition.normalOptions.map(o => sameEffect(o.optionKey,ranger)))].sort() : null;
       const kind = state.ok ? sameEffect(state.optionKey,ranger) : '';
-      const actual = equipped(unit,slot), stage = (key,max) => clamp(number(actual?.[key])/max);
-      // Growth of an effect that does nothing earns no points. Skill+ only strengthens an effect that
-      // the Ranger's own skills already have, so without one of those it does nothing.
+      const actual = equipped(unit,slot), stage = key => clamp(number(actual?.[key])/MAX_ENCHANT);
+      // An effect that does nothing earns no points, whatever its enhancement. Skill+ only strengthens an effect
+      // that the Ranger's own skills already have, so without one of those it does nothing.
       const usable = ranger?.skillSet && new Set(ranger.skillSet.flatMap(x => (x.effects || []).map(e => e.effectCode)));
-      const skillActive = !usable || !definition?.skillPlus?.length || definition.skillPlus.some(x => usable.has(x.effectCode));
-      return {slot,reason:state.reason,active:state.ok,basic,kind,growth:{enhance:stage('currentAdvancedEnchant',MAX.enhance),
-        grade:state.ok ? stage('attr4ValueGrade',MAX.grade) : 0,skill:skillActive ? stage('currentSkillPlusEnchant',MAX.skill) : 0,spec:stage('currentSpecialEnchant',MAX.spec)}};
+      const skillActive = Boolean(definition?.skillPlus?.some(x => !usable || usable.has(x.effectCode))), hasSpec = Boolean(definition?.specPlus);
+      return {slot,reason:state.reason,active:state.ok,basic,kind,growth:{active:Number(state.ok),enhance:state.ok ? stage('currentAdvancedEnchant') : 0,
+        skillActive:Number(skillActive),skill:skillActive ? stage('currentSkillPlusEnchant') : 0,hasSpec:Number(hasSpec),spec:hasSpec ? stage('currentSpecialEnchant') : 0}};
     }
     // Advanced effects stack, so each copy counts once. `unknown` counts items without source data.
     const pool = items => ({effects:items.map(i => i.kind).filter(Boolean).sort(),unknown:items.filter(i => i.reason === 'pending').length});
@@ -152,25 +152,14 @@
       const known = unit => unit.items.filter(i => i.reason !== 'pending');
       const items = pick => all(unit => mean(known(unit).map(pick)) ?? 1);
       return {level:all(u => levelScore(u.ranger,u.level)),talent:all(u => u.hasTalent ? TALENT[Math.max(0,Math.min(4,Math.floor(u.talent)))] : 0),
-        active:items(i => Number(i.active)),...Object.fromEntries(['enhance','grade','skill','spec'].map(k => [k,items(i => i.growth[k])]))};
-    }
-    // Ranger growth has fixed steps. For equipment, the average of the top legends is full marks.
-    let averages;
-    function relative(team) {
-      const keys = Object.keys(WEIGHTS.gear);
-      if (!averages) {
-        const rows = legends.filter((_,i) => top[i]).map(l => growth(l.units));
-        averages = Object.fromEntries(keys.map(k => [k,mean(rows.map(r => r[k])) ?? 1]));
-      }
-      const own = growth(team);
-      return {...own,...Object.fromEntries(keys.map(k => [k,averages[k] ? clamp(own[k]/averages[k]) : 1]))};
+        ...Object.fromEntries(Object.keys(WEIGHTS.gear).map(k => [k,items(i => i.growth[k])]))};
     }
     function evaluate(team,exclude) {
       const nearest = legends.filter((_,i) => i !== exclude && top[i]).map(l => match(team,l))
         .sort((a,b) => b.overlap-a.overlap).slice(0,NEAREST);
       const filled = Math.min(1,team.length/TEAM_SIZE);
       const fits = [team.map(u => basicScore(u,exclude)),team.map(u => kindScore(u,exclude))].map(a => mean(a.filter(x => x !== null))).filter(x => x !== null);
-      const details = {...relative(team),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 1)*filled};
+      const details = {...growth(team),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 1)*filled};
       const parts = Object.fromEntries(Object.entries(WEIGHTS).map(([part,weights]) => {
         const keys = Object.keys(weights);
         return [part,sum(keys.map(k => weights[k]*details[k]))/sum(Object.values(weights))];
