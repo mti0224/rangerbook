@@ -205,6 +205,15 @@
         })}));
       return {stats,others,skills,gear,majors,enhancements};
     }
+    // The reverse of importUnit: the fields of the member API that the legend comparison reads.
+    function exportUnit(unit) {
+      return {unitCode:unit.code,level:unit.level,talentGrade:unit.talent,awakeAbilityCode:unit.awake,
+        equipMap:Object.fromEntries(SLOTS.filter(slot => unit.gear[slot]).map(slot => {
+          const {code,levels,option} = unit.gear[slot];
+          return [slot,{itemCode:code,currentEnchant:levels.basic,currentAdvancedEnchant:levels.advanced,currentSkillPlusEnchant:levels.skill,currentSpecialEnchant:levels.spec,
+            ...(option ? {attr4No:1,attr4OptionKey:option,attr4Condition:equipment.get(code).highLevelOptions?.targetCondition} : {})}];
+        }))};
+    }
     /* The team analysis of the simulated team. The analysis models read player data, so every slot
        becomes one player unit with a code of its own: the same Ranger can appear twice with
        different equipment. All values are the calculated ones, including Spec+ basic options. */
@@ -239,7 +248,7 @@
       result.overview = summary;
       return result;
     }
-    return {newUnit,newGear,cleanUnit,importUnit,setLevel,calculate,analyzeTeam,advancedOptions,stagesOf,gear:code => equipment.get(code)};
+    return {newUnit,newGear,cleanUnit,importUnit,exportUnit,setLevel,calculate,analyzeTeam,advancedOptions,stagesOf,gear:code => equipment.get(code)};
   }
   // Every team that belongs to the member, except the guild war team.
   function importableTeams(teams) {

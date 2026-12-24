@@ -32,7 +32,7 @@
       document.body.appendChild(helpDialog);
     }
     if (!helpDialog.open) {
-      helpDialog.showModal();
+      window.RangerbookDialog.show(helpDialog);
       document.documentElement.classList.add('ta-help-open');
     }
   }
@@ -166,7 +166,7 @@
       window.RangerbookDialog.dismissOutside(roleHelpDialog);
       document.body.appendChild(roleHelpDialog);
     }
-    roleHelpDialog.showModal();
+    window.RangerbookDialog.show(roleHelpDialog);
   }
   function alignOverview(){
     const radar=host.querySelector('.ta-radar-panel'),panel=host.querySelector('.ta-overview-panel');
@@ -222,7 +222,7 @@
     host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns">
       <section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>${radar()}</section>
       <section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>
-      ${window.RangerbookTeamSimilarity ? window.RangerbookTeamSimilarity.panel() : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
+      ${window.RangerbookTeamSimilarity?.enabled() ? window.RangerbookTeamSimilarity.panel() : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
         <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
         <div class="ta-role-body" role="tabpanel"></div></section>`}
@@ -234,6 +234,10 @@
     bars();
     roleStats();
     syncOverview();
+  }
+  // Runs after the panels are drawn, so that a slow legend snapshot never delays them.
+  function compare(units,context,engine,request) {
+    if (window.RangerbookTeamSimilarity?.enabled()) window.RangerbookTeamSimilarity.update(host,units,context,engine,() => request === sequence);
   }
   function selectCategory(target) {
     const button = target.closest('[data-category]');
@@ -285,11 +289,13 @@
     clear() {closeHelp();if(roleHelpDialog?.open)roleHelpDialog.close();window.RangerbookTeamSimilarity?.close();topObserver?.disconnect();
       sequence++; result=null;host.hidden=true;host.replaceChildren();},
     // A result calculated by the page itself (team simulator). The selected type stays.
-    async show(value,open) {
+    // `units` is the same team as player data for the legend comparison.
+    async show(value,open,units,context) {
       const request=++sequence;
       await window.RangerbookI18n?.ready;
       if (request !== sequence) return;
       result=value;openUnit=open;category=null;render();
+      compare(units,context,model(),request);
     },
     async setUnits(units,context) {
       closeHelp();
@@ -302,7 +308,7 @@
         result=engine.analysis.analyze(units);
         result.overview=engine.overview.summarize(units);
         category=null;role='INT';render();
-        window.RangerbookTeamSimilarity?.update(host,units,context,engine,() => request === sequence);
+        compare(units,context,engine,request);
       } catch (error) {
         if (request !== sequence) return;
         host.textContent=t('error');console.error('Team analysis unavailable',error);

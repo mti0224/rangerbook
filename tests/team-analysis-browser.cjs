@@ -31,7 +31,7 @@ for(const g of catalogs.equipment) {
     : {viewport:{width:1280,height:1000}});
   await context.addInitScript(l=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme','light');},locale);
   await context.route('**/res.warmycat.com/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
-  const errors=[];let playerCalls=0,legendCalls=0,leagueCalls=0,legendFails=false;
+  const errors=[];let playerCalls=0,legendCalls=0,leagueCalls=0,legendFails=false,role='super_admin';
   await context.route('**/pvp-data.warmycat.com/player_teams_*',r=>{leagueCalls++;const master1=r.request().url().includes('MASTER_1');return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{generatedAtUtc:'2026-12-22T08:00:00Z'},players:master1?[]:leaguePlayers(r.request().url())}});});
   // There is no settlement until the test adds one.
   let weeks=[],settlementCalls=0;
@@ -71,7 +71,7 @@ for(const g of catalogs.equipment) {
     return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team1:ten,team2:ten}:teams}});
    }
    if(pathname.endsWith('/member/personal-teams')) return r.fulfill({json:{bound:true,teams:{...teams,team1:{A:units.slice(0,3),B:units.slice(3)}}}});
-   return r.fulfill({json:{logged_in:true,role:'super_admin',account:'qa-admin'}});
+   return r.fulfill({json:{logged_in:true,role,account:'qa-admin'}});
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error' && m.text().includes('V2 view failed')) errors.push(m.text());});page.setDefaultTimeout(15000);
@@ -290,8 +290,16 @@ for(const g of catalogs.equipment) {
   await page.locator('.ta-bar').first().waitFor();
   await page.waitForFunction(()=>document.querySelector('.ta-sim-body .ta-note')&&!document.querySelector('.ta-sim-total'));
   assert.equal(await page.locator('.ta-distribution-item').count(),6);
-  // Personal teams keep the existing Ranger breakdown and never request legend data.
-  legendFails=false;const before=legendCalls;
+  // Personal teams: administrators see the comparison, also for teams split into sides A and B.
+  legendFails=false;role='admin';
+  await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
+  await page.locator('.ta-sim-total').waitFor();
+  assert.equal(await page.locator('#pvpPlayerSearchTeamSelect').inputValue(),'team1');
+  assert.equal(await page.locator('.ta-role-tabs').count(),0);
+  await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
+  assert.equal(await page.locator('#pvpPlayerSearchTeamGrid .is-selected').getAttribute('data-unit-index'),'0');
+  // Members keep the existing Ranger breakdown and never request legend data.
+  role='user';const before=legendCalls;
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-role-stat').first().waitFor();
   assert.equal(await page.locator('.ta-similarity-panel').count(),0);
@@ -308,6 +316,14 @@ for(const g of catalogs.equipment) {
   await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<body style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:850px;border:0"></iframe></body>'}));
   await page.goto(base+'/embed-host/',{waitUntil:'domcontentloaded'});
   const embedded=page.frameLocator('iframe');
+  // The frame is taller than the screen: help opens in its visible part.
+  await page.locator('iframe').evaluate(f=>f.style.height='4000px');
+  await page.evaluate(()=>scrollTo(0,900));
+  await embedded.locator('[data-equipment-help]').click();
+  const box=await embedded.locator('.ta-help-dialog[open]').boundingBox();
+  assert.ok(box.y>=0&&box.y+box.height<=page.viewportSize().height,'help stays on screen: '+JSON.stringify(box));
+  await embedded.locator('.ta-help-dialog[open] .ta-help-close').click();
+  await page.locator('iframe').evaluate(f=>{f.style.height='850px';scrollTo(0,0);});
   for(const opener of ['[data-equipment-help]','[data-role-help]']) for(const y of [20,90]) {
    await embedded.locator(opener).click();
    await embedded.locator('.ta-help-dialog[open]').waitFor();

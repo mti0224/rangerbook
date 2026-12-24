@@ -87,4 +87,12 @@ assert.deepEqual(team.overview.distribution.talent.map(t=>[t.key,t.count]),[['0'
 const unitRow={unitCode:'x'};
 assert.deepEqual(Model.importableTeams({guildwar:[unitRow],pvpteam:[],team1:[unitRow],team2:{A:[unitRow],B:[unitRow]}}).map(t=>[t.key,t.units.length]),[['team1',1],['team2',2]]);
 assert.equal(model.cleanUnit({level:999,talent:9,awake:'nope',gear:{ARMOR:{code:'eq_wpn_test_9999'}}},tree).level,180);
+// An exported unit carries everything that the legend comparison reads from the member API.
+const exported=model.exportUnit(state),sent={...source};
+assert.equal(exported.unitCode,strong.rangerCode);
+for(const slot of Object.keys(exported.equipMap)) {
+  const own=exported.equipMap[slot],original=sent.equipMap[slot];
+  for(const field of ['itemCode','currentEnchant','currentAdvancedEnchant','currentSkillPlusEnchant','currentSpecialEnchant']) assert.equal(own[field],original[field] ?? 0,slot+' '+field);
+}
+assert.deepEqual(model.cleanUnit(model.importUnit(exported).value,strong).gear.WEAPON.option,state.gear.WEAPON.option);
 console.log('TEAM_SIMULATOR_MODEL_OK');

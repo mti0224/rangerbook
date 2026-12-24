@@ -21,5 +21,17 @@
       } catch { /* A cross-origin parent cannot be observed. */ }
     }
   }
-  window.RangerbookDialog = { dismissOutside };
+  // The frame of the personal teams page is as tall as its content, so a centred dialog can
+  // open far outside the screen. Keep it inside the visible part of the frame.
+  function show(dialog) {
+    let frame, page;
+    try { frame = window.frameElement; page = window.parent; } catch { /* Cross-origin parent. */ }
+    if (frame) {
+      const box = frame.getBoundingClientRect(), header = page.document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      const top = Math.max(0, header - box.top), bottom = Math.max(0, box.bottom - page.innerHeight);
+      Object.assign(dialog.style, { top: `${top}px`, bottom: `${bottom}px`, maxHeight: `calc(100dvh - ${top + bottom}px - 2rem)` });
+    }
+    dialog.showModal();
+  }
+  window.RangerbookDialog = { dismissOutside, show };
 })();
