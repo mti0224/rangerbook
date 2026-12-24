@@ -62,6 +62,28 @@ const expected=overview.create({...catalogs,abilities:[]}).member(source).stats,
 near(sum('hp'),expected.hp,'hp');near(sum('physicalAttack')+sum('magicAttack'),expected.attack,'attack');near(sum('attackRange'),expected.range,'range');
 near(sum('mineralCost'),expected.mineral,'mineral');near(sum('respawn'),expected.respawn,'respawn');near(sum('skillResistance'),expected.resistance);near(sum('skillDodge'),expected.evade);
 
+// Team analysis: same figures as the shared models, plus Spec+ basic options and the two rates they lack.
+const abilities=read('abilities').abilities,shared={...catalogs,abilities};
+let team=model.analyzeTeam([state,{...unit,talent:3}],[strong,tree],abilities);
+const raw=[source,{unitCode:tree.rangerCode,level:unit.level,talentGrade:3,equipMap:{}}];
+const plainAnalysis=analysis.create(shared).analyze(raw),plainOverview=overview.create(shared).summarize(raw);
+team.radar.forEach((m,i)=>{assert.equal(m.average===null,plainAnalysis.radar[i].average===null,m.id);if(m.average!==null)near(m.average,plainAnalysis.radar[i].average,m.id);});
+assert.deepEqual(team.overview.distribution,plainOverview.distribution);
+near(team.overview.overall.mineral,plainOverview.overall.mineral);near(team.overview.overall.respawn,plainOverview.overall.respawn);
+for(const [role,row] of Object.entries(plainOverview.roles)){assert.equal(team.overview.roles[role].count,row.count);
+ for(const field of ['attack','hp','range','resistance','evade','surehit','mineral','respawn'])if(row.count)near(team.overview.roles[role].stats[field],row.stats[field],role+field);}
+assert.equal(team.tabs.WEAPON.flatMap(r=>r.entries).find(e=>e.index===1).unit.unitCode,tree.rangerCode);
+const pierce=catalogs.equipment.find(g=>g.normalOptions.some(o=>o.optionKey===key('SKLPNT_PROB_MUL')));
+team=model.analyzeTeam([{...unit,gear:{[pierce.equipType]:model.newGear(pierce.equipCode)}}],[tree],abilities);
+near(team.overview.roles[tree.roleType].stats.penetration,pierce.normalOptions.find(o=>o.optionKey===key('SKLPNT_PROB_MUL')).range.max*6);
+const resist=catalogs.equipment.find(g=>g.specPlus?.basicOptions.some(o=>o.optionKey===key('SKLRE_PROB_MUL'))),worn={...unit,gear:{[resist.equipType]:model.newGear(resist.equipCode)}};
+const shown=stat(model.calculate(worn,tree),'skillResistance');team=model.analyzeTeam([worn],[tree],abilities);
+near(team.overview.roles[tree.roleType].stats.resistance,shown.base+shown.bonus);
+near(team.radar.find(m=>m.id==='resistance').average,Math.min(100,shown.base+shown.bonus));
+// The same Ranger twice keeps two different setups.
+team=model.analyzeTeam([worn,{...unit,talent:0}],[tree,tree],abilities);
+assert.deepEqual(team.overview.distribution.talent.map(t=>[t.key,t.count]),[['0',1],['4',1]]);
+
 const unitRow={unitCode:'x'};
 assert.deepEqual(Model.importableTeams({guildwar:[unitRow],pvpteam:[],team1:[unitRow],team2:{A:[unitRow],B:[unitRow]}}).map(t=>[t.key,t.units.length]),[['team1',1],['team2',2]]);
 assert.equal(model.cleanUnit({level:999,talent:9,awake:'nope',gear:{ARMOR:{code:'eq_wpn_test_9999'}}},tree).level,180);

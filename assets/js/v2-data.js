@@ -136,8 +136,8 @@
     let effectiveRows=rows;
     if (name==="ui") {
       const overrides=(await Promise.all([
-        "personal-analysis-overrides.json?v=20261018-2",
-        "sitewide-overrides.json?v=20261224-simulator1"
+        "personal-analysis-overrides.json?v=20261224-simulator3",
+        "sitewide-overrides.json?v=20261224-simulator3"
       ].map(async file=>{
         const response=await nativeFetch(root+"assets/locales/"+file);
         if (!response.ok) throw new Error("UI overrides unavailable: "+file);

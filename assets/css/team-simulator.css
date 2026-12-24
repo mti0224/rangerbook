@@ -1,10 +1,11 @@
 /* Team simulator. The team cards reuse the shared player team styles. */
-.team-simulator { --ts-bonus:#c81e1e; display:grid; gap:1rem; }
+.team-simulator { --ts-bonus:#c81e1e; display:grid; gap:1rem; margin-top:1rem; }
+#tsGate { margin:1rem 0 0; }
 html[data-theme="dark"] .team-simulator { --ts-bonus:#ff8080; }
 .team-simulator[hidden], .team-simulator [hidden], .ts-dialog [hidden] { display:none !important; }
 #tsContent { display:grid; gap:1rem; min-width:0; }
 .ts-panel { min-width:0; padding:1.15rem; border:1px solid var(--line); border-radius:1rem; background:var(--panel); box-shadow:var(--shadow); color:var(--text); }
-.ts-status { margin:1rem 0 0; color:var(--muted); }
+.ts-status { margin:0; color:var(--muted); }
 .ts-status:empty { display:none; }
 .ts-status.error { color:#b42318; }
 html[data-theme="dark"] .ts-status.error { color:#ff9b91; }
@@ -24,7 +25,13 @@ body.gt-app .ts-empty-slot { display:flex; flex-direction:column; align-items:ce
 .ts-effect.ts-off > :is(span,strong), .ts-talents .ts-off > img, .ts-choice.ts-off > .ts-choice-image { opacity:.42; }
 .ts-talents .ts-off > span { color:var(--muted); }
 
-.ts-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:1rem; }
+#tsContent > .team-analysis { min-width:0; margin-top:.5rem; }
+/* The settings and the values scroll on their own, so both stay in view. */
+.ts-dialog.ts-detail { width:min(76rem,calc(100vw - 1.5rem)); height:calc(100dvh - 2rem); }
+.ts-detail > .ts-status { margin:.8rem 1rem 0; }
+.ts-detail-panels { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+.ts-detail-panels > section { min-width:0; padding:1rem; overflow-y:auto; overscroll-behavior:contain; }
+#tsData { border-inline-start:1px solid var(--line); }
 .ts-ranger-head, .ts-gear-head { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8rem; }
 .ts-ranger-head .pvp-player-detail-portrait { width:4.5rem; height:4.5rem; margin:0; }
 .ts-ranger-head .pvp-player-detail-portrait > img:first-child { width:100%; height:100%; object-fit:contain; border-radius:.7rem; background:var(--soft); }
@@ -100,14 +107,14 @@ body.gt-app .ts-team { display:grid; gap:.45rem; padding:.7rem; border:1px solid
 body.gt-app .ts-team:hover { background:var(--gt-control-hover); }
 .ts-team span { display:grid; grid-template-columns:repeat(10,minmax(0,3rem)); gap:.25rem; }
 .ts-team img { width:100%; aspect-ratio:1; object-fit:contain; }
-.ts-help { display:grid; gap:.6rem; margin:0; padding-inline-start:1.2rem; line-height:1.6; }
 
 .ts-views { display:none; }
 @media (max-width:900px) {
-  .ts-detail { grid-template-columns:minmax(0,1fr); }
-  .ts-views { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  .ts-detail-panels { grid-template-columns:minmax(0,1fr); }
+  #tsData { border:0; }
+  .ts-views { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; padding:.7rem 1rem 0; }
   body.gt-app .ts-views .ts-button[aria-pressed="true"] { background:var(--gt-control-selected); border-color:var(--primary); }
-  .ts-detail[data-view="data"] > #tsSettings, .ts-detail[data-view="settings"] > #tsData { display:none; }
+  .ts-detail[data-view="data"] #tsSettings, .ts-detail[data-view="settings"] #tsData { display:none; }
 }
 @media (max-width:650px) {
   .ts-panel { padding:.85rem; }
