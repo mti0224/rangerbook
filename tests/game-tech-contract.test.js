@@ -10,7 +10,7 @@ const homepage = read("index.html");
 test("shared shell preserves light/dark choice and public nav", () => {
   assert.match(shell,/const THEME_KEY = "rangerbook-theme"/);
   assert.match(shell,/document\.documentElement\.dataset\.theme = theme/);
-  assert.match(shell,/loadStylesheet\("game-tech\.css", "20261224-table1"\)/);
+  assert.match(shell,/loadStylesheet\("game-tech\.css", "20261225-hover1"\)/);
   assert.match(shell,/nav\.cloneNode\(true\)/);
   assert.match(theme,/html\[data-theme="dark"\] body\.gt-app/);
   assert.match(theme,/max-width: 1120px/);
@@ -85,8 +85,8 @@ test("dark interactions are scoped to components rather than every button",()=>{
 test("site-wide control layer loads after Game-Tech and preserves thematic reset",()=>{
  const shell=read("assets/js/site.js"),theme=read("assets/css/theme-toggle.css");
  const ctrl=read("assets/css/game-tech-controls.css");
- assert.match(shell,/loadStylesheet\("game-tech-controls\.css", "20261224-table1"\)/);
- assert.ok(shell.indexOf('game-tech.css", "20261224-table1"') < shell.indexOf('game-tech-controls.css", "20261224-table1"'));
+ assert.match(shell,/loadStylesheet\("game-tech-controls\.css", "20261225-hover1"\)/);
+ assert.ok(shell.indexOf('game-tech.css", "20261225-hover1"') < shell.indexOf('game-tech-controls.css", "20261225-hover1"'));
  assert.doesNotMatch(theme,/html\[data-theme="dark"\] button:hover\s*\{/);
  assert.match(ctrl,/\.gear-mode-switch button\.active/);
  assert.match(ctrl,/\.pvp-player-unit-button/);
@@ -148,11 +148,11 @@ test("all routes bootstrap theme and blocking Game-Tech CSS before first paint",
     }
     if(route==="404.html" || route==="ranger/ranger/index.html"){
       assert.match(html,/document\.write\('<link rel="stylesheet"/);
-      assert.ok(html.includes("game-tech-controls.css?v=20261224-table1"));
+      assert.ok(html.includes("game-tech-controls.css?v=20261225-hover1"));
     }else{
-      const controlsVersion = "20261224-table1";
+      const controlsVersion = "20261225-hover1";
       assert.ok(html.includes('game-tech-controls.css?v='+controlsVersion),route+" controls cache version");
-      assert.match(html,/<link rel="stylesheet" href="[^"]+game-tech-controls\.css\?v=20261224-table1">/,route);
+      assert.match(html,/<link rel="stylesheet" href="[^"]+game-tech-controls\.css\?v=20261225-hover1">/,route);
       assert.ok(html.indexOf('game-tech-controls.css') < html.indexOf('</head>'),route);
     }
   }
@@ -163,7 +163,7 @@ test("PvP usage-history keeps series-colored chip left borders",()=>{
   const page=read("pvp/usage-history/index.html");
   const renderer=read("assets/js/pvp-usage-history.js");
   assert.match(renderer,/style="border-left:5px solid \$\{SERIES_COLORS\[index\]\}"/);
-  assert.match(page,/game-tech-controls\.css\?v=20261224-table1/);
+  assert.match(page,/game-tech-controls\.css\?v=20261225-hover1/);
   assert.doesNotMatch(controls,/:is\(\.pvp-history-chip,[\s\S]{0,200}border-color:\s*var\(--line\)\s*!important/);
   assert.match(controls,/\.pvp-history-chip button:hover/);
 });
@@ -258,7 +258,7 @@ test("shared navigation groups personal pages and admin behind a complete AWS se
 test("responsive sidebar uses a single accessible drawer, not a second dropdown",()=>{
  const shell=read("assets/js/site.js");
  const css=read("assets/css/sidebar-drawer.css");
- assert.match(shell,/loadStylesheet\("sidebar-drawer\.css", "20261014-toggle1"\)/);
+ assert.match(shell,/loadStylesheet\("sidebar-drawer\.css", "20261225-hover1"\)/);
  assert.match(shell,/gtSidebar\.id = "gt-site-drawer"/);
  assert.match(shell,/toggle\.setAttribute\("aria-controls", gtSidebar\.id\)/);
  assert.match(shell,/gtSidebar\.inert = compactSidebar\.matches && !shouldOpen/);
@@ -278,4 +278,24 @@ test("every table shares the borderless row style",()=>{
   assert.match(controls,/table:not\(\.pvp-table\) :is\(th,td\) \{\s*border: 0 !important;\s*border-bottom: 1px solid var\(--line\) !important;/);
   assert.match(controls,/thead th[\s\S]{0,200}background: var\(--gt-table-head-bg\) !important;/);
   assert.match(controls,/\.compare-table :is\(th,td\)\.compare-better/);
+});
+
+
+test("hover styles only apply to devices that can hover",()=>{
+  // Touch browsers keep :hover on the last tapped element, so an unguarded rule stays highlighted.
+  const directory=path.join(__dirname,"../assets/css");
+  for(const file of fs.readdirSync(directory).filter(name=>name.endsWith(".css"))){
+    const css=fs.readFileSync(path.join(directory,file),"utf8").replace(/\/\*[\s\S]*?\*\//g,"");
+    const open=[];
+    let start=0;
+    for(let i=0;i<css.length;i++){
+      if(css[i]==="{"){
+        const prelude=css.slice(start,i).trim();
+        if(prelude.includes(":hover"))assert.ok(open.some(rule=>rule.startsWith("@media")&&rule.includes("(hover: hover) and (pointer: fine)")),file+": "+prelude);
+        open.push(prelude);start=i+1;
+      }else if(css[i]==="}"){open.pop();start=i+1;}
+      else if(css[i]===";")start=i+1;
+    }
+    assert.equal(open.length,0,file+" has unbalanced braces");
+  }
 });

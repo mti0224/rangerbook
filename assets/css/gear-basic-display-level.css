@@ -40,10 +40,11 @@
   pointer-events: none;
 }
 
-.gear-basic-display-option:has(input:checked) {
+/* Matches the other selected controls and outranks the muted label color of the filter panel. */
+body.gt-app .gear-basic-display-level .gear-basic-display-option:has(input:checked) {
   border-color: var(--primary);
-  background: var(--primary);
-  color: #fff;
+  background: var(--gt-control-selected);
+  color: var(--gt-control-text);
 }
 
 .gear-basic-display-option:has(input:focus-visible) {

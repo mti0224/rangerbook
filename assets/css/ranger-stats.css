@@ -56,11 +56,17 @@
   box-shadow: var(--shadow);
 }
 
-.stats-type-button:hover,
 .stats-type-button.active {
   border-color: #bfdbfe;
   background: #eef2ff;
   color: #3730a3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stats-type-button:hover {
+    border-color: #bfdbfe;
+    background: #eef2ff;
+    color: #3730a3;
+  }
 }
 
 .stats-trend-panel {
@@ -330,17 +336,25 @@ html[data-theme="dark"] .stats-back-link {
   color: var(--primary-dark) !important;
 }
 
-html[data-theme="dark"] .stats-type-button:hover {
-  background: #1e3a5f !important;
-  color: #dbeafe !important;
-  border-color: #315a88 !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .stats-type-button:hover {
+    background: #1e3a5f !important;
+    color: #dbeafe !important;
+    border-color: #315a88 !important;
+  }
 }
 
-html[data-theme="dark"] .stats-type-button.active,
-html[data-theme="dark"] .stats-type-button.active:hover {
+html[data-theme="dark"] .stats-type-button.active {
   background: #2563eb !important;
   color: #ffffff !important;
   border-color: #60a5fa !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .stats-type-button.active:hover {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #60a5fa !important;
+  }
 }
 
 html[data-theme="dark"] .stats-table th,

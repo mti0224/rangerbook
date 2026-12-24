@@ -98,9 +98,11 @@ code {
   font-weight: 650;
 }
 
-.site-nav a:hover {
-  background: var(--soft);
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 
 .page {
@@ -163,9 +165,11 @@ button {
   touch-action: manipulation;
 }
 
-.primary-btn:hover,
-button:hover {
-  background: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .primary-btn:hover,
+  button:hover {
+    background: var(--primary-dark);
+  }
 }
 
 .tool-grid {
@@ -290,10 +294,15 @@ select {
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
-.ability-card:hover,
 .ability-card.active {
   background: #f8fbff;
   border-color: #bfdbfe;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ability-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .ability-icon-wrap {
@@ -549,19 +558,9 @@ dd {
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
 }
 
-.modal-close:hover {
-  background: #e5e7eb;
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .site-nav a:hover,
-  .primary-btn:hover,
-  button:hover,
-  .ability-card:hover,
+@media (hover: hover) and (pointer: fine) {
   .modal-close:hover {
-    background: inherit;
-    color: inherit;
-    border-color: inherit;
+    background: #e5e7eb;
   }
 }
 

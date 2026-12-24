@@ -145,10 +145,15 @@ body.gt-app .gt-sidebar-nav a::before {
   color: var(--muted);
   font-weight: 400;
 }
-body.gt-app .gt-sidebar-nav a[aria-current="page"],
-body.gt-app .gt-sidebar-nav a:hover {
+body.gt-app .gt-sidebar-nav a[aria-current="page"] {
   background: var(--soft);
   color: var(--primary-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .gt-sidebar-nav a:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 body.gt-app .gt-sidebar-nav a[aria-current="page"] { box-shadow: inset 2px 0 var(--primary); }
 body.gt-app .gt-sidebar-nav a[aria-current="page"]::before { color: var(--primary); }
@@ -193,7 +198,9 @@ body.gt-app .site-settings-menu {
   box-shadow: var(--shadow);
 }
 body.gt-app .theme-toggle-row { background: transparent; color: var(--text); }
-body.gt-app .theme-toggle-row:hover { background: var(--soft); color: var(--primary-dark); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .theme-toggle-row:hover { background: var(--soft); color: var(--primary-dark); }
+}
 
 /* Editorial headings instead of large gradient marketing panels. */
 body.gt-app .hero,
@@ -246,7 +253,9 @@ body.gt-app .home-tool-card {
   background: var(--panel) !important;
   border-color: var(--line) !important;
 }
-body.gt-app .home-tool-card:hover { border-color: var(--primary) !important; box-shadow: var(--shadow); transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .home-tool-card:hover { border-color: var(--primary) !important; box-shadow: var(--shadow); transform: translateY(-1px); }
+}
 body.gt-app .home-tool-image-wrap {
   min-height: 142px;
   background: var(--gt-inset);
@@ -290,10 +299,12 @@ body.gt-app :is(.ranger-hub-card,.labyrinth-entry-card,.tool-card) {
   padding: 1.35rem;
   transition: border-color .16s, background .16s, transform .16s;
 }
-body.gt-app :is(.ranger-hub-card,.labyrinth-entry-card,.tool-card):hover {
-  background: var(--gt-row-hover) !important;
-  border-color: var(--primary) !important;
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.ranger-hub-card,.labyrinth-entry-card,.tool-card):hover {
+    background: var(--gt-row-hover) !important;
+    border-color: var(--primary) !important;
+    transform: translateY(-1px);
+  }
 }
 body.gt-app :is(.ranger-hub-card,.labyrinth-entry-card) h2 { font-size: 1.15rem; color: var(--text); }
 body.gt-app :is(.ranger-hub-card,.labyrinth-entry-card) p { color: var(--muted); }
@@ -333,9 +344,11 @@ body.gt-app :is(.ranger-card,.gear-card,.ability-card,.labyrinth-artifact-card,.
   border-radius: 9px;
   box-shadow: none;
 }
-body.gt-app :is(.ranger-card,.gear-card,.ability-card,.labyrinth-artifact-card,.enemy-card):hover {
-  background: var(--gt-row-hover) !important;
-  border-color: var(--primary) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.ranger-card,.gear-card,.ability-card,.labyrinth-artifact-card,.enemy-card):hover {
+    background: var(--gt-row-hover) !important;
+    border-color: var(--primary) !important;
+  }
 }
 body.gt-app :is(.ranger-card,.gear-card,.ability-card,.enemy-card,.labyrinth-stage-card) { transition: border-color .16s, background .16s; }
 body.gt-app :is(.ranger-thumb-wrap,.gear-thumb-wrap,.ability-icon-wrap,.ranger-detail-image-wrap,.compare-selected-image,.gear-detail-image-wrap,.extreme-gimmick-icon-wrap) {
@@ -362,7 +375,9 @@ body.gt-app :is(.ranger-detail-link,.gear-detail-link,.endless-back-link,.ranger
   font-weight: 750;
   text-decoration: none;
 }
-body.gt-app :is(.ranger-detail-link,.gear-detail-link):hover { background: var(--gt-row-hover); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.ranger-detail-link,.gear-detail-link):hover { background: var(--gt-row-hover); }
+}
 body.gt-app .modal-backdrop { background: rgba(5,14,22,.78) !important; backdrop-filter: blur(3px); }
 body.gt-app .modal-panel {
   border: 1px solid var(--line) !important;
@@ -373,7 +388,9 @@ body.gt-app .modal-panel {
 body.gt-app .modal-close { border-radius: 7px; color: var(--text); background: var(--soft) !important; }
 
 /* Tables, game stats, guild rankings, stage lines and history charts. */
-body.gt-app :is(.pvp-table tbody tr,.ranger-ranking-table tbody tr,.guildwar-ranking-table tbody tr):hover { background: var(--gt-row-hover); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.pvp-table tbody tr,.ranger-ranking-table tbody tr,.guildwar-ranking-table tbody tr):hover { background: var(--gt-row-hover); }
+}
 body.gt-app :is(.pvp-table td,.pvp-table th) { padding: .82rem 1.05rem; }
 body.gt-app :is(.pvp-data-meta,.stats-summary) { gap: .85rem; padding: 1rem; }
 body.gt-app :is(.pvp-meta-item,.stats-summary > div) { background: var(--gt-inset) !important; border-radius: 7px; }
@@ -413,10 +430,15 @@ html[data-theme="dark"] body.gt-app :is(.page-title,.hero,.controls,.ranger-card
 }
 html[data-theme="dark"] body.gt-app :is(.site-header,.gt-sidebar,.site-settings-menu) { background: var(--gt-header) !important; }
 html[data-theme="dark"] body.gt-app :is(.ranger-skill-card,.ranger-ability-card,.ranger-talent-card,.ranger-stat,.gear-filter-panel,.pvp-meta-item) { background: var(--gt-inset) !important; }
-html[data-theme="dark"] body.gt-app :is(.ranger-card:hover,.gear-card:hover,.ability-card:hover) { background: var(--gt-row-hover) !important; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app :is(.ranger-card:hover,.gear-card:hover,.ability-card:hover) { background: var(--gt-row-hover) !important; }
+}
 /* Do not apply an accent fill to every hovered button: several buttons are full-width ranger cells. */
-html[data-theme="dark"] body.gt-app :is(.gt-sidebar-nav a:hover,.gt-sidebar-nav a[aria-current="page"]) { color: var(--primary-dark); }
-html[data-theme="dark"] body.gt-app .admin-user-actions :is(.danger,.warning,.reject):hover { color: #fff !important; }
+html[data-theme="dark"] body.gt-app .gt-sidebar-nav a[aria-current="page"] { color: var(--primary-dark); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app .gt-sidebar-nav a:hover { color: var(--primary-dark); }
+  html[data-theme="dark"] body.gt-app .admin-user-actions :is(.danger,.warning,.reject):hover { color: #fff !important; }
+}
 
 /* The CSS cannot grant roles. Protected content keeps its existing [hidden] state. */
 body.gt-app [hidden], body.gt-app .admin-only-entry[hidden] { display: none !important; }
@@ -517,37 +539,60 @@ body.gt-app .compare-suggestions:not([hidden]):not(:empty) {
   box-shadow: var(--shadow);
 }
 body.gt-app .compare-suggestion { background: transparent !important; color: var(--text) !important; }
-body.gt-app .compare-suggestion:is(:hover,:focus-visible) { background: var(--soft) !important; color: var(--text) !important; }
+body.gt-app .compare-suggestion:focus-visible { background: var(--soft) !important; color: var(--text) !important; }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .compare-suggestion:hover { background: var(--soft) !important; color: var(--text) !important; }
+}
 
 /* Buttons: quiet dark-mode feedback instead of site-wide bright green or legacy bright blue. */
-html[data-theme="dark"] body.gt-app .site-settings-toggle:hover,
 html[data-theme="dark"] body.gt-app .site-settings-toggle:focus-visible,
-html[data-theme="dark"] body.gt-app .theme-toggle-row:hover,
-html[data-theme="dark"] body.gt-app .theme-toggle-row:focus-visible,
-html[data-theme="dark"] body.gt-app .site-menu-toggle:hover {
+html[data-theme="dark"] body.gt-app .theme-toggle-row:focus-visible {
   background: #213a43 !important;
   color: var(--text) !important;
   border-color: #35525b !important;
 }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app .site-settings-toggle:hover,
+  html[data-theme="dark"] body.gt-app .theme-toggle-row:hover,
+  html[data-theme="dark"] body.gt-app .site-menu-toggle:hover {
+    background: #213a43 !important;
+    color: var(--text) !important;
+    border-color: #35525b !important;
+  }
+}
 html[data-theme="dark"] body.gt-app .theme-toggle-pill { background: #253e48; }
 html[data-theme="dark"] body.gt-app .theme-toggle-row[aria-pressed="true"] .theme-toggle-pill { background: #21675f; }
 html[data-theme="dark"] body.gt-app .theme-toggle-pill::after { background: #edf6f5; }
-html[data-theme="dark"] body.gt-app :is(.ranking-metric-button,.stats-type-button,.pagination-actions button,.pagination-page):hover:not(:disabled) {
-  background: #263e49 !important; color: #d8e9e9 !important; border-color: #385962 !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app :is(.ranking-metric-button,.stats-type-button,.pagination-actions button,.pagination-page):hover:not(:disabled) {
+    background: #263e49 !important; color: #d8e9e9 !important; border-color: #385962 !important;
+  }
 }
 html[data-theme="dark"] body.gt-app :is(.ranking-metric-button,.stats-type-button).active,
-html[data-theme="dark"] body.gt-app :is(.ranking-metric-button,.stats-type-button).active:hover,
 html[data-theme="dark"] body.gt-app .pagination-page.active {
   background: #194c4c !important; color: #bce9e3 !important; border-color: #33736f !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app :is(.ranking-metric-button,.stats-type-button).active:hover {
+    background: #194c4c !important; color: #bce9e3 !important; border-color: #33736f !important;
+  }
 }
 
 /* PvP usage ranger names are links disguised as buttons. Never paint a bright button rectangle. */
 body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger,
-html[data-theme="dark"] body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger:is(:hover,:focus,:focus-visible,:active) {
+html[data-theme="dark"] body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger:is(:focus,:focus-visible,:active) {
   border: 0 !important;
   background: transparent !important;
   color: inherit !important;
   box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger:hover {
+    border: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+  }
 }
 html[data-theme="dark"] body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger .pvp-ranger-name { color: var(--text) !important; }
 
@@ -605,8 +650,13 @@ html[data-theme="dark"] body.gt-app :is(.ability-card,#abilityModal) .tag-team {
 
 /* Reset button: subdued secondary action, never a bright filled pill. */
 body.gt-app #resetBtn { background: var(--soft) !important; border:1px solid var(--line) !important; color:var(--primary-dark) !important; border-radius:7px; }
-html[data-theme="dark"] body.gt-app #resetBtn:is(:hover,:focus-visible) {
+html[data-theme="dark"] body.gt-app #resetBtn:focus-visible {
   background:#263f47 !important; color:#d2e4e5 !important; border-color:#426068 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app #resetBtn:hover {
+    background:#263f47 !important; color:#d2e4e5 !important; border-color:#426068 !important;
+  }
 }
 
 /* Stage production-line "查看" buttons, shared by hard/extreme/endless/labyrinth. */
@@ -620,8 +670,13 @@ body.gt-app :is(.endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn) {
 html[data-theme="dark"] body.gt-app :is(.endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn) {
   background:#1c4141 !important; color:#b1dcd8 !important; border-color:#32645e !important;
 }
-html[data-theme="dark"] body.gt-app :is(.endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn):is(:hover,:focus-visible) {
+html[data-theme="dark"] body.gt-app :is(.endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn):focus-visible {
   background:#275450 !important; color:#e0f4f1 !important; border-color:#44746f !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app :is(.endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn):hover {
+    background:#275450 !important; color:#e0f4f1 !important; border-color:#44746f !important;
+  }
 }
 
 /* Opt-in dark surfaces for any grouped enemy details; no white slivers at corners. */

@@ -52,7 +52,9 @@
   transition: border-color .18s ease, background .18s ease;
 }
 .home-popular-link[data-rank="1"] { grid-column: 1 / -1; }
-.home-popular-link:hover { border-color: var(--primary); }
+@media (hover: hover) and (pointer: fine) {
+  .home-popular-link:hover { border-color: var(--primary); }
+}
 .home-popular-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .home-popular-link img { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; border-radius: 7px; }
 .home-popular-link[data-rank="1"] img { width: 76px; height: 76px; }

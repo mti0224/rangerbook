@@ -16,9 +16,13 @@
   transition: opacity 0.15s ease;
 }
 
-.pvp-player-row:hover .pvp-player-name::after,
 .pvp-player-row:focus-visible .pvp-player-name::after {
   opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-player-row:hover .pvp-player-name::after {
+    opacity: 1;
+  }
 }
 
 .pvp-player-team-modal-panel {
@@ -114,16 +118,26 @@
   cursor: pointer;
 }
 
-.pvp-player-unit-button:hover,
 .pvp-player-unit-button.is-selected {
   border-color: var(--primary);
   background: var(--soft);
 }
+@media (hover: hover) and (pointer: fine) {
+  .pvp-player-unit-button:hover {
+    border-color: var(--primary);
+    background: var(--soft);
+  }
+}
 
-html[data-theme="dark"] .pvp-player-unit-button:hover,
 html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   border-color: #5f7fa5;
   background: #253a55;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .pvp-player-unit-button:hover {
+    border-color: #5f7fa5;
+    background: #253a55;
+  }
 }
 
 .pvp-player-unit-button:focus-visible {

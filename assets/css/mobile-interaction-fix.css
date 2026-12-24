@@ -1,76 +1,17 @@
+/*
+ * Touch browsers keep :hover on the last tapped element. Every :hover rule on the site
+ * therefore lives in @media (hover: hover) and (pointer: fine), so nothing has to be undone here.
+ */
 @media (hover: none) and (pointer: coarse) {
-  .site-nav a:hover,
-  .site-home-link:hover,
-  .primary-btn:hover,
-  button:hover,
-  .ability-card:hover,
-  .ranger-card:hover,
-  .gear-card:hover,
-  .ranger-card.active:hover,
-  .gear-card.active:hover,
-  .ability-card.active:hover,
-  .modal-close:hover,
-  .pvp-usage-modal-close:hover {
-    filter: none !important;
-    transform: none !important;
-  }
-
-  .site-nav a:hover,
-  .site-home-link:hover {
-    background: transparent !important;
-    color: var(--muted) !important;
-  }
-
-  button:hover,
-  .primary-btn:hover {
-    background: var(--primary) !important;
-    color: #ffffff !important;
-  }
-
-  .ranger-card:hover,
-  .gear-card:hover,
-  .ability-card:hover {
-    background: var(--panel) !important;
-    border-color: var(--line) !important;
-    color: var(--text) !important;
+  .ranger-card,
+  .gear-card,
+  .ability-card {
     -webkit-tap-highlight-color: transparent;
   }
 
-  .ranger-card:hover h2,
-  .gear-card:hover h2,
-  .ability-card:hover h2,
-  .ranger-card:hover .ranger-card-main,
-  .gear-card:hover .ranger-card-main,
-  .ability-card:hover .ability-main {
-    color: var(--text) !important;
-  }
-
-  .ranger-card:hover .ranger-mini-stats span,
-  .gear-card:hover .gear-mini-stats span,
-  .ability-card:hover .mini-meta span {
-    color: #3730a3 !important;
-  }
-
-  .ranger-card:hover .ranger-tags span,
-  .gear-card:hover .gear-tags span,
-  .ability-card:hover .tag,
   .ranger-tags span,
   .tag {
     color: var(--muted) !important;
-  }
-
-  .ranger-card.active,
-  .gear-card.active,
-  .ability-card.active {
-    background: #f8fbff !important;
-    border-color: #bfdbfe !important;
-    color: var(--text) !important;
-  }
-
-  .modal-close:hover,
-  .pvp-usage-modal-close:hover {
-    background: var(--panel, #f3f4f6) !important;
-    color: var(--text) !important;
   }
 }
 

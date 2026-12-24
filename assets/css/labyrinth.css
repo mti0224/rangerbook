@@ -17,9 +17,11 @@
   box-shadow: var(--shadow);
 }
 
-.labyrinth-entry-card:hover {
-  background: #f8fbff;
-  border-color: #bfdbfe;
+@media (hover: hover) and (pointer: fine) {
+  .labyrinth-entry-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .labyrinth-entry-card h2 {
@@ -69,9 +71,11 @@
   font-weight: 900;
 }
 
-.labyrinth-stage-card:hover {
-  background: #f8fbff;
-  border-color: #bfdbfe;
+@media (hover: hover) and (pointer: fine) {
+  .labyrinth-stage-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .labyrinth-stage-help-link-wrap {
@@ -229,10 +233,12 @@ html[data-theme="dark"] .labyrinth-score-table {
   color: var(--text) !important;
 }
 
-html[data-theme="dark"] .labyrinth-entry-card:hover,
-html[data-theme="dark"] .labyrinth-stage-card:hover {
-  background: var(--hover-panel, #1f2a3d) !important;
-  border-color: #475569 !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .labyrinth-entry-card:hover,
+  html[data-theme="dark"] .labyrinth-stage-card:hover {
+    background: var(--hover-panel, #1f2a3d) !important;
+    border-color: #475569 !important;
+  }
 }
 
 html[data-theme="dark"] .labyrinth-score-table th,

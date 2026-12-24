@@ -299,9 +299,13 @@ html[data-theme="dark"] .member-operation-status.error {
   user-select: none;
 }
 
-.admin-overflow-trigger:hover,
 .admin-overflow[open] .admin-overflow-trigger {
   filter: brightness(.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .admin-overflow-trigger:hover {
+    filter: brightness(.96);
+  }
 }
 
 .admin-overflow-trigger[aria-disabled="true"] {
@@ -345,8 +349,10 @@ html[data-theme="dark"] .member-operation-status.error {
   color: #cf222e;
 }
 
-.admin-overflow-menu button:hover {
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .admin-overflow-menu button:hover {
+    background: var(--soft);
+  }
 }
 
 .admin-locked-note {
@@ -570,13 +576,20 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
   color: var(--muted) !important; box-shadow: none !important; font-size: .91rem;
   font-weight: 760; white-space: nowrap; cursor: pointer;
 }
-.admin-workspace-tabs > button[role="tab"]:hover:not([aria-selected="true"]) {
-  background: var(--gt-control-hover, var(--soft)) !important; color: var(--text) !important;
+@media (hover: hover) and (pointer: fine) {
+  .admin-workspace-tabs > button[role="tab"]:hover:not([aria-selected="true"]) {
+    background: var(--gt-control-hover, var(--soft)) !important; color: var(--text) !important;
+  }
 }
-.admin-workspace-tabs > button[role="tab"][aria-selected="true"],
-.admin-workspace-tabs > button[role="tab"][aria-selected="true"]:hover {
+.admin-workspace-tabs > button[role="tab"][aria-selected="true"] {
   background: var(--panel) !important; color: var(--primary-dark) !important;
   border-color: var(--line) var(--line) var(--panel) !important; font-weight: 850;
+}
+@media (hover: hover) and (pointer: fine) {
+  .admin-workspace-tabs > button[role="tab"][aria-selected="true"]:hover {
+    background: var(--panel) !important; color: var(--primary-dark) !important;
+    border-color: var(--line) var(--line) var(--panel) !important; font-weight: 850;
+  }
 }
 .admin-workspace-tabs > button[role="tab"]:focus-visible { outline: 2px solid var(--primary) !important; outline-offset: -3px; }
 .admin-workspace-tabs > button[hidden], .admin-workspace-panel[hidden], #adminWorkspace[hidden] { display: none !important; }
@@ -622,6 +635,8 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
   flex: 0 0 auto;
   min-height: 40px;
 }
+/* The dark accent is bright, so these filled buttons need dark text like .primary. */
+html[data-theme="dark"] :is(#trafficRefresh, #backendLogsRefresh) { color: #042820; }
 .traffic-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -819,7 +834,10 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
 .personal-primary:disabled {opacity:.55;cursor:not-allowed}
 .personal-candidates {display:grid;gap:8px;max-height:290px;overflow-y:auto}
 .personal-candidate {display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;font:inherit}
-.personal-candidate:hover,.personal-candidate:focus-visible {border-color:var(--primary);outline-offset:2px}
+.personal-candidate:focus-visible {border-color:var(--primary);outline-offset:2px}
+@media (hover: hover) and (pointer: fine) {
+  .personal-candidate:hover {border-color:var(--primary);background:var(--gt-control-hover);outline-offset:2px}
+}
 .personal-candidate span {font-size:.85rem;color:var(--muted)}
 .personal-instruction {padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--text);font-weight:700;line-height:1.7}
 .personal-team-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
@@ -886,13 +904,18 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
 .admin-account-list-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:12px; margin-top:24px; }
 .admin-account-list-heading h3 { margin:0; }
 .admin-text-button { border:0; background:transparent; color:var(--text); text-decoration:underline; text-underline-offset:3px; font:inherit; padding:8px; cursor:pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .admin-text-button:hover { background:var(--gt-control-hover); }
+}
 #superAdminPanel .admin-user-list { display:block; }
 .admin-account-table { width:100%; min-width:1100px; border-collapse:collapse; text-align:left; font-size:.88rem; }
 .admin-account-table th,.admin-account-table td { padding:14px 12px; border-bottom:1px solid var(--line); white-space:nowrap; overflow-wrap:normal; word-break:normal; }
 .admin-account-table thead th { color:var(--muted); font-weight:700; background:var(--soft); }
 #superAdminPanel .admin-account-table .admin-user-row { display:table-row; border:0; border-radius:0; background:transparent; }
 .admin-account-table tbody th { font-weight:700; min-width:140px; }
-.admin-account-table tbody tr:hover { background:var(--soft); }
+@media (hover: hover) and (pointer: fine) {
+  .admin-account-table tbody tr:hover { background:var(--soft); }
+}
 .admin-account-date { font-variant-numeric:tabular-nums; }
 .admin-password-notice { display:inline-block; font-size:.8rem; color:var(--text); background:var(--soft); padding:5px 9px; border:1px solid var(--line); border-radius:999px; }
 .admin-account-actions { width:44px; text-align:center; }

@@ -15,11 +15,17 @@
   box-shadow: var(--shadow);
 }
 
-.ranking-metric-button:hover,
 .ranking-metric-button.active {
   border-color: #bfdbfe;
   background: #eef2ff;
   color: #3730a3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ranking-metric-button:hover {
+    border-color: #bfdbfe;
+    background: #eef2ff;
+    color: #3730a3;
+  }
 }
 
 .ranking-controls {
@@ -90,9 +96,11 @@
   text-align: left;
 }
 
-.ranking-card:hover {
-  background: #f8fbff;
-  border-color: #bfdbfe;
+@media (hover: hover) and (pointer: fine) {
+  .ranking-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .ranking-card-left {
@@ -203,16 +211,21 @@ html[data-theme="dark"] .ranking-section h2 {
   border-color: var(--line) !important;
 }
 
-html[data-theme="dark"] .ranking-metric-button:hover,
 html[data-theme="dark"] .ranking-metric-button.active {
   background: #e8eefc !important;
   color: #312e81 !important;
   border-color: #bfdbfe !important;
 }
-
-html[data-theme="dark"] .ranking-card:hover {
-  background: var(--hover-panel, #1f2a3d) !important;
-  border-color: #475569 !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .ranking-metric-button:hover {
+    background: #e8eefc !important;
+    color: #312e81 !important;
+    border-color: #bfdbfe !important;
+  }
+  html[data-theme="dark"] .ranking-card:hover {
+    background: var(--hover-panel, #1f2a3d) !important;
+    border-color: #475569 !important;
+  }
 }
 
 html[data-theme="dark"] .ranking-card-meta span {

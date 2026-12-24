@@ -33,10 +33,12 @@
   font-size: 1.05rem;
 }
 
-.endless-stage-card:hover,
-.endless-entry-card:hover {
-  background: #f8fbff;
-  border-color: #bfdbfe;
+@media (hover: hover) and (pointer: fine) {
+  .endless-stage-card:hover,
+  .endless-entry-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .endless-entry-icon {
@@ -119,9 +121,11 @@
   font-weight: 800;
 }
 
-.endless-stage-nav-link:hover {
-  background: #f8fbff;
-  border-color: #bfdbfe;
+@media (hover: hover) and (pointer: fine) {
+  .endless-stage-nav-link:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .endless-stage-nav-link.disabled {
@@ -311,11 +315,13 @@ html[data-theme="dark"] .endless-stage-nav-link {
   color: var(--text) !important;
 }
 
-html[data-theme="dark"] .endless-stage-card:hover,
-html[data-theme="dark"] .endless-entry-card:hover,
-html[data-theme="dark"] .endless-stage-nav-link:hover {
-  background: var(--hover-panel, #1f2a3d) !important;
-  border-color: #475569 !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .endless-stage-card:hover,
+  html[data-theme="dark"] .endless-entry-card:hover,
+  html[data-theme="dark"] .endless-stage-nav-link:hover {
+    background: var(--hover-panel, #1f2a3d) !important;
+    border-color: #475569 !important;
+  }
 }
 
 html[data-theme="dark"] .endless-stage-table th {
