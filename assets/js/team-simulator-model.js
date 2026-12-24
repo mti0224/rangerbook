@@ -66,8 +66,10 @@
         option:gear.highLevelOptions?.defaultOption?.optionKey || '',
         rolls:Object.fromEntries((gear.normalOptions || []).filter(o => o.range.min !== o.range.max).map(o => [o.optionKey,o.range.max]))};
     }
+    // Only nine-star Rangers awaken. Without a known choice the first ability applies.
+    const awakenings = ranger => ranger.starGrade === 9 ? ranger.awakeningAbilities || [] : [];
     function newUnit(ranger) {
-      return {code:ranger.rangerCode,level:overview.limits(ranger)?.max || 1,talent:ranger.talents ? MAX_TALENT : 0,awake:'',gear:{}};
+      return {code:ranger.rangerCode,level:overview.limits(ranger)?.max || 1,talent:ranger.talents ? MAX_TALENT : 0,awake:awakenings(ranger)[0]?.abilityCode || '',gear:{}};
     }
     // Accepts anything (stored or imported) and returns a state that the page can always show.
     function cleanGear(value,slot) {
@@ -85,7 +87,7 @@
       const unit = newUnit(ranger);
       unit.level = whole(value.level,1,unit.level,unit.level);
       unit.talent = ranger.talents ? whole(value.talent,0,MAX_TALENT,0) : 0;
-      unit.awake = (ranger.awakeningAbilities || []).some(a => a.abilityCode === value.awake) ? value.awake : '';
+      if (awakenings(ranger).some(a => a.abilityCode === value.awake)) unit.awake = value.awake;
       for (const slot of SLOTS) {const gear = cleanGear(value.gear?.[slot],slot);if (gear) unit.gear[slot] = gear;}
       return unit;
     }
@@ -251,7 +253,7 @@
       result.overview = summary;
       return result;
     }
-    return {newUnit,newGear,cleanUnit,importUnit,exportUnit,setLevel,calculate,analyzeTeam,advancedOptions,stagesOf,gear:code => equipment.get(code)};
+    return {awakenings,newUnit,newGear,cleanUnit,importUnit,exportUnit,setLevel,calculate,analyzeTeam,advancedOptions,stagesOf,gear:code => equipment.get(code)};
   }
   // Every team that belongs to the member, except the guild war team.
   function importableTeams(teams) {

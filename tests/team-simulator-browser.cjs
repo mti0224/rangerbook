@@ -93,6 +93,8 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       }
       await page.locator('[data-field=unitLevelNumber]').fill('');await page.locator('[data-field=unitLevelNumber]').fill('999');await page.keyboard.press('Tab');
       assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'180');assert.equal(await hp.textContent(),before);
+      assert.equal(await page.locator('[data-field=awake][value=""]').count(),0);assert.equal(await page.locator('.ts-icon-field legend strong').count(),0);assert.equal(await page.locator('[data-field=awake]').first().isChecked(),true);
+      const other=page.locator('[data-field=awake]').nth(1);await other.check();assert.equal(await other.isChecked(),true);
       await page.locator('[data-field=awake][value=aab218_revive]').check();assert.equal(await page.locator('#tsData .ts-talents em').count(),1);
       // INT weapon works on this Ranger, an AGI armour does not.
       await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.locator('.ts-picker .ts-search').waitFor();
@@ -134,6 +136,10 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       assert.deepEqual(await page.locator('[data-team]').evaluateAll(n=>n.map(x=>x.dataset.team)),['pvpteam','team1']);
       await page.locator('[data-team=team1]').click();await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===7);
       await analysis.locator('.ta-sim-total').waitFor();assert.ok(parseInt(await score())>parseInt(one),'three legend Rangers score higher than one');
+      // An eight-star Ranger has no awakened ability field.
+      await page.locator('[data-slot-index="1"]').click();await page.locator('#tsDetail').waitFor();
+      assert.equal(await page.locator('[data-field=talent]').count(),5);assert.equal(await page.locator('[data-field=awake]').count(),0);
+      await page.locator('#tsDetail .ts-close').first().click();await page.locator('#tsDetail').waitFor({state:'hidden'});
       await page.locator('[data-slot-index="0"]').click();await page.locator('#tsDetail').waitFor();
       assert.equal(await body.isVisible(),false,'folding applies to every Ranger');await fold.click();
       const columns=await page.locator('#tsData .ts-table').evaluateAll(n=>n.map(x=>[...x.querySelectorAll('th')].map(h=>Math.round(h.getBoundingClientRect().width)).join()));

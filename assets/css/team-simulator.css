@@ -58,13 +58,11 @@ body.gt-app .ts-fold:hover { background:var(--gt-control-hover); }
 .ts-field :is(select,input[type=number]), .ts-picker-filters :is(select,input[type=search]) { width:100%; min-width:0; min-height:2.4rem; padding:.3rem .5rem; border:1px solid var(--gt-control-border,var(--line)); border-radius:.5rem; background:var(--panel); color:var(--text); font:inherit; font-size:.88rem; }
 .ts-icon-field { grid-column:1/-1; margin:0; padding:0; border:0; }
 .ts-icon-field legend { margin-bottom:.35rem; padding:0; color:var(--muted); }
-.ts-icon-field legend strong { margin-inline-start:.35rem; color:var(--text); }
-.ts-icon-options { display:flex; flex-wrap:wrap; gap:.4rem; }
-.ts-icon-option { display:grid; justify-items:center; gap:.3rem; min-width:3.1rem; padding:.4rem; border:1px solid var(--line); border-radius:.6rem; background:var(--bg); cursor:pointer; }
-.ts-icon-option:has(:checked) { border-color:var(--primary); background:var(--gt-control-selected); }
-.ts-icon-option:has(:focus-visible) { outline:2px solid var(--primary); outline-offset:2px; }
-.ts-icon-option > :is(img,.ts-icon-none) { display:grid; place-items:center; width:2.2rem; height:2.2rem; object-fit:contain; color:var(--muted); }
-.ts-icon-option input[type=radio] { width:1rem; height:1rem; min-height:0; margin:0; padding:0; outline:0; }
+.ts-icon-options { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; }
+.ts-icon-option { display:flex; align-items:center; gap:.4rem; min-height:2.75rem; cursor:pointer; }
+.ts-icon-option:has(:focus-visible) { outline:2px solid var(--primary); outline-offset:2px; border-radius:.4rem; }
+.ts-icon-option img { width:2.2rem; height:2.2rem; object-fit:contain; }
+.ts-icon-option input[type=radio] { flex:none; width:1rem; height:1rem; min-height:0; margin:0; padding:0; outline:0; }
 .ts-level { grid-column:1/-1; }
 .ts-level-inputs { display:grid; grid-template-columns:minmax(0,1fr) 5rem; align-items:center; gap:.7rem; }
 /* Without the shared input padding the thumb reaches both ends of the track. */
@@ -140,6 +138,7 @@ body.gt-app .ts-team:hover { background:var(--gt-control-hover); }
   .ts-toolbar h2 { flex-basis:100%; }
   .ts-ranger-head, .ts-gear-head { grid-template-columns:auto minmax(0,1fr); }
   .ts-ranger-head .ts-gear-actions, .ts-gear-head .ts-gear-actions { grid-column:1/-1; justify-content:flex-start; }
+  .ts-icon-options { column-gap:.6rem; }
   .ts-stats { grid-template-columns:minmax(0,1fr); }
   .ts-picker-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
