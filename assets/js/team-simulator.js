@@ -36,6 +36,8 @@
     return shown.length ? `<span class="ts-bonus">(${escape(shown.join(' '))})</span>` : '';
   };
 
+  // Equipment slots whose settings are folded, for every Ranger alike.
+  const folded = new Set();
   const units = Array(TEAM_SIZE).fill(null), details = new Map();
   let model, rangerList, gearList, selected = -1, teamsPromise, importedTeams, clearTimer;
 
@@ -68,12 +70,13 @@
 
   /* The team stays in this tab only, so a reload keeps it and closing the tab removes it. */
   function save() {
-    try {sessionStorage.setItem(STORE,JSON.stringify({units}));} catch (_) {/* Storage is optional. */}
+    try {sessionStorage.setItem(STORE,JSON.stringify({units,folded:[...folded]}));} catch (_) {/* Storage is optional. */}
   }
   async function restore() {
     let stored;
     try {stored = JSON.parse(sessionStorage.getItem(STORE));} catch (_) {return;}
     if (!Array.isArray(stored?.units)) return;
+    if (Array.isArray(stored.folded)) SLOTS.filter(slot => stored.folded.includes(slot)).forEach(slot => folded.add(slot));
     await placeAll(stored.units);
   }
   async function placeAll(values) {
@@ -135,8 +138,8 @@
       skill.map(e => line(`${game('CUSTOM:'+e.effectCode)}（${ui(e.dimension === 'DURATION' ? 'table.effectiveDuration' : 'table.coefficient')}）`,signed(e.value,e.unit),e.active,e.active ? '' : offNote('reasonSkill'))).join('')));
     if (spec) html.push(block('Spec+',level('spec')+grade('specBasic','specBasicLevel')+(spec.rolls ? grade('specSpecial','specSpecialLevel') : ''),
       spec.basic.map(e => line(game(e.optionKey),signed(e.value,e.unit),true)).join('')+specialText(spec).map(text => `<li class="ts-effect ts-effect-text">${escape(text)}</li>`).join('')));
-    return `<section class="ts-gear"><header class="ts-gear-head">${gearThumb(unit,slot,effects)}<div><h4>${escape(label)}</h4><strong>${escape(game(gear.nameKey))}</strong></div>
-      <div class="ts-gear-actions"><button type="button" class="ts-button" data-action="pick-gear" data-gear-slot="${slot}">${escape(t('change'))}</button><button type="button" class="ts-button" data-action="remove-gear" data-gear-slot="${slot}">${escape(t('remove'))}</button></div></header>${html.join('')}</section>`;
+    return `<section class="ts-gear"><header class="ts-gear-head">${gearThumb(unit,slot,effects)}<h4><button type="button" class="ts-fold" data-action="fold-gear" data-gear-slot="${slot}" aria-expanded="${!folded.has(slot)}" aria-controls="tsGear-${slot}"><span><small>${escape(label)}</small><strong>${escape(game(gear.nameKey))}</strong></span></button></h4>
+      <div class="ts-gear-actions"><button type="button" class="ts-button" data-action="pick-gear" data-gear-slot="${slot}">${escape(t('change'))}</button><button type="button" class="ts-button" data-action="remove-gear" data-gear-slot="${slot}">${escape(t('remove'))}</button></div></header><div id="tsGear-${slot}"${folded.has(slot) ? ' hidden' : ''}>${html.join('')}</div></section>`;
   }
   function specialText(spec) {
     return spec.special.map(e => {
@@ -310,7 +313,7 @@
         `<label class="ts-check"><input type="checkbox" data-filter="usable"><span>${escape(t('usableOnly'))}</span></label>`,
       test:({item},v) => (!v.star || item.starGrade === Number(v.star)) && (!v.condition || item.highLevelOptions?.targetCondition?.value === v.condition) && (!v.usable || usable(item)),
       card:({item,code,name}) => `<button type="button" class="ts-choice${item.highLevelOptions && !usable(item) ? ' ts-off' : ''}" data-code="${escape(code)}" title="${escape(name)}"><span class="ts-choice-image"><img src="${gearIcon(code)}" alt="" loading="lazy">${starImage(item,'pvp-player-unit-star')}</span><span>${escape(name)}</span><small>${escape(conditionText(item.highLevelOptions?.targetCondition))}</small></button>`,
-      choose:code => {unit.gear[slot] = model.newGear(code);render();}});
+      choose:code => {unit.gear[slot] = model.newGear(code);folded.delete(slot);render();}});
   }
 
   /* ---------- import ---------- */
@@ -380,6 +383,13 @@
       const {action,gearSlot} = button.dataset;
       if (action === 'pick-ranger') pickRanger(selected);
       else if (action === 'pick-gear') pickGear(gearSlot);
+      else if (action === 'fold-gear') {
+        const open = folded.delete(gearSlot);
+        if (!open) folded.add(gearSlot);
+        button.setAttribute('aria-expanded',open);
+        $('tsGear-'+gearSlot).hidden = !open;
+        save();
+      }
       else if (action === 'remove-gear') {delete units[selected].gear[gearSlot];render();}
       else if (action === 'remove-ranger') {units[selected] = null;$('tsDetail').close();}
     });
