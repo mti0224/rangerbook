@@ -116,6 +116,8 @@ const ordered=leagues.map(l=>l.code==='M1'?{...l,median:.80}:l);
 assert.deepEqual([.785,.80,.81,.77].map(v=>league(v,ordered)),['M2','M1','L','M3~M2'],'leagues separate again once their medians are in order');
 assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',median:.4,count:9}]),'L');
 close(model.score(team(ten)),full.total,'snapshot teams score like a searched team');
+assert.equal(model.score(team(ten),'k1'),model.evaluate(live(ten).map(model.read),0).total,'a snapshot player never matches their own current team');
+assert.ok(model.score(team(ten),'k1')<full.total);close(model.score(team(ten),'other'),full.total);
 
 // Scores use the top 50 only; Rangers that fewer than five of them use fall back to the whole league.
 const other=['r10','r11','r12','r13','hyper','mage','ultra','r0','r1','r2'],lower=[...Array(6)].map((_,i)=>({rank:101+i,teams:{pvpteam:team(other,{gear:'rod',unit:{talentGrade:2,level:120}})}}));

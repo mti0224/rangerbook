@@ -98,8 +98,9 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       const evade=await page.locator('[data-stat=skillDodge] dd').textContent();
       await page.locator('#tsDetailClose').click();await analysis.locator('.ta-columns').waitFor();
       assert.deepEqual(await analysis.locator('.ta-panel').evaluateAll(n=>n.map(x=>x.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);
+      // The analysis drawn before the equipment was chosen stays until the close event.
       const total=evade.match(/[\d.]+/g).reduce((a,b)=>a+Number(b),0);
-      assert.equal(await analysis.locator('.ta-role-stat').nth(4).locator('strong').textContent(),`${Number(total.toFixed(2))}%`);
+      await page.waitForFunction(text=>document.querySelectorAll('#pvpPlayerTeamAnalysis .ta-role-stat')[4]?.querySelector('strong').textContent===text,`${Number(total.toFixed(2))}%`);
       await analysis.locator('[data-analysis-unit="0"]').click();await page.locator('#tsDetail').waitFor();
       await page.mouse.click(3,3);await page.locator('#tsDetail').waitFor({state:'hidden'});
       // A reload keeps the team.
@@ -130,7 +131,8 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       }
       // Removing the Ranger closes the dialog.
       await page.locator('#tsViews [data-view=settings]').click();await page.locator('[data-action=remove-ranger]').click();await page.locator('#tsDetail').waitFor({state:'hidden'});
-      assert.equal(await page.locator('.ts-empty-slot').count(),8);
+      // The dialog hides before its close event redraws the team.
+      await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===8);
       await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),8);
       await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),10);
       assert.equal(await analysis.isVisible(),false);

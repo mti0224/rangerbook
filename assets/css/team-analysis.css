@@ -155,8 +155,9 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .ta-sim-total > span { font-size:.88rem; font-weight:750; }
 .ta-sim-total > strong { font-size:2rem; line-height:1.2; font-variant-numeric:tabular-nums; }
 .ta-sim-meter { display:grid; gap:.3rem; min-width:0; }
-.ta-sim-meter[data-similarity-part=total] .ta-dist-label { visibility:hidden; }
-.ta-sim-meter .ta-dist-value { white-space:normal; text-align:end; }
+.ta-sim-meter .ta-dist-row-heading { flex-wrap:wrap; gap:.1rem .5rem; }
+.ta-sim-meter[data-similarity-part=total] .ta-dist-label { display:none; }
+.ta-sim-meter .ta-dist-value { margin-inline-start:auto; white-space:normal; text-align:end; }
 .ta-sim-meter .ta-dist-value strong { color:var(--text); }
 .ta-sim-track { position:relative; height:.65rem; border:1px solid var(--line); border-radius:999px; background:var(--bg); }
 .ta-sim-mark { position:absolute; top:-.2rem; bottom:-.2rem; width:2px; margin-left:-1px; background:var(--text); }

@@ -33,6 +33,14 @@ for(const g of catalogs.equipment) {
   await context.route('**/res.warmycat.com/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
   const errors=[];let playerCalls=0,legendCalls=0,leagueCalls=0,legendFails=false;
   await context.route('**/pvp-data.warmycat.com/player_teams_*',r=>{leagueCalls++;const master1=r.request().url().includes('MASTER_1');return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{generatedAtUtc:'2026-12-22T08:00:00Z'},players:master1?[]:leaguePlayers(r.request().url())}});});
+  // There is no settlement until the test adds one.
+  let weeks=[],settlementCalls=0;
+  await context.route('**/pvp-data.warmycat.com/settlement/*',r=>{
+   const index=r.request().url().endsWith('index.json');if(!index) settlementCalls++;
+   const league=players=>({generatedAtUtc:'2026-12-26T14:40:00Z',players});
+   return r.fulfill({headers:{'access-control-allow-origin':'*'},json:index?{weeks}:{settledAtUtc:'2026-12-26T15:00:00Z',leagues:{LEGEND:league(legendPlayers),
+    ...Object.fromEntries(leagueOrder.map(code=>[code,league(leaguePlayers(code))]))}}});
+  });
   await context.route('**/pvp-data.warmycat.com/player_teams.json',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legendPlayers}});});
   await context.route(base+'/**',r=>{
    let filename=decodeURIComponent(new URL(r.request().url()).pathname);if(filename.endsWith('/'))filename+='index.html';
@@ -266,6 +274,17 @@ for(const g of catalogs.equipment) {
    await page.waitForFunction(text=>document.querySelector('[data-similarity-league]')?.textContent===text,defence);
   }
   // A failed legend request must leave the other three panels usable.
+  // Once a settlement is saved, its teams replace the current leaderboards.
+  const currentLabel=await page.locator('[data-similarity-league-label]').innerText(),liveCalls=leagueCalls;
+  weeks=['2026-12-26','2026-12-19'];await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#pvpPlayerSearchInput').fill('QC');await page.locator('.pvp-search-suggestion').nth(2).click();
+  await page.waitForFunction(old=>{const label=document.querySelector('[data-similarity-league-label]')?.textContent;return label&&label!==old;},currentLabel);
+  assert.equal(await page.locator('[data-similarity-league-label]').innerText(),({'zh-Hant':'預估結算段位',en:'Estimated settlement league',th:'ลีกโดยประมาณตอนสรุปผล',jp:'週間集計時の推定リーグ'})[locale]);
+  await page.locator('[data-similarity-league-help]').click();await page.locator('.ta-sim-leagues').waitFor();
+  assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);
+  assert.ok(/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the settlement date is shown');
+  assert.deepEqual([settlementCalls,leagueCalls],[1,liveCalls],'only the newest week is loaded');
+  await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
   await page.locator('.ta-bar').first().waitFor();
