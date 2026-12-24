@@ -51,8 +51,12 @@
       const basic = definition ? [...new Set(definition.normalOptions.map(o => sameEffect(o.optionKey,ranger)))].sort() : null;
       const kind = state.ok ? sameEffect(state.optionKey,ranger) : '';
       const actual = equipped(unit,slot), stage = (key,max) => clamp(number(actual?.[key])/max);
+      // Growth of an effect that does nothing earns no points. Skill+ only strengthens an effect that
+      // the Ranger's own skills already have, so without one of those it does nothing.
+      const usable = ranger?.skillSet && new Set(ranger.skillSet.flatMap(x => (x.effects || []).map(e => e.effectCode)));
+      const skillActive = !usable || !definition?.skillPlus?.length || definition.skillPlus.some(x => usable.has(x.effectCode));
       return {slot,reason:state.reason,active:state.ok,basic,kind,growth:{enhance:stage('currentAdvancedEnchant',MAX.enhance),
-        grade:stage('attr4ValueGrade',MAX.grade),skill:stage('currentSkillPlusEnchant',MAX.skill),spec:stage('currentSpecialEnchant',MAX.spec)}};
+        grade:state.ok ? stage('attr4ValueGrade',MAX.grade) : 0,skill:skillActive ? stage('currentSkillPlusEnchant',MAX.skill) : 0,spec:stage('currentSpecialEnchant',MAX.spec)}};
     }
     // Advanced effects stack, so each copy counts once. `unknown` counts items without source data.
     const pool = items => ({effects:items.map(i => i.kind).filter(Boolean).sort(),unknown:items.filter(i => i.reason === 'pending').length});
