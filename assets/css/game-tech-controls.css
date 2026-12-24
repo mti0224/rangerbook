@@ -367,3 +367,115 @@ html[data-theme="dark"] body.gt-app .compare-table :is(th,td).compare-better {
   background: #382c20 !important;
   color: #f0d49c !important;
 }
+
+/* Shared action buttons: secondary by default, plus one primary and one danger variant.
+   All use the same border, corner and weight. A new button only needs adding to the list below. */
+html[data-theme] body.gt-app {
+  --gt-action-bg: var(--gt-control-bg);
+  --gt-action-hover: var(--gt-control-hover);
+  --gt-action-border: var(--gt-control-border);
+  --gt-action-text: var(--gt-control-text);
+  --gt-primary-bg: #006e66;
+  --gt-primary-hover: #005850;
+  --gt-primary-text: #fff;
+}
+/* The dark accent is bright, so a filled button needs dark text there. */
+html[data-theme="dark"] body.gt-app {
+  --gt-primary-bg: #47cbbb;
+  --gt-primary-hover: #5fd9ca;
+  --gt-primary-text: #042820;
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions .primary,.admin-user-actions > .approve,.personal-primary,
+  .member-page button[type="submit"]
+) {
+  --gt-action-bg: var(--gt-primary-bg);
+  --gt-action-hover: var(--gt-primary-hover);
+  --gt-action-border: transparent;
+  --gt-action-text: var(--gt-primary-text);
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions .danger,.admin-user-actions > :is(.danger,.reject),
+  .personal-unbind-form .danger,.ts-button[data-armed]
+) {
+  --gt-action-bg: #b42332;
+  --gt-action-hover: #941c29;
+  --gt-action-border: transparent;
+  --gt-action-text: #fff;
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions :is(button,a),.admin-user-actions > button,.admin-account-pagination button,
+  .member-page button:not(.modal-frame-close),.member-links a,.member-rescue-actions a,
+  .personal-primary,.personal-import-confirm button,.personal-unbind-form :is(.danger,.secondary),
+  #trafficRefresh,#backendLogsRefresh,.rb-pwa-button,.rb-pwa-actions button,
+  .ts-button,.guildwar-member-team-button,.guildwar-team-back,
+  .endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn,
+  .endless-back-link,.ranger-detail-link,.gear-detail-link,
+  .endless-stage-nav-link,.labyrinth-stage-help-link,
+  .ranger-animation-gif-download,.ranger-animation-controls button,
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,#pvpHistoryAdd,
+  .advanced-toggle-btn,.gear-advanced-toggle-btn,.pvp-admin-export-button,
+  .pvp-option-pagination button,.pagination-bar button,.pagination-actions button
+) {
+  border: 1px solid var(--gt-action-border) !important;
+  border-radius: 8px !important;
+  background: var(--gt-action-bg) !important;
+  color: var(--gt-action-text) !important;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme] body.gt-app :is(
+  .admin-actions :is(button,a),.admin-user-actions > button,.admin-account-pagination button,
+  .member-page button:not(.modal-frame-close),.member-links a,.member-rescue-actions a,
+  .personal-primary,.personal-import-confirm button,.personal-unbind-form :is(.danger,.secondary),
+  #trafficRefresh,#backendLogsRefresh,.rb-pwa-button,.rb-pwa-actions button,
+  .ts-button,.guildwar-member-team-button,.guildwar-team-back,
+  .endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn,
+  .endless-back-link,.ranger-detail-link,.gear-detail-link,
+  .endless-stage-nav-link,.labyrinth-stage-help-link,
+  .ranger-animation-gif-download,.ranger-animation-controls button,
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,#pvpHistoryAdd,
+  .advanced-toggle-btn,.gear-advanced-toggle-btn,.pvp-admin-export-button,
+  .pvp-option-pagination button,.pagination-bar button,.pagination-actions button
+):hover:not(:disabled) {
+    background: var(--gt-action-hover) !important;
+  }
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions :is(button,a),.admin-user-actions > button,.admin-account-pagination button,
+  .member-page button:not(.modal-frame-close),.member-links a,.member-rescue-actions a,
+  .personal-primary,.personal-import-confirm button,.personal-unbind-form :is(.danger,.secondary),
+  #trafficRefresh,#backendLogsRefresh,.rb-pwa-button,.rb-pwa-actions button,
+  .ts-button,.guildwar-member-team-button,.guildwar-team-back,
+  .endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn,
+  .endless-back-link,.ranger-detail-link,.gear-detail-link,
+  .endless-stage-nav-link,.labyrinth-stage-help-link,
+  .ranger-animation-gif-download,.ranger-animation-controls button,
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,#pvpHistoryAdd,
+  .advanced-toggle-btn,.gear-advanced-toggle-btn,.pvp-admin-export-button,
+  .pvp-option-pagination button,.pagination-bar button,.pagination-actions button
+):disabled {
+  border-color: var(--line) !important;
+  background: var(--gt-control-subtle) !important;
+  color: var(--muted) !important;
+  opacity: 1;
+}
+/* Tabs and switches share the text style; the chosen one takes the selected tint. */
+html[data-theme] body.gt-app :is(.admin-tabs button,.gear-mode-switch button,.ranking-metric-button,.stats-type-button,.ta-tabs button) {
+  color: var(--gt-control-text) !important;
+  font-weight: 700;
+}
+html[data-theme] body.gt-app :is(
+  .admin-tabs button.active,.gear-mode-switch button.active,.ranking-metric-button.active,
+  .stats-type-button.active,.pagination-page.active,.ta-tabs button[aria-selected="true"],
+  .ts-views .ts-button[aria-pressed="true"]
+) {
+  --gt-action-bg: var(--gt-control-selected);
+  --gt-action-hover: var(--gt-control-selected);
+  background: var(--gt-control-selected) !important;
+}
+/* Small print inside tinted buttons, cards and field labels needs a stronger grey. */
+html[data-theme="light"] body.gt-app :is(button,label,.endless-stage-nav-link,.gear-similar-card,.admin-workspace-panel) { --muted: #50636c; }
+html[data-theme="dark"] body.gt-app :is(button,.endless-stage-nav-link) { --muted: #b0c3cb; }

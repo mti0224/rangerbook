@@ -2,6 +2,7 @@
 .rb-pwa-status p { margin: 0 0 .65rem; }
 .rb-pwa-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
 .rb-pwa-actions button, .rb-pwa-button { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; background: var(--soft); color: var(--primary-dark); cursor: pointer; font: inherit; }
+body.gt-app .rb-pwa-button { font-weight: 700; }
 @media (hover: hover) and (pointer: fine) {
   .rb-pwa-actions button:hover, .rb-pwa-button:hover { background: var(--gt-control-hover, var(--soft)); }
 }

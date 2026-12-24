@@ -236,7 +236,7 @@
 }
 
 .pvp-modal-detail-link {
-  color: var(--primary);
+  color: var(--primary-dark);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
