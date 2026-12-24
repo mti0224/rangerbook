@@ -3690,10 +3690,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.total2",
-    "zh_TW": "比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。角色培養與裝備培養的各個項目，達到他們的平均就是滿分。",
-    "en": "Teams are compared with the PvP defense teams of the Legend top 50. In Ranger and equipment growth, reaching their average gives full marks for that item.",
-    "th": "เทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก แต่ละรายการในการพัฒนา Ranger และอุปกรณ์จะได้คะแนนเต็มเมื่อถึงค่าเฉลี่ยของพวกเขา",
-    "jp": "比較対象はレジェンド上位50名のPvP防衛チームです。レンジャー育成と装備育成の各項目は、その平均に達すると満点です。"
+    "zh_TW": "比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。裝備培養的各個項目，達到他們的平均就是滿分。",
+    "en": "Teams are compared with the PvP defense teams of the Legend top 50. In equipment growth, reaching their average gives full marks for that item.",
+    "th": "เทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก แต่ละรายการในการพัฒนาอุปกรณ์จะได้คะแนนเต็มเมื่อถึงค่าเฉลี่ยของพวกเขา",
+    "jp": "比較対象はレジェンド上位50名のPvP防衛チームです。装備育成の各項目は、その平均に達すると満点です。"
   },
   {
     "key": "UI:analysis.similarity.help.total3",
@@ -3711,10 +3711,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.ranger1",
-    "zh_TW": "等級 13 分、階級 7 分、才能 7 分，計算全隊平均。等級以該角色的等級上限為準，只計算超過上限 60% 的部分。",
-    "en": "Level 13 points, class 7 and talents 7, averaged over the team. Level is measured against each Ranger's level cap, and only the part above 60% of the cap counts.",
-    "th": "เลเวล 13 คะแนน ระดับดาว 7 และพรสวรรค์ 7 คิดเป็นค่าเฉลี่ยทั้งทีม เลเวลเทียบกับเลเวลสูงสุดของ Ranger แต่ละตัว และนับเฉพาะส่วนที่เกิน 60%",
-    "jp": "レベル13点、ランク7点、才能7点で、チーム全体の平均です。レベルは各レンジャーの上限に対する割合で、上限の60%を超えた分だけを数えます。"
+    "zh_TW": "等級 13 分、階級 7 分、才能 7 分，計算全隊平均。階級為 9 星 100%、8 星超進化與終極進化 40%、一般 8 星 15%，7 星以下 0%。",
+    "en": "Level 13 points, class 7 and talents 7, averaged over the team. Class gives 100% for 9★, 40% for 8★ Hyper and Ultra Evolution, 15% for regular 8★, and 0% for 7★ or lower.",
+    "th": "เลเวล 13 คะแนน ระดับดาว 7 และพรสวรรค์ 7 คิดเป็นค่าเฉลี่ยทั้งทีม ระดับดาวให้ 9★ 100% 8★ วิวัฒนาการไฮเปอร์และอัลตร้า 40% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
+    "jp": "レベル13点、ランク7点、才能7点で、チーム全体の平均です。ランクは9★が100%、8★ハイパー進化とウルトラ進化が40%、通常の8★が15%、7★以下は0%です。"
   },
   {
     "key": "UI:analysis.similarity.help.gear1",
@@ -3864,67 +3864,25 @@
     "jp": "%N1（%N2点）"
   },
   {
-    "key": "UI:analysis.similarity.detail.level",
-    "zh_TW": "等級",
-    "en": "Level",
-    "th": "เลเวล",
-    "jp": "レベル"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.class",
-    "zh_TW": "階級",
-    "en": "Class",
-    "th": "ระดับดาว",
-    "jp": "ランク"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.talent",
-    "zh_TW": "才能",
-    "en": "Talents",
-    "th": "พรสวรรค์",
-    "jp": "才能"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.enhance",
-    "zh_TW": "強化",
-    "en": "Enhancement",
-    "th": "การเสริมพลัง",
-    "jp": "強化"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.active",
-    "zh_TW": "高級效果啟用",
-    "en": "Active advanced effects",
-    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน",
-    "jp": "上級効果の発動"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.grade",
-    "zh_TW": "高級詞條等級",
-    "en": "Advanced effect grade",
-    "th": "ระดับเอฟเฟกต์ขั้นสูง",
-    "jp": "上級効果の等級"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.skill",
-    "zh_TW": "Skill+",
-    "en": "Skill+",
-    "th": "Skill+",
-    "jp": "Skill+"
-  },
-  {
-    "key": "UI:analysis.similarity.detail.spec",
-    "zh_TW": "Spec+",
-    "en": "Spec+",
-    "th": "Spec+",
-    "jp": "Spec+"
-  },
-  {
     "key": "UI:analysis.similarity.help.ranger2",
-    "zh_TW": "階級依星級給分：9 星 100%、8 星超進化 40%、8 星終極進化 35%、一般 8 星 15%，7 星以下 0%。",
-    "en": "Class depends on stars: 9★ 100%, 8★ Hyper Evolution 40%, 8★ Ultra Evolution 35%, regular 8★ 15%, and 7★ or lower 0%.",
-    "th": "ระดับดาวให้คะแนนดังนี้ 9★ 100% 8★ วิวัฒนาการไฮเปอร์ 40% 8★ วิวัฒนาการอัลตร้า 35% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
-    "jp": "ランクは星の数で決まります。9★は100%、8★ハイパー進化は40%、8★ウルトラ進化は35%、通常の8★は15%、7★以下は0%です。"
+    "zh_TW": "9 星等級：180 等 100%、175～179 等 85%、170～174 等 70%、165～169 等 55%、164 等以下 40%。",
+    "en": "9★ level: 180 gives 100%, 175–179 85%, 170–174 70%, 165–169 55%, and 164 or lower 40%.",
+    "th": "เลเวลของ 9★: 180 ได้ 100% 175–179 ได้ 85% 170–174 ได้ 70% 165–169 ได้ 55% และ 164 ลงไปได้ 40%",
+    "jp": "9★のレベル：180で100%、175～179で85%、170～174で70%、165～169で55%、164以下で40%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger3",
+    "zh_TW": "8 星以下等級：240 等 100%、221～239 等 60%、141～220 等 30%、140 等以下 10%。",
+    "en": "8★ or lower level: 240 gives 100%, 221–239 60%, 141–220 30%, and 140 or lower 10%.",
+    "th": "เลเวลของ 8★ ลงไป: 240 ได้ 100% 221–239 ได้ 60% 141–220 ได้ 30% และ 140 ลงไปได้ 10%",
+    "jp": "8★以下のレベル：240で100%、221～239で60%、141～220で30%、140以下で10%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger4",
+    "zh_TW": "才能：解放到第 4 階 100%、第 3 階 60%、第 2 階 50%、第 1 階 40%，未解放 0%。",
+    "en": "Talents: stage 4 gives 100%, stage 3 60%, stage 2 50%, stage 1 40%, and none unlocked 0%.",
+    "th": "พรสวรรค์: ปลดล็อกถึงขั้น 4 ได้ 100% ขั้น 3 ได้ 60% ขั้น 2 ได้ 50% ขั้น 1 ได้ 40% และยังไม่ปลดล็อกได้ 0%",
+    "jp": "才能：第4段階まで解放で100%、第3段階で60%、第2段階で50%、第1段階で40%、未解放は0%です。"
   },
   {
     "key": "UI:analysis.similarity.help.lineup1",

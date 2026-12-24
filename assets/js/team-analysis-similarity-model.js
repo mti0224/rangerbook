@@ -5,10 +5,12 @@
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5, TOP_RANK = 50;
   /* Points of each detail; 100 in total. Weights were tuned on teams of every league. */
   const WEIGHTS = {ranger:{level:13,class:7,talent:7},gear:{enhance:8,active:8,grade:5,skill:3,spec:4},lineup:{lineup:15},fit:{fit:30}};
-  const RELATIVE = [...Object.keys(WEIGHTS.ranger),...Object.keys(WEIGHTS.gear)];
-  const MAX = {talent:4,enhance:5,grade:9,skill:5,spec:5};
-  // Nearly every team is at 60% of its level cap, so only the part above that counts.
-  const LEVEL_FLOOR = .6;
+  const MAX = {enhance:5,grade:9,skill:5,spec:5};
+  // Share of the talent points for each unlocked stage.
+  const TALENT = [0,.4,.5,.6,1];
+  /* Share of the level points from each level on. Levels get much harder to gain near the cap,
+     so the steps are not linear. Nine-star Rangers stop at 180, evolved eight-star ones at 240. */
+  const LEVEL_NINE = [[180,1],[175,.85],[170,.7],[165,.55],[1,.4]], LEVEL_OTHER = [[240,1],[221,.6],[141,.3],[1,.1]];
   const OTHER_VERSION = .5;
   const mean = a => a.length ? a.reduce((x,y) => x+y,0)/a.length : null;
   const middle = a => {const s=[...a].sort((x,y) => x-y),i=s.length>>1;return !s.length ? null : s.length%2 ? s[i] : (s[i-1]+s[i])/2;};
@@ -20,14 +22,14 @@
   const itemCode = g => typeof g === 'string' ? g : g?.itemCode || g?.equipItemCode || g?.code || '';
   const equipped = (unit,slot) => (unit.equipMap || unit.equipment || {})[slot];
 
-  // Share of a nine-star Ranger, from the median base attack of each class.
+  // Both eight-star evolutions count the same, although they have different base stats.
   function classScore(ranger) {
     if (ranger?.starGrade === 9) return 1;
-    return ranger?.starGrade === 8 ? {HYPER:.4,ULTRA:.35}[ranger.evolution] ?? .15 : 0;
+    return ranger?.starGrade === 8 ? ['HYPER','ULTRA'].includes(ranger.evolution) ? .4 : .15 : 0;
   }
+  const levelScore = (ranger,level) => ranger ? (ranger.starGrade === 9 ? LEVEL_NINE : LEVEL_OTHER).find(([from]) => level >= from)?.[1] ?? 0 : 0;
 
-  /* helpers.advanced comes from team-analysis-model, helpers.limits from the overview
-     model, so activation rules and level caps stay identical to the other panels. */
+  // helpers.advanced comes from team-analysis-model, so activation rules stay identical to the other panels.
   function create(catalogs,helpers,players) {
     const rangers = new Map(catalogs.rangers.map(r => [r.rangerCode,r]));
     const gear = new Map(catalogs.equipment.map(g => [g.equipCode,g]));
@@ -144,22 +146,20 @@
       const all = pick => sum(team.map(pick))/TEAM_SIZE;
       const known = unit => unit.items.filter(i => i.reason !== 'pending');
       const items = pick => all(unit => mean(known(unit).map(pick)) ?? 1);
-      return {level:all(u => {const max = u.ranger && helpers.limits(u.ranger)?.max;return max ? Math.min(1,u.level/max) : 0;}),
-        class:all(u => classScore(u.ranger)),talent:all(u => u.hasTalent ? clamp(u.talent/MAX.talent) : 0),
+      return {level:all(u => levelScore(u.ranger,u.level)),
+        class:all(u => classScore(u.ranger)),talent:all(u => u.hasTalent ? TALENT[Math.max(0,Math.min(4,Math.floor(u.talent)))] : 0),
         active:items(i => Number(i.active)),...Object.fromEntries(['enhance','grade','skill','spec'].map(k => [k,items(i => i.growth[k])]))};
     }
-    // Average growth of the top legends is full marks for each detail.
+    // Ranger growth has fixed steps. For equipment, the average of the top legends is full marks.
     let averages;
     function relative(team) {
+      const keys = Object.keys(WEIGHTS.gear);
       if (!averages) {
         const rows = legends.filter((_,i) => top[i]).map(l => growth(l.units));
-        averages = Object.fromEntries(RELATIVE.map(k => [k,mean(rows.map(r => r[k])) ?? 1]));
+        averages = Object.fromEntries(keys.map(k => [k,mean(rows.map(r => r[k])) ?? 1]));
       }
       const own = growth(team);
-      return Object.fromEntries(RELATIVE.map(k => {
-        const floor = k === 'level' ? LEVEL_FLOOR : 0;
-        return [k,averages[k] > floor ? clamp((own[k]-floor)/(averages[k]-floor)) : 1];
-      }));
+      return {...own,...Object.fromEntries(keys.map(k => [k,averages[k] ? clamp(own[k]/averages[k]) : 1]))};
     }
     function evaluate(team,exclude) {
       const nearest = legends.filter((_,i) => i !== exclude && top[i]).map(l => match(team,l))

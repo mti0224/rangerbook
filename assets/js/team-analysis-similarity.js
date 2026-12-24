@@ -19,7 +19,7 @@
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
   const RANGES = [0,100,50,10];
   // Help sections: text key, title key and number of paragraphs.
-  const HELP = [['total','total',4],['ranger','part.ranger',2],['gear','part.gear',1],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
+  const HELP = [['total','total',4],['ranger','part.ranger',4],['gear','part.gear',1],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
   let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
 
   function model(catalogs,helpers) {
@@ -76,19 +76,16 @@
     return new Intl.DateTimeFormat(locale,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);
   }
 
-  // The details of a part, so that a player sees which one to improve.
   function partMeter(id,result) {
-    const weights = window.RangerbookTeamSimilarityModel.WEIGHTS[id], keys = Object.keys(weights);
-    const points = keys.reduce((n,k) => n+weights[k],0);
-    const details = keys.length > 1 ? keys.map(k => `${t('detail.'+k)} ${percent(result.details[k])}`).join(' · ') : '';
-    return meter(id,f('points',t('part.'+id),points),result.parts[id],result.reference.parts[id],details);
+    const points = Object.values(window.RangerbookTeamSimilarityModel.WEIGHTS[id]).reduce((n,x) => n+x,0);
+    return meter(id,f('points',t('part.'+id),points),result.parts[id],result.reference.parts[id]);
   }
-  function meter(id,label,value,reference,details = '') {
+  function meter(id,label,value,reference) {
     const width = Math.max(0,Math.min(100,(value ?? 0)*100)), mark = Math.max(0,Math.min(100,(reference ?? 0)*100));
     return `<div class="ta-sim-meter" data-similarity-part="${id}"><div class="ta-dist-row-heading"><span class="ta-dist-label">${escape(label)}</span>
       <span class="ta-dist-value">${id === 'total' ? '' : `<strong>${percent(value)}</strong> · `}${escape(f('reference',percent(reference)))}</span></div>
       <div class="ta-sim-track" role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}">
-        <span class="ta-dist-fill" style="width:${width}%"></span><i class="ta-sim-mark" style="left:${mark}%" aria-hidden="true"></i></div>${details ? `<small class="ta-sim-details">${escape(details)}</small>` : ''}</div>`;
+        <span class="ta-dist-fill" style="width:${width}%"></span><i class="ta-sim-mark" style="left:${mark}%" aria-hidden="true"></i></div></div>`;
   }
   function card(unit,own,note,style = '') {
     const name = nameOf(unit), body = `<span class="pvp-player-unit-image-wrap ranger-icon-portrait"><img class="pvp-player-unit-image" src="${image(unit.code)}" alt="" loading="lazy" onerror="this.remove()">${unit.ranger ? window.RangerbookUnitIcons.element(unit.ranger) : ''}</span>
@@ -168,7 +165,7 @@
       if (!units.length) {body.innerHTML = note(t('empty'));return;}
       body.innerHTML = note(t('loading'));
       try {
-        const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced,limits:window.RangerbookTeamOverviewModel.limits});
+        const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced});
         if (!isCurrent()) return;
         const result = similarity.analyze(units,context?.teams);
         // The medians come from full PvP defence teams; a smaller team always scores lower.
