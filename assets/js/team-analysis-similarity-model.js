@@ -76,7 +76,7 @@
     const exact = units => (units || []).map(u => JSON.stringify([u.unitCode,number(u.level ?? u.unitLevel),number(u.talentGrade),
       ...SLOTS.map(s => {const g=equipped(u,s);return [itemCode(g),g?.attr4No ?? 0,g?.attr4Value ?? null];})])).sort().join(';');
     const legends = (players || []).filter(p => p?.teams?.pvpteam?.length === TEAM_SIZE).map(p => ({
-      rank:p.rank,teams:p.teams,units:p.teams.pvpteam.map(withCondition).map(read)}));
+      key:p.detailKey,rank:p.rank,teams:p.teams,units:p.teams.pvpteam.map(withCondition).map(read)}));
 
     const users = new Map(), builds = new Map();
     const push = (map,key,value) => {if (!map.has(key)) map.set(key,[]);map.get(key).push(value);};
@@ -207,8 +207,8 @@
           .map(({unit,standard:s}) => ({unit,talent:unit.hasTalent && unit.talent < s.talent ? s.talent : null,level:unit.level < s.level ? s.level : null}))
           .filter(x => x.talent !== null || x.level !== null)};
     }
-    // Overall score of a team from another league's snapshot.
-    const score = units => evaluate(units.map(withCondition).map(read),-1).total;
+    // Overall score of a team from another snapshot. Its player may be in this one as well.
+    const score = (units,key) => evaluate(units.map(withCondition).map(read),key ? legends.findIndex(l => l.key === key) : -1).total;
     return {analyze,reference,legendMedians,evaluate,score,legends,read};
   }
 

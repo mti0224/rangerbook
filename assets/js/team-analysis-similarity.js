@@ -4,6 +4,8 @@
   'use strict';
   if (new URLSearchParams(location.search).get('personal') === '1') return;
   const DATA_BASE = 'https://pvp-data.warmycat.com/player_teams', DATA_URL = DATA_BASE+'.json';
+  // Teams of every league saved right before each weekly settlement, newest week first in the index.
+  const SETTLEMENT_BASE = 'https://pvp-data.warmycat.com/settlement/';
   // Lowest first. Snapshots hold the top players of each league; no lower league is published.
   const LEAGUES = ['GOLD_3','GOLD_2','GOLD_1','DIAMOND_3','DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','MASTER_1'];
   // Legend is split by rank, lowest ranks first like the leagues.
@@ -38,22 +40,43 @@
     return modelPromise;
   }
 
-  // Loaded after the main result. Yields between leagues so that the page stays responsive.
+  async function json(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(url+' HTTP '+response.status);
+    return response.json();
+  }
+  async function settlement() {
+    try {
+      const {weeks} = await json(SETTLEMENT_BASE+'index.json');
+      return weeks.length ? await json(`${SETTLEMENT_BASE}${weeks[0]}.json`) : null;
+    } catch (error) {
+      console.warn('Settlement teams unavailable, using the current leaderboards',error);
+      return null;
+    }
+  }
+  /* Loaded after the main result. Uses the teams of the last settlement, or the current
+     leaderboards while there is none. Yields between leagues so that the page stays responsive. */
   function leagues(similarity) {
     if (!leaguePromise) {
-      const promise = leaguePromise = Promise.all(LEAGUES.map(code => fetch(`${DATA_BASE}_${code}.json`).then(response => {
-        if (!response.ok) throw new Error(code+' HTTP '+response.status);
-        return response.json();
-      }))).then(async snapshots => {
+      const promise = leaguePromise = settlement().then(async settled => {
         const {TEAM_SIZE,middle} = window.RangerbookTeamSimilarityModel, rows = [];
-        for (const [i,data] of snapshots.entries()) {
+        const add = (code,scores,updated) => rows.push({code,count:scores.length,median:scores.length < LEAGUE_MIN_TEAMS ? null : middle(scores),updated});
+        const score = async players => {
           await new Promise(resolve => setTimeout(resolve));
-          const scores = (data.players || []).map(p => p?.teams?.pvpteam).filter(team => team?.length === TEAM_SIZE).map(similarity.score);
-          rows.push({code:LEAGUES[i],count:scores.length,median:scores.length < LEAGUE_MIN_TEAMS ? null : middle(scores),updated:data.metadata?.generatedAtUtc});
+          return (players || []).filter(p => p?.teams?.pvpteam?.length === TEAM_SIZE).map(p => similarity.score(p.teams.pvpteam,p.detailKey));
+        };
+        const current = settled ? null : await Promise.all(LEAGUES.map(code => json(`${DATA_BASE}_${code}.json`)));
+        for (const [i,code] of LEAGUES.entries()) {
+          const league = settled?.leagues[code];
+          add(code,await score((league || current?.[i])?.players),league?.generatedAtUtc || current?.[i].metadata?.generatedAtUtc);
         }
         if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
-        return [...rows,...similarity.legendMedians(LEGEND_RANKS).map(({from,to,count,median}) => (
-          {code:`LEGEND_${from}_${to}`,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated:similarity.updated}))];
+        if (settled) {
+          const {players,generatedAtUtc} = settled.leagues.LEGEND;
+          for (const [from,to] of LEGEND_RANKS) add(`LEGEND_${from}_${to}`,await score(players.filter(p => p.rank >= from && p.rank <= to)),generatedAtUtc);
+        } else for (const {from,to,count,median} of similarity.legendMedians(LEGEND_RANKS))
+          rows.push({code:`LEGEND_${from}_${to}`,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated:similarity.updated});
+        return {rows,settledAt:settled?.settledAtUtc || ''};
       });
       promise.catch(() => {if (leaguePromise === promise) leaguePromise = null;});
     }
@@ -114,7 +137,7 @@
       x.talent !== null ? f('belowTalent',x.unit.talent,x.talent) : '',x.level !== null ? f('belowLevel',x.unit.level,x.level) : ''].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>` : note(t('noneBelow'));
     return `<div class="ta-sim-total"><span>${escape(t('total'))}</span><strong>${percent(result.total)}</strong></div>
       ${meter('total',t('total'),result.total,r.total)}
-      <div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t('league'))}
+      <div class="ta-sim-league"><span class="ta-sim-league-label"><span data-similarity-league-label>${escape(t('league'))}</span>
         <button type="button" class="ta-help-button" data-similarity-league-help aria-haspopup="dialog" aria-label="${escape(t('league.open'))}"><span aria-hidden="true">?</span></button></span>
         <strong data-similarity-league>${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>
       ${note(f(result.self ? 'scopeSelf' : 'scope',result.sampleCount))}
@@ -142,12 +165,13 @@
     help.showModal();
   }
   async function showLeagueHelp(similarity) {
-    leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p>${escape(t('league.body'))}</p><div data-similarity-leagues></div><p>${escape(f('league.scope',leagueName(LEAGUES[0])))}</p>`);
+    leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p data-similarity-basis></p><p>${escape(t('league.body'))}</p><div data-similarity-leagues></div><p>${escape(f('league.scope',leagueName(LEAGUES[0])))}</p>`);
     const target = leagueHelp.querySelector('[data-similarity-leagues]');
     target.innerHTML = note(t('league.loading'));
     leagueHelp.showModal();
     try {
-      const rows = await leagues(similarity);
+      const {rows,settledAt} = await leagues(similarity);
+      leagueHelp.querySelector('[data-similarity-basis]').textContent = settledAt ? f('league.settledBasis',dateText(settledAt)) : t('league.currentBasis');
       target.innerHTML = `<table class="ta-sim-leagues"><thead><tr>${['name','median','teams','updated'].map(k => `<th scope="col">${escape(t('league.col.'+k))}</th>`).join('')}</tr></thead>
         <tbody>${[...rows].reverse().map(r => `<tr><th scope="row">${escape(leagueName(r.code))}</th><td>${percent(r.median)}</td><td>${r.count}</td><td>${escape(dateText(r.updated))}</td></tr>`).join('')}</tbody></table>`;
     } catch {target.innerHTML = note(t('league.error'));}
@@ -178,7 +202,10 @@
         });
         if (leagueApplies) {
           const target = body.querySelector('[data-similarity-league]');
-          leagues(similarity).then(rows => {target.textContent = leagueText(result.total,rows);},error => {
+          leagues(similarity).then(({rows,settledAt}) => {
+            target.textContent = leagueText(result.total,rows);
+            if (settledAt) body.querySelector('[data-similarity-league-label]').textContent = t('league.settled');
+          },error => {
             target.textContent = t('league.error');
             console.error('League medians unavailable',error);
           });

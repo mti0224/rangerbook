@@ -3752,6 +3752,27 @@
     "jp": "推定リーグ"
   },
   {
+    "key": "UI:analysis.similarity.league.settled",
+    "zh_TW": "預估結算段位",
+    "en": "Estimated settlement league",
+    "th": "ลีกโดยประมาณตอนสรุปผล",
+    "jp": "週間集計時の推定リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.settledBasis",
+    "zh_TW": "以 %N1 每週結算前，各段位排行榜上的隊伍為依據。每週結算後，會改用最新一週的隊伍。",
+    "en": "Based on the leaderboard teams of each league just before the weekly settlement on %N1. After each settlement, the newest week is used.",
+    "th": "อ้างอิงทีมบนตารางอันดับของแต่ละลีกก่อนการสรุปผลประจำสัปดาห์เมื่อ %N1 หลังสรุปผลแต่ละครั้งจะเปลี่ยนไปใช้สัปดาห์ล่าสุด",
+    "jp": "%N1の週間集計直前に、各リーグのランキングに載っていたチームを基準にしています。集計のたびに最新の週へ切り替わります。"
+  },
+  {
+    "key": "UI:analysis.similarity.league.currentBasis",
+    "zh_TW": "目前沒有結算資料，先以各段位排行榜上現在的隊伍為依據。",
+    "en": "There is no settlement data yet, so the teams currently on each league's leaderboard are used.",
+    "th": "ยังไม่มีข้อมูลการสรุปผล จึงใช้ทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้",
+    "jp": "まだ集計データがないため、各リーグのランキングに現在載っているチームを基準にしています。"
+  },
+  {
     "key": "UI:analysis.similarity.league.open",
     "zh_TW": "查看各段位的中位數",
     "en": "View the median of each league",
