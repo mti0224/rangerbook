@@ -519,8 +519,8 @@
     }
     const loaded = await loadIndex();
     await window.RangerbookI18n?.ready;
-    // An asynchronous index response must not reopen a cleared search.
-    if (!input.value.trim()) {
+    // An asynchronous index response must not reopen a cleared or finished search.
+    if (!input.value.trim() || document.activeElement !== input) {
       container.replaceChildren();
       container.hidden = true;
       return;
@@ -572,6 +572,9 @@
   }
 
   document.addEventListener("click", (event) => {
+    for (const [input, container] of [[els.leftInput, els.leftSuggestions], [els.rightInput, els.rightSuggestions]]) {
+      if (container && !input?.closest(".compare-picker")?.contains(event.target)) container.hidden = true;
+    }
     const button = event.target.closest(".compare-suggestion");
     if (!button) return;
     chooseRanger(button.dataset.side, button.dataset.id);
