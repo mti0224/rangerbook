@@ -3690,10 +3690,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.total2",
-    "zh_TW": "比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。裝備培養的各個項目，達到他們的平均就是滿分。",
-    "en": "Teams are compared with the PvP defense teams of the Legend top 50. In equipment growth, reaching their average gives full marks for that item.",
-    "th": "เทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก แต่ละรายการในการพัฒนาอุปกรณ์จะได้คะแนนเต็มเมื่อถึงค่าเฉลี่ยของพวกเขา",
-    "jp": "比較対象はレジェンド上位50名のPvP防衛チームです。装備育成の各項目は、その平均に達すると満点です。"
+    "zh_TW": "比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。",
+    "en": "Teams are compared with the PvP defense teams of the Legend top 50.",
+    "th": "เทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก",
+    "jp": "比較対象はレジェンド上位50名のPvP防衛チームです。"
   },
   {
     "key": "UI:analysis.similarity.help.total3",
@@ -3718,17 +3718,31 @@
   },
   {
     "key": "UI:analysis.similarity.help.gear1",
-    "zh_TW": "高級效果啟用 8 分、強化 5 分、高級詞條等級 4 分、Spec+ 4 分、Skill+ 4 分，計算全隊裝備的平均。沒有穿裝備的部位以 0 分計算。",
-    "en": "Active advanced effects 8 points, enhancement 5, advanced effect grade 4, Spec+ 4 and Skill+ 4, averaged over all equipment. An empty slot scores 0.",
-    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน 8 คะแนน การเสริมพลัง 5 ระดับเอฟเฟกต์ขั้นสูง 4 Spec+ 4 และ Skill+ 4 คิดเป็นค่าเฉลี่ยของอุปกรณ์ทั้งทีม ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
-    "jp": "上級効果の発動8点、強化5点、上級効果の等級4点、Spec+4点、Skill+4点で、チームの全装備の平均です。装備していない部位は0点です。"
+    "zh_TW": "每件裝備分開計分，再取全隊平均。沒有穿裝備的部位以 0 分計算。",
+    "en": "Each item is scored separately, then averaged over the team. An empty slot scores 0.",
+    "th": "คิดคะแนนอุปกรณ์ทีละชิ้น แล้วหาค่าเฉลี่ยทั้งทีม ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
+    "jp": "装備1つごとに採点し、チーム全体で平均します。装備していない部位は0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.gear2",
-    "zh_TW": "高級效果未啟用的裝備，高級效果啟用與高級詞條等級都是 0 分，強化仍會計分。Skill+ 的效果不在該角色技能內時沒有作用，同樣是 0 分。",
-    "en": "An item whose advanced effect is inactive scores 0 for both the active effect and its grade, but its enhancement still counts. Skill+ also scores 0 when the Ranger's skills do not have that effect, because it does nothing.",
-    "th": "อุปกรณ์ที่เอฟเฟกต์ขั้นสูงไม่ทำงานจะได้ 0 คะแนนทั้งการทำงานของเอฟเฟกต์และระดับเอฟเฟกต์ แต่ยังนับคะแนนการเสริมพลัง ส่วน Skill+ ที่สกิลของ Ranger ตัวนั้นไม่มีเอฟเฟกต์ดังกล่าวจะไม่มีผล จึงได้ 0 คะแนนเช่นกัน",
-    "jp": "上級効果が未発動の装備は、発動と等級がどちらも0点ですが、強化は採点します。そのレンジャーのスキルにない効果のSkill+は機能しないため、同じく0点です。"
+    "zh_TW": "高級效果：啟用 6 分，每強化一級 1.2 分，最高 6 分。未啟用時兩項都是 0 分。",
+    "en": "Advanced effect: 6 points when active, plus 1.2 per enhancement level, up to 6. Both are 0 when it is inactive.",
+    "th": "เอฟเฟกต์ขั้นสูง: ทำงานได้ 6 คะแนน และได้อีก 1.2 คะแนนต่อระดับการเสริมพลัง สูงสุด 6 คะแนน หากไม่ทำงาน ทั้งสองส่วนได้ 0 คะแนน",
+    "jp": "上級効果：発動で6点、強化1段階ごとに1.2点（最大6点）。未発動の場合はどちらも0点です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.gear3",
+    "zh_TW": "Skill+：啟用 3 分，每強化一級 0.6 分，最高 3 分。角色的技能沒有該效果時不算啟用，兩項都是 0 分。",
+    "en": "Skill+: 3 points when active, plus 0.6 per enhancement level, up to 3. It is inactive when the Ranger's skills do not have that effect, and both are then 0.",
+    "th": "Skill+: ทำงานได้ 3 คะแนน และได้อีก 0.6 คะแนนต่อระดับการเสริมพลัง สูงสุด 3 คะแนน หากสกิลของ Ranger ไม่มีเอฟเฟกต์นั้นจะถือว่าไม่ทำงาน ทั้งสองส่วนได้ 0 คะแนน",
+    "jp": "Skill+：発動で3点、強化1段階ごとに0.6点（最大3点）。レンジャーのスキルにその効果がない場合は未発動とみなし、どちらも0点です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.gear4",
+    "zh_TW": "Spec+：裝備有 Spec+ 就有 3 分，每強化一級 0.8 分，最高 4 分。",
+    "en": "Spec+: 3 points when the item has Spec+, plus 0.8 per enhancement level, up to 4.",
+    "th": "Spec+: อุปกรณ์ที่มี Spec+ ได้ 3 คะแนน และได้อีก 0.8 คะแนนต่อระดับการเสริมพลัง สูงสุด 4 คะแนน",
+    "jp": "Spec+：Spec+のある装備で3点、強化1段階ごとに0.8点（最大4点）。"
   },
   {
     "key": "UI:analysis.similarity.help.referenceTitle",

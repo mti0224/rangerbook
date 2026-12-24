@@ -19,7 +19,7 @@
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
   const RANGES = [0,100,50,10];
   // Help sections: text key, title key and number of paragraphs.
-  const HELP = [['total','total',4],['ranger','part.ranger',4],['gear','part.gear',2],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
+  const HELP = [['total','total',4],['ranger','part.ranger',4],['gear','part.gear',4],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
   let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
 
   function model(catalogs,helpers) {
