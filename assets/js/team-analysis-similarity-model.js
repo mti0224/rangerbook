@@ -72,6 +72,8 @@
       return [slot,actual && typeof actual === 'object' && condition ? {...actual,attr4Condition:actual.attr4Condition || condition} : actual];
     }))});
 
+    // The member API splits teams 1 to 5 into sides A and B.
+    const flat = team => Array.isArray(team) ? team : [...(team?.A || []),...(team?.B || [])];
     const roster = units => (units || []).map(u => u.unitCode).sort().join(',');
     const exact = units => (units || []).map(u => JSON.stringify([u.unitCode,number(u.level ?? u.unitLevel),number(u.talentGrade),
       ...SLOTS.map(s => {const g=equipped(u,s);return [itemCode(g),g?.attr4No ?? 0,g?.attr4Value ?? null];})])).sort().join(';');
@@ -111,7 +113,7 @@
        themselves: an identical build, or at least three identical distinct lineups. */
     function findSelf(units,teams) {
       const target = units.length === TEAM_SIZE ? exact(units) : '';
-      const own = Object.entries(teams || {}).filter(([k,v]) => k !== 'guildwar' && Array.isArray(v) && v.length);
+      const own = Object.entries(teams || {}).map(([k,v]) => [k,flat(v)]).filter(([k,v]) => k !== 'guildwar' && v.length);
       return legends.findIndex(legend => {
         if (target && Object.values(legend.teams).some(t => t?.length === TEAM_SIZE && exact(t) === target)) return true;
         return new Set(own.filter(([k,v]) => roster(v) === roster(legend.teams[k])).map(([,v]) => roster(v))).size >= 3;

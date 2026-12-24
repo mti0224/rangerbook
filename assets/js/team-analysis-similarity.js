@@ -1,8 +1,7 @@
-/* Legend similarity panel, only on the PvP player query page. The embedded personal
-   team viewer shares that document and keeps its existing Ranger breakdown. */
+/* Legend similarity panel of the team analysis. Administrators only; everyone else keeps
+   the Ranger breakdown in the same place. */
 (() => {
   'use strict';
-  if (new URLSearchParams(location.search).get('personal') === '1') return;
   const DATA_BASE = 'https://pvp-data.warmycat.com/player_teams', DATA_URL = DATA_BASE+'.json';
   // Teams of every league saved right before each weekly settlement, newest week first in the index.
   const SETTLEMENT_BASE = 'https://pvp-data.warmycat.com/settlement/';
@@ -162,13 +161,13 @@
   function showHelp() {
     help ||= dialog('taSimilarityHelpTitle',t('title'),HELP.map(([key,title,lines]) =>
       `<section><h3>${escape(t(title))}</h3>${Array.from({length:lines},(_,i) => `<p>${escape(t(`help.${key}${i+1}`))}</p>`).join('')}</section>`).join(''));
-    help.showModal();
+    window.RangerbookDialog.show(help);
   }
   async function showLeagueHelp(similarity) {
     leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p data-similarity-basis></p><p>${escape(t('league.body'))}</p><div data-similarity-leagues></div><p>${escape(f('league.scope',leagueName(LEAGUES[0])))}</p>`);
     const target = leagueHelp.querySelector('[data-similarity-leagues]');
     target.innerHTML = note(t('league.loading'));
-    leagueHelp.showModal();
+    window.RangerbookDialog.show(leagueHelp);
     try {
       const {rows,settledAt} = await leagues(similarity);
       leagueHelp.querySelector('[data-similarity-basis]').textContent = settledAt ? f('league.settledBasis',dateText(settledAt)) : t('league.currentBasis');
@@ -178,18 +177,21 @@
   }
 
   window.RangerbookTeamSimilarity = {
+    enabled:() => Boolean(window.RangerbookAuth?.isAdmin()),
     panel: () => `<section class="ta-panel ta-role-panel ta-similarity-panel"><div class="ta-panel-heading"><h3>${escape(t('title'))}</h3>
       <button type="button" class="ta-help-button" data-similarity-help aria-haspopup="dialog" aria-label="${escape(t('helpOpen'))}"><span aria-hidden="true">?</span></button></div>
       <div class="ta-sim-body" aria-live="polite"></div></section>`,
     showHelp,
     close() {for (const element of [help,leagueHelp]) if (element?.open) element.close();},
+    // `engine` may still be loading: the simulator needs the full catalogs only for this panel.
     async update(host,units,context,engine,isCurrent) {
       const body = host.querySelector('.ta-sim-body');
       if (context?.teamKey === 'guildwar') {body.innerHTML = note(t('guildwar'));return;}
       if (!units.length) {body.innerHTML = note(t('empty'));return;}
       body.innerHTML = note(t('loading'));
       try {
-        const similarity = await model(engine.catalogs,{advanced:engine.analysis.advanced});
+        const {catalogs,analysis} = await engine;
+        const similarity = await model(catalogs,{advanced:analysis.advanced});
         if (!isCurrent()) return;
         const result = similarity.analyze(units,context?.teams);
         // The medians come from full PvP defence teams; a smaller team always scores lower.

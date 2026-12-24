@@ -26,6 +26,10 @@ async function open(browser,{locale='zh-Hant',user={logged_in:true,role:'admin',
       const json=url.pathname==='/auth/me'?user:url.pathname==='/member/personal-teams'?{bound,teams:bound?teams:{}}:{};
       return r.fulfill({json,headers:{'access-control-allow-origin':base,'access-control-allow-credentials':'true'}});
     }
+    if(url.hostname==='pvp-data.warmycat.com'){
+      // Ten-Ranger legend teams; the league files stay unavailable.
+      return url.pathname==='/player_teams.json'?r.fulfill({headers:{'access-control-allow-origin':base},json:{metadata:{},players:[12,40,70].map(rank=>({rank,detailKey:'legend-'+rank,teams:{pvpteam:[...Array(10)].map((_,i)=>units[i%3])}}))}}):r.fulfill({status:503});
+    }
     if(r.request().resourceType()==='image'){
       // Screenshots can use a checkout of the image repository.
       const file=real&&process.env.QA_RES&&path.join(process.env.QA_RES,decodeURIComponent(url.pathname).replace(/^\/res\//,'/'));
@@ -95,13 +99,15 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       assert.equal(await page.locator('.is-selected .pvp-player-unit-equipment-slot.ts-off').count(),1);
       assert.ok(await page.locator('.ts-effect.ts-off').count()>=1);
       // Closing the dialog shows the same sections as the team analysis page.
-      const evade=await page.locator('[data-stat=skillDodge] dd').textContent();
       await page.locator('#tsDetailClose').click();await analysis.locator('.ta-columns').waitFor();
       assert.deepEqual(await analysis.locator('.ta-panel').evaluateAll(n=>n.map(x=>x.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);
+      // The legend comparison replaces the Ranger breakdown and follows every change of the team.
+      const score=()=>analysis.locator('.ta-sim-total strong').textContent();
       // The analysis drawn before the equipment was chosen stays until the close event.
-      const total=evade.match(/[\d.]+/g).reduce((a,b)=>a+Number(b),0);
-      await page.waitForFunction(text=>document.querySelectorAll('#pvpPlayerTeamAnalysis .ta-role-stat')[4]?.querySelector('strong').textContent===text,`${Number(total.toFixed(2))}%`);
-      await analysis.locator('[data-analysis-unit="0"]').click();await page.locator('#tsDetail').waitFor();
+      await page.waitForFunction(()=>[...document.querySelectorAll('#pvpPlayerTeamAnalysis [data-similarity-section=inactive] li')].length===2);const one=await score();
+      assert.equal(await analysis.locator('.ta-role-tabs').count(),0);
+      assert.equal(await analysis.locator('[data-similarity-part]').count(),5);
+      await analysis.locator('.ta-members [data-analysis-unit="0"]').click();await page.locator('#tsDetail').waitFor();
       await page.mouse.click(3,3);await page.locator('#tsDetail').waitFor({state:'hidden'});
       // A reload keeps the team.
       await page.reload();await analysis.locator('.ta-columns').waitFor();
@@ -111,7 +117,8 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.locator('#tsImport').click();await page.locator('[data-team]').first().waitFor();
       assert.deepEqual(await page.locator('[data-team]').evaluateAll(n=>n.map(x=>x.dataset.team)),['pvpteam','team1']);
       await page.locator('[data-team=team1]').click();await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===7);
-      await analysis.locator('.ta-columns').waitFor();await page.locator('[data-slot-index="0"]').click();await page.locator('#tsDetail').waitFor();
+      await analysis.locator('.ta-sim-total').waitFor();assert.ok(parseInt(await score())>parseInt(one),'three legend Rangers score higher than one');
+      await page.locator('[data-slot-index="0"]').click();await page.locator('#tsDetail').waitFor();
       assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'171');assert.equal(await page.locator('[data-field=awake]').inputValue(),'aab218_revive');
       assert.equal(await page.locator('[data-field="grade:advanced"][data-gear-slot=WEAPON]').inputValue(),'9');
       assert.ok(calls.every(c=>c.startsWith('GET ')||c.startsWith('OPTIONS ')),calls.join());

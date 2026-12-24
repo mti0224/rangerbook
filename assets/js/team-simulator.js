@@ -37,7 +37,7 @@
   };
 
   const units = Array(TEAM_SIZE).fill(null), details = new Map();
-  let model, rangerList, gearList, selected = -1, teamsPromise, clearTimer;
+  let model, rangerList, gearList, selected = -1, teamsPromise, importedTeams, clearTimer;
 
   function setStatus(text = '',type = '') {
     // Shown on the page and in the Ranger dialog, which covers the page.
@@ -212,7 +212,8 @@
     const view = window.RangerbookTeamAnalysis, slots = units.flatMap((unit,i) => unit ? [i] : []);
     if (!slots.length) return view.clear();
     const team = slots.map(i => units[i]), loaded = team.map(detail);
-    view.show(model.analyzeTeam(team,loaded.map(d => d.ranger),loaded.flatMap(d => d.abilityRows)),i => openDetail(slots[i]));
+    view.show(model.analyzeTeam(team,loaded.map(d => d.ranger),loaded.flatMap(d => d.abilityRows)),i => openDetail(slots[i]),
+      team.map(model.exportUnit),{teams:importedTeams});
   }
   function render({settings = true} = {}) {
     const unit = units[selected];
@@ -331,6 +332,7 @@
         if (!team) return;
         dialog.close();setStatus(t('loading'));
         try {
+          importedTeams = payload.teams;
           const imported = team.units.map(model.importUnit), failed = await placeAll(imported.map(x => x.value));
           render();
           setStatus([f('imported',label(team.key)),imported.some(x => x.missing.length) ? t('importGrades') : '',failed ? f('importFailed',failed) : ''].filter(Boolean).join(' '),failed ? 'error' : 'success');
