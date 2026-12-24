@@ -3752,6 +3752,20 @@
     "jp": "推定リーグ"
   },
   {
+    "key": "UI:analysis.similarity.league.current",
+    "zh_TW": "當前段位",
+    "en": "Current league",
+    "th": "ลีกปัจจุบัน",
+    "jp": "現在のリーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.currentMissing",
+    "zh_TW": "重新匯入隊伍後顯示",
+    "en": "Shown after you import your teams again",
+    "th": "จะแสดงหลังนำเข้าทีมอีกครั้ง",
+    "jp": "チームを再度読み込むと表示されます"
+  },
+  {
     "key": "UI:analysis.similarity.league.settled",
     "zh_TW": "預估結算段位",
     "en": "Estimated settlement league",
@@ -4334,10 +4348,10 @@
   },
   {
     "key": "UI:simulator.importGrades",
-    "zh_TW": "匯入資料不含 Skill+ 與 Spec+ 的效果等級，已先設為最高等級，請自行調整。",
-    "en": "The imported data has no Skill+ or Spec+ effect levels. They are set to the highest level; adjust them as needed.",
-    "th": "ข้อมูลที่นำเข้าไม่มีระดับเอฟเฟกต์ของ Skill+ และ Spec+ จึงตั้งเป็นระดับสูงสุดไว้ก่อน โปรดปรับเอง",
-    "jp": "読み込みデータにSkill+とSpec+の効果レベルは含まれないため、最高レベルに設定しています。必要に応じて調整してください。"
+    "zh_TW": "這份隊伍資料沒有 Skill+ 與 Spec+ 的效果等級，已先設為最高等級。重新匯入我的隊伍後，就會帶入實際等級。",
+    "en": "This team data has no Skill+ or Spec+ effect levels, so they are set to the highest level. Import your teams again to use the actual levels.",
+    "th": "ข้อมูลทีมนี้ไม่มีระดับเอฟเฟกต์ของ Skill+ และ Spec+ จึงตั้งเป็นระดับสูงสุดไว้ก่อน เมื่อนำเข้าทีมของฉันอีกครั้งจะใช้ระดับจริง",
+    "jp": "このチームデータにはSkill+とSpec+の効果レベルがないため、最高レベルに設定しています。チームを再度読み込むと、実際のレベルが反映されます。"
   },
   {
     "key": "UI:simulator.importFailed",

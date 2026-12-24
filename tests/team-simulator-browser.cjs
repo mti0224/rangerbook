@@ -107,6 +107,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.waitForFunction(()=>[...document.querySelectorAll('#pvpPlayerTeamAnalysis [data-similarity-section=inactive] li')].length===2);const one=await score();
       assert.equal(await analysis.locator('.ta-role-tabs').count(),0);
       assert.equal(await analysis.locator('[data-similarity-part]').count(),5);
+      assert.equal(await analysis.locator('[data-similarity-current-league]').count(),0,'a simulated team has no player league');
       await analysis.locator('.ta-members [data-analysis-unit="0"]').click();await page.locator('#tsDetail').waitFor();
       await page.mouse.click(3,3);await page.locator('#tsDetail').waitFor({state:'hidden'});
       // A reload keeps the team.
