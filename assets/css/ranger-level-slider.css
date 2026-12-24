@@ -62,6 +62,12 @@
   cursor: pointer;
 }
 
+/* The shared input colours would cover the filled track, which lies behind the slider. */
+body.gt-app .ranger-level-control input.ranger-level-range[type="range"] {
+  border: 0 !important;
+  background: transparent !important;
+}
+
 .ranger-level-range::-webkit-slider-runnable-track {
   height: var(--level-track-size);
   border: 0;
