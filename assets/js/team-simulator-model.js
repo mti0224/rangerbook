@@ -96,10 +96,11 @@
       if (level < MAX_ENCHANT) own.slice(at+1).forEach(key => {state.levels[key] = 0;});
     }
 
-    /* A unit of the member API. `missing` lists the slots whose Skill+ or Spec+ effect level
-       is not part of that data and therefore keeps the highest level. */
+    /* A unit of the member API, which counts effect levels from 0. `missing` lists the slots whose
+       Skill+ or Spec+ effect level is not part of an older import and therefore stays at the highest level. */
     function importUnit(source) {
       const value = {code:String(source?.unitCode || ''),level:source?.level,talent:source?.talentGrade,awake:source?.awakeAbilityCode,gear:{}}, missing = [];
+      const gradeOf = grade => finite(grade) ? Number(grade)+1 : MAX_GRADE;
       for (const slot of SLOTS) {
         const item = (source?.equipMap || {})[slot], gear = equipment.get(item?.itemCode);
         if (!gear) continue;
@@ -107,9 +108,11 @@
         for (const option of item.normalOptions || []) if (finite(option.value)) rolls[option.optionKey] = round(option.value/(enchant+1));
         value.gear[slot] = {code:item.itemCode,rolls,
           levels:{basic:enchant,advanced:item.currentAdvancedEnchant ?? 0,skill:item.currentSkillPlusEnchant ?? 0,spec:item.currentSpecialEnchant ?? 0},
-          grades:{advanced:finite(item.attr4ValueGrade) ? Number(item.attr4ValueGrade)+1 : MAX_GRADE},
+          grades:{advanced:gradeOf(item.attr4ValueGrade),skill:gradeOf(item.skillPlusAttr1ValueGrade),
+            specBasic:gradeOf(item.specialOptionAttrValueGrade),specSpecial:gradeOf(item.specialOptionTalentValueGrade)},
           option:item.attr4OptionKey || keyByAttribute.get(String(item.attr4No))};
-        if (gear.skillPlus?.length || gear.specPlus) missing.push(slot);
+        if (gear.skillPlus?.length && !finite(item.skillPlusAttr1ValueGrade) ||
+          gear.specPlus && !(finite(item.specialOptionAttrValueGrade) && finite(item.specialOptionTalentValueGrade))) missing.push(slot);
       }
       return {value,missing};
     }

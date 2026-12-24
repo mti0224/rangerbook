@@ -82,7 +82,7 @@
     return leaguePromise;
   }
   function leagueName(code) {
-    if (!code.startsWith('LEGEND_')) return window.RangerbookI18n?.t('league.'+code) || code;
+    if (!code.startsWith('LEGEND_')) return window.RangerbookI18n?.t('league.'+code,code.replace('_',' ')) || code;
     const [from,to] = code.split('_').slice(1);
     return from === '1' ? f('league.legendTop',to) : f('league.legendRanks',from,to);
   }
@@ -125,7 +125,13 @@
     return `<p class="ta-note">${escape(f('nearestRank',nearest.rank,nearest.sampleCount))}</p><div class="ta-member-grid">${nearest.units.map(x => card(x.unit,x.own,t('state.'+x.state),styles[x.state])).join('')}</div>`+
       (nearest.extra.length ? `<h4>${escape(t('extra'))}</h4><div class="ta-member-grid">${nearest.extra.map(u => card(u,u,t('state.extra'))).join('')}</div>` : '');
   }
-  function resultHtml(result,leagueApplies) {
+  // Only teams of a real player come with a league. It is undefined for teams imported before it was recorded.
+  function currentLeagueHtml(context) {
+    if (!context || !('league' in context)) return '';
+    const {league} = context, text = league ? leagueName(league) : league === null ? '—' : t('league.currentMissing');
+    return `<div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t('league.current'))}</span><strong data-similarity-current-league>${escape(text)}</strong></div>`;
+  }
+  function resultHtml(result,leagueApplies,context) {
     const {reference:r,activation,below} = result;
     const near = `<label class="ta-sim-range"><span>${escape(t('range'))}</span><select data-similarity-range>${RANGES.map(n =>
       `<option value="${n}"${n === range ? ' selected' : ''}>${escape(n ? f('rangeTop',n) : t('rangeAll'))}</option>`).join('')}</select></label>
@@ -136,6 +142,7 @@
       x.talent !== null ? f('belowTalent',x.unit.talent,x.talent) : '',x.level !== null ? f('belowLevel',x.unit.level,x.level) : ''].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>` : note(t('noneBelow'));
     return `<div class="ta-sim-total"><span>${escape(t('total'))}</span><strong>${percent(result.total)}</strong></div>
       ${meter('total',t('total'),result.total,r.total)}
+      ${currentLeagueHtml(context)}
       <div class="ta-sim-league"><span class="ta-sim-league-label"><span data-similarity-league-label>${escape(t('league'))}</span>
         <button type="button" class="ta-help-button" data-similarity-league-help aria-haspopup="dialog" aria-label="${escape(t('league.open'))}"><span aria-hidden="true">?</span></button></span>
         <strong data-similarity-league>${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>
@@ -196,7 +203,7 @@
         const result = similarity.analyze(units,context?.teams);
         // The medians come from full PvP defence teams; a smaller team always scores lower.
         const leagueApplies = units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
-        body.innerHTML = resultHtml(result,leagueApplies);
+        body.innerHTML = resultHtml(result,leagueApplies,context);
         body.querySelector('[data-similarity-league-help]').addEventListener('click',() => showLeagueHelp(similarity));
         body.querySelector('[data-similarity-range]').addEventListener('change',event => {
           range = Number(event.target.value);
