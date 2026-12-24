@@ -262,7 +262,7 @@
     dialog.className = `ts-dialog ${className}`.trim();
     dialog.setAttribute('aria-label',title);
     dialog.setAttribute('data-i18n-ignore','');
-    dialog.innerHTML = `<header class="ts-dialog-head"><h2>${escape(title)}</h2><button type="button" class="ts-close" aria-label="${escape(ui('copy.close'))}">×</button></header><div class="ts-dialog-body">${body}</div>`;
+    dialog.innerHTML = `<header class="modal-frame-head"><h2>${escape(title)}</h2><button type="button" class="modal-frame-close ts-close" aria-label="${escape(ui('copy.close'))}">×</button></header><div class="modal-frame-body ts-dialog-body">${body}</div>`;
     dialog.querySelector('.ts-close').addEventListener('click',() => dialog.close());
     dialog.addEventListener('close',() => {document.body.classList.toggle('modal-open',$('tsDetail').open);dialog.remove();});
     window.RangerbookDialog.dismissOutside(dialog);

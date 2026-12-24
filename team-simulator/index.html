@@ -27,15 +27,16 @@
   <link rel="icon" type="image/png" href="../assets/main_icon/icon.png">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261225-button1">
-  <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261225-button1">
+  <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../assets/css/pvp-player-teams.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/pvp-player-teams.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/ranger-unit-icons.css?v=20261108-3">
-  <link rel="stylesheet" href="../assets/css/team-analysis.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../assets/css/team-simulator.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/team-analysis.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/team-simulator.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/modal-frame.css?v=20261225-modal1">
 </head>
 <body class="gt-app">
   <div id="site-header"></div>
@@ -61,9 +62,9 @@
         <section id="pvpPlayerTeamAnalysis" class="team-analysis" data-i18n-ignore hidden></section>
       </div>
       <dialog id="tsDetail" class="ts-dialog ts-detail" data-view="settings" aria-labelledby="tsDetailTitle">
-        <header class="ts-dialog-head">
+        <header class="modal-frame-head">
           <h2 id="tsDetailTitle" data-i18n="simulator.detail">角色設定</h2>
-          <button type="button" id="tsDetailClose" class="ts-close" data-i18n-aria-label="copy.close" aria-label="關閉">×</button>
+          <button type="button" id="tsDetailClose" class="modal-frame-close ts-close" data-i18n-aria-label="copy.close" aria-label="關閉">×</button>
         </header>
         <div id="tsViews" class="ts-views">
           <button type="button" class="ts-button" data-view="settings" data-i18n="simulator.settings" aria-pressed="true">調整條件</button>
@@ -79,15 +80,15 @@
   </main>
   <script src="../assets/js/v2-data.js?v=20261224-simulator3"></script>
   <script src="../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
-  <script src="../assets/js/site.js?v=20261225-button1"></script>
+  <script src="../assets/js/site.js?v=20261225-modal1"></script>
   <script src="../assets/js/admin-auth.js"></script>
-  <script src="../assets/js/dialog-dismiss.js?v=20261224-simadmin1"></script>
+  <script src="../assets/js/dialog-dismiss.js?v=20261225-backdrop1"></script>
   <script src="../assets/js/team-analysis-model.js?v=20261018-singlehit1"></script>
   <script src="../assets/js/team-analysis-overview-model.js?v=20261018-overview1"></script>
   <script src="../assets/js/team-analysis-similarity-model.js?v=20261224-simadmin1"></script>
-  <script src="../assets/js/team-analysis-similarity.js?v=20261224-league1"></script>
+  <script src="../assets/js/team-analysis-similarity.js?v=20261225-modal1"></script>
   <script src="../assets/js/team-simulator-model.js?v=20261225-awake1"></script>
-  <script src="../assets/js/team-analysis.js?v=20261224-simadmin1"></script>
-  <script src="../assets/js/team-simulator.js?v=20261225-close2"></script>
+  <script src="../assets/js/team-analysis.js?v=20261225-modal1"></script>
+  <script src="../assets/js/team-simulator.js?v=20261225-modal1"></script>
 </body>
 </html>

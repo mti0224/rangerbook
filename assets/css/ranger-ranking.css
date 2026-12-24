@@ -184,14 +184,8 @@
   box-shadow: var(--shadow);
 }
 
-#rankingModal.modal-backdrop {
-  z-index: 1500;
-}
-
-#rankingModal .ranking-modal-panel {
-  z-index: 1501;
-  width: min(980px, 100%);
-  max-width: min(980px, calc(100vw - 2rem));
+.ranking-modal-panel {
+  width: 980px;
 }
 
 html[data-theme="dark"] .ranking-metric-button,

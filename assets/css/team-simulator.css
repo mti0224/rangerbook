@@ -29,7 +29,7 @@ body.gt-app .ts-empty-slot { display:flex; flex-direction:column; align-items:ce
 
 #tsContent > .team-analysis { min-width:0; margin-top:.5rem; }
 /* The settings and the values scroll on their own, so both stay in view. */
-.ts-dialog.ts-detail { width:min(76rem,calc(100vw - 1.5rem)); height:calc(100dvh - 2rem); }
+.ts-dialog.ts-detail { width:76rem; height:calc(100dvh - 2rem); }
 .ts-detail > .ts-status { margin:.8rem 1rem 0; }
 .ts-detail-panels { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
 .ts-detail-panels > section { min-width:0; padding:1rem; overflow-y:auto; overscroll-behavior:contain; }
@@ -102,14 +102,8 @@ body.gt-app .ts-detail .ts-level input[type=range] { width:100%; margin:0; paddi
 .ts-talents small { display:block; color:var(--muted); line-height:1.45; }
 .ts-talents em { margin-inline-start:.4rem; padding:.05rem .4rem; border-radius:.35rem; background:var(--soft); font-size:.72rem; font-style:normal; }
 
-.ts-dialog { width:min(46rem,calc(100vw - 1.5rem)); max-width:none; max-height:calc(100dvh - 2rem); padding:0; border:1px solid var(--line); border-radius:1rem; background:var(--panel); color:var(--text); overflow:hidden; }
-.ts-dialog[open] { display:flex; flex-direction:column; }
-.ts-picker { width:min(60rem,calc(100vw - 1.5rem)); height:calc(100dvh - 2rem); }
-.ts-dialog::backdrop { background:rgba(15,23,42,.55); }
-.ts-dialog-head { display:flex; align-items:center; justify-content:space-between; padding:.8rem 1rem; border-bottom:1px solid var(--line); }
-.ts-dialog-head h2 { margin:0; font-size:1.05rem; }
-body.gt-app .ts-close { width:2.4rem; height:2.4rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:1.5rem; line-height:1; cursor:pointer; }
-.ts-dialog-body { padding:1rem; overflow-y:auto; overscroll-behavior:contain; }
+.ts-dialog { width:46rem; }
+.ts-picker { width:60rem; height:calc(100dvh - 2rem); }
 .ts-dialog-body > p:first-child { margin-top:0; }
 .ts-picker-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.5rem; }
 .ts-picker-filters .ts-search { grid-column:1/-1; }

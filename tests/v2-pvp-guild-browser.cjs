@@ -83,7 +83,7 @@ async function gearPopup(page,ranger,id) {
    role='admin';
    await page.goto(base+'/guildwar/usage/',{waitUntil:'domcontentloaded'});
    await page.locator('#guildUsageBody [data-ranger-id="u1550e-moon"]').click();
-   await page.locator('#guildUsageModalTitle').waitFor();
+   await page.locator('#guildUsageModal .modal-frame-title').waitFor();
    assert.ok(!/NaN|Infinity|%(?:N\d*|d)/.test(await page.locator('#guildUsageModalContent').innerText()));
    await gearPopup(page,'#guildUsageModal','eq_2507_wpn_08');
    role='user';

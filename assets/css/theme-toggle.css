@@ -155,7 +155,6 @@ html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] .controls,
 html[data-theme="dark"] .summary-bar,
-html[data-theme="dark"] .modal-panel,
 html[data-theme="dark"] .detail-panel,
 html[data-theme="dark"] .tool-card,
 html[data-theme="dark"] .home-tool-card,
@@ -297,7 +296,6 @@ html[data-theme="dark"] .site-header.nav-collapsed .site-nav a {
 
 html[data-theme="dark"] .site-settings-toggle,
 html[data-theme="dark"] .site-menu-toggle,
-html[data-theme="dark"] .modal-close,
 html[data-theme="dark"] .pagination-actions button,
 html[data-theme="dark"] .pagination-page,
 html[data-theme="dark"] #paginationPrev,
@@ -453,10 +451,6 @@ html[data-theme="dark"] .empty-state {
   background: var(--panel);
   border-color: #475569;
   color: var(--muted);
-}
-
-html[data-theme="dark"] .modal-backdrop {
-  background: rgba(2, 6, 23, 0.72) !important;
 }
 
 @media (max-width: 760px) {

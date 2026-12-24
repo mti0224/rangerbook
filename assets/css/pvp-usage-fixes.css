@@ -331,6 +331,3 @@ body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(4) { w
   }
 }
 
-#gearModal.modal-backdrop {
-  z-index: 1750 !important;
-}

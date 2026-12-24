@@ -25,10 +25,6 @@
   }
 }
 
-.pvp-player-team-modal-panel {
-  width: min(1180px, calc(100vw - 2rem));
-}
-
 .pvp-player-team-header {
   padding: 0.2rem 0 1.15rem;
   border-bottom: 1px solid var(--line);
