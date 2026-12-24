@@ -333,8 +333,8 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   loadStylesheet("header-responsive.css", "20260429c");
   loadStylesheet("mobile-interaction-fix.css", "20260430c");
   loadStylesheet("theme-toggle.css", "20260525a");
-  loadStylesheet("game-tech.css", "20261013-v2.5");
-  loadStylesheet("game-tech-controls.css", "20261010a");
+  loadStylesheet("game-tech.css", "20261224-table1");
+  loadStylesheet("game-tech-controls.css", "20261224-table1");
   loadStylesheet("sidebar-drawer.css", "20261014-toggle1");
 
   mount.innerHTML = `
