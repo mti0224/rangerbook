@@ -3,19 +3,28 @@
 (() => {
   'use strict';
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5, TOP_RANK = 50;
-  const TOTAL = {role:.5,gear:.5};
-  const ROLE = {ranger:.5,talent:.2,level:.3};
-  const GEAR = {active:.25,basic:.35,kind:.2,skill:.1,spec:.1};
-  // These belong to the Ranger, not to one slot: any of its three items may supply them.
-  const SHARED = ['kind','skill','spec'];
+  /* Points of each detail; 100 in total. Weights were tuned on teams of every league. */
+  const WEIGHTS = {ranger:{level:13,class:7,talent:7},gear:{enhance:8,active:8,grade:5,skill:3,spec:4},lineup:{lineup:15},fit:{fit:30}};
+  const RELATIVE = [...Object.keys(WEIGHTS.ranger),...Object.keys(WEIGHTS.gear)];
+  const MAX = {talent:4,enhance:5,grade:9,skill:5,spec:5};
+  // Nearly every team is at 60% of its level cap, so only the part above that counts.
+  const LEVEL_FLOOR = .6;
   const OTHER_VERSION = .5;
   const mean = a => a.length ? a.reduce((x,y) => x+y,0)/a.length : null;
   const middle = a => {const s=[...a].sort((x,y) => x-y),i=s.length>>1;return !s.length ? null : s.length%2 ? s[i] : (s[i-1]+s[i])/2;};
   // At least half of the legend users reach this value; always a real stage/level.
   const lowerMedian = a => a.length ? [...a].sort((x,y) => x-y)[(a.length-1)>>1] : null;
+  const sum = a => a.reduce((x,y) => x+y,0);
+  const clamp = value => Math.max(0,Math.min(1,value));
   const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
   const itemCode = g => typeof g === 'string' ? g : g?.itemCode || g?.equipItemCode || g?.code || '';
   const equipped = (unit,slot) => (unit.equipMap || unit.equipment || {})[slot];
+
+  // Share of a nine-star Ranger, from the median base attack of each class.
+  function classScore(ranger) {
+    if (ranger?.starGrade === 9) return 1;
+    return ranger?.starGrade === 8 ? {HYPER:.4,ULTRA:.35}[ranger.evolution] ?? .15 : 0;
+  }
 
   /* helpers.advanced comes from team-analysis-model, helpers.limits from the overview
      model, so activation rules and level caps stay identical to the other panels. */
@@ -38,27 +47,17 @@
       const definition = gear.get(itemCode(equipped(unit,slot)));
       const basic = definition ? [...new Set(definition.normalOptions.map(o => sameEffect(o.optionKey,ranger)))].sort() : null;
       const kind = state.ok ? sameEffect(state.optionKey,ranger) : '';
-      const usable = ranger?.skillSet && new Set(ranger.skillSet.flatMap(x => (x.effects || []).map(e => e.effectCode)));
-      // Skill+ only strengthens an effect that the Ranger's own skills already have.
-      const skill = (definition?.skillPlus || []).filter(x => !usable || usable.has(x.effectCode)).map(x => x.effectCode+'/'+x.dimension);
-      const special = definition?.specPlus;
-      const spec = special ? [...(special.basicOptions || []).map(o => sameEffect(o.optionKey,ranger)),
-        ...(special.specialOptions || []).map(o => o.effect?.effectCode).filter(Boolean)] : [];
-      return {slot,reason:state.reason,active:state.ok,basic,kind,skill,spec};
+      const actual = equipped(unit,slot), stage = (key,max) => clamp(number(actual?.[key])/max);
+      return {slot,reason:state.reason,active:state.ok,basic,kind,growth:{enhance:stage('currentAdvancedEnchant',MAX.enhance),
+        grade:stage('attr4ValueGrade',MAX.grade),skill:stage('currentSkillPlusEnchant',MAX.skill),spec:stage('currentSpecialEnchant',MAX.spec)}};
     }
-    /* Advanced effects stack, so each copy counts once. Skill+ and Spec+ only need to be
-       present, so duplicates add nothing. `unknown` counts items without source data. */
-    function pool(items) {
-      const all = key => [...new Set(items.flatMap(i => i[key]))].sort();
-      const missing = items.filter(i => !i.basic && i.reason === 'pending').length;
-      return {kind:{effects:items.map(i => i.kind).filter(Boolean).sort(),unknown:items.filter(i => i.reason === 'pending').length},
-        skill:{effects:all('skill'),unknown:missing},spec:{effects:all('spec'),unknown:missing}};
-    }
+    // Advanced effects stack, so each copy counts once. `unknown` counts items without source data.
+    const pool = items => ({effects:items.map(i => i.kind).filter(Boolean).sort(),unknown:items.filter(i => i.reason === 'pending').length});
     function read(unit,index) {
       const ranger = rangers.get(unit.unitCode), items = SLOTS.map(slot => readItem(unit,slot,ranger));
       return {index,code:unit.unitCode,family:family(unit.unitCode),ranger,hasTalent:Boolean(ranger?.talents),
         talent:number(unit.talentGrade),level:number(unit.level ?? unit.unitLevel),
-        items,pool:pool(items)};
+        items,kind:pool(items)};
     }
     // Public snapshots omit the trigger condition; the catalog defines it per item.
     const withCondition = unit => ({...unit,equipMap:Object.fromEntries(SLOTS.map(slot => {
@@ -66,7 +65,7 @@
       return [slot,actual && typeof actual === 'object' && condition ? {...actual,attr4Condition:actual.attr4Condition || condition} : actual];
     }))});
 
-    const lineup = units => (units || []).map(u => u.unitCode).sort().join(',');
+    const roster = units => (units || []).map(u => u.unitCode).sort().join(',');
     const exact = units => (units || []).map(u => JSON.stringify([u.unitCode,number(u.level ?? u.unitLevel),number(u.talentGrade),
       ...SLOTS.map(s => {const g=equipped(u,s);return [itemCode(g),g?.attr4No ?? 0,g?.attr4Value ?? null];})])).sort().join(';');
     const legends = (players || []).filter(p => p?.teams?.pvpteam?.length === TEAM_SIZE).map(p => ({
@@ -77,7 +76,7 @@
     legends.forEach((legend,owner) => legend.units.forEach(u => {
       push(users,u.code,{owner,talent:u.talent,level:u.level});
       for (const item of u.items) if (item.basic) push(builds,u.code+'/'+item.slot,{owner,effects:item.basic});
-      for (const key of SHARED) if (!u.pool[key].unknown) push(builds,u.code+'/'+key,{owner,effects:u.pool[key].effects});
+      if (!u.kind.unknown) push(builds,u.code+'/kind',{owner,effects:u.kind.effects});
     }));
     const top = legends.map(l => l.rank <= TOP_RANK);
     const cache = new Map();
@@ -108,7 +107,7 @@
       const own = Object.entries(teams || {}).filter(([k,v]) => k !== 'guildwar' && Array.isArray(v) && v.length);
       return legends.findIndex(legend => {
         if (target && Object.values(legend.teams).some(t => t?.length === TEAM_SIZE && exact(t) === target)) return true;
-        return new Set(own.filter(([k,v]) => lineup(v) === lineup(legend.teams[k])).map(([,v]) => lineup(v))).size >= 3;
+        return new Set(own.filter(([k,v]) => roster(v) === roster(legend.teams[k])).map(([,v]) => roster(v))).size >= 3;
       });
     }
 
@@ -122,58 +121,61 @@
       const extra = rest.filter(unit => !take(unit,x => x.family === unit.family,OTHER_VERSION));
       return {legend,pairs,extra,overlap:pairs.reduce((n,p) => n+p.weight,0)};
     }
-    function growth(unit,exclude) {
-      const s = standard(unit.code,exclude);
-      const cap = s.level || (unit.ranger && helpers.limits(unit.ranger)?.max) || 0;
-      return {talent:unit.hasTalent ? s.talent === 0 ? 1 : Math.min(1,unit.talent/(s.talent ?? 4)) : null,
-        level:cap ? Math.min(1,unit.level/cap) : 0};
-    }
     // Counts every wanted effect at most once per copy that the player owns.
     function shared(own,wanted) {
       const left = [...own];
       return wanted.filter(x => {const i=left.indexOf(x);if (i >= 0) left.splice(i,1);return i >= 0;}).length;
     }
-    /* null = not applicable. When legends usually have no such effect on this Ranger, or the
-       source data is missing, its weight goes to the other parts instead of counting as zero. */
-    function sharedScore(unit,key,exclude) {
-      const {effects,unknown} = unit.pool[key], candidates = popular(unit.code,key,exclude);
+    /* null = not applicable: legends usually have no advanced effect on this Ranger, or the
+       source data is missing. */
+    function kindScore(unit,exclude) {
+      const {effects,unknown} = unit.kind, candidates = popular(unit.code,'kind',exclude);
       if (!candidates[0]?.length) return null;
       const scores = candidates.filter(c => c.length > unknown).map(c => Math.min(1,shared(effects,c)/(c.length-unknown)));
       return scores.length ? Math.max(...scores) : null;
     }
-    function gearParts(unit,exclude) {
-      const known = unit.items.filter(i => i.reason !== 'pending');
-      const basic = i => !i.basic ? 0 : Math.max(0,...popular(unit.code,i.slot,exclude).map(c => shared(i.basic,c)/Math.max(i.basic.length,c.length,1)));
-      return {active:mean(known.map(i => Number(i.active))),basic:mean(known.map(basic)),
-        ...Object.fromEntries(SHARED.map(key => [key,sharedScore(unit,key,exclude)]))};
+    // Basic effects per slot. A Ranger that no legend uses has no common setup and scores zero.
+    function basicScore(unit,exclude) {
+      return mean(unit.items.filter(i => i.reason !== 'pending').map(i => !i.basic ? 0
+        : Math.max(0,...popular(unit.code,i.slot,exclude).map(c => shared(i.basic,c)/Math.max(i.basic.length,c.length,1)))));
     }
-    function gearScoreOf(parts) {
-      const used = Object.keys(GEAR).filter(k => parts[k] !== null);
-      return used.length ? used.reduce((n,k) => n+GEAR[k]*parts[k],0)/used.reduce((n,k) => n+GEAR[k],0) : null;
+    // Growth of a whole team from 0 to 1. Empty places in the team count as zero.
+    function growth(team) {
+      const all = pick => sum(team.map(pick))/TEAM_SIZE;
+      const known = unit => unit.items.filter(i => i.reason !== 'pending');
+      const items = pick => all(unit => mean(known(unit).map(pick)) ?? 1);
+      return {level:all(u => {const max = u.ranger && helpers.limits(u.ranger)?.max;return max ? Math.min(1,u.level/max) : 0;}),
+        class:all(u => classScore(u.ranger)),talent:all(u => u.hasTalent ? clamp(u.talent/MAX.talent) : 0),
+        active:items(i => Number(i.active)),...Object.fromEntries(['enhance','grade','skill','spec'].map(k => [k,items(i => i.growth[k])]))};
+    }
+    // Average growth of the top legends is full marks for each detail.
+    let averages;
+    function relative(team) {
+      if (!averages) {
+        const rows = legends.filter((_,i) => top[i]).map(l => growth(l.units));
+        averages = Object.fromEntries(RELATIVE.map(k => [k,mean(rows.map(r => r[k])) ?? 1]));
+      }
+      const own = growth(team);
+      return Object.fromEntries(RELATIVE.map(k => {
+        const floor = k === 'level' ? LEVEL_FLOOR : 0;
+        return [k,averages[k] > floor ? clamp((own[k]-floor)/(averages[k]-floor)) : 1];
+      }));
     }
     function evaluate(team,exclude) {
-      const grown = new Map(team.map(u => [u,growth(u,exclude)]));
-      const credit = unit => {
-        const g = grown.get(unit);
-        return g.talent === null ? (ROLE.ranger+ROLE.level*g.level)/(ROLE.ranger+ROLE.level)
-          : ROLE.ranger+ROLE.talent*g.talent+ROLE.level*g.level;
-      };
       const nearest = legends.filter((_,i) => i !== exclude && top[i]).map(l => match(team,l))
         .sort((a,b) => b.overlap-a.overlap).slice(0,NEAREST);
-      const pairs = nearest.flatMap(n => n.pairs);
-      const role = mean(nearest.map(n => n.pairs.reduce((sum,p) => sum+p.weight*credit(p.unit),0)/TEAM_SIZE)) ?? 0;
-      const equipment = team.filter(unit => standard(unit.code,exclude).count >= MIN_USERS).map(unit => gearParts(unit,exclude));
-      const gearScore = mean(equipment.map(gearScoreOf).filter(x => x !== null));
+      const filled = Math.min(1,team.length/TEAM_SIZE);
+      const fits = [team.map(u => basicScore(u,exclude)),team.map(u => kindScore(u,exclude))].map(a => mean(a.filter(x => x !== null))).filter(x => x !== null);
+      const details = {...relative(team),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 1)*filled};
+      const parts = Object.fromEntries(Object.entries(WEIGHTS).map(([part,weights]) => {
+        const keys = Object.keys(weights);
+        return [part,sum(keys.map(k => weights[k]*details[k]))/sum(Object.values(weights))];
+      }));
       const items = team.flatMap(unit => unit.items.map(item => ({unit,slot:item.slot,active:item.active,reason:item.reason})));
       const known = items.filter(x => x.reason !== 'pending');
       return {
-        total:TOTAL.role*role+TOTAL.gear*(gearScore ?? 0),
-        parts:{ranger:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,
-          talent:mean(pairs.map(p => grown.get(p.unit).talent).filter(x => x !== null)),
-          level:mean(pairs.map(p => grown.get(p.unit).level)),gear:gearScore},
-        activation:{active:known.filter(x => x.active).length,total:known.length,inactive:items.filter(x => !x.active)},
-        gearParts:Object.fromEntries(Object.keys(GEAR).map(k => [k,mean(equipment.map(x => x[k]).filter(x => x !== null))])),
-        nearest:nearest[0]
+        total:sum(Object.entries(WEIGHTS).map(([part,weights]) => parts[part]*sum(Object.values(weights))))/100,
+        parts,details,activation:{active:known.filter(x => x.active).length,total:known.length,inactive:items.filter(x => !x.active)}
       };
     }
     let baseline, evaluated;
@@ -188,7 +190,7 @@
         const rows = legendResults().filter((_,i) => top[i]);
         const mid = pick => middle(rows.map(pick).filter(x => x !== null));
         baseline = {total:mid(r => r.total),
-          parts:Object.fromEntries(['ranger','talent','level','gear'].map(k => [k,mid(r => r.parts[k])])),
+          parts:Object.fromEntries(Object.keys(WEIGHTS).map(k => [k,mid(r => r.parts[k])])),
           activation:rows.reduce((n,r) => n+r.activation.active,0)/Math.max(1,rows.reduce((n,r) => n+r.activation.total,0))};
       }
       return baseline;
@@ -239,7 +241,7 @@
     const next = groups.findIndex(g => value < g.median);
     return next === 0 ? {below:true,codes:[groups[0].codes.at(-1)]} : range([groups[next-1].codes.at(-1),groups[next].codes[0]]);
   }
-  const api = {create,estimateLeague,middle,TEAM_SIZE};
+  const api = {create,estimateLeague,middle,TEAM_SIZE,WEIGHTS};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.RangerbookTeamSimilarityModel = api;
 })();

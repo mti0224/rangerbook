@@ -1,11 +1,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const js=n=>require(path.join(__dirname,'../assets/js',n));
-const {create,estimateLeague}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js'),O=js('team-analysis-overview-model.js');
+const {create,estimateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js'),O=js('team-analysis-overview-model.js');
 const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
 const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
   stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
 const rangers=[...Array(14)].map((_,i)=>ranger('r'+i));
-rangers.push(ranger('base',{starGrade:8,evolutionTargets:[{rangerCode:'hyper'}]}),ranger('hyper',{starGrade:8,evolution:'HYPER'}),ranger('plain',{talents:null}));
+rangers.push(ranger('base',{starGrade:8,evolutionTargets:[{rangerCode:'hyper'}]}),ranger('hyper',{starGrade:8,evolution:'HYPER'}),ranger('ultra',{starGrade:8,evolution:'ULTRA'}),ranger('low7',{starGrade:7}));
 rangers.push(ranger('mage',{stats:{attack:{physical:5,magical:10}}}));
 const gear=(code,basic,star=8,condition={kind:'rangerType',value:'AGI'})=>({equipCode:code,starGrade:star,normalOptions:basic.map(c=>({optionKey:K(c)})),
   highLevelOptions:star>6?{targetCondition:condition,defaultOption:{optionKey:K('PRD_SPE_MUL')},switchOptions:[{optionKey:K('HP_MUL')}]}:null});
@@ -13,8 +13,8 @@ const B=['CLN_SKLAVD_PROB_MUL','PRD_SPE_MUL'];
 const equipment=[gear('fan',['ALL_ATK_MUL',...B]),gear('sword',['GATK_MUL',...B]),gear('rod',['HP_MUL',...B]),gear('low',['ALL_ATK_MUL',...B],6),gear('wrong',['ALL_ATK_MUL',...B],8,{kind:'rangerType',value:'INT'})];
 const effects=[{attributeId:1,optionKey:K('PRD_SPE_MUL')},{attributeId:2,optionKey:K('HP_MUL')}];
 const catalogs={rangers,equipment,effects,abilities:[]},helpers={advanced:A.create(catalogs).advanced,limits:O.limits};
-const item=(code='fan',attr=1,live=false)=>({itemCode:code,attr4No:code==='low'?0:attr,attr4Value:-18,attr4Unit:'PERCENT',...(live?{attr4Condition:equipment.find(g=>g.equipCode===code).highLevelOptions?.targetCondition}:{})});
-const unit=(unitCode,o={},live=false)=>({unitCode,level:180,talentGrade:4,equipMap:{WEAPON:item(o.gear,o.attr,live),ARMOR:item(o.gear,o.attr,live),ACC:item(o.gear,o.attr,live)},...o.unit});
+const item=(code='fan',attr=1,live=false)=>({itemCode:code,attr4No:code==='low'?0:attr,attr4Value:-18,attr4Unit:'PERCENT',currentAdvancedEnchant:5,attr4ValueGrade:9,currentSkillPlusEnchant:5,currentSpecialEnchant:3,...(live?{attr4Condition:equipment.find(g=>g.equipCode===code).highLevelOptions?.targetCondition}:{})});
+const unit=(unitCode,o={},live=false)=>({unitCode,level:180,talentGrade:4,equipMap:Object.fromEntries(['WEAPON','ARMOR','ACC'].map(s=>[s,{...item(o.gear,o.attr,live),...o.grow}])),...o.unit});
 const team=(codes,o,live)=>codes.map(c=>unit(c,o,live)),ten=[...Array(10)].map((_,i)=>'r'+i);
 const legend=(rank,codes)=>({rank,detailKey:'k'+rank,teams:{pvpteam:team(codes)}});
 const swap=(...x)=>[...ten.slice(0,10-x.length),...x];
@@ -22,57 +22,50 @@ const players=[legend(1,ten),legend(2,swap('r10')),legend(3,swap('r11')),legend(
 const model=create(catalogs,helpers,players);
 assert.equal(model.legends.length,6,'incomplete defence teams are not samples');
 const evaluate=(m,units)=>m.evaluate(units.map(m.read),-1);
-const live=(codes,o)=>team(codes,o,true),gearScore=o=>evaluate(model,live(ten,o)).parts.gear;
+const live=(codes,o)=>team(codes,o,true),of=(o,m=model)=>evaluate(m,live(ten,o));
 
-// Nearest five: one 10/10 and four 9/10 line-ups, everything else at the legend standard.
-const full=evaluate(model,live(ten));
-close(full.parts.ranger,.92);close(full.parts.gear,1);close(full.parts.talent,1);close(full.total,.5*.92+.5);
+// Weights add up to 100. Nearest five: one 10/10 and four 9/10 line-ups, everything else at the legend standard.
+close(Object.values(WEIGHTS).flatMap(Object.values).reduce((a,b)=>a+b,0),100);
+const full=of();
+close(full.parts.lineup,.92);for(const part of ['ranger','gear','fit']) close(full.parts[part],1,part);close(full.total,.15*.92+.85);
 assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
 
-// Equipment is compared by effect: names never matter and a physical-only Ranger treats both attack options alike.
-close(gearScore({gear:'sword'}),1,'GATK equals ALL_ATK for physical-only Rangers');
-close(gearScore({gear:'rod'}),(.35*2/3+.45)/.8,'two of three basic effects');
-close(gearScore({attr:2}),.6/.8,'active, but another kind of advanced effect');
-close(gearScore({gear:'low'}),.35/.8,'six stars or lower cap at the basic score');
-close(gearScore({gear:'wrong'}),.35/.8,'unmet trigger condition caps at the basic score');
+// Growth: each detail is relative to the average of the top legends.
+const uniform=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,ten)));
+const lose=(o,points,message)=>close(1-of(o,uniform).total,points/100,message);
+lose({unit:{talentGrade:2}},3.5,'half of the talents');
+lose({unit:{level:144}},13/2,'only the part above 60% of the level cap counts');lose({unit:{level:60}},13);
+lose({grow:{currentAdvancedEnchant:0}},8);lose({grow:{attr4ValueGrade:0}},5);lose({grow:{currentSkillPlusEnchant:0}},3);lose({grow:{currentSpecialEnchant:0}},4);
+assert.ok(of({grow:{currentSpecialEnchant:5}},uniform).total<=1+1e-9,'more than the legend average earns nothing extra');
+const classOf=code=>evaluate(uniform,live(Array(10).fill(code))).details.class;
+for(const [code,value] of [['hyper',.4],['ultra',.35],['base',.15],['low7',0]]) close(classOf(code),value,code);
+
+// Effects: names never matter and a physical-only Ranger treats both attack options alike.
+const fit=o=>of(o).parts.fit;
+close(fit({gear:'sword'}),1,'GATK equals ALL_ATK for physical-only Rangers');
+close(fit({gear:'rod'}),(2/3+1)/2,'two of three basic effects');
+close(fit({attr:2}),.5,'another kind of advanced effect');
+for(const code of ['low','wrong']) {close(fit({gear:code}),.5,code+' has no advanced effect');close(of({gear:code}).details.active,0);}
 const read=code=>model.read(unit(code,{gear:'sword'},true),0).items[0].basic;
 assert.ok(read('r0').includes('ALL_ATK_MUL')&&read('mage').includes('GATK_MUL'),'mixed attackers keep separate options');
 const bare=live(ten);bare[0].equipMap={};
-close(evaluate(model,bare).parts.gear,24/27);assert.equal(evaluate(model,bare).activation.inactive[0].reason,'unequipped');
+close(evaluate(model,bare).parts.gear,.9);close(evaluate(model,bare).parts.fit,.9);assert.equal(evaluate(model,bare).activation.inactive[0].reason,'unequipped');
 const unknown=live(ten);unknown[0].equipMap.WEAPON.itemCode='future-item';
-close(evaluate(model,unknown).parts.gear,1,'missing source data is not penalized');
+close(evaluate(model,unknown).parts.fit,1,'missing source data is not penalized');close(evaluate(model,unknown).parts.gear,1);
 assert.equal(evaluate(model,unknown).activation.total,29);
-
-// Advanced effects, Skill+ and Spec+ are shared by the Ranger's three items; basic effects stay per slot.
-const stun={effectCode:'SKILLEFF_STUN',dimension:'DURATION'},heal={effectCode:'SKILLEFF_HEAL',dimension:'MAGNITUDE'};
-const special={basicOptions:[{optionKey:K('CRI_PROB_MUL')}],specialOptions:[{effect:{effectCode:'SKILLEFF_DMG_SKILL'}}]};
-const plus=[{...gear('skill',['ALL_ATK_MUL',...B]),skillPlus:[stun]},{...gear('spec',['ALL_ATK_MUL',...B]),specPlus:special},{...gear('useless',['ALL_ATK_MUL',...B]),skillPlus:[heal]}];
-const plusCatalogs={...catalogs,equipment:[...equipment,...plus],rangers:rangers.map(r=>({...r,skillSet:[{effects:[{effectCode:'SKILLEFF_STUN'}]}]}))};
-const plusHelpers={...helpers,advanced:A.create(plusCatalogs).advanced};
-const wear=(codes,attrs=[1,1,2])=>ten.map(c=>({unitCode:c,level:180,talentGrade:4,equipMap:Object.fromEntries(['WEAPON','ARMOR','ACC'].map((s,i)=>
-  [s,codes[i]&&{itemCode:codes[i],attr4No:attrs[i],attr4Value:-18,attr4Unit:'PERCENT',attr4Condition:{kind:'rangerType',value:'AGI'}}]))}));
-const sharedModel=codes=>create(plusCatalogs,plusHelpers,[...Array(6)].map((_,i)=>({rank:i+1,teams:{pvpteam:wear(codes)}})));
-const pooled=sharedModel(['skill','spec','fan']),parts=(...x)=>evaluate(pooled,wear(...x)).gearParts;
-for(const other of [['skill','spec','fan'],['fan','skill','spec'],['spec','fan','skill']]) close(evaluate(pooled,wear(other)).parts.gear,1,'effects may sit on any slot');
-close(evaluate(pooled,wear(['skill','spec','fan'],[2,1,1])).parts.gear,1,'advanced effects may sit on any slot');
-close(evaluate(pooled,wear(['fan','fan','fan'])).parts.gear,.8,'no Skill+ and no Spec+');
-close(evaluate(pooled,wear(['skill','skill','skill'])).parts.gear,.9,'duplicates never score twice');
-close(parts(['skill','spec','fan'],[1,1,1]).kind,2/3,'each advanced effect counts once per copy');
-close(parts(['useless','spec','fan']).skill,0,'Skill+ for a skill the Ranger lacks is no match');
-close(parts(['skill','spec','future-item']).kind,1,'unknown items are not penalized');
-const none=evaluate(sharedModel(['fan','fan','useless']),wear(['fan','fan','fan']));
-assert.equal(none.gearParts.skill,null);assert.equal(none.gearParts.spec,null);close(none.parts.gear,1,'unavailable effects hand over their weight');
-
-// Growth: 50 match, 20 talent, 30 level, each relative to the legend standard.
-close(evaluate(model,live(ten,{unit:{talentGrade:2}})).total,.5*.92*.9+.5);
-close(evaluate(model,live(ten,{unit:{level:90}})).total,.5*.92*.85+.5);
-const plain=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('plain'))));
-close(evaluate(plain,live(swap('plain'),{unit:{talentGrade:0}})).total,.5*(.9*.8+.1)+.5,'Rangers without talents are not penalized');
+const unread=live(ten);for(const u of unread) for(const g of Object.values(u.equipMap)) g.itemCode='future-item';
+close(evaluate(model,unread).parts.fit,1,'a team without any source data is not penalized either');
+// Advanced effects may sit on any slot, and each copy counts once.
+const wear=attrs=>ten.map(c=>{const u=unit(c,{},true);['WEAPON','ARMOR','ACC'].forEach((s,i)=>{u.equipMap[s].attr4No=attrs[i];});return u;});
+const pooled=create(catalogs,helpers,[...Array(6)].map((_,i)=>({rank:i+1,teams:{pvpteam:wear([1,1,2])}})));
+close(evaluate(pooled,wear([2,1,1])).parts.fit,1);close(evaluate(pooled,wear([1,1,1])).parts.fit,(1+2/3)/2);
+// Empty places score zero, so a small team never looks complete.
+const half=evaluate(model,live(ten.slice(0,5)));close(half.parts.gear,.5);close(half.parts.fit,.5);assert.ok(half.total<full.total*.6);
 
 // Another evolution of the same Ranger earns half a match.
 const evolved=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,swap('hyper'))));
 const versions=evolved.analyze(live(swap('base')),{});
-close(versions.parts.ranger,.95);assert.equal(versions.nearest.units.at(-1).state,'version');
+close(versions.parts.lineup,.95);assert.equal(versions.nearest.units.at(-1).state,'version');
 
 // Results describe the nearest line-up, own-only Rangers and values below the standard.
 const mixed=live(['r0','r1','r2','r3','r4','r5','r6','r7','r8','mage'],{});mixed[0].talentGrade=1;mixed[1].level=100;
@@ -111,11 +104,11 @@ assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',media
 close(model.score(team(ten)),full.total,'snapshot teams score like a searched team');
 
 // Scores use the top 50 only; Rangers that fewer than five of them use fall back to the whole league.
-const other=['r10','r11','r12','r13','hyper','mage','plain','r0','r1','r2'],lower=[...Array(6)].map((_,i)=>({rank:101+i,teams:{pvpteam:team(other,{gear:'rod',unit:{talentGrade:2,level:120}})}}));
+const other=['r10','r11','r12','r13','hyper','mage','ultra','r0','r1','r2'],lower=[...Array(6)].map((_,i)=>({rank:101+i,teams:{pvpteam:team(other,{gear:'rod',unit:{talentGrade:2,level:120}})}}));
 const split=create(catalogs,helpers,[...[...Array(6)].map((_,i)=>legend(i+45,ten)),...lower]);
 assert.equal(split.analyze(live(ten,{gear:'rod'}),{}).sampleCount,6);close(evaluate(split,live(ten)).total,1,'lower ranks do not change the standard');
 const outside=evaluate(split,live(other,{gear:'rod',unit:{talentGrade:2,level:120}}));
-close(outside.parts.ranger,.3,'only top teams are matched');close(outside.parts.gear,(7+3*(.35*2/3+.45)/.8)/10,'unused Rangers follow the whole league');
+close(outside.parts.lineup,.3,'only top teams are matched');close(outside.parts.fit,((7+3*2/3)/10+1)/2,'unused Rangers follow the whole league');
 assert.deepEqual(split.legendMedians([[101,200],[51,100],[1,50]]).map(x=>[x.from,x.to,x.count]),[[101,200,6],[51,100,0],[1,50,6]]);
 close(split.reference().total,1);close(split.legendMedians([[1,50]])[0].median,1);assert.ok(split.legendMedians([[101,200]])[0].median<1);
 assert.equal(split.analyze(live(other,{gear:'rod',unit:{talentGrade:2,level:120}}),{}).self,false,'a lower-ranked player is not in the compared group');

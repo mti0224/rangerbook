@@ -3536,31 +3536,17 @@
   },
   {
     "key": "UI:analysis.similarity.part.ranger",
-    "zh_TW": "角色",
-    "en": "Rangers",
-    "th": "Ranger",
-    "jp": "レンジャー"
-  },
-  {
-    "key": "UI:analysis.similarity.part.talent",
-    "zh_TW": "才能",
-    "en": "Talents",
-    "th": "พรสวรรค์",
-    "jp": "才能"
-  },
-  {
-    "key": "UI:analysis.similarity.part.level",
-    "zh_TW": "等級",
-    "en": "Level",
-    "th": "เลเวล",
-    "jp": "レベル"
+    "zh_TW": "角色培養",
+    "en": "Ranger growth",
+    "th": "การพัฒนา Ranger",
+    "jp": "レンジャー育成"
   },
   {
     "key": "UI:analysis.similarity.part.gear",
-    "zh_TW": "裝備",
-    "en": "Equipment",
-    "th": "อุปกรณ์",
-    "jp": "装備"
+    "zh_TW": "裝備培養",
+    "en": "Equipment growth",
+    "th": "การพัฒนาอุปกรณ์",
+    "jp": "装備育成"
   },
   {
     "key": "UI:analysis.similarity.activation",
@@ -3697,87 +3683,45 @@
   },
   {
     "key": "UI:analysis.similarity.help.total1",
-    "zh_TW": "總相似度＝角色配置 50%＋裝備 50%，比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。",
-    "en": "Overall similarity = 50% Ranger setup + 50% equipment, compared with the PvP defense teams of the Legend top 50.",
-    "th": "ความคล้ายโดยรวม = การจัด Ranger 50% + อุปกรณ์ 50% โดยเทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก",
-    "jp": "総合類似度＝レンジャー編成50%＋装備50%で、レジェンド上位50名のPvP防衛チームと比較します。"
+    "zh_TW": "總相似度滿分 100%，由詞條方向 30 分、裝備培養 28 分、角色培養 27 分與陣容 15 分組成。",
+    "en": "Overall similarity adds up to 100%: effect choice 30 points, equipment growth 28, Ranger growth 27 and line-up 15.",
+    "th": "ความคล้ายโดยรวมเต็ม 100% แบ่งเป็นแนวทางเอฟเฟกต์ 30 คะแนน การพัฒนาอุปกรณ์ 28 การพัฒนา Ranger 27 และการจัดทีม 15",
+    "jp": "総合類似度は100%満点で、効果の方向性30点、装備育成28点、レンジャー育成27点、編成15点の合計です。"
   },
   {
     "key": "UI:analysis.similarity.help.total2",
-    "zh_TW": "角色配置取前 50 名中最像的 5 支隊伍平均。每隻對上的角色，角色相同佔 50%、等級佔 30%、才能佔 20%；沒有對上的角色得 0 分。",
-    "en": "The Ranger setup is averaged over the 5 most similar teams of the top 50. For each matched Ranger, the match is worth 50%, level 30% and talent 20%. Unmatched Rangers score 0.",
-    "th": "การจัด Ranger เฉลี่ยจาก 5 ทีมที่คล้ายที่สุดใน 50 อันดับแรก Ranger แต่ละตัวที่ตรงกันคิดจากการตรงกัน 50% เลเวล 30% และพรสวรรค์ 20% ตัวที่ไม่ตรงได้ 0 คะแนน",
-    "jp": "レンジャー編成は上位50名のうち最も近い5組の平均です。一致したレンジャーごとに、一致50%、レベル30%、才能20%で評価し、一致しないレンジャーは0点です。"
+    "zh_TW": "比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。角色培養與裝備培養的各個項目，達到他們的平均就是滿分。",
+    "en": "Teams are compared with the PvP defense teams of the Legend top 50. In Ranger and equipment growth, reaching their average gives full marks for that item.",
+    "th": "เทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก แต่ละรายการในการพัฒนา Ranger และอุปกรณ์จะได้คะแนนเต็มเมื่อถึงค่าเฉลี่ยของพวกเขา",
+    "jp": "比較対象はレジェンド上位50名のPvP防衛チームです。レンジャー育成と装備育成の各項目は、その平均に達すると満点です。"
   },
   {
     "key": "UI:analysis.similarity.help.total3",
-    "zh_TW": "某隻角色在前 50 名中少於 5 人使用時，該角色的才能、等級與裝備改與全部傳奇玩家比較。",
-    "en": "When fewer than 5 of the top 50 use a Ranger, its talent, level and equipment are compared with all Legend players instead.",
-    "th": "หากมีผู้เล่นใน 50 อันดับแรกใช้ Ranger ตัวใดน้อยกว่า 5 คน จะเทียบพรสวรรค์ เลเวล และอุปกรณ์ของตัวนั้นกับผู้เล่นระดับตำนานทั้งหมดแทน",
-    "jp": "上位50名のうち使用者が5人未満のレンジャーは、才能・レベル・装備をレジェンド全体と比較します。"
+    "zh_TW": "隊伍未滿 10 隻角色時，空位以 0 分計算。",
+    "en": "When a team has fewer than 10 Rangers, each empty place scores 0.",
+    "th": "หากทีมมี Ranger ไม่ครบ 10 ตัว ช่องว่างจะได้ 0 คะแนน",
+    "jp": "レンジャーが10体未満のチームでは、空き枠は0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.total4",
-    "zh_TW": "分數代表配置與養成有多接近傳奇玩家，不代表隊伍強度。",
-    "en": "The score shows how close the setup and growth are to Legend players, not how strong the team is.",
-    "th": "คะแนนบอกว่าการจัดทีมและการพัฒนาใกล้เคียงผู้เล่นระดับตำนานแค่ไหน ไม่ได้บอกความแข็งแกร่งของทีม",
-    "jp": "編成と育成がレジェンドにどれだけ近いかを示すもので、チームの強さではありません。"
+    "zh_TW": "分數代表養成與配置有多接近傳奇玩家，不保證實際對戰結果。",
+    "en": "The score shows how close the growth and setup are to Legend players. It does not predict battle results.",
+    "th": "คะแนนบอกว่าการพัฒนาและการจัดทีมใกล้เคียงผู้เล่นระดับตำนานแค่ไหน ไม่ได้รับประกันผลการต่อสู้",
+    "jp": "育成と編成がレジェンドにどれだけ近いかを示すもので、実際の対戦結果を保証するものではありません。"
   },
   {
     "key": "UI:analysis.similarity.help.ranger1",
-    "zh_TW": "前 50 名中最像的 5 支隊伍，相同角色比例的平均。同角色但進化版本不同，算半隻。",
-    "en": "The average share of matching Rangers in the 5 most similar teams of the top 50. The same Ranger in a different evolution counts as half.",
-    "th": "ค่าเฉลี่ยสัดส่วน Ranger ที่ตรงกันใน 5 ทีมที่คล้ายที่สุดของ 50 อันดับแรก Ranger เดียวกันแต่คนละร่างวิวัฒนาการนับเป็นครึ่งตัว",
-    "jp": "上位50名のうち最も近い5組で、同じレンジャーが占める割合の平均です。進化段階だけが異なる場合は半分として数えます。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.talent1",
-    "zh_TW": "才能階段除以前 50 名玩家使用該角色時的才能中位數，達到中位數就是 100%。",
-    "en": "Talent stage divided by the median talent stage of top 50 players using that Ranger. Reaching the median gives 100%.",
-    "th": "ขั้นพรสวรรค์หารด้วยค่ามัธยฐานของผู้เล่น 50 อันดับแรกที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%",
-    "jp": "才能段階を、そのレンジャーを使う上位50名の才能中央値で割った値です。中央値に達すると100%になります。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.talent2",
-    "zh_TW": "只計算有對上這 5 支隊伍的角色，沒有才能的角色不計算。",
-    "en": "Only Rangers matched in those 5 teams count. Rangers without talents are left out.",
-    "th": "นับเฉพาะ Ranger ที่ตรงกับ 5 ทีมนี้ และไม่นับ Ranger ที่ไม่มีพรสวรรค์",
-    "jp": "この5組と一致したレンジャーだけが対象で、才能のないレンジャーは含みません。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.level1",
-    "zh_TW": "等級除以前 50 名玩家使用該角色時的等級中位數，達到中位數就是 100%。",
-    "en": "Level divided by the median level of top 50 players using that Ranger. Reaching the median gives 100%.",
-    "th": "เลเวลหารด้วยค่ามัธยฐานของผู้เล่น 50 อันดับแรกที่ใช้ Ranger นั้น ถึงค่ามัธยฐานคือ 100%",
-    "jp": "レベルを、そのレンジャーを使う上位50名のレベル中央値で割った値です。中央値に達すると100%になります。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.level2",
-    "zh_TW": "同樣只計算有對上的角色，所以角色分數低時，等級仍可能是 100%。",
-    "en": "Again only matched Rangers count, so level can be 100% even when the Ranger score is low.",
-    "th": "นับเฉพาะ Ranger ที่ตรงกันเช่นกัน เลเวลจึงอาจเป็น 100% แม้คะแนน Ranger จะต่ำ",
-    "jp": "こちらも一致したレンジャーだけが対象なので、レンジャーの点数が低くてもレベルが100%になることがあります。"
+    "zh_TW": "等級 13 分、階級 7 分、才能 7 分，計算全隊平均。等級以該角色的等級上限為準，只計算超過上限 60% 的部分。",
+    "en": "Level 13 points, class 7 and talents 7, averaged over the team. Level is measured against each Ranger's level cap, and only the part above 60% of the cap counts.",
+    "th": "เลเวล 13 คะแนน ระดับดาว 7 และพรสวรรค์ 7 คิดเป็นค่าเฉลี่ยทั้งทีม เลเวลเทียบกับเลเวลสูงสุดของ Ranger แต่ละตัว และนับเฉพาะส่วนที่เกิน 60%",
+    "jp": "レベル13点、ランク7点、才能7点で、チーム全体の平均です。レベルは各レンジャーの上限に対する割合で、上限の60%を超えた分だけを数えます。"
   },
   {
     "key": "UI:analysis.similarity.help.gear1",
-    "zh_TW": "依效果比對，不看裝備名稱：基本效果 35%、高級效果成功啟用 25%、高級效果種類 20%、Skill+ 10%、Spec+ 10%。",
-    "en": "Compared by effect, not by item name: basic effects 35%, active advanced effects 25%, kind of advanced effect 20%, Skill+ 10% and Spec+ 10%.",
-    "th": "เทียบจากเอฟเฟกต์ ไม่ใช่ชื่ออุปกรณ์ ได้แก่ เอฟเฟกต์พื้นฐาน 35% เอฟเฟกต์ขั้นสูงที่ทำงาน 25% ชนิดของเอฟเฟกต์ขั้นสูง 20% Skill+ 10% และ Spec+ 10%",
-    "jp": "装備名ではなく効果で比較します。基本効果35%、上級効果の発動25%、上級効果の種類20%、Skill+10%、Spec+10%です。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.gear2",
-    "zh_TW": "除了高級效果是否啟用，其他都與前 50 名玩家在同角色上最常見的 3 種組合比較。基本效果依部位比對；高級效果種類、Skill+ 與 Spec+ 不分部位，同一隻角色的任一件裝備持有即可。",
-    "en": "Except for whether advanced effects are active, everything is compared with the 3 most common top 50 setups for the same Ranger. Basic effects are compared slot by slot. The kind of advanced effect, Skill+ and Spec+ may be on any item the Ranger wears.",
-    "th": "นอกจากการทำงานของเอฟเฟกต์ขั้นสูง ทุกรายการเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดใน 50 อันดับแรกของ Ranger เดียวกัน เอฟเฟกต์พื้นฐานเทียบตามช่อง ส่วนชนิดของเอฟเฟกต์ขั้นสูง Skill+ และ Spec+ อยู่บนอุปกรณ์ชิ้นใดของ Ranger ตัวเดียวกันก็ได้",
-    "jp": "上級効果の発動以外は、同じレンジャーで上位50名に多い3つの組み合わせと比べます。基本効果は部位ごとに比べ、上級効果の種類、Skill+、Spec+は、同じレンジャーのどの部位の装備にあっても構いません。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.gear3",
-    "zh_TW": "Skill+ 只計算該角色技能用得到的效果。傳奇玩家在該角色上通常沒有的項目不計分，比重分給其他項目。少於 5 位傳奇玩家使用的角色不列入。",
-    "en": "Skill+ counts only effects that the Ranger's skills use. Anything Legend players usually do not have on that Ranger is not scored, and its weight goes to the other parts. Rangers used by fewer than 5 Legend players are left out.",
-    "th": "Skill+ นับเฉพาะเอฟเฟกต์ที่สกิลของ Ranger นั้นใช้ได้ รายการที่ผู้เล่นระดับตำนานมักไม่มีบน Ranger นั้นจะไม่คิดคะแนน และกระจายน้ำหนักไปยังรายการอื่น ไม่นับ Ranger ที่มีผู้เล่นระดับตำนานใช้น้อยกว่า 5 คน",
-    "jp": "Skill+はそのレンジャーのスキルで使う効果だけを数えます。レジェンドがそのレンジャーに通常持たせていない項目は採点せず、比重を他の項目に振り分けます。使用するレジェンドが5人未満のレンジャーは含みません。"
+    "zh_TW": "強化 8 分、高級效果啟用 8 分、高級詞條等級 5 分、Spec+ 4 分、Skill+ 3 分，計算全隊裝備的平均。沒有穿裝備的部位以 0 分計算。",
+    "en": "Enhancement 8 points, active advanced effects 8, advanced effect grade 5, Spec+ 4 and Skill+ 3, averaged over all equipment. An empty slot scores 0.",
+    "th": "การเสริมพลัง 8 คะแนน เอฟเฟกต์ขั้นสูงที่ทำงาน 8 ระดับเอฟเฟกต์ขั้นสูง 5 Spec+ 4 และ Skill+ 3 คิดเป็นค่าเฉลี่ยของอุปกรณ์ทั้งทีม ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
+    "jp": "強化8点、上級効果の発動8点、上級効果の等級5点、Spec+4点、Skill+3点で、チームの全装備の平均です。装備していない部位は0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.referenceTitle",
@@ -3897,6 +3841,111 @@
     "en": "Data updated",
     "th": "อัปเดตข้อมูล",
     "jp": "データ更新"
+  },
+  {
+    "key": "UI:analysis.similarity.part.lineup",
+    "zh_TW": "陣容",
+    "en": "Line-up",
+    "th": "การจัดทีม",
+    "jp": "編成"
+  },
+  {
+    "key": "UI:analysis.similarity.part.fit",
+    "zh_TW": "詞條方向",
+    "en": "Effect choice",
+    "th": "แนวทางเอฟเฟกต์",
+    "jp": "効果の方向性"
+  },
+  {
+    "key": "UI:analysis.similarity.points",
+    "zh_TW": "%N1（%N2 分）",
+    "en": "%N1 (%N2 pts)",
+    "th": "%N1 (%N2 คะแนน)",
+    "jp": "%N1（%N2点）"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.level",
+    "zh_TW": "等級",
+    "en": "Level",
+    "th": "เลเวล",
+    "jp": "レベル"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.class",
+    "zh_TW": "階級",
+    "en": "Class",
+    "th": "ระดับดาว",
+    "jp": "ランク"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.talent",
+    "zh_TW": "才能",
+    "en": "Talents",
+    "th": "พรสวรรค์",
+    "jp": "才能"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.enhance",
+    "zh_TW": "強化",
+    "en": "Enhancement",
+    "th": "การเสริมพลัง",
+    "jp": "強化"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.active",
+    "zh_TW": "高級效果啟用",
+    "en": "Active advanced effects",
+    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน",
+    "jp": "上級効果の発動"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.grade",
+    "zh_TW": "高級詞條等級",
+    "en": "Advanced effect grade",
+    "th": "ระดับเอฟเฟกต์ขั้นสูง",
+    "jp": "上級効果の等級"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.skill",
+    "zh_TW": "Skill+",
+    "en": "Skill+",
+    "th": "Skill+",
+    "jp": "Skill+"
+  },
+  {
+    "key": "UI:analysis.similarity.detail.spec",
+    "zh_TW": "Spec+",
+    "en": "Spec+",
+    "th": "Spec+",
+    "jp": "Spec+"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger2",
+    "zh_TW": "階級依星級給分：9 星 100%、8 星超進化 40%、8 星終極進化 35%、一般 8 星 15%，7 星以下 0%。",
+    "en": "Class depends on stars: 9★ 100%, 8★ Hyper Evolution 40%, 8★ Ultra Evolution 35%, regular 8★ 15%, and 7★ or lower 0%.",
+    "th": "ระดับดาวให้คะแนนดังนี้ 9★ 100% 8★ วิวัฒนาการไฮเปอร์ 40% 8★ วิวัฒนาการอัลตร้า 35% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
+    "jp": "ランクは星の数で決まります。9★は100%、8★ハイパー進化は40%、8★ウルトラ進化は35%、通常の8★は15%、7★以下は0%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.lineup1",
+    "zh_TW": "前 50 名中最像的 5 支隊伍，相同角色比例的平均。同角色但進化版本不同，算半隻。",
+    "en": "The average share of matching Rangers in the 5 most similar teams of the top 50. The same Ranger in a different evolution counts as half.",
+    "th": "ค่าเฉลี่ยสัดส่วน Ranger ที่ตรงกันใน 5 ทีมที่คล้ายที่สุดของ 50 อันดับแรก Ranger เดียวกันแต่คนละร่างวิวัฒนาการนับเป็นครึ่งตัว",
+    "jp": "上位50名のうち最も近い5組で、同じレンジャーが占める割合の平均です。進化段階だけが異なる場合は半分として数えます。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.fit1",
+    "zh_TW": "依效果比對，不看裝備名稱。基本效果與高級效果種類各佔一半，和傳奇玩家在同角色上最常見的 3 種組合比較。",
+    "en": "Compared by effect, not by item name. Basic effects and the kind of advanced effects count half each, and are compared with the 3 most common Legend setups for the same Ranger.",
+    "th": "เทียบจากเอฟเฟกต์ ไม่ใช่ชื่ออุปกรณ์ เอฟเฟกต์พื้นฐานและชนิดของเอฟเฟกต์ขั้นสูงคิดอย่างละครึ่ง โดยเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดของผู้เล่นระดับตำนานสำหรับ Ranger เดียวกัน",
+    "jp": "装備名ではなく効果で比較します。基本効果と上級効果の種類が半分ずつで、同じレンジャーでレジェンドに多い3つの組み合わせと比べます。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.fit2",
+    "zh_TW": "優先參考前 50 名，某隻角色少於 5 人使用時改看全部傳奇玩家。沒有傳奇玩家使用的角色，基本效果以 0 分計算。",
+    "en": "The top 50 come first. When fewer than 5 of them use a Ranger, all Legend players are used instead. Basic effects score 0 on a Ranger that no Legend player uses.",
+    "th": "ดูจาก 50 อันดับแรกก่อน หากมีผู้ใช้ Ranger ตัวใดน้อยกว่า 5 คน จะดูจากผู้เล่นระดับตำนานทั้งหมดแทน Ranger ที่ไม่มีผู้เล่นระดับตำนานใช้จะได้ 0 คะแนนในส่วนเอฟเฟกต์พื้นฐาน",
+    "jp": "上位50名を優先し、使用者が5人未満のレンジャーはレジェンド全体と比べます。レジェンドが誰も使わないレンジャーは、基本効果が0点です。"
   },
   {
     "key": "UI:site.pvp.defenseTeam",

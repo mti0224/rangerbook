@@ -19,7 +19,7 @@
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
   const RANGES = [0,100,50,10];
   // Help sections: text key, title key and number of paragraphs.
-  const HELP = [['total','total',4],['ranger','part.ranger',1],['talent','part.talent',2],['level','part.level',2],['gear','part.gear',3],['reference','help.referenceTitle',1]];
+  const HELP = [['total','total',4],['ranger','part.ranger',2],['gear','part.gear',1],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
   let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
 
   function model(catalogs,helpers) {
@@ -76,12 +76,19 @@
     return new Intl.DateTimeFormat(locale,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);
   }
 
-  function meter(id,label,value,reference) {
+  // The details of a part, so that a player sees which one to improve.
+  function partMeter(id,result) {
+    const weights = window.RangerbookTeamSimilarityModel.WEIGHTS[id], keys = Object.keys(weights);
+    const points = keys.reduce((n,k) => n+weights[k],0);
+    const details = keys.length > 1 ? keys.map(k => `${t('detail.'+k)} ${percent(result.details[k])}`).join(' · ') : '';
+    return meter(id,f('points',t('part.'+id),points),result.parts[id],result.reference.parts[id],details);
+  }
+  function meter(id,label,value,reference,details = '') {
     const width = Math.max(0,Math.min(100,(value ?? 0)*100)), mark = Math.max(0,Math.min(100,(reference ?? 0)*100));
     return `<div class="ta-sim-meter" data-similarity-part="${id}"><div class="ta-dist-row-heading"><span class="ta-dist-label">${escape(label)}</span>
       <span class="ta-dist-value">${id === 'total' ? '' : `<strong>${percent(value)}</strong> · `}${escape(f('reference',percent(reference)))}</span></div>
       <div class="ta-sim-track" role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}">
-        <span class="ta-dist-fill" style="width:${width}%"></span><i class="ta-sim-mark" style="left:${mark}%" aria-hidden="true"></i></div></div>`;
+        <span class="ta-dist-fill" style="width:${width}%"></span><i class="ta-sim-mark" style="left:${mark}%" aria-hidden="true"></i></div>${details ? `<small class="ta-sim-details">${escape(details)}</small>` : ''}</div>`;
   }
   function card(unit,own,note,style = '') {
     const name = nameOf(unit), body = `<span class="pvp-player-unit-image-wrap ranger-icon-portrait"><img class="pvp-player-unit-image" src="${image(unit.code)}" alt="" loading="lazy" onerror="this.remove()">${unit.ranger ? window.RangerbookUnitIcons.element(unit.ranger) : ''}</span>
@@ -100,7 +107,7 @@
       (nearest.extra.length ? `<h4>${escape(t('extra'))}</h4><div class="ta-member-grid">${nearest.extra.map(u => card(u,u,t('state.extra'))).join('')}</div>` : '');
   }
   function resultHtml(result,leagueApplies) {
-    const {parts,reference:r,activation,below} = result;
+    const {reference:r,activation,below} = result;
     const near = `<label class="ta-sim-range"><span>${escape(t('range'))}</span><select data-similarity-range>${RANGES.map(n =>
       `<option value="${n}"${n === range ? ' selected' : ''}>${escape(n ? f('rangeTop',n) : t('rangeAll'))}</option>`).join('')}</select></label>
       <div data-similarity-nearest>${nearestHtml(result.nearestWithin(range))}</div>`;
@@ -114,7 +121,7 @@
         <button type="button" class="ta-help-button" data-similarity-league-help aria-haspopup="dialog" aria-label="${escape(t('league.open'))}"><span aria-hidden="true">?</span></button></span>
         <strong data-similarity-league>${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>
       ${note(f(result.self ? 'scopeSelf' : 'scope',result.sampleCount))}
-      <div class="ta-sim-parts">${['ranger','talent','level','gear'].map(k => meter(k,t('part.'+k),parts[k],r.parts[k])).join('')}</div>
+      <div class="ta-sim-parts">${['ranger','gear','lineup','fit'].map(k => partMeter(k,result)).join('')}</div>
       <div class="ta-role-stat ta-sim-activation"><span>${escape(t('activation'))}<small>${escape(f('activationReference',percent(r.activation)))}</small></span><strong>${activation.active} / ${activation.total}</strong></div>
       ${section('inactive',f('inactive',activation.inactive.length),inactive)}
       ${section('nearest',t('nearest'),near,true)}

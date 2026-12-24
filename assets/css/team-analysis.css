@@ -170,6 +170,7 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .ta-sim-leagues tbody th { text-wrap:balance; }
 .ta-sim-leagues thead th { color:var(--muted); font-size:.76rem; }
 .ta-sim-parts { display:grid; gap:.7rem; margin:.8rem 0; }
+.ta-sim-details { color:var(--muted); font-size:.74rem; line-height:1.5; font-variant-numeric:tabular-nums; }
 .ta-sim-activation small { display:block; margin-top:.15rem; color:var(--muted); font-size:.74rem; }
 .ta-sim-section { margin-top:.7rem; padding-top:.7rem; border-top:1px solid var(--line); }
 .ta-sim-section > summary { cursor:pointer; font-size:.85rem; font-weight:750; }
