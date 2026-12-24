@@ -330,7 +330,8 @@
   function renderTeam() {
     const key = teamSelect.value || "pvpteam";
     const units = currentUnits();
-    window.RangerbookTeamAnalysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams});
+    window.RangerbookTeamAnalysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams,
+      league:personalMode ? playerPayload?.pvpLeaguePhase : playerPayload?.pvpLeaguePhase ?? null});
     teamTitle.textContent = localized(TEAM_LABELS[key] || key);
     selectedUnitIndex = -1;
 
@@ -628,7 +629,7 @@
         window.RangerbookI18n?.readyGame?.()
       ]);
       if (sequence !== playerQuerySequence || !(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) return;
-      playerPayload = payload?.bound ? { teams: payload.teams || {} } : null;
+      playerPayload = payload?.bound ? { teams: payload.teams || {}, pvpLeaguePhase: payload.pvpLeaguePhase } : null;
       if (!playerPayload) {
         result.hidden = true;
         return;

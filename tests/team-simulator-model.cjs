@@ -57,6 +57,14 @@ const source={unitCode:strong.rangerCode,level:240,talentGrade:4,equipMap:{WEAPO
 const imported=model.importUnit(source),state=model.cleanUnit(imported.value,strong);
 assert.deepEqual(imported.missing,['WEAPON']);
 assert.equal(state.gear.WEAPON.grades.advanced,9);assert.equal(state.gear.WEAPON.levels.skill,2);
+assert.equal(state.gear.WEAPON.grades.skill,10,'an import without the effect level uses the highest one');
+{ // Effect levels of the player are used once the import has them; the game counts from 0.
+ const nine=catalogs.equipment.find(g=>g.equipType==='WEAPON'&&g.skillPlus?.length&&g.specPlus);
+ const full={itemCode:nine.equipCode,currentEnchant:5,currentAdvancedEnchant:5,currentSkillPlusEnchant:5,currentSpecialEnchant:1,attr4ValueGrade:0,skillPlusAttr1ValueGrade:7,specialOptionAttrValueGrade:0,specialOptionTalentValueGrade:6};
+ const read=item=>{const r=model.importUnit({...source,equipMap:{WEAPON:item}});return [model.cleanUnit(r.value,strong).gear.WEAPON.grades,r.missing];};
+ assert.deepEqual(read(full),[{advanced:1,skill:8,specBasic:1,specSpecial:7},[]]);
+ assert.deepEqual(read({...full,specialOptionTalentValueGrade:undefined}),[{advanced:1,skill:8,specBasic:1,specSpecial:10},['WEAPON']]);
+}
 result=model.calculate(state,strong);assert.equal(result.gear.WEAPON.advanced.value,395);
 const expected=overview.create({...catalogs,abilities:[]}).member(source).stats,sum=id=>stat(result,id).base+stat(result,id).bonus;
 near(sum('hp'),expected.hp,'hp');near(sum('physicalAttack')+sum('magicAttack'),expected.attack,'attack');near(sum('attackRange'),expected.range,'range');

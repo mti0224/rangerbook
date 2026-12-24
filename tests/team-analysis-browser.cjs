@@ -68,7 +68,7 @@ for(const g of catalogs.equipment) {
    if(pathname.includes('player-team-query')) {
     const uid=JSON.parse(r.request().postData()).uid;playerCalls++;
     if(uid==='qa'&&playerCalls>1) await new Promise(resolve=>setTimeout(resolve,800));
-    return r.fulfill({json:{teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team1:ten,team2:ten}:teams}});
+    return r.fulfill({json:{pvpLeaguePhase:uid==='qb'?null:'GOLD_2',teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team1:ten,team2:ten}:teams}});
    }
    if(pathname.endsWith('/member/personal-teams')) return r.fulfill({json:{bound:true,teams:{...teams,team1:{A:units.slice(0,3),B:units.slice(3)}}}});
    return r.fulfill({json:{logged_in:true,role,account:'qa-admin'}});
@@ -151,6 +151,11 @@ for(const g of catalogs.equipment) {
   // Six Rangers cannot be compared with the league medians; the medians load on demand.
   const notApplicable=await page.locator('[data-similarity-league]').innerText();
   assert.equal(leagueCalls,0);
+  // The league the player is in stands right before the estimate.
+  const leagueRows=page.locator('.ta-sim-league');
+  assert.equal(await leagueRows.count(),2);
+  assert.equal((await leagueRows.first().innerText()).split('\n')[0],({'zh-Hant':'當前段位',en:'Current league',th:'ลีกปัจจุบัน',jp:'現在のリーグ'})[locale]);
+  assert.equal(await page.locator('[data-similarity-current-league]').innerText(),({'zh-Hant':'黃金 II',en:'GOLD Ⅱ',th:'ทองⅡ',jp:'ゴールドⅡ'})[locale]);
   await page.locator('[data-similarity-league-help]').click();
   await page.locator('.ta-help-dialog[open] .ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);assert.equal(leagueCalls,9);
@@ -295,6 +300,7 @@ for(const g of catalogs.equipment) {
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-sim-total').waitFor();
   assert.equal(await page.locator('#pvpPlayerSearchTeamSelect').inputValue(),'team1');
+  assert.ok(({'zh-Hant':/重新匯入/,en:/import/,th:/นำเข้า/,jp:/読み込む/})[locale].test(await page.locator('[data-similarity-current-league]').innerText()),'teams imported before the league was recorded ask for a new import');
   assert.equal(await page.locator('.ta-role-tabs').count(),0);
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
   assert.equal(await page.locator('#pvpPlayerSearchTeamGrid .is-selected').getAttribute('data-unit-index'),'0');
