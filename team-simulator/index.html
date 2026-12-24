@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script>window.RB_PRIVATE_PAGE=true;</script>
+  <script src="../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer"><title>隊伍模擬｜LINE Rangers Database</title>
+  <link rel="icon" type="image/png" href="../assets/main_icon/icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20260429c">
+  <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20260430c">
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20260525a">
+  <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261013-v2.5">
+  <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261010a">
+  <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261014-toggle1">
+  <link rel="stylesheet" href="../assets/css/pvp-player-teams.css?v=20261222-level1">
+  <link rel="stylesheet" href="../assets/css/ranger-unit-icons.css?v=20261108-3">
+  <link rel="stylesheet" href="../assets/css/team-simulator.css?v=20261224-simulator1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+  <main class="page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1 data-i18n="nav.teamSimulator">隊伍模擬</h1>
+      <p data-i18n="simulator.intro">自由搭配角色與裝備，查看加成後的數據。</p>
+    </section>
+    <p id="tsGate" class="ts-panel" data-i18n="simulator.loading">載入中…</p>
+    <div id="teamSimulator" class="team-simulator" hidden>
+      <p id="tsStatus" class="ts-status" role="status" aria-live="polite"></p>
+      <div id="tsContent" hidden>
+        <section class="ts-panel">
+          <header class="ts-toolbar">
+            <h2 data-i18n="simulator.team">模擬隊伍</h2>
+            <button type="button" id="tsImport" class="ts-button" data-i18n="simulator.import">匯入我的隊伍</button>
+            <button type="button" id="tsClear" class="ts-button" data-i18n-ignore><span data-i18n="simulator.clear">清空隊伍</span></button>
+            <button type="button" id="tsHelp" class="ts-button" data-i18n="simulator.help">計算說明</button>
+          </header>
+          <div id="tsGrid" class="pvp-player-team-grid" data-i18n-ignore></div>
+          <p id="tsHint" class="ts-note" data-i18n="simulator.hint">點擊上方的角色，調整條件並查看數據。</p>
+        </section>
+        <div id="tsDetail" class="ts-detail" data-view="data" data-i18n-ignore hidden>
+          <div id="tsViews" class="ts-views">
+            <button type="button" class="ts-button" data-view="data" data-i18n="simulator.data" aria-pressed="true">角色數據</button>
+            <button type="button" class="ts-button" data-view="settings" data-i18n="simulator.settings" aria-pressed="false">調整條件</button>
+          </div>
+          <section id="tsSettings" class="ts-panel"></section>
+          <section id="tsData" class="ts-panel"></section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="../assets/js/v2-data.js?v=20261224-simulator1"></script>
+  <script src="../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
+  <script src="../assets/js/site.js?v=20261224-simulator1"></script>
+  <script src="../assets/js/admin-auth.js"></script>
+  <script src="../assets/js/dialog-dismiss.js?v=20261222-dismiss1"></script>
+  <script src="../assets/js/team-analysis-model.js?v=20261018-singlehit1"></script>
+  <script src="../assets/js/team-analysis-overview-model.js?v=20261018-overview1"></script>
+  <script src="../assets/js/team-simulator-model.js?v=20261224-simulator1"></script>
+  <script src="../assets/js/team-simulator.js?v=20261224-simulator1"></script>
+</body>
+</html>

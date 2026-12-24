@@ -11,7 +11,7 @@
     ? pageUrl.searchParams.get('detail') || pageUrl.pathname.match(/\/ranger\/ranger\/([^/]+)\/?$/)?.[1] : null;
   const listPage=/\/ranger\/(?:ranger|ranking)\/(?:index\.html)?$/.test(pageUrl.pathname) && !detailId;
   const mazeGrid=/\/labyrinth\/stage\/(?:index\.html)?$/.test(pageUrl.pathname) && !pageUrl.searchParams.get('stage') && !pageUrl.hash;
-  const unitPage=/\/(?:pvp\/(?:usage|usage-history)|ranger\/compare|guildwar\/usage)\/(?:index\.html)?$/.test(pageUrl.pathname);
+  const unitPage=/\/(?:pvp\/(?:usage|usage-history)|ranger\/compare|guildwar\/usage|team-simulator)\/(?:index\.html)?$/.test(pageUrl.pathname);
   let unitsPromise;
   function unitIndex() {
     return unitsPromise ||= nativeFetch(root+'res/v2/fast/units.json').then(async r=>{
@@ -137,7 +137,7 @@
     if (name==="ui") {
       const overrides=(await Promise.all([
         "personal-analysis-overrides.json?v=20261018-2",
-        "sitewide-overrides.json?v=20261024-updatelog1"
+        "sitewide-overrides.json?v=20261224-simulator1"
       ].map(async file=>{
         const response=await nativeFetch(root+"assets/locales/"+file);
         if (!response.ok) throw new Error("UI overrides unavailable: "+file);
@@ -569,7 +569,7 @@
   };
   window.RangerbookV2={get ready(){return ensureCatalogs();},get locale(){return locale;},data,render,text,catalog,
     rangerPageRows,rangerPageAbilities,evolutionRows,singleRanger,usageLabels,mazeStages,
-    units,
+    units,gearCatalog:gearBundle,
     async searchIndex() {
       await ensureCatalogs();
       const [index,terms]=await Promise.all([data('fast/search'),

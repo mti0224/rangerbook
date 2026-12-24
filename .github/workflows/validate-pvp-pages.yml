@@ -17,6 +17,10 @@ on:
       - "assets/js/team-analysis*.js"
       - "assets/css/team-analysis.css"
       - "tests/team-analysis*.cjs"
+      - "team-simulator/**"
+      - "assets/js/team-simulator*.js"
+      - "assets/css/team-simulator.css"
+      - "tests/team-simulator*.cjs"
       - "assets/js/guildwar-*.js"
       - "assets/css/pvp-player-teams.css"
       - "tests/player-equipment-values.cjs"
@@ -53,6 +57,9 @@ jobs:
           node tests/team-analysis-model.cjs
           node tests/team-analysis-overview-model.cjs
           node tests/team-analysis-similarity-model.cjs
+          node --check assets/js/team-simulator-model.js
+          node --check assets/js/team-simulator.js
+          node tests/team-simulator-model.cjs
       - name: Build release data for browser checks
         run: node scripts/build-pwa.mjs
       - name: Verify four languages, player search, leagues and guild teams
@@ -63,6 +70,7 @@ jobs:
           node tests/player-equipment-values.cjs
           node tests/team-analysis-browser.cjs
           QA_TOUCH=1 QA_LOCALE=en node tests/team-analysis-browser.cjs
+          node tests/team-simulator-browser.cjs
       - name: Validate page references
         run: |
           grep -q 'assets/js/pvp-leaderboard.js' pvp/leaderboard/index.html

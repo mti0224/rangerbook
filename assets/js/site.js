@@ -375,7 +375,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   if (!window.RangerbookI18n && !document.querySelector("script[data-rangerbook-i18n]")) {
     const script = document.createElement("script");
     script.dataset.rangerbookI18n = "true";
-    script.src = rootPrefix + "assets/js/i18n.js?v=20261209-gid4";
+    script.src = rootPrefix + "assets/js/i18n.js?v=20261224-simulator1";
     document.head.appendChild(script);
   }
 
@@ -571,6 +571,15 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   teamLink.textContent = "隊伍分析";
   if (gtPath.startsWith(rootPrefix + "personal-teams/")) teamLink.setAttribute("aria-current", "page");
   gtUserGroup.append(teamLink);
+  // Limited to administrators while the simulator is being tested.
+  const simulatorLink = document.createElement("a");
+  simulatorLink.href = rootPrefix + "team-simulator/";
+  simulatorLink.dataset.i18n = "nav.teamSimulator";
+  simulatorLink.textContent = "隊伍模擬";
+  simulatorLink.hidden = true;
+  if (gtPath.startsWith(rootPrefix + "team-simulator/")) simulatorLink.setAttribute("aria-current", "page");
+  gtUserGroup.append(simulatorLink);
+  gtProtectedLinks.push({ link: simulatorLink, roles: ["admin", "super_admin"] });
   const accountLink = document.createElement("a");
   accountLink.href = rootPrefix + "account/";
   accountLink.dataset.i18n = "member.security";
@@ -590,7 +599,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
         window.dispatchEvent(new CustomEvent("rangerbook:auth-changed",{detail:{logged_in:false,role:"user"}}));
       }
       gtLogoutStatus.textContent="";gtLogoutStatus.hidden=true;
-      if(/\/(?:account|personal-teams|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
+      if(/\/(?:account|personal-teams|team-simulator|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
     }catch {gtLogoutStatus.textContent=window.RangerbookI18n?.t("member.logoutFailed","登出失敗，請檢查網路後重試。");}
     finally{gtLogout.disabled=false;}
   });
