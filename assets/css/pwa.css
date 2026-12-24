@@ -2,6 +2,9 @@
 .rb-pwa-status p { margin: 0 0 .65rem; }
 .rb-pwa-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
 .rb-pwa-actions button, .rb-pwa-button { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; background: var(--soft); color: var(--primary-dark); cursor: pointer; font: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .rb-pwa-actions button:hover, .rb-pwa-button:hover { background: var(--gt-control-hover, var(--soft)); }
+}
 .rb-pwa-panel { margin-block: 1rem; padding: 1.2rem; border: 1px solid var(--line); background: var(--panel); border-radius: 11px; }
 .rb-pwa-panel h2 { margin-top: 0; }
 .rb-pwa-panel p { color: var(--muted); }

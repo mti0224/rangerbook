@@ -30,9 +30,11 @@
   pointer-events: none;
 }
 
-.site-settings-toggle:hover {
-  background: #dbeafe;
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .site-settings-toggle:hover {
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
 }
 
 .site-settings-menu {
@@ -66,9 +68,11 @@
   text-align: left;
 }
 
-.theme-toggle-row:hover {
-  background: var(--soft);
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle-row:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 
 .theme-toggle-label {
@@ -221,14 +225,16 @@ html[data-theme="dark"] #gearAdvancedFilters select {
   border-color: var(--line) !important;
 }
 
-html[data-theme="dark"] .home-tool-card:hover,
-html[data-theme="dark"] .tool-card:hover,
-html[data-theme="dark"] .ranger-card:hover,
-html[data-theme="dark"] .ability-card:hover,
-html[data-theme="dark"] .gear-card:hover {
-  background: var(--hover-panel) !important;
-  border-color: #475569 !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .home-tool-card:hover,
+  html[data-theme="dark"] .tool-card:hover,
+  html[data-theme="dark"] .ranger-card:hover,
+  html[data-theme="dark"] .ability-card:hover,
+  html[data-theme="dark"] .gear-card:hover {
+    background: var(--hover-panel) !important;
+    border-color: #475569 !important;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  }
 }
 
 html[data-theme="dark"] .home-tool-card h2,
@@ -280,11 +286,13 @@ html[data-theme="dark"] .site-header.nav-collapsed .site-nav a {
   background: transparent !important;
 }
 
-html[data-theme="dark"] .site-nav a:hover,
-html[data-theme="dark"] .site-home-link:hover,
-html[data-theme="dark"] .theme-toggle-row:hover {
-  background: var(--soft) !important;
-  color: var(--primary-dark) !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .site-nav a:hover,
+  html[data-theme="dark"] .site-home-link:hover,
+  html[data-theme="dark"] .theme-toggle-row:hover {
+    background: var(--soft) !important;
+    color: var(--primary-dark) !important;
+  }
 }
 
 html[data-theme="dark"] .site-settings-toggle,
@@ -309,14 +317,20 @@ html[data-theme="dark"] #resetBtn {
 
 /* Only navigation and pagination controls receive this hover treatment.
    Never apply a bright fill to arbitrary buttons or ranger rows. */
-html[data-theme="dark"] .pagination-page.active,
-html[data-theme="dark"] .pagination-actions button:hover:not(:disabled),
-html[data-theme="dark"] .pagination-page:hover:not(:disabled),
-html[data-theme="dark"] .site-menu-toggle:hover,
-html[data-theme="dark"] .site-settings-toggle:hover {
+html[data-theme="dark"] .pagination-page.active {
   background: #294852 !important;
   color: #e3f0f0 !important;
   border-color: #3a6269 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .pagination-actions button:hover:not(:disabled),
+  html[data-theme="dark"] .pagination-page:hover:not(:disabled),
+  html[data-theme="dark"] .site-menu-toggle:hover,
+  html[data-theme="dark"] .site-settings-toggle:hover {
+    background: #294852 !important;
+    color: #e3f0f0 !important;
+    border-color: #3a6269 !important;
+  }
 }
 
 html[data-theme="dark"] button:disabled,

@@ -1,34 +1,51 @@
 .pvp-ranger-trigger,
-.pvp-ranger-trigger:hover,
 .pvp-ranger-trigger:active,
 .pvp-ranger-trigger:focus {
   background: transparent !important;
   -webkit-tap-highlight-color: transparent;
   box-shadow: none !important;
 }
+@media (hover: hover) and (pointer: fine) {
+  .pvp-ranger-trigger:hover {
+    background: transparent !important;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: none !important;
+  }
+}
 
 /* The clickable ranger button should never look like a separate pill/button. */
 .pvp-usage-stable-table .pvp-ranger-trigger,
-.pvp-usage-stable-table .pvp-ranger-trigger:hover,
 .pvp-usage-stable-table .pvp-ranger-trigger:active,
 .pvp-usage-stable-table .pvp-ranger-trigger:focus {
   border-radius: 0 !important;
   background: transparent !important;
   color: inherit !important;
 }
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-stable-table .pvp-ranger-trigger:hover {
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+  }
+}
 
-.pvp-usage-stable-table .pvp-ranger-trigger:hover .pvp-ranger-name,
 .pvp-usage-stable-table .pvp-ranger-trigger:focus-visible .pvp-ranger-name {
   color: inherit !important;
 }
-
-/* Hover the whole row instead of only the ranger-name control. */
-.pvp-usage-stable-table tbody tr:hover > td {
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-stable-table .pvp-ranger-trigger:hover .pvp-ranger-name {
+    color: inherit !important;
+  }
 }
 
-html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
-  background: rgba(255, 255, 255, 0.035) !important;
+/* Hover the whole row instead of only the ranger-name control. */
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-stable-table tbody tr:hover > td {
+    background: var(--soft);
+  }
+  html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
+    background: rgba(255, 255, 255, 0.035) !important;
+  }
 }
 
 .pvp-table tbody tr:has(.pvp-ranger-trigger:active),
@@ -205,11 +222,17 @@ html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
   display: none;
 }
 
-.pvp-modal-detail-link,
-.pvp-modal-detail-link:hover {
+.pvp-modal-detail-link {
   padding: 0;
   border-radius: 0;
   background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-modal-detail-link:hover {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
 }
 
 .pvp-modal-detail-link {
@@ -218,8 +241,10 @@ html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
   text-underline-offset: 0.18em;
 }
 
-.pvp-modal-detail-link:hover {
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .pvp-modal-detail-link:hover {
+    color: var(--primary-dark);
+  }
 }
 
 .pvp-modal-section--no-divider,
@@ -265,21 +290,16 @@ html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
   cursor: pointer;
 }
 
-.pvp-admin-export-button:hover:not(:disabled) {
-  background: var(--soft);
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .pvp-admin-export-button:hover:not(:disabled) {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 
 .pvp-admin-export-button:disabled {
   opacity: 0.65;
   cursor: wait;
-}
-
-@media (hover: none) {
-  .pvp-table tbody tr:hover,
-  .pvp-usage-stable-table tbody tr:hover > td {
-    background: transparent !important;
-  }
 }
 
 /* PvP has two metrics; guild-war retains its original five-column layout. */

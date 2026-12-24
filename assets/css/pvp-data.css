@@ -103,8 +103,10 @@
   border-bottom: 0;
 }
 
-.pvp-table tbody tr:hover {
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .pvp-table tbody tr:hover {
+    background: var(--soft);
+  }
 }
 
 .pvp-rank-cell {
@@ -141,9 +143,13 @@
   cursor: pointer;
 }
 
-.pvp-ranger-trigger:hover .pvp-ranger-name,
 .pvp-ranger-trigger:focus-visible .pvp-ranger-name {
   color: var(--primary-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-ranger-trigger:hover .pvp-ranger-name {
+    color: var(--primary-dark);
+  }
 }
 
 .pvp-ranger-trigger:focus-visible {
@@ -357,8 +363,10 @@
   white-space: nowrap;
 }
 
-.pvp-modal-detail-link:hover {
-  background: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .pvp-modal-detail-link:hover {
+    background: var(--primary-dark);
+  }
 }
 
 .pvp-modal-section {
@@ -514,9 +522,11 @@
   cursor: pointer;
 }
 
-.pvp-option-pagination button:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .pvp-option-pagination button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
 }
 
 .pvp-option-pagination button:disabled {

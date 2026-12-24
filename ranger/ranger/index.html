@@ -47,12 +47,12 @@
     // from an incorrect directory before that <base> becomes active.
     (function () {
       var root = window.location.pathname.indexOf("/rangerbook/") === 0 ? "/rangerbook/" : "/";
-      ["header-responsive.css?v=20260429c","mobile-interaction-fix.css?v=20260430c","theme-toggle.css?v=20260525a","game-tech.css?v=20261224-table1","game-tech-controls.css?v=20261224-table1"].forEach(function (file) {
+      ["header-responsive.css?v=20261225-hover1","mobile-interaction-fix.css?v=20261225-hover1","theme-toggle.css?v=20261225-hover1","game-tech.css?v=20261225-hover1","game-tech-controls.css?v=20261225-hover1"].forEach(function (file) {
         document.write('<link rel="stylesheet" href="' + root + "assets/css/" + file + '">');
       });
     })();
   </script>
-  <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261014-toggle1">
+  <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261225-hover1">
   <link rel="stylesheet" href="../assets/css/ranger-unit-icons.css?v=20261108-3">
 </head>
 <body class="gt-app">
@@ -149,7 +149,7 @@
   <script src="../assets/js/v2-data.js?v=20261213-perf1"></script>
   <script src="../assets/js/i18n.js?v=20261013-region1"></script>
   <script src="../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
-  <script src="../assets/js/site.js?v=20261014-toggle1"></script>
+  <script src="../assets/js/site.js?v=20261225-hover1"></script>
   <script>
     if (new URLSearchParams(location.search).get('detail')?.trim()) {
       document.write('<script src="../assets/js/ranger-animation-projectile-data.js?v=20261213-perf1"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-engine.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-engine-adapter.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-shadow.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-double-shadow.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-authority.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-double-authority.js"><\/script>\n  <script src="../assets/js/ranger-animation-simulation-bridge.js"><\/script>\n  <script src="../assets/js/ranger-animation-hit-effect-timing.js"><\/script>\n  <script src="../assets/js/ranger-animation-debug-overlay.js"><\/script>');

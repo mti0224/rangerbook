@@ -78,11 +78,16 @@
   border-bottom: 0;
 }
 
-.pvp-search-suggestion:hover,
 .pvp-search-suggestion:focus-visible,
 .pvp-search-suggestion.is-active {
   background: var(--soft);
   outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-search-suggestion:hover {
+    background: var(--soft);
+    outline: none;
+  }
 }
 
 .pvp-search-suggestion strong {

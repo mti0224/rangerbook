@@ -66,10 +66,15 @@
   border-bottom: 0;
 }
 
-.ranking-card:hover,
 .ranking-card:focus-visible {
   background: var(--soft);
   border-color: var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ranking-card:hover {
+    background: var(--soft);
+    border-color: var(--line);
+  }
 }
 
 .ranking-card:focus-visible {
@@ -167,9 +172,13 @@ html[data-theme="dark"] .ranking-thumb-wrap {
   border-color: var(--line) !important;
 }
 
-html[data-theme="dark"] .ranking-card:hover,
 html[data-theme="dark"] .ranking-card:focus-visible {
   background: var(--soft) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .ranking-card:hover {
+    background: var(--soft) !important;
+  }
 }
 
 html[data-theme="dark"] .ranking-rank {

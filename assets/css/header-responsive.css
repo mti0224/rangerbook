@@ -12,10 +12,12 @@
   font-weight: 650;
 }
 
-.site-home-link:hover,
-.site-nav a:hover {
-  background: var(--soft);
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .site-home-link:hover,
+  .site-nav a:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 
 .site-menu-toggle {
@@ -33,9 +35,11 @@
   gap: 0.22rem;
 }
 
-.site-menu-toggle:hover {
-  background: #dbeafe;
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .site-menu-toggle:hover {
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
 }
 
 .site-menu-toggle span {
@@ -84,9 +88,11 @@
   color: var(--text);
 }
 
-.site-header.nav-collapsed .site-nav a:hover {
-  background: var(--soft);
-  color: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .site-header.nav-collapsed .site-nav a:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 
 @media (max-width: 760px) {

@@ -11,7 +11,9 @@
 .rb-settings-section-head p{color:var(--muted,#66758a);margin:.3rem 0 0;font-size:.91rem}
 .rb-choice-group{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;min-width:0}
 .rb-choice{min-width:0;display:flex;gap:.8rem;align-items:center;cursor:pointer;padding:1rem;border:1.5px solid var(--line,#dbe2ea);border-radius:13px;background:var(--bg,#f9fbff);transition:border-color .15s ease,box-shadow .15s ease}
-.rb-choice:hover{border-color:var(--primary,#3b82f6)}
+@media (hover: hover) and (pointer: fine) {
+  .rb-choice:hover{border-color:var(--primary,#3b82f6)}
+}
 .rb-choice:has(input:checked){border-color:var(--primary,#3b82f6);box-shadow:0 0 0 2px rgba(59,130,246,.14)}
 .rb-choice:focus-within{outline:2px solid var(--primary,#3b82f6);outline-offset:2px}
 .rb-choice input[type=radio]{flex:0 0 auto;width:1.15rem;height:1.15rem;margin:0;accent-color:var(--primary,#2563eb)}
@@ -25,7 +27,9 @@
 html[data-theme=dark] .rb-settings-panel{background:#172033;border-color:#334155}
 html[data-theme=dark] .rb-choice{background:#111827;border-color:#334155}
 html[data-theme=dark] .rb-choice:has(input:checked){border-color:#60a5fa}
-html[data-theme=dark] .rb-choice:hover{border-color:#60a5fa}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme=dark] .rb-choice:hover{border-color:#60a5fa}
+}
 @media(max-width:560px){.rb-choice-group{grid-template-columns:1fr}.rb-settings-section-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.rb-choice{transition:none}}
 

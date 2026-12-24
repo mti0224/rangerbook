@@ -47,7 +47,9 @@ body.gt-app .ranger-controls .ranger-filter-option span {
   white-space: normal;
   text-overflow: clip;
 }
-.ranger-filter-option:hover { background: var(--gt-control-hover, var(--soft)); }
+@media (hover: hover) and (pointer: fine) {
+  .ranger-filter-option:hover { background: var(--gt-control-hover, var(--soft)); }
+}
 .ranger-filter-option:has(input:checked) { background: var(--gt-control-selected, var(--soft)); }
 .ranger-filter-option input[type="checkbox"] {
   width: 18px;
@@ -71,8 +73,10 @@ body.gt-app .ranger-controls .ranger-filter-option span {
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
 }
 
-.ranger-controls .advanced-toggle-btn:hover {
-  background: var(--primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .ranger-controls .advanced-toggle-btn:hover {
+    background: var(--primary-dark);
+  }
 }
 
 .ranger-controls .advanced-filters {

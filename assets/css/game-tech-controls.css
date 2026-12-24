@@ -66,16 +66,18 @@ body.gt-app :is(
   box-shadow: none !important;
   text-decoration: none;
 }
-body.gt-app :is(
-  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,
-  #pvpHistoryAdd,.advanced-toggle-btn,.gear-advanced-toggle-btn,
-  .pvp-admin-export-button,.pvp-option-pagination button,
-  .ranger-animation-controls button,.pvp-history-controls > button,
-  .guildwar-team-back,.endless-stage-nav-link,.labyrinth-stage-help-link
-):hover:not(:disabled) {
-  background: var(--gt-control-hover) !important;
-  border-color: var(--gt-control-border) !important;
-  color: var(--gt-control-text) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(
+    #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,
+    #pvpHistoryAdd,.advanced-toggle-btn,.gear-advanced-toggle-btn,
+    .pvp-admin-export-button,.pvp-option-pagination button,
+    .ranger-animation-controls button,.pvp-history-controls > button,
+    .guildwar-team-back,.endless-stage-nav-link,.labyrinth-stage-help-link
+  ):hover:not(:disabled) {
+    background: var(--gt-control-hover) !important;
+    border-color: var(--gt-control-border) !important;
+    color: var(--gt-control-text) !important;
+  }
 }
 body.gt-app :is(button,select):disabled { opacity: .56; cursor: not-allowed; }
 body.gt-app :is(button,select):focus-visible,
@@ -95,9 +97,15 @@ body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu 
   background: transparent !important;
   color: var(--text) !important;
 }
-body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu button):is(:hover,:focus-visible) {
+body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu button):focus-visible {
   background: var(--gt-control-hover) !important;
   color: var(--text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu button):hover {
+    background: var(--gt-control-hover) !important;
+    color: var(--text) !important;
+  }
 }
 body.gt-app :is(.pvp-search-suggestions,.compare-suggestions)[hidden],
 body.gt-app .pvp-search-suggestions:empty,
@@ -109,12 +117,19 @@ body.gt-app :is(.site-settings-toggle,.site-menu-toggle,.modal-close,.pvp-usage-
   background: var(--gt-control-subtle) !important;
   box-shadow: none;
 }
-body.gt-app :is(.site-settings-toggle,.site-menu-toggle,.modal-close,.pvp-usage-modal-close):hover {
-  background: var(--gt-control-hover) !important;
-  color: var(--text) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.site-settings-toggle,.site-menu-toggle,.modal-close,.pvp-usage-modal-close):hover {
+    background: var(--gt-control-hover) !important;
+    color: var(--text) !important;
+  }
 }
-body.gt-app .theme-toggle-row:is(:hover,:focus-visible) {
+body.gt-app .theme-toggle-row:focus-visible {
   background: var(--gt-control-hover) !important; color: var(--text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .theme-toggle-row:hover {
+    background: var(--gt-control-hover) !important; color: var(--text) !important;
+  }
 }
 
 /* Tabs and segmented options: selected state is darker and consistent in both modes. */
@@ -127,10 +142,12 @@ body.gt-app :is(.gear-mode-switch button,.ranking-metric-button,.stats-type-butt
   color: var(--gt-control-text) !important;
   border-color: var(--gt-control-border) !important;
 }
-body.gt-app :is(.gear-mode-switch button,.ranking-metric-button,.stats-type-button,.pagination-page,
-  .pagination-bar button):hover:not(:disabled) {
-  background: var(--gt-control-hover) !important;
-  color: var(--gt-control-text) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.gear-mode-switch button,.ranking-metric-button,.stats-type-button,.pagination-page,
+    .pagination-bar button):hover:not(:disabled) {
+    background: var(--gt-control-hover) !important;
+    color: var(--gt-control-text) !important;
+  }
 }
 body.gt-app :is(.gear-mode-switch button.active,.ranking-metric-button.active,.stats-type-button.active,
   .pagination-page.active) {
@@ -138,9 +155,11 @@ body.gt-app :is(.gear-mode-switch button.active,.ranking-metric-button.active,.s
   color: var(--gt-control-text) !important;
   border-color: var(--gt-control-border) !important;
 }
-body.gt-app :is(.gear-mode-switch button.active,.ranking-metric-button.active,.stats-type-button.active,
-  .pagination-page.active):hover {
-  background: var(--gt-control-selected) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.gear-mode-switch button.active,.ranking-metric-button.active,.stats-type-button.active,
+    .pagination-page.active):hover {
+    background: var(--gt-control-selected) !important;
+  }
 }
 body.gt-app :is(.ranking-card-meta span,.ranger-mini-stats span,.gear-mini-stats span) {
   border-radius: 5px;
@@ -155,8 +174,10 @@ body.gt-app :is(.stats-trend-panel summary,.admin-update-batch summary) {
   color: var(--text) !important;
   border-color: var(--line) !important;
 }
-body.gt-app :is(.stats-trend-panel summary,.admin-update-batch summary):hover {
-  background: var(--gt-control-hover) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.stats-trend-panel summary,.admin-update-batch summary):hover {
+    background: var(--gt-control-hover) !important;
+  }
 }
 body.gt-app .ranger-level-control { background: var(--panel) !important; border-color: var(--line) !important; }
 body.gt-app .ranger-level-range { accent-color: var(--primary); }
@@ -175,12 +196,21 @@ body.gt-app .pvp-history-chip button,
 body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger {
   background: transparent !important; color: inherit !important; box-shadow: none !important;
 }
-body.gt-app .pvp-history-chip button:hover { background: var(--gt-control-hover) !important; }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .pvp-history-chip button:hover { background: var(--gt-control-hover) !important; }
+}
 body.gt-app .pvp-player-unit-button { background: var(--panel) !important; color: var(--text) !important; }
-body.gt-app .pvp-player-unit-button:is(:hover,.is-selected,.is-selected:hover) {
+body.gt-app .pvp-player-unit-button.is-selected {
   background: var(--gt-control-selected) !important;
   color: var(--text) !important;
   border-color: var(--gt-control-border) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .pvp-player-unit-button:is(:hover,.is-selected:hover) {
+    background: var(--gt-control-selected) !important;
+    color: var(--text) !important;
+    border-color: var(--gt-control-border) !important;
+  }
 }
 
 /* Unified stage/list cards. Preserve emblem artwork and semantic buff/debuff tags. */
@@ -188,10 +218,12 @@ body.gt-app :is(.endless-stage-card,.endless-entry-card,.labyrinth-stage-card,
   .labyrinth-entry-card,.labyrinth-artifact-card,.extreme-gimmick-timing span) {
   border-color: var(--line) !important;
 }
-body.gt-app :is(.endless-stage-card,.endless-entry-card,.labyrinth-stage-card,
-  .labyrinth-entry-card):hover {
-  background: var(--gt-row-hover) !important;
-  border-color: var(--gt-control-border) !important;
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.endless-stage-card,.endless-entry-card,.labyrinth-stage-card,
+    .labyrinth-entry-card):hover {
+    background: var(--gt-row-hover) !important;
+    border-color: var(--gt-control-border) !important;
+  }
 }
 body.gt-app :is(.endless-line-stat,.extreme-gimmick-timing span) {
   background: var(--gt-control-subtle) !important;
@@ -217,7 +249,9 @@ body.gt-app .admin-update-batch summary { cursor: pointer; }
 body.gt-app .admin-tabs button:not(.active) {
   background: var(--gt-control-bg) !important; color: var(--gt-control-text) !important;
 }
-body.gt-app .admin-tabs button:not(.active):hover { background: var(--gt-control-hover) !important; }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .admin-tabs button:not(.active):hover { background: var(--gt-control-hover) !important; }
+}
 
 /* Keep semantic colors for health, elements, warnings, rank and enemy classifications.
    No universal button:hover or generic .tag rules should override those meanings. */
@@ -240,15 +274,21 @@ body.gt-app .pagination-actions button:not(.active):not(:disabled) {
   border: 1px solid var(--gt-control-border) !important;
 }
 html[data-theme="dark"] body.gt-app .gear-mode-switch button.active,
-html[data-theme="dark"] body.gt-app .gear-mode-switch button.active:hover,
 html[data-theme="dark"] body.gt-app .admin-tabs button.active {
   background: var(--gt-control-selected) !important;
   color: var(--gt-control-text) !important;
   border-color: var(--gt-control-border) !important;
 }
-html[data-theme="dark"] body.gt-app :is(.pagination-actions button,.pagination-bar button):hover:not(:disabled) {
-  background: var(--gt-control-hover) !important;
-  color: var(--gt-control-text) !important;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app .gear-mode-switch button.active:hover {
+    background: var(--gt-control-selected) !important;
+    color: var(--gt-control-text) !important;
+    border-color: var(--gt-control-border) !important;
+  }
+  html[data-theme="dark"] body.gt-app :is(.pagination-actions button,.pagination-bar button):hover:not(:disabled) {
+    background: var(--gt-control-hover) !important;
+    color: var(--gt-control-text) !important;
+  }
 }
 
 /* Shared table style: a tinted heading, one thin line between rows, no outer frame or column lines.

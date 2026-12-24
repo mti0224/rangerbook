@@ -126,9 +126,11 @@ body.gt-app .gt-nav-submenu a::before { content: "·"; width: .55rem; }
     line-height: 1;
     cursor: pointer;
   }
-  body.gt-app .gt-drawer-close:hover {
-    background: var(--soft);
-    color: var(--primary-dark);
+  @media (hover: hover) and (pointer: fine) {
+    body.gt-app .gt-drawer-close:hover {
+      background: var(--soft);
+      color: var(--primary-dark);
+    }
   }
   /* Retire the old tablet/phone dropdown entirely, including the rule in
      header-responsive.css that would otherwise re-display it on menu-open. */
@@ -174,9 +176,15 @@ body.gt-app .gt-sidebar-nav button.gt-nav-hub::before {
   color: var(--muted);
   font-weight: 400;
 }
-body.gt-app .gt-sidebar-nav button.gt-nav-hub:is(:hover,:focus-visible,[aria-current]) {
+body.gt-app .gt-sidebar-nav button.gt-nav-hub:is(:focus-visible,[aria-current]) {
   background: var(--soft);
   color: var(--primary-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .gt-sidebar-nav button.gt-nav-hub:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 body.gt-app .gt-sidebar-nav button.gt-nav-hub:focus-visible {
   outline: 2px solid var(--primary);
@@ -188,7 +196,9 @@ body.gt-app .gt-sidebar-nav button.gt-nav-hub[aria-current="page"]::before { col
 body.gt-app .gt-user-navigation { margin-top: .85rem; padding-top: .65rem; border-top: 1px solid var(--line); }
 
 .gt-user-navigation > button { display:block; width:100%; border:0; background:transparent; color:var(--text); text-align:left; font:inherit; padding:10px 12px; cursor:pointer; border-radius:8px; }
-.gt-user-navigation > button:hover { background:var(--soft); }
+@media (hover: hover) and (pointer: fine) {
+  .gt-user-navigation > button:hover { background:var(--soft); }
+}
 .gt-logout-status { font-size:.8rem; color:var(--text); padding-inline:12px; }
 .gt-logout-status:empty { display:none; }
 

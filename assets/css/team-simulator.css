@@ -12,7 +12,9 @@ html[data-theme="dark"] .ts-status.error { color:#ff9b91; }
 .ts-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:1rem; }
 .ts-toolbar h2 { flex:1 1 auto; margin:0; font-size:1.15rem; }
 body.gt-app .ts-button { display:inline-flex; align-items:center; justify-content:center; min-height:2.4rem; padding:.35rem .85rem; border:1px solid var(--gt-control-border); border-radius:.55rem; background:var(--gt-control-bg); color:var(--gt-control-text); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
-body.gt-app .ts-button:hover { background:var(--gt-control-hover); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .ts-button:hover { background:var(--gt-control-hover); }
+}
 body.gt-app .ts-button[data-armed] { border-color:#b42318; background:#b42318; color:#fff; }
 .ts-note { margin:0; color:var(--muted); font-size:.85rem; }
 #tsHint { margin-top:.9rem; }
@@ -43,7 +45,9 @@ body.gt-app .ts-empty-slot { display:flex; flex-direction:column; align-items:ce
 .ts-gear h4 { margin:0; color:var(--muted); font-size:.8rem; }
 .ts-gear-head strong { font-size:.92rem; overflow-wrap:anywhere; }
 body.gt-app .ts-fold { display:flex; align-items:center; justify-content:space-between; gap:.6rem; width:100%; min-height:2.75rem; padding:.2rem .5rem; border:0; background:transparent; color:var(--text); font:inherit; text-align:start; cursor:pointer; }
-body.gt-app .ts-fold:hover { background:var(--gt-control-hover); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .ts-fold:hover { background:var(--gt-control-hover); }
+}
 .ts-fold > span { display:grid; min-width:0; }
 .ts-fold small { color:var(--muted); font-size:.8rem; }
 .ts-fold::after { content:''; flex:none; width:.55rem; height:.55rem; margin-inline-end:.2rem; border:solid var(--muted); border-width:0 2px 2px 0; transform:translateY(-.15rem) rotate(45deg); }
@@ -114,14 +118,18 @@ body.gt-app .ts-close { width:2.4rem; height:2.4rem; padding:0; border:0; border
 .ts-count { margin:.7rem 0; color:var(--muted); font-size:.82rem; }
 .ts-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(7rem,1fr)); gap:.6rem; }
 body.gt-app .ts-choice { display:flex; flex-direction:column; align-items:center; gap:.3rem; min-width:0; padding:.6rem .4rem; border:1px solid var(--line); border-radius:.7rem; background:var(--bg); color:var(--text); font:inherit; font-size:.78rem; line-height:1.35; text-align:center; overflow-wrap:anywhere; cursor:pointer; }
-body.gt-app .ts-choice:hover { background:var(--gt-control-hover); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .ts-choice:hover { background:var(--gt-control-hover); }
+}
 .ts-choice small { color:var(--muted); font-size:.7rem; }
 .ts-choice-image { position:relative; display:block; width:4.4rem; height:4.4rem; }
 .ts-choice-image > img:first-child { width:100%; height:100%; object-fit:contain; }
 .ts-more { width:100%; margin-top:.8rem; }
 .ts-team-list { display:grid; gap:.6rem; }
 body.gt-app .ts-team { display:grid; gap:.45rem; padding:.7rem; border:1px solid var(--line); border-radius:.7rem; background:var(--bg); color:var(--text); font:inherit; text-align:start; cursor:pointer; }
-body.gt-app .ts-team:hover { background:var(--gt-control-hover); }
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .ts-team:hover { background:var(--gt-control-hover); }
+}
 .ts-team span { display:grid; grid-template-columns:repeat(10,minmax(0,3rem)); gap:.25rem; }
 .ts-team img { width:100%; aspect-ratio:1; object-fit:contain; }
 

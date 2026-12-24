@@ -16,9 +16,11 @@
   box-shadow: var(--shadow);
 }
 
-.ranger-hub-card:hover {
-  background: #f8fbff;
-  border-color: #bfdbfe;
+@media (hover: hover) and (pointer: fine) {
+  .ranger-hub-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
 }
 
 .ranger-hub-card h2 {
@@ -89,10 +91,15 @@
   min-width: 0;
 }
 
-.compare-suggestion:hover,
 .compare-suggestion.active {
   background: var(--soft);
   color: var(--primary-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .compare-suggestion:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
 }
 
 .compare-suggestion-thumb {
@@ -351,11 +358,16 @@ html[data-theme="dark"] .compare-empty {
   border-color: var(--line) !important;
 }
 
-html[data-theme="dark"] .ranger-hub-card:hover,
-html[data-theme="dark"] .compare-suggestion:hover,
 html[data-theme="dark"] .compare-suggestion.active {
   background: var(--hover-panel, #1f2a3d) !important;
   color: var(--text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .ranger-hub-card:hover,
+  html[data-theme="dark"] .compare-suggestion:hover {
+    background: var(--hover-panel, #1f2a3d) !important;
+    color: var(--text) !important;
+  }
 }
 
 html[data-theme="dark"] .compare-section h3,
