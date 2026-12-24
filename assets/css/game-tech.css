@@ -412,10 +412,6 @@ body.gt-app .admin-page { background: transparent; }
 body.gt-app .admin-card { padding: clamp(1rem,2.2vw,1.8rem); }
 body.gt-app .admin-tabs { border-bottom: 1px solid var(--line); padding-bottom: .7rem; }
 body.gt-app .admin-user-row:not(tr) { background: var(--gt-inset) !important; border-color: var(--line) !important; border-radius: 8px; }
-body.gt-app :is(.admin-actions .primary,.admin-user-actions .approve,.admin-tabs button.active) {
-  background: var(--primary) !important;
-  color: #042820 !important;
-}
 body.gt-app :is(.admin-overflow-menu,.admin-user-controls,.admin-update-batch) { border-color: var(--line); }
 body.gt-app .admin-overflow-menu { background: var(--panel) !important; }
 body.gt-app :is(.admin-user-actions .danger,.admin-user-actions .reject) { color: #fff; background: #b33647; }

@@ -10,7 +10,7 @@ const homepage = read("index.html");
 test("shared shell preserves light/dark choice and public nav", () => {
   assert.match(shell,/const THEME_KEY = "rangerbook-theme"/);
   assert.match(shell,/document\.documentElement\.dataset\.theme = theme/);
-  assert.match(shell,/loadStylesheet\("game-tech\.css", "20261225-hover1"\)/);
+  assert.match(shell,/loadStylesheet\("game-tech\.css", "20261225-button1"\)/);
   assert.match(shell,/nav\.cloneNode\(true\)/);
   assert.match(theme,/html\[data-theme="dark"\] body\.gt-app/);
   assert.match(theme,/max-width: 1120px/);
@@ -85,8 +85,8 @@ test("dark interactions are scoped to components rather than every button",()=>{
 test("site-wide control layer loads after Game-Tech and preserves thematic reset",()=>{
  const shell=read("assets/js/site.js"),theme=read("assets/css/theme-toggle.css");
  const ctrl=read("assets/css/game-tech-controls.css");
- assert.match(shell,/loadStylesheet\("game-tech-controls\.css", "20261225-hover1"\)/);
- assert.ok(shell.indexOf('game-tech.css", "20261225-hover1"') < shell.indexOf('game-tech-controls.css", "20261225-hover1"'));
+ assert.match(shell,/loadStylesheet\("game-tech-controls\.css", "20261225-button1"\)/);
+ assert.ok(shell.indexOf('game-tech.css", "20261225-button1"') < shell.indexOf('game-tech-controls.css", "20261225-button1"'));
  assert.doesNotMatch(theme,/html\[data-theme="dark"\] button:hover\s*\{/);
  assert.match(ctrl,/\.gear-mode-switch button\.active/);
  assert.match(ctrl,/\.pvp-player-unit-button/);
@@ -148,11 +148,11 @@ test("all routes bootstrap theme and blocking Game-Tech CSS before first paint",
     }
     if(route==="404.html" || route==="ranger/ranger/index.html"){
       assert.match(html,/document\.write\('<link rel="stylesheet"/);
-      assert.ok(html.includes("game-tech-controls.css?v=20261225-hover1"));
+      assert.ok(html.includes("game-tech-controls.css?v=20261225-button1"));
     }else{
-      const controlsVersion = "20261225-hover1";
+      const controlsVersion = "20261225-button1";
       assert.ok(html.includes('game-tech-controls.css?v='+controlsVersion),route+" controls cache version");
-      assert.match(html,/<link rel="stylesheet" href="[^"]+game-tech-controls\.css\?v=20261225-hover1">/,route);
+      assert.match(html,/<link rel="stylesheet" href="[^"]+game-tech-controls\.css\?v=20261225-button1">/,route);
       assert.ok(html.indexOf('game-tech-controls.css') < html.indexOf('</head>'),route);
     }
   }
@@ -163,7 +163,7 @@ test("PvP usage-history keeps series-colored chip left borders",()=>{
   const page=read("pvp/usage-history/index.html");
   const renderer=read("assets/js/pvp-usage-history.js");
   assert.match(renderer,/style="border-left:5px solid \$\{SERIES_COLORS\[index\]\}"/);
-  assert.match(page,/game-tech-controls\.css\?v=20261225-hover1/);
+  assert.match(page,/game-tech-controls\.css\?v=20261225-button1/);
   assert.doesNotMatch(controls,/:is\(\.pvp-history-chip,[\s\S]{0,200}border-color:\s*var\(--line\)\s*!important/);
   assert.match(controls,/\.pvp-history-chip button:hover/);
 });

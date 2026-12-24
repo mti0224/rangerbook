@@ -183,7 +183,7 @@ html[data-theme="dark"] .member-operation-status.error {
 
 .admin-role-badge.admin {
   background: rgba(31, 111, 235, .14);
-  color: #1f6feb;
+  color: #1a57bd;
 }
 
 .admin-status-badge.pending {
@@ -635,8 +635,6 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
   flex: 0 0 auto;
   min-height: 40px;
 }
-/* The dark accent is bright, so these filled buttons need dark text like .primary. */
-html[data-theme="dark"] :is(#trafficRefresh, #backendLogsRefresh) { color: #042820; }
 .traffic-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -970,7 +968,7 @@ html[data-theme="dark"] .admin-account-menu .danger { color:#ff8e98; }
 .backend-log-preview{max-height:4.95em;overflow:hidden}
 .backend-log-preview[hidden]{display:none}
 .backend-log-content{margin-top:10px}
-.backend-log-content summary{cursor:pointer;color:var(--primary);font-size:.85rem;padding:6px 0;min-height:32px;box-sizing:border-box}
+.backend-log-content summary{cursor:pointer;color:var(--primary-dark);font-size:.85rem;padding:6px 0;min-height:32px;box-sizing:border-box}
 .backend-log-content summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
 .backend-log-content pre{max-height:50vh;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
 .backend-log-partial{font-size:.82rem;line-height:1.6;color:var(--muted);margin:8px 0}
