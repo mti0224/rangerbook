@@ -130,7 +130,8 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       }
       // Removing the Ranger closes the dialog.
       await page.locator('#tsViews [data-view=settings]').click();await page.locator('[data-action=remove-ranger]').click();await page.locator('#tsDetail').waitFor({state:'hidden'});
-      assert.equal(await page.locator('.ts-empty-slot').count(),8);
+      // The dialog hides before its close event redraws the team.
+      await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===8);
       await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),8);
       await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),10);
       assert.equal(await analysis.isVisible(),false);
