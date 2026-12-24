@@ -43,6 +43,14 @@ const levelOf=(code,level)=>evaluate(uniform,live(Array(10).fill(code),{unit:{le
 for(const [code,value] of [['r0',1],['hyper',.4],['ultra',.4],['base',.15],['low7',0]]) close(levelOf(code,240),value,'the class limits the level points of '+code);
 close(levelOf('r0',160),levelOf('hyper',240),'a nine-star Ranger at 160 equals a Hyper one at 240');
 
+// An effect that does nothing earns no growth points, even at full enhancement; the enhancement itself still counts.
+for(const code of ['low','wrong']) {const d=of({gear:code},uniform).details;close(d.active,0);close(d.grade,0,code+' grade');close(d.enhance,1,code+' enhancement');}
+const skillGear=[{...gear('useful',['ALL_ATK_MUL',...B]),skillPlus:[{effectCode:'SKILLEFF_STUN',dimension:'DURATION'}]},{...gear('useless',['ALL_ATK_MUL',...B]),skillPlus:[{effectCode:'SKILLEFF_HEAL',dimension:'MAGNITUDE'}]}];
+const skillCatalogs={...catalogs,equipment:[...equipment,...skillGear],rangers:rangers.map(r=>({...r,skillSet:[{effects:[{effectCode:'SKILLEFF_STUN'}]}]}))};
+const skillModel=create(skillCatalogs,{advanced:A.create(skillCatalogs).advanced},[...Array(6)].map((_,i)=>legend(i+1,ten)));
+const skillOf=code=>{const units=team(ten);for(const u of units) for(const g of Object.values(u.equipMap)) {g.itemCode=code;g.attr4Condition={kind:'rangerType',value:'AGI'};}return evaluate(skillModel,units).details;};
+close(skillOf('useful').skill,1);close(skillOf('useless').skill,0,'Skill+ for a skill the Ranger lacks');close(skillOf('useless').grade,1);
+
 // Effects: names never matter and a physical-only Ranger treats both attack options alike.
 const fit=o=>of(o).parts.fit;
 close(fit({gear:'sword'}),1,'GATK equals ALL_ATK for physical-only Rangers');

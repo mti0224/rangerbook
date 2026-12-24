@@ -3724,6 +3724,13 @@
     "jp": "上級効果の発動8点、強化5点、上級効果の等級4点、Spec+4点、Skill+4点で、チームの全装備の平均です。装備していない部位は0点です。"
   },
   {
+    "key": "UI:analysis.similarity.help.gear2",
+    "zh_TW": "高級效果未啟用的裝備，高級效果啟用與高級詞條等級都是 0 分，強化仍會計分。Skill+ 的效果不在該角色技能內時沒有作用，同樣是 0 分。",
+    "en": "An item whose advanced effect is inactive scores 0 for both the active effect and its grade, but its enhancement still counts. Skill+ also scores 0 when the Ranger's skills do not have that effect, because it does nothing.",
+    "th": "อุปกรณ์ที่เอฟเฟกต์ขั้นสูงไม่ทำงานจะได้ 0 คะแนนทั้งการทำงานของเอฟเฟกต์และระดับเอฟเฟกต์ แต่ยังนับคะแนนการเสริมพลัง ส่วน Skill+ ที่สกิลของ Ranger ตัวนั้นไม่มีเอฟเฟกต์ดังกล่าวจะไม่มีผล จึงได้ 0 คะแนนเช่นกัน",
+    "jp": "上級効果が未発動の装備は、発動と等級がどちらも0点ですが、強化は採点します。そのレンジャーのスキルにない効果のSkill+は機能しないため、同じく0点です。"
+  },
+  {
     "key": "UI:analysis.similarity.help.referenceTitle",
     "zh_TW": "傳奇前 50 名中位數",
     "en": "Legend top 50 median",
