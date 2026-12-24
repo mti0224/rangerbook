@@ -81,6 +81,13 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       const hp=page.locator('[data-stat=hp] dd'),before=await hp.textContent();
       await page.locator('[data-field=unitLevelNumber]').fill('1');
       assert.equal(await hp.textContent(),'168,500');assert.notEqual(before,'168,500');
+      // The slider has no inner spacing, so its thumb reaches both ends of the track.
+      const slider=page.locator('[data-field=unitLevel]'),track=await slider.boundingBox(),y=track.y+track.height/2;
+      assert.equal(await slider.evaluate(e=>{const s=getComputedStyle(e);return [s.paddingLeft,s.paddingRight,s.borderLeftWidth,s.borderRightWidth].join();}),'0px,0px,0px,0px');
+      for(const [x,level] of [[track.x+track.width-1,'180'],[track.x+1,'1']]) {
+        await page.mouse.move(track.x+track.width/2,y);await page.mouse.down();await page.mouse.move(x,y,{steps:4});await page.mouse.up();
+        assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),level);
+      }
       await page.locator('[data-field=unitLevelNumber]').fill('');await page.locator('[data-field=unitLevelNumber]').fill('999');await page.keyboard.press('Tab');
       assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'180');assert.equal(await hp.textContent(),before);
       await page.locator('[data-field=awake]').selectOption('aab218_revive');assert.equal(await page.locator('#tsData .ts-talents em').count(),1);
