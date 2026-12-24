@@ -157,9 +157,9 @@
     const element = document.createElement('dialog');
     element.className = 'ta-help-dialog';
     element.setAttribute('aria-labelledby',id);
-    element.innerHTML = `<header class="ta-help-header"><h2 id="${id}">${escape(title)}</h2>
-      <button type="button" class="ta-help-close" aria-label="${escape(window.RangerbookI18n?.t('copy.close','關閉') || '關閉')}">×</button></header>
-      <div class="ta-help-content">${body}</div>`;
+    element.innerHTML = `<header class="modal-frame-head"><h2 id="${id}">${escape(title)}</h2>
+      <button type="button" class="modal-frame-close ta-help-close" aria-label="${escape(window.RangerbookI18n?.t('copy.close','關閉') || '關閉')}">×</button></header>
+      <div class="modal-frame-body ta-help-content">${body}</div>`;
     element.querySelector('button').addEventListener('click',() => element.close());
     window.RangerbookDialog.dismissOutside(element);
     document.body.appendChild(element);

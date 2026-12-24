@@ -18,23 +18,19 @@
       helpDialog = document.createElement('dialog');
       helpDialog.className = 'ta-help-dialog';
       helpDialog.setAttribute('aria-labelledby','taEquipmentHelpTitle');
-      helpDialog.innerHTML = `<header class="ta-help-header"><h2 id="taEquipmentHelpTitle">${escape(t('help.title'))}</h2>
-        <button type="button" class="ta-help-close" aria-label="${escape(window.RangerbookI18n.t('copy.close','關閉'))}">×</button></header>
-        <div class="ta-help-content">
+      helpDialog.innerHTML = `<header class="modal-frame-head"><h2 id="taEquipmentHelpTitle">${escape(t('help.title'))}</h2>
+        <button type="button" class="modal-frame-close ta-help-close" aria-label="${escape(window.RangerbookI18n.t('copy.close','關閉'))}">×</button></header>
+        <div class="modal-frame-body ta-help-content">
           <section><h3>${escape(t('help.gearTitle'))}</h3><p>${escape(t('help.gearBody'))}</p></section>
           <section><h3>${escape(t('tab.surehit'))}</h3><p>${escape(t('help.surehitBody'))}</p>
             <ul>${['int','agi','str'].map(role => `<li>${escape(t('help.'+role))}</li>`).join('')}</ul></section>
           <section><h3>${escape(t('tab.element'))}</h3><p>${escape(t('help.elementBody'))}</p></section>
         </div>`;
       helpDialog.querySelector('.ta-help-close').addEventListener('click',closeHelp);
-      helpDialog.addEventListener('close',() => document.documentElement.classList.remove('ta-help-open'));
       window.RangerbookDialog.dismissOutside(helpDialog,closeHelp);
       document.body.appendChild(helpDialog);
     }
-    if (!helpDialog.open) {
-      window.RangerbookDialog.show(helpDialog);
-      document.documentElement.classList.add('ta-help-open');
-    }
+    if (!helpDialog.open) window.RangerbookDialog.show(helpDialog);
   }
   const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
   async function model() {
@@ -159,9 +155,9 @@
       roleHelpDialog=document.createElement('dialog');
       roleHelpDialog.className='ta-help-dialog';
       const closeText=window.RangerbookI18n?.t('copy.close','關閉')||'關閉';
-      roleHelpDialog.innerHTML='<header class="ta-help-header"><h2>'+escape(t('role.title'))+'</h2>'+
-        '<button type="button" class="ta-help-close" aria-label="'+escape(closeText)+'">×</button></header>'+
-        '<div class="ta-help-content"><p>'+escape(t('role.help'))+'</p></div>';
+      roleHelpDialog.innerHTML='<header class="modal-frame-head"><h2>'+escape(t('role.title'))+'</h2>'+
+        '<button type="button" class="modal-frame-close ta-help-close" aria-label="'+escape(closeText)+'">×</button></header>'+
+        '<div class="modal-frame-body ta-help-content"><p>'+escape(t('role.help'))+'</p></div>';
       roleHelpDialog.querySelector('button').addEventListener('click',()=>roleHelpDialog.close());
       window.RangerbookDialog.dismissOutside(roleHelpDialog);
       document.body.appendChild(roleHelpDialog);

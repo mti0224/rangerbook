@@ -29,14 +29,15 @@
   <link rel="stylesheet" href="../../assets/css/home.css">
   <link rel="stylesheet" href="../../assets/css/pvp-data.css">
   <link rel="stylesheet" href="../../assets/css/pvp-table-status.css?v=20260720-2">
-  <link rel="stylesheet" href="../../assets/css/pvp-usage-fixes.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/pvp-usage-fixes.css?v=20261225-modal1">
   <link rel="stylesheet" href="../../assets/css/equipment-combination-ranking.css?v=20260720-2">
   <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20261225-backdrop1">
-  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261225-hover1">
-  <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261225-modal1">
   <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/modal-frame.css?v=20261225-modal1">
 </head>
 <body class="gt-app">
   <div id="site-header"></div>
@@ -70,9 +71,10 @@
       <div id="guildUsageModalContent"></div>
     </section>
   </div>
+  <script src="../../assets/js/modal-frame.js?v=20261225-modal1"></script>
   <script src="../../assets/js/v2-data.js?v=20261222-gear-modal1"></script>
   <script src="../../assets/js/i18n.js?v=20261209-gid4"></script>
-  <script src="../../assets/js/site.js?v=20261225-hover1"></script>
+  <script src="../../assets/js/site.js?v=20261225-modal1"></script>
   <script src="../../assets/js/admin-auth.js"></script>
   <script src="../../assets/js/admin-auth-compat.js"></script>
   <script>
@@ -86,7 +88,7 @@
       await RangerbookAdminCompat.loadScripts([
         "../../assets/js/guildwar-usage.js?v=20261222-gear-modal1",
         "../../assets/js/usage-modal-cleanup.js?v=20260720-1",
-        "../../assets/js/gear-modal.js?v=20261222-1"
+        "../../assets/js/gear-modal.js?v=20261225-modal1"
       ]);
     })().catch(console.error);
   </script>

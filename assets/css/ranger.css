@@ -101,10 +101,6 @@
   font-weight: 750;
 }
 
-.ranger-modal-panel {
-  width: min(920px, 100%);
-}
-
 .ranger-detail-head {
   display: flex;
   gap: 1.2rem;

@@ -324,7 +324,7 @@ for(const g of catalogs.equipment) {
   assert.equal(legendCalls,before,'personal teams do not load legend data');
   // The analysis is embedded in the personal teams page: its help opens in that page, so the
   // whole screen is dimmed and clicks around the frame dismiss it.
-  await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/assets/css/mobile-interaction-fix.css"><link rel="stylesheet" href="/assets/css/team-analysis.css"><body style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:4000px;border:0"></iframe></body>'}));
+  await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/assets/css/team-analysis.css"><link rel="stylesheet" href="/assets/css/modal-frame.css"><body class="gt-app" style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:4000px;border:0"></iframe></body>'}));
   await page.goto(base+'/embed-host/',{waitUntil:'domcontentloaded'});
   const embedded=page.frameLocator('iframe'),help=page.locator('.ta-help-dialog[open]');
   await embedded.locator('[data-equipment-help]').click();

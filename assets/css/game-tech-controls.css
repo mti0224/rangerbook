@@ -110,7 +110,7 @@ body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu 
 body.gt-app :is(.pvp-search-suggestions,.compare-suggestions)[hidden],
 body.gt-app .pvp-search-suggestions:empty,
 body.gt-app .compare-suggestions:empty { display: none !important; }
-body.gt-app :is(.site-settings-toggle,.site-menu-toggle,.modal-close,.pvp-usage-modal-close) {
+body.gt-app :is(.site-settings-toggle,.site-menu-toggle) {
   border: 1px solid var(--line) !important;
   color: var(--text) !important;
   border-radius: 7px !important;
@@ -118,7 +118,7 @@ body.gt-app :is(.site-settings-toggle,.site-menu-toggle,.modal-close,.pvp-usage-
   box-shadow: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  body.gt-app :is(.site-settings-toggle,.site-menu-toggle,.modal-close,.pvp-usage-modal-close):hover {
+  body.gt-app :is(.site-settings-toggle,.site-menu-toggle):hover {
     background: var(--gt-control-hover) !important;
     color: var(--text) !important;
   }
@@ -185,7 +185,7 @@ body.gt-app .ranger-level-range { accent-color: var(--primary); }
 /* PvP controls, selected ranger details, chips and chart labels.
    Do not include .pvp-history-chip here: its inline 5px left border
    intentionally matches the corresponding chart series color. */
-body.gt-app :is(.pvp-history-chart-panel,.pvp-player-team-modal-panel,
+body.gt-app :is(.pvp-history-chart-panel,
   .pvp-search-result,.pvp-search-suggestions,.pvp-player-unit-button) {
   border-color: var(--line) !important;
 }

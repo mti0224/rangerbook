@@ -378,14 +378,6 @@ body.gt-app :is(.ranger-detail-link,.gear-detail-link,.endless-back-link,.ranger
 @media (hover: hover) and (pointer: fine) {
   body.gt-app :is(.ranger-detail-link,.gear-detail-link):hover { background: var(--gt-row-hover); }
 }
-body.gt-app .modal-backdrop { background: rgba(5,14,22,.78) !important; backdrop-filter: blur(3px); }
-body.gt-app .modal-panel {
-  border: 1px solid var(--line) !important;
-  border-radius: 13px;
-  background: var(--panel) !important;
-  box-shadow: 0 22px 70px rgba(0,0,0,.24);
-}
-body.gt-app .modal-close { border-radius: 7px; color: var(--text); background: var(--soft) !important; }
 
 /* Tables, game stats, guild rankings, stage lines and history charts. */
 @media (hover: hover) and (pointer: fine) {
@@ -423,7 +415,7 @@ body.gt-app .admin-warning { border-color: var(--line); }
 
 /* Dark-mode legacy selectors contain !important declarations; this overrides
    backgrounds/foregrounds only, never type/element/rarity tags. */
-html[data-theme="dark"] body.gt-app :is(.page-title,.hero,.controls,.ranger-card,.gear-card,.ability-card,.pvp-data-panel,.pvp-data-meta,.pvp-data-controls,.pvp-meta-item,.ranger-stat,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card,.gear-filter-panel,.modal-panel,.admin-card,.home-tool-card,.home-update-card,.ranger-hub-card,.compare-section,.update-log-card,.labyrinth-stage-card,.labyrinth-tutorial-card,.pvp-history-chart-panel,.guildwar-card) {
+html[data-theme="dark"] body.gt-app :is(.page-title,.hero,.controls,.ranger-card,.gear-card,.ability-card,.pvp-data-panel,.pvp-data-meta,.pvp-data-controls,.pvp-meta-item,.ranger-stat,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card,.gear-filter-panel,.admin-card,.home-tool-card,.home-update-card,.ranger-hub-card,.compare-section,.update-log-card,.labyrinth-stage-card,.labyrinth-tutorial-card,.pvp-history-chart-panel,.guildwar-card) {
   background: var(--panel) !important;
   border-color: var(--line) !important;
   color: var(--text) !important;
@@ -484,7 +476,6 @@ body.gt-app [hidden], body.gt-app .admin-only-entry[hidden] { display: none !imp
   body.gt-app .home-tool-content { padding: .95rem 1rem; }
   body.gt-app .home-tool-content h2 { font-size: 1.3rem; }
   body.gt-app .home-tool-content p { font-size: .92rem; }
-  body.gt-app .modal-panel { border-radius: 12px 12px 7px 7px; max-height: calc(100vh - var(--header-height) - 1rem); }
   body.gt-app .page-title { padding: 1.25rem; }
 }
 @media(prefers-reduced-motion: reduce) {
@@ -512,7 +503,7 @@ body.gt-app [hidden], body.gt-app .admin-only-entry[hidden] { display: none !imp
     color: var(--text);
   }
 }
-body.gt-app :is(.pvp-usage-modal-panel,.pvp-player-team-modal-panel,.guild-member-modal-panel,.guild-usage-modal-panel,.pvp-player-detail-panel) {
+body.gt-app .pvp-player-detail-panel {
   background: var(--panel) !important;
   color: var(--text) !important;
   border-color: var(--line) !important;

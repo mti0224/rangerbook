@@ -80,6 +80,7 @@
         <button id="gearModalCloseBtn" class="modal-close" type="button" aria-label="關閉裝備詳細資料">×</button>
         <div id="gearModalContent"></div>
       </div>`;
+    window.RangerbookModalFrame.frame(modal.firstElementChild);
     document.body.appendChild(modal);
     content = modal.querySelector("#gearModalContent");
     modal.querySelector("#gearModalCloseBtn").addEventListener("click", close);

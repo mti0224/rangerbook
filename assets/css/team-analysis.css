@@ -63,24 +63,9 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
 @media (hover: hover) and (pointer: fine) {
   #pvpPlayerTeamAnalysis .ta-help-button:hover { background:var(--gt-control-selected,var(--soft)) !important; color:var(--text) !important; }
 }
-html.ta-help-open,html.ta-help-open body { overflow:hidden; }
-.ta-help-dialog {
-  width:min(36rem,calc(100% - 2rem)); max-width:none; max-height:calc(100dvh - 2rem);
-  margin:auto; padding:0; overflow:auto; overscroll-behavior:contain;
-  border:1px solid var(--line); border-radius:1rem; background:var(--panel); color:var(--text);
-  box-shadow:0 24px 80px rgba(0,0,0,.3);
-}
-.ta-help-header { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.15rem; border-bottom:1px solid var(--line); background:var(--panel); }
-.ta-help-header h2 { margin:0; font-size:1.1rem; line-height:1.5; }
-.ta-help-dialog .ta-help-close { display:grid; place-items:center; flex:none; width:2rem; height:2rem; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--soft) !important; color:var(--text) !important; font:400 1.4rem/1 system-ui,sans-serif; cursor:pointer; }
-.ta-help-dialog .ta-help-close:active { background:var(--gt-control-selected,var(--soft)) !important; }
-@media (hover: hover) and (pointer: fine) {
-  .ta-help-dialog .ta-help-close:hover { background:var(--gt-control-selected,var(--soft)) !important; }
-}
-.ta-help-dialog .ta-help-close:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
-.ta-help-content { padding:.1rem 1.15rem 1.15rem; overflow-wrap:anywhere; }
-.ta-help-content section { padding-top:1rem; }
-.ta-help-content section + section { margin-top:1rem; border-top:1px solid var(--line); }
+.ta-help-dialog { width:36rem; }
+.ta-help-content { overflow-wrap:anywhere; }
+.ta-help-content section + section { margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line); }
 .ta-help-content h3 { margin:0 0 .4rem; font-size:.95rem; }
 .ta-help-content p,.ta-help-content ul { margin:.4rem 0 0; font-size:.88rem; line-height:1.8; }
 .ta-help-content ul { padding-inline-start:1.25rem; }

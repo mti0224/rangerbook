@@ -1,6 +1,5 @@
 .guildwar-rank-row { cursor: pointer; }
 .guildwar-rank-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
-.guildwar-member-modal-panel { width: min(980px, calc(100vw - 2rem)); }
 .guildwar-member-header { margin-bottom: 1rem; }
 .guildwar-member-header h2 { margin: 0; }
 .guildwar-member-header p { margin: .3rem 0 0; color: var(--muted); }
