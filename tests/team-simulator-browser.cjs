@@ -48,6 +48,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
     for(const user of [{logged_in:false,role:'user'},{logged_in:true,role:'user'},{logged_in:true,role:'super_admin',mfa_required:true}]) {
       const {context,page}=await open(browser,{user});
       await page.waitForFunction(()=>/管理員/.test(document.querySelector('#tsGate').textContent));
+      assert.equal(await page.locator('#tsGate').getAttribute('data-i18n'),'simulator.adminOnly');
       assert.equal(await page.locator('#teamSimulator').isVisible(),false);
       assert.equal(await page.locator(link).evaluate(a=>a.hidden),true);
       await context.close();
