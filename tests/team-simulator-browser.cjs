@@ -1,0 +1,128 @@
+/* Browser acceptance of the team simulator. Real V2 catalogs, synthetic accounts and teams. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.join(__dirname,'..'),base='https://simulator-test.invalid',shots=process.env.QA_SHOTS;
+const gear=(itemCode,attr4No,extra={})=>({itemCode,attr4No,attr4ValueGrade:8,currentEnchant:5,currentAdvancedEnchant:5,currentSkillPlusEnchant:5,currentSpecialEnchant:0,...extra});
+const units=[
+  {unitCode:'u1661e-ur2',level:171,talentGrade:3,awakeAbilityCode:'aab218_revive',equipMap:{WEAPON:gear('eq_2612_wpn_39',130018),ARMOR:gear('eq_2612_amr_49',120017),ACC:gear('eq_2612_acc_19',160018)}},
+  {unitCode:'u1649h-mi',level:240,talentGrade:4,equipMap:{WEAPON:gear('eq_2305_wpn_08',120018)}},
+  {unitCode:'u1649h-mi',level:200,talentGrade:0,equipMap:{}}
+];
+const teams={pvpteam:units,team1:{A:units.slice(0,1),B:units.slice(1)},team2:[],team3:[],team4:[],team5:[],guildwar:units};
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
+async function open(browser,{locale='zh-Hant',user={logged_in:true,role:'admin',account:'qa'},viewport={width:1280,height:1000},theme='light',real=false,bound=true}={}) {
+  const context=await browser.newContext({viewport,serviceWorkers:'block',deviceScaleFactor:shots?2:1}),errors=[],calls=[];
+  await context.addInitScript(([l,v])=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme',v);},[locale,theme]);
+  const icon=fs.readFileSync(path.join(root,'assets/main_icon/icon.png'));
+  await context.route('**/*',r=>{
+    const url=new URL(r.request().url());
+    if(url.origin===base) {
+      let name=decodeURIComponent(url.pathname);if(name.endsWith('/'))name+='index.html';
+      const file=path.join(root,name),found=fs.existsSync(file);
+      return r.fulfill({status:found?200:404,contentType:types[path.extname(file)]||'application/octet-stream',body:found?fs.readFileSync(file):''});
+    }
+    if(url.hostname==='rangerbook-auth.warmycat.com') {
+      calls.push(r.request().method()+' '+url.pathname);
+      const json=url.pathname==='/auth/me'?user:url.pathname==='/member/personal-teams'?{bound,teams:bound?teams:{}}:{};
+      return r.fulfill({json,headers:{'access-control-allow-origin':base,'access-control-allow-credentials':'true'}});
+    }
+    if(r.request().resourceType()==='image'){
+      // Screenshots can use a checkout of the image repository.
+      const file=real&&process.env.QA_RES&&path.join(process.env.QA_RES,decodeURIComponent(url.pathname).replace(/^\/res\//,'/'));
+      return r.fulfill({contentType:'image/png',body:file&&fs.existsSync(file)?fs.readFileSync(file):icon});
+    }
+    return r.abort();
+  });
+  const page=await context.newPage();page.setDefaultTimeout(20000);
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error'&&/V2|simulator/i.test(m.text()))errors.push(m.text());});
+  await page.goto(base+'/team-simulator/',{waitUntil:'domcontentloaded'});
+  return {context,page,errors,calls};
+}
+const link='.gt-user-navigation a[href$="/team-simulator/"]';
+const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  try {
+    // Visitors, members and unfinished sign-ins see neither the link nor the page.
+    for(const user of [{logged_in:false,role:'user'},{logged_in:true,role:'user'},{logged_in:true,role:'super_admin',mfa_required:true}]) {
+      const {context,page}=await open(browser,{user});
+      await page.waitForFunction(()=>/管理員/.test(document.querySelector('#tsGate').textContent));
+      assert.equal(await page.locator('#teamSimulator').isVisible(),false);
+      assert.equal(await page.locator(link).evaluate(a=>a.hidden),true);
+      await context.close();
+    }
+    await Promise.all(['zh-Hant','en','th','jp'].map(async locale=>{
+      const {context,page,errors,calls}=await open(browser,{locale});
+      await page.locator('#tsContent').waitFor();
+      assert.equal(await page.locator('[data-slot-index]').count(),10);
+      assert.equal(await page.locator(link).evaluate(a=>!a.hidden&&a.previousElementSibling.dataset.i18n==='nav.teamAnalysis'&&a.getAttribute('aria-current')==='page'),true);
+      // Manual entry.
+      await page.locator('[data-slot-index="3"]').click();
+      const box=page.locator('.ts-picker');await box.waitFor();
+      await box.locator('[data-filter=star]').selectOption('9');await box.locator('[data-filter=element]').selectOption('TREE');
+      await box.locator('[data-code="u1661e-ur2"]').click();await page.locator('#tsDetail').waitFor();
+      const rate=page.locator('#tsData .ts-skill').first().locator('dd').first();
+      assert.equal(await rate.textContent(),'30%(+15%)');
+      assert.equal(await rate.locator('.ts-bonus').evaluate(e=>getComputedStyle(e).color),'rgb(200, 30, 30)');
+      await page.locator('[data-field=talent]').selectOption('0');
+      assert.equal(await rate.textContent(),'30%');
+      assert.equal(await page.locator('#tsData .ts-talents .ts-off').count(),4);
+      const hp=page.locator('[data-stat=hp] dd'),before=await hp.textContent();
+      await page.locator('[data-field=unitLevelNumber]').fill('1');
+      assert.equal(await hp.textContent(),'168,500');assert.notEqual(before,'168,500');
+      await page.locator('[data-field=unitLevelNumber]').fill('');await page.locator('[data-field=unitLevelNumber]').fill('999');await page.keyboard.press('Tab');
+      assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'180');assert.equal(await hp.textContent(),before);
+      await page.locator('[data-field=awake]').selectOption('aab218_revive');assert.equal(await page.locator('#tsData .ts-talents em').count(),1);
+      // INT weapon works on this Ranger, an AGI armour does not.
+      await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.locator('.ts-picker .ts-search').waitFor();
+      await page.locator('.ts-picker [data-filter=star]').selectOption('9');await page.locator('.ts-picker [data-code=eq_2612_wpn_39]').click();
+      const option='EQUIP:GEAR_FILTER_SKL_PROB_MUL_nm';
+      await page.locator('[data-field=option][data-gear-slot=WEAPON]').selectOption(option);assert.equal(await rate.textContent(),'30%(+40%)');
+      await page.locator('[data-field="grade:advanced"]').selectOption('1');assert.equal(await rate.textContent(),'30%(+31%)');
+      await page.locator('[data-field="level:advanced"][data-gear-slot=WEAPON]').selectOption('0');assert.equal(await rate.textContent(),'30%(+11%)');
+      assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'0');
+      await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').selectOption('2');assert.equal(await page.locator('[data-field="level:advanced"][data-gear-slot=WEAPON]').inputValue(),'5');
+      await page.locator('[data-action=pick-gear][data-gear-slot=ARMOR]').click();await page.locator('.ts-picker [data-filter=usable]').check();
+      assert.equal(await page.locator('.ts-picker .ts-choice.ts-off').count(),0);
+      await page.locator('.ts-picker [data-filter=usable]').uncheck();await page.locator('.ts-picker [data-code=eq_2612_amr_49]').click();
+      assert.equal(await page.locator('.is-selected .pvp-player-unit-equipment-slot.ts-off').count(),1);
+      assert.ok(await page.locator('.ts-effect.ts-off').count()>=1);
+      // A reload keeps the team.
+      await page.reload();await page.locator('#tsDetail').waitFor();
+      assert.equal(await page.locator('[data-slot-index="3"].is-selected').count(),1);assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'2');
+      // Import: every own team except the guild war team, and nothing is written.
+      await page.locator('#tsImport').click();await page.locator('[data-team]').first().waitFor();
+      assert.deepEqual(await page.locator('[data-team]').evaluateAll(n=>n.map(x=>x.dataset.team)),['pvpteam','team1']);
+      await page.locator('[data-team=team1]').click();await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===7);
+      assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'171');assert.equal(await page.locator('[data-field=awake]').inputValue(),'aab218_revive');
+      assert.equal(await page.locator('[data-field="grade:advanced"][data-gear-slot=WEAPON]').inputValue(),'9');
+      assert.ok(calls.every(c=>c.startsWith('GET ')||c.startsWith('OPTIONS ')),calls.join());
+      const text=await page.locator('main').innerText();
+      assert.doesNotMatch(text,/simulator\.|undefined|NaN|\[object|%N\d|<#/,locale);
+      if(locale!=='zh-Hant'&&locale!=='jp')assert.doesNotMatch(text,/[一-鿿]/,locale+': '+text.match(/.*[一-鿿].*/)?.[0]);
+      for(const [width,theme] of [[1280,'light'],[768,'dark'],[390,'light'],[320,'dark']]) {
+        await page.setViewportSize({width,height:900});await page.evaluate(v=>document.documentElement.dataset.theme=v,theme);
+        assert.ok(await fits(page),`${locale} ${width}`);
+        if(width<=900)for(const view of ['settings','data']) {
+          await page.locator(`#tsViews [data-view=${view}]`).click();
+          assert.deepEqual([await page.locator('#tsSettings').isVisible(),await page.locator('#tsData').isVisible()],[view==='settings',view==='data']);
+          assert.ok(await fits(page),`${locale} ${width} ${view}`);
+        }
+      }
+      await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),7);
+      await page.locator('#tsClear').click();assert.equal(await page.locator('.ts-empty-slot').count(),10);
+      assert.deepEqual(errors,[]);await context.close();console.log('TEAM_SIMULATOR_OK',locale);
+    }));
+    const none=await open(browser,{bound:false});await none.page.locator('#tsContent').waitFor();await none.page.locator('#tsImport').click();
+    await none.page.locator('.ts-dialog a[href$="/personal-teams/"]').waitFor();await none.context.close();
+    if(shots)for(const [name,options] of [['desktop-zh',{viewport:{width:1360,height:1000}}],['mobile-dark-zh',{viewport:{width:390,height:844},theme:'dark'}],['desktop-en',{viewport:{width:1360,height:1000},locale:'en'}]]) {
+      const {context,page}=await open(browser,{...options,real:true});await page.locator('#tsContent').waitFor();
+      await page.locator('#tsImport').click();await page.locator('[data-team=pvpteam]').click();await page.locator('#tsDetail').waitFor();
+      await page.waitForLoadState('networkidle');await page.screenshot({path:path.join(shots,name+'.png'),fullPage:true});
+      if(name==='mobile-dark-zh'){await page.locator('#tsViews [data-view=settings]').click();await page.screenshot({path:path.join(shots,'mobile-settings-zh.png'),fullPage:true});}
+      if(name==='desktop-zh'){await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.waitForTimeout(1500);await page.screenshot({path:path.join(shots,'picker-zh.png')});}
+      await context.close();
+    }
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

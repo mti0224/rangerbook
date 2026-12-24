@@ -1,0 +1,68 @@
+/* Team simulator calculations against the real V2 catalogs. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,'../res/v2',n+'.json')));
+const Model=require('../assets/js/team-simulator-model.js'),analysis=require('../assets/js/team-analysis-model.js'),overview=require('../assets/js/team-analysis-overview-model.js');
+const catalogs={rangers:read('rangers').rangers,equipment:read('equipment').equipment,effects:read('equipment-effects').effects};
+const model=Model.create(analysis,overview,catalogs),ranger=code=>catalogs.rangers.find(r=>r.rangerCode===code);
+const key=c=>`EQUIP:GEAR_FILTER_${c}_nm`,near=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-3,`${m||''} ${a} != ${b}`);
+
+const tree=ranger('u1661e-ur2'),unit=model.newUnit(tree);
+assert.deepEqual([unit.level,unit.talent],[180,4]);
+const stat=(result,id)=>result.stats.find(s=>s.id===id);
+let result=model.calculate({...unit,talent:0},tree);
+assert.ok(result.stats.every(s=>s.bonus===0),'no gear and no talent means no bonus');
+assert.equal(result.skills[0].rate.base,30);
+// Talent stages: 2 = +15% skill rate, 3 = +200% HP, 4 = +300% magical ATK; stage 1 shortens cooldowns.
+result=model.calculate({...unit,talent:1},tree);
+assert.deepEqual([result.skills[0].rate.bonus,result.skills[0].cooldown.seconds],[0,-1]);
+result=model.calculate({...unit,talent:3},tree);
+assert.equal(result.skills[0].rate.bonus,15);
+near(stat(result,'hp').bonus,stat(result,'hp').base*2);
+assert.equal(stat(result,'magicAttack').bonus,0);
+
+// Spec+ 9-star weapon: FIRE condition on a TREE Ranger stays inactive and adds nothing.
+const gear=model.newGear('eq_wpn_test_9999');gear.option=key('SKL_PROB_MUL');
+result=model.calculate({...unit,talent:0,gear:{WEAPON:gear}},tree);
+assert.equal(result.gear.WEAPON.advanced.active,false);
+assert.equal(result.gear.WEAPON.advanced.value,40);
+assert.equal(result.skills[0].rate.bonus,0);
+assert.equal(result.gear.WEAPON.basic[0].value,74*6);
+near(stat(result,'magicAttack').bonus,stat(result,'magicAttack').base*4.44);
+assert.equal(result.gear.WEAPON.skill[0].active,false,'the Ranger has no skill resistance buff');
+assert.equal(result.gear.WEAPON.spec.basic[0].value,45);
+const fire=catalogs.rangers.find(r=>r.elementType==='FIRE'&&r.starGrade===9&&r.skillSet.some(s=>s.effects.some(e=>e.effectCode==='SKILLEFF_BUFF-SKILL_RESIST')));
+result=model.calculate({...model.newUnit(fire),talent:0,gear:{WEAPON:gear}},fire);
+assert.equal(result.skills[0].rate.bonus,40);
+assert.ok(result.skills.some(s=>s.effects.some(e=>e.effect.effectCode==='SKILLEFF_BUFF-SKILL_RESIST'&&e.magnitude===18)));
+// Effect level and enhancement: 11 + (20-11)*(4/9) + 4*2.
+gear.grades.advanced=5;gear.levels.advanced=2;
+near(model.calculate({...model.newUnit(fire),talent:0,gear:{WEAPON:gear}},fire).skills[0].rate.bonus,23);
+
+// Stages open in order.
+model.setLevel(gear,'spec',1);assert.deepEqual(gear.levels,{basic:5,advanced:5,skill:5,spec:1});
+model.setLevel(gear,'advanced',3);assert.deepEqual(gear.levels,{basic:5,advanced:3,skill:0,spec:0});
+
+// Every item can be calculated, and every value in an official Spec+ sentence is resolved.
+for(const item of catalogs.equipment){
+ const state=model.newGear(item.equipCode),effects=model.calculate({...unit,gear:{[item.equipType]:state}},tree).gear[item.equipType];
+ for(const e of [...effects.basic,effects.advanced,...effects.skill,...(effects.spec?.basic||[])])if(e)assert.ok(Number.isFinite(e.value),item.equipCode);
+ for(const e of effects.spec?.special||[])for(const b of Object.values(e.bindings))assert.equal(b.min,b.max,item.equipCode);
+}
+// Same totals as the team overview for an imported unit.
+const item=(code,attr,value)=>{const g=model.gear(code);return {itemCode:code,attr4No:attr,attr4OptionKey:key('HP_MUL'),attr4Condition:g.highLevelOptions.targetCondition,attr4ValueGrade:8,attr4Value:value,attr4Unit:'PERCENT',
+ currentEnchant:5,currentAdvancedEnchant:5,currentSkillPlusEnchant:2,currentSpecialEnchant:0,normalOptions:g.normalOptions.map(o=>({optionKey:o.optionKey,value:o.range.max*6,unit:o.range.unit}))};};
+const strong=ranger('u1649h-mi'),hp=catalogs.equipment.find(g=>g.equipType==='WEAPON'&&g.starGrade===8&&g.highLevelOptions.targetCondition.value===strong.roleType&&g.highLevelOptions.switchOptions.some(o=>o.optionKey===key('HP_MUL')));
+const attribute=catalogs.effects.find(e=>e.optionKey===key('HP_MUL')).attributeId;
+const source={unitCode:strong.rangerCode,level:240,talentGrade:4,equipMap:{WEAPON:item(hp.equipCode,attribute,395)}};
+const imported=model.importUnit(source),state=model.cleanUnit(imported.value,strong);
+assert.deepEqual(imported.missing,['WEAPON']);
+assert.equal(state.gear.WEAPON.grades.advanced,9);assert.equal(state.gear.WEAPON.levels.skill,2);
+result=model.calculate(state,strong);assert.equal(result.gear.WEAPON.advanced.value,395);
+const expected=overview.create({...catalogs,abilities:[]}).member(source).stats,sum=id=>stat(result,id).base+stat(result,id).bonus;
+near(sum('hp'),expected.hp,'hp');near(sum('physicalAttack')+sum('magicAttack'),expected.attack,'attack');near(sum('attackRange'),expected.range,'range');
+near(sum('mineralCost'),expected.mineral,'mineral');near(sum('respawn'),expected.respawn,'respawn');near(sum('skillResistance'),expected.resistance);near(sum('skillDodge'),expected.evade);
+
+const unitRow={unitCode:'x'};
+assert.deepEqual(Model.importableTeams({guildwar:[unitRow],pvpteam:[],team1:[unitRow],team2:{A:[unitRow],B:[unitRow]}}).map(t=>[t.key,t.units.length]),[['team1',1],['team2',2]]);
+assert.equal(model.cleanUnit({level:999,talent:9,awake:'nope',gear:{ARMOR:{code:'eq_wpn_test_9999'}}},tree).level,180);
+console.log('TEAM_SIMULATOR_MODEL_OK');

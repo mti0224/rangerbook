@@ -3988,5 +3988,404 @@
     "en": "Added a Seasonal equipment filter to help you find holiday equipment more quickly.",
     "th": "เพิ่มตัวกรองอุปกรณ์ตามฤดูกาล เพื่อให้ค้นหาอุปกรณ์เทศกาลได้รวดเร็วยิ่งขึ้น",
     "jp": "装備の絞り込みに「季節限定」を追加し、イベント装備をより素早く探せるようになりました。"
+  },
+  {
+    "key": "UI:nav.teamSimulator",
+    "zh_TW": "隊伍模擬",
+    "en": "Team simulator",
+    "th": "จำลองทีม",
+    "jp": "チームシミュレーター"
+  },
+  {
+    "key": "UI:simulator.intro",
+    "zh_TW": "自由搭配角色與裝備，查看加成後的數據。",
+    "en": "Combine Rangers and equipment and see the resulting stats.",
+    "th": "จัดเรนเจอร์และอุปกรณ์ได้อย่างอิสระ แล้วดูค่าสถานะหลังได้รับโบนัส",
+    "jp": "レンジャーと装備を自由に組み合わせ、強化後のデータを確認できます。"
+  },
+  {
+    "key": "UI:simulator.adminOnly",
+    "zh_TW": "測試期間僅限管理員使用。",
+    "en": "Only administrators can use this page during testing.",
+    "th": "ช่วงทดสอบใช้ได้เฉพาะผู้ดูแลระบบ",
+    "jp": "テスト期間中は管理者のみ利用できます。"
+  },
+  {
+    "key": "UI:simulator.team",
+    "zh_TW": "模擬隊伍",
+    "en": "Simulated team",
+    "th": "ทีมจำลอง",
+    "jp": "シミュレーションチーム"
+  },
+  {
+    "key": "UI:simulator.import",
+    "zh_TW": "匯入我的隊伍",
+    "en": "Import my team",
+    "th": "นำเข้าทีมของฉัน",
+    "jp": "自分のチームを読み込む"
+  },
+  {
+    "key": "UI:simulator.clear",
+    "zh_TW": "清空隊伍",
+    "en": "Clear team",
+    "th": "ล้างทีม",
+    "jp": "チームを空にする"
+  },
+  {
+    "key": "UI:simulator.clearConfirm",
+    "zh_TW": "再按一次確認清空",
+    "en": "Press again to clear",
+    "th": "กดอีกครั้งเพื่อล้างทีม",
+    "jp": "もう一度押すと空になります"
+  },
+  {
+    "key": "UI:simulator.help",
+    "zh_TW": "計算說明",
+    "en": "How values are calculated",
+    "th": "คำอธิบายการคำนวณ",
+    "jp": "計算について"
+  },
+  {
+    "key": "UI:simulator.addRanger",
+    "zh_TW": "新增角色",
+    "en": "Add Ranger",
+    "th": "เพิ่มเรนเจอร์",
+    "jp": "レンジャーを追加"
+  },
+  {
+    "key": "UI:simulator.slot",
+    "zh_TW": "第 %N1 格",
+    "en": "Slot %N1",
+    "th": "ช่องที่ %N1",
+    "jp": "%N1番目の枠"
+  },
+  {
+    "key": "UI:simulator.hint",
+    "zh_TW": "點擊上方的角色，調整條件並查看數據。",
+    "en": "Select a Ranger above to adjust it and see its stats.",
+    "th": "เลือกเรนเจอร์ด้านบนเพื่อปรับเงื่อนไขและดูค่าสถานะ",
+    "jp": "上のレンジャーを選ぶと、条件の調整とデータの確認ができます。"
+  },
+  {
+    "key": "UI:simulator.chooseRanger",
+    "zh_TW": "選擇角色",
+    "en": "Choose a Ranger",
+    "th": "เลือกเรนเจอร์",
+    "jp": "レンジャーを選択"
+  },
+  {
+    "key": "UI:simulator.chooseGear",
+    "zh_TW": "選擇裝備",
+    "en": "Choose equipment",
+    "th": "เลือกอุปกรณ์",
+    "jp": "装備を選択"
+  },
+  {
+    "key": "UI:simulator.searchRanger",
+    "zh_TW": "輸入角色名稱",
+    "en": "Search Ranger name",
+    "th": "ค้นหาชื่อเรนเจอร์",
+    "jp": "レンジャー名を入力"
+  },
+  {
+    "key": "UI:simulator.searchGear",
+    "zh_TW": "輸入裝備名稱",
+    "en": "Search equipment name",
+    "th": "ค้นหาชื่ออุปกรณ์",
+    "jp": "装備名を入力"
+  },
+  {
+    "key": "UI:simulator.usableOnly",
+    "zh_TW": "只顯示能觸發高級效果的裝備",
+    "en": "Only equipment whose High-Level Option works",
+    "th": "เฉพาะอุปกรณ์ที่ตัวเลือกขั้นสูงทำงาน",
+    "jp": "上級オプションが発動する装備のみ表示"
+  },
+  {
+    "key": "UI:simulator.results",
+    "zh_TW": "顯示 %N1 / %N2 筆",
+    "en": "Showing %N1 of %N2",
+    "th": "แสดง %N1 จาก %N2 รายการ",
+    "jp": "%N2件中%N1件を表示"
+  },
+  {
+    "key": "UI:simulator.noResults",
+    "zh_TW": "沒有符合條件的結果。",
+    "en": "No matching results.",
+    "th": "ไม่พบผลลัพธ์ที่ตรงกับเงื่อนไข",
+    "jp": "条件に合う結果がありません。"
+  },
+  {
+    "key": "UI:simulator.more",
+    "zh_TW": "顯示更多",
+    "en": "Show more",
+    "th": "แสดงเพิ่มเติม",
+    "jp": "さらに表示"
+  },
+  {
+    "key": "UI:simulator.change",
+    "zh_TW": "更換",
+    "en": "Change",
+    "th": "เปลี่ยน",
+    "jp": "変更"
+  },
+  {
+    "key": "UI:simulator.remove",
+    "zh_TW": "移除",
+    "en": "Remove",
+    "th": "นำออก",
+    "jp": "外す"
+  },
+  {
+    "key": "UI:simulator.talentStage",
+    "zh_TW": "才能階段",
+    "en": "Talent stage",
+    "th": "ขั้นพรสวรรค์",
+    "jp": "才能の段階"
+  },
+  {
+    "key": "UI:simulator.noTalent",
+    "zh_TW": "此角色沒有才能",
+    "en": "This Ranger has no talents",
+    "th": "เรนเจอร์นี้ไม่มีพรสวรรค์",
+    "jp": "このレンジャーに才能はありません"
+  },
+  {
+    "key": "UI:simulator.awakeNone",
+    "zh_TW": "未設定",
+    "en": "Not set",
+    "th": "ไม่ได้ตั้งค่า",
+    "jp": "未設定"
+  },
+  {
+    "key": "UI:simulator.noAwake",
+    "zh_TW": "此角色沒有覺醒能力",
+    "en": "This Ranger has no awakened abilities",
+    "th": "เรนเจอร์นี้ไม่มีความสามารถปลุกพลัง",
+    "jp": "このレンジャーに覚醒アビリティはありません"
+  },
+  {
+    "key": "UI:simulator.enhance.basic",
+    "zh_TW": "基本強化",
+    "en": "Basic enhancement",
+    "th": "เสริมพลังพื้นฐาน",
+    "jp": "基本強化"
+  },
+  {
+    "key": "UI:simulator.enhance.advanced",
+    "zh_TW": "高級效果強化",
+    "en": "High-Level enhancement",
+    "th": "เสริมพลังตัวเลือกขั้นสูง",
+    "jp": "上級オプション強化"
+  },
+  {
+    "key": "UI:simulator.enhance.skill",
+    "zh_TW": "Skill+強化",
+    "en": "Skill+ enhancement",
+    "th": "เสริมพลัง Skill+",
+    "jp": "Skill+強化"
+  },
+  {
+    "key": "UI:simulator.enhance.spec",
+    "zh_TW": "Spec+強化",
+    "en": "Spec+ enhancement",
+    "th": "เสริมพลัง Spec+",
+    "jp": "Spec+強化"
+  },
+  {
+    "key": "UI:simulator.effectLevel",
+    "zh_TW": "效果等級",
+    "en": "Effect level",
+    "th": "ระดับเอฟเฟกต์",
+    "jp": "効果レベル"
+  },
+  {
+    "key": "UI:simulator.specBasicLevel",
+    "zh_TW": "基本效果等級",
+    "en": "Basic Option level",
+    "th": "ระดับตัวเลือกพื้นฐาน",
+    "jp": "基本オプションのレベル"
+  },
+  {
+    "key": "UI:simulator.specSpecialLevel",
+    "zh_TW": "特殊效果等級",
+    "en": "Special Option level",
+    "th": "ระดับตัวเลือกพิเศษ",
+    "jp": "特殊オプションのレベル"
+  },
+  {
+    "key": "UI:simulator.startValue",
+    "zh_TW": "%N1 初始值",
+    "en": "%N1 at +0",
+    "th": "%N1 ค่าเริ่มต้น (+0)",
+    "jp": "%N1 初期値"
+  },
+  {
+    "key": "UI:simulator.inactive",
+    "zh_TW": "未觸發",
+    "en": "Inactive",
+    "th": "ไม่ทำงาน",
+    "jp": "未発動"
+  },
+  {
+    "key": "UI:simulator.reasonCondition",
+    "zh_TW": "角色不符合條件",
+    "en": "this Ranger does not meet the condition",
+    "th": "เรนเจอร์ไม่ตรงตามเงื่อนไข",
+    "jp": "レンジャーが条件を満たしていません"
+  },
+  {
+    "key": "UI:simulator.reasonSkill",
+    "zh_TW": "角色技能沒有此效果",
+    "en": "this Ranger's skills lack this effect",
+    "th": "สกิลของเรนเจอร์ไม่มีเอฟเฟกต์นี้",
+    "jp": "レンジャーのスキルにこの効果がありません"
+  },
+  {
+    "key": "UI:simulator.reasonTalent",
+    "zh_TW": "才能階段不足",
+    "en": "talent stage too low",
+    "th": "ขั้นพรสวรรค์ไม่เพียงพอ",
+    "jp": "才能の段階が不足しています"
+  },
+  {
+    "key": "UI:simulator.data",
+    "zh_TW": "角色數據",
+    "en": "Ranger stats",
+    "th": "ค่าสถานะเรนเจอร์",
+    "jp": "レンジャーデータ"
+  },
+  {
+    "key": "UI:simulator.basicStats",
+    "zh_TW": "基本數據",
+    "en": "Basic stats",
+    "th": "ค่าสถานะพื้นฐาน",
+    "jp": "基本データ"
+  },
+  {
+    "key": "UI:simulator.otherStats",
+    "zh_TW": "其他加成",
+    "en": "Other bonuses",
+    "th": "โบนัสอื่น ๆ",
+    "jp": "その他の強化"
+  },
+  {
+    "key": "UI:simulator.seconds",
+    "zh_TW": "%N1秒",
+    "en": "%N1 sec",
+    "th": "%N1 วินาที",
+    "jp": "%N1秒"
+  },
+  {
+    "key": "UI:simulator.loading",
+    "zh_TW": "載入中…",
+    "en": "Loading…",
+    "th": "กำลังโหลด…",
+    "jp": "読み込み中…"
+  },
+  {
+    "key": "UI:simulator.loadFailed",
+    "zh_TW": "無法載入資料，請重新整理後再試。",
+    "en": "Could not load the data. Reload the page and try again.",
+    "th": "โหลดข้อมูลไม่สำเร็จ โปรดรีเฟรชแล้วลองอีกครั้ง",
+    "jp": "データを読み込めません。再読み込みしてお試しください。"
+  },
+  {
+    "key": "UI:simulator.importNote",
+    "zh_TW": "匯入會取代目前的模擬隊伍。隊伍內容為你上次在「隊伍分析」匯入的資料。",
+    "en": "Importing replaces the simulated team. The teams are the ones you last imported in Team analysis.",
+    "th": "การนำเข้าจะแทนที่ทีมจำลองปัจจุบัน ข้อมูลทีมคือข้อมูลที่คุณนำเข้าล่าสุดใน \"วิเคราะห์ทีม\"",
+    "jp": "読み込むと現在のチームは置き換えられます。内容は「チーム分析」で最後に読み込んだデータです。"
+  },
+  {
+    "key": "UI:simulator.importUnbound",
+    "zh_TW": "你尚未綁定遊戲帳號，請先到「隊伍分析」綁定並匯入隊伍。",
+    "en": "No game account is linked. Link one and import your teams in Team analysis first.",
+    "th": "ยังไม่ได้ผูกบัญชีเกม โปรดผูกบัญชีและนำเข้าทีมใน \"วิเคราะห์ทีม\" ก่อน",
+    "jp": "ゲームアカウントが未連携です。先に「チーム分析」で連携し、チームを読み込んでください。"
+  },
+  {
+    "key": "UI:simulator.importEmpty",
+    "zh_TW": "目前沒有可匯入的隊伍，請先到「隊伍分析」更新隊伍。",
+    "en": "There is no team to import. Update your teams in Team analysis first.",
+    "th": "ไม่มีทีมที่นำเข้าได้ โปรดอัปเดตทีมใน \"วิเคราะห์ทีม\" ก่อน",
+    "jp": "読み込めるチームがありません。先に「チーム分析」でチームを更新してください。"
+  },
+  {
+    "key": "UI:simulator.imported",
+    "zh_TW": "已匯入「%N1」。",
+    "en": "Imported \"%N1\".",
+    "th": "นำเข้า \"%N1\" แล้ว",
+    "jp": "「%N1」を読み込みました。"
+  },
+  {
+    "key": "UI:simulator.importGrades",
+    "zh_TW": "匯入資料不含 Skill+ 與 Spec+ 的效果等級，已先設為最高等級，請自行調整。",
+    "en": "The imported data has no Skill+ or Spec+ effect levels. They are set to the highest level; adjust them as needed.",
+    "th": "ข้อมูลที่นำเข้าไม่มีระดับเอฟเฟกต์ของ Skill+ และ Spec+ จึงตั้งเป็นระดับสูงสุดไว้ก่อน โปรดปรับเอง",
+    "jp": "読み込みデータにSkill+とSpec+の効果レベルは含まれないため、最高レベルに設定しています。必要に応じて調整してください。"
+  },
+  {
+    "key": "UI:simulator.importFailed",
+    "zh_TW": "有 %N1 名角色無法載入。",
+    "en": "%N1 Rangers could not be loaded.",
+    "th": "โหลดเรนเจอร์ไม่ได้ %N1 ตัว",
+    "jp": "%N1体のレンジャーを読み込めませんでした。"
+  },
+  {
+    "key": "UI:simulator.helpTitle",
+    "zh_TW": "計算說明",
+    "en": "How values are calculated",
+    "th": "คำอธิบายการคำนวณ",
+    "jp": "計算について"
+  },
+  {
+    "key": "UI:simulator.helpFormat",
+    "zh_TW": "數值以「原始數值(+N)」呈現。原始數值是角色在目前等級的數值，紅字是裝備與才能的加成。",
+    "en": "Values are shown as \"original (+N)\". The original is the Ranger's value at the current level; the red part comes from equipment and talents.",
+    "th": "ค่าจะแสดงเป็น \"ค่าเดิม(+N)\" ค่าเดิมคือค่าของเรนเจอร์ที่เลเวลปัจจุบัน ส่วนตัวอักษรสีแดงคือโบนัสจากอุปกรณ์และพรสวรรค์",
+    "jp": "数値は「元の値(+N)」で表示します。元の値は現在のレベルでの値、赤字は装備と才能による加算です。"
+  },
+  {
+    "key": "UI:simulator.helpInactive",
+    "zh_TW": "變暗的效果無法觸發，不計入數據。例如角色不符合高級效果的條件，或技能沒有 Skill+ 對應的效果。",
+    "en": "Dimmed effects cannot work and are not counted, for example when the Ranger does not meet a High-Level Option's condition or has no skill effect that matches Skill+.",
+    "th": "เอฟเฟกต์ที่จางลงจะไม่ทำงานและไม่ถูกนำมาคำนวณ เช่น เรนเจอร์ไม่ตรงเงื่อนไขของตัวเลือกขั้นสูง หรือสกิลไม่มีเอฟเฟกต์ที่ตรงกับ Skill+",
+    "jp": "暗く表示された効果は発動せず、データに含まれません。上級オプションの条件を満たさない場合や、Skill+に対応するスキル効果がない場合などです。"
+  },
+  {
+    "key": "UI:simulator.helpBattle",
+    "zh_TW": "需要在戰鬥中達成條件的才能、Spec+特殊效果、能力與隊伍能力只列出內容，不計入數據。",
+    "en": "Talents, Spec+ Special Options, abilities and team abilities that depend on the battle are listed but not counted.",
+    "th": "พรสวรรค์ ตัวเลือกพิเศษของ Spec+ ความสามารถ และความสามารถทีมที่ขึ้นกับการต่อสู้จะแสดงไว้เท่านั้น ไม่ถูกนำมาคำนวณ",
+    "jp": "戦闘中の条件で発動する才能、Spec+の特殊オプション、アビリティ、チームアビリティは内容のみ表示し、データに含みません。"
+  },
+  {
+    "key": "UI:simulator.helpStages",
+    "zh_TW": "強化有先後順序：前一階段達到 Max 才能強化下一階段，調整時會自動帶入。",
+    "en": "Enhancement stages open in order: each needs the previous one at Max. The page adjusts them for you.",
+    "th": "การเสริมพลังมีลำดับ ต้องให้ขั้นก่อนหน้าเป็น Max ก่อนจึงเสริมขั้นถัดไปได้ ระบบจะปรับให้อัตโนมัติ",
+    "jp": "強化には順番があり、前の段階がMaxになると次の段階を強化できます。調整時は自動で反映されます。"
+  },
+  {
+    "key": "UI:simulator.helpLevels",
+    "zh_TW": "效果等級 Lv. 1 為該效果的最低初始值，Lv. 10 為最高初始值。",
+    "en": "Effect level 1 is the lowest starting value of an effect and level 10 the highest.",
+    "th": "ระดับเอฟเฟกต์ Lv. 1 คือค่าเริ่มต้นต่ำสุด และ Lv. 10 คือค่าเริ่มต้นสูงสุด",
+    "jp": "効果レベルはLv. 1が初期値の最低、Lv. 10が最高です。"
+  },
+  {
+    "key": "UI:simulator.settings",
+    "zh_TW": "調整條件",
+    "en": "Adjust",
+    "th": "ปรับเงื่อนไข",
+    "jp": "条件を調整"
+  },
+  {
+    "key": "UI:simulator.pageTitle",
+    "zh_TW": "隊伍模擬｜LINE Rangers Database",
+    "en": "Team simulator | LINE Rangers Database",
+    "th": "จำลองทีม | LINE Rangers Database",
+    "jp": "チームシミュレーター｜LINE Rangers Database"
   }
 ]

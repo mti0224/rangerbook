@@ -1,0 +1,119 @@
+/* Team simulator. The team cards reuse the shared player team styles. */
+.team-simulator { --ts-bonus:#c81e1e; display:grid; gap:1rem; }
+html[data-theme="dark"] .team-simulator { --ts-bonus:#ff8080; }
+.team-simulator[hidden], .team-simulator [hidden], .ts-dialog [hidden] { display:none !important; }
+#tsContent { display:grid; gap:1rem; min-width:0; }
+.ts-panel { min-width:0; padding:1.15rem; border:1px solid var(--line); border-radius:1rem; background:var(--panel); box-shadow:var(--shadow); color:var(--text); }
+.ts-status { margin:1rem 0 0; color:var(--muted); }
+.ts-status:empty { display:none; }
+.ts-status.error { color:#b42318; }
+html[data-theme="dark"] .ts-status.error { color:#ff9b91; }
+.ts-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:1rem; }
+.ts-toolbar h2 { flex:1 1 auto; margin:0; font-size:1.15rem; }
+body.gt-app .ts-button { display:inline-flex; align-items:center; justify-content:center; min-height:2.4rem; padding:.35rem .85rem; border:1px solid var(--gt-control-border); border-radius:.55rem; background:var(--gt-control-bg); color:var(--gt-control-text); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
+body.gt-app .ts-button:hover { background:var(--gt-control-hover); }
+body.gt-app .ts-button[data-armed] { border-color:#b42318; background:#b42318; color:#fff; }
+.ts-note { margin:0; color:var(--muted); font-size:.85rem; }
+#tsHint { margin-top:.9rem; }
+
+.team-simulator .pvp-player-team-grid:has(> .pvp-player-unit-button--level) { grid-auto-rows:13.2rem; }
+body.gt-app .ts-empty-slot { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; border-style:dashed; color:var(--muted) !important; font-size:.82rem; }
+.ts-plus { font-size:1.9rem; line-height:1; }
+/* An effect that cannot work is dimmed; its note stays readable. */
+.pvp-player-unit-equipment-slot.ts-off > .pvp-player-unit-equipment-image { opacity:.32; filter:grayscale(1); }
+.ts-effect.ts-off > :is(span,strong), .ts-talents .ts-off > img, .ts-choice.ts-off > .ts-choice-image { opacity:.42; }
+.ts-talents .ts-off > span { color:var(--muted); }
+
+.ts-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:1rem; }
+.ts-ranger-head, .ts-gear-head { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8rem; }
+.ts-ranger-head .pvp-player-detail-portrait { width:4.5rem; height:4.5rem; margin:0; }
+.ts-ranger-head .pvp-player-detail-portrait > img:first-child { width:100%; height:100%; object-fit:contain; border-radius:.7rem; background:var(--soft); }
+.ts-ranger-head h3, #tsData > h3 { margin:0; font-size:1.1rem; overflow-wrap:anywhere; }
+.ts-ranger-tags { display:flex; align-items:center; gap:.5rem; margin-top:.3rem; }
+.ts-star { height:1.1rem; width:auto; }
+.ts-gear-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.35rem; }
+.ts-gear { margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line); }
+.ts-gear-empty { display:flex; align-items:center; justify-content:space-between; }
+.ts-gear h4 { margin:0; color:var(--muted); font-size:.8rem; }
+.ts-gear-head strong { font-size:.92rem; overflow-wrap:anywhere; }
+.ts-gear-head > .pvp-player-unit-equipment-slot { width:3.2rem; }
+.ts-gear-block { margin-top:.7rem; padding:.7rem; border:1px solid var(--line); border-radius:.7rem; background:var(--bg); }
+.ts-gear-block h5 { margin:0 0 .5rem; font-size:.85rem; }
+.ts-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr)); align-items:end; gap:.55rem; }
+.ts-ranger-fields { margin-top:1rem; }
+.ts-field { display:grid; gap:.2rem; min-width:0; font-size:.78rem; }
+.ts-field > span:first-child { color:var(--muted); }
+.ts-field :is(select,input[type=number]), .ts-picker-filters :is(select,input[type=search]) { width:100%; min-width:0; min-height:2.4rem; padding:.3rem .5rem; border:1px solid var(--gt-control-border,var(--line)); border-radius:.5rem; background:var(--panel); color:var(--text); font:inherit; font-size:.88rem; }
+.ts-level { grid-column:1/-1; }
+.ts-level-inputs { display:grid; grid-template-columns:minmax(0,1fr) 5rem; align-items:center; gap:.7rem; }
+.ts-level input[type=range] { width:100%; accent-color:var(--primary); }
+.ts-effects { display:grid; gap:.3rem; margin:.6rem 0 0; padding:0; list-style:none; }
+.ts-effect { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.05rem .8rem; font-size:.86rem; }
+.ts-effect strong { font-variant-numeric:tabular-nums; }
+.ts-effect small { grid-column:1/-1; color:var(--muted); }
+.ts-effect-text { display:block; line-height:1.5; }
+
+.ts-data-section { margin-top:1rem; }
+.ts-data-section h4 { margin:0 0 .5rem; font-size:.92rem; }
+.ts-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:.35rem .6rem; margin:0; }
+.ts-stats > div { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; min-width:0; padding:.4rem .6rem; border:1px solid var(--line); border-radius:.5rem; background:var(--bg); font-size:.84rem; }
+.ts-stats dt { min-width:0; color:var(--muted); }
+.ts-stats dd { margin:0; font-weight:750; text-align:end; font-variant-numeric:tabular-nums; }
+.ts-bonus { display:inline-block; color:var(--ts-bonus); }
+.ts-skill { margin-top:.7rem; padding:.7rem; border:1px solid var(--line); border-radius:.7rem; }
+.ts-skill h5 { margin:0 0 .5rem; font-size:.9rem; }
+.ts-table-wrap { margin-top:.6rem; overflow-x:auto; }
+.ts-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+.ts-table :is(th,td) { padding:.4rem .45rem; border-bottom:1px solid var(--line); text-align:start; vertical-align:top; }
+.ts-table th { color:var(--muted); font-weight:700; white-space:nowrap; }
+.ts-table td:first-child { min-width:7rem; }
+.ts-value { font-variant-numeric:tabular-nums; }
+.ts-talents { display:grid; gap:.6rem; margin:0; padding:0; list-style:none; font-size:.85rem; }
+.ts-talents li { display:grid; grid-template-columns:2rem minmax(0,1fr); align-items:start; gap:.6rem; }
+.ts-talents img { width:2rem; height:2rem; object-fit:contain; }
+.ts-talents small { display:block; color:var(--muted); line-height:1.45; }
+.ts-talents em { margin-inline-start:.4rem; padding:.05rem .4rem; border-radius:.35rem; background:var(--soft); font-size:.72rem; font-style:normal; }
+
+.ts-dialog { width:min(46rem,calc(100vw - 1.5rem)); max-width:none; max-height:calc(100dvh - 2rem); padding:0; border:1px solid var(--line); border-radius:1rem; background:var(--panel); color:var(--text); overflow:hidden; }
+.ts-dialog[open] { display:flex; flex-direction:column; }
+.ts-picker { width:min(60rem,calc(100vw - 1.5rem)); height:calc(100dvh - 2rem); }
+.ts-dialog::backdrop { background:rgba(15,23,42,.55); }
+.ts-dialog-head { display:flex; align-items:center; justify-content:space-between; padding:.8rem 1rem; border-bottom:1px solid var(--line); }
+.ts-dialog-head h2 { margin:0; font-size:1.05rem; }
+body.gt-app .ts-close { width:2.4rem; height:2.4rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:1.5rem; line-height:1; cursor:pointer; }
+.ts-dialog-body { padding:1rem; overflow-y:auto; overscroll-behavior:contain; }
+.ts-dialog-body > p:first-child { margin-top:0; }
+.ts-picker-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.5rem; }
+.ts-picker-filters .ts-search { grid-column:1/-1; }
+.ts-dialog .ts-check { display:flex; align-items:center; gap:.45rem; grid-column:span 2; margin:0; font-size:.85rem; }
+.ts-dialog .ts-check input { flex:none; width:1.1rem; height:1.1rem; min-height:0; margin:0; padding:0; }
+.ts-count { margin:.7rem 0; color:var(--muted); font-size:.82rem; }
+.ts-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(7rem,1fr)); gap:.6rem; }
+body.gt-app .ts-choice { display:flex; flex-direction:column; align-items:center; gap:.3rem; min-width:0; padding:.6rem .4rem; border:1px solid var(--line); border-radius:.7rem; background:var(--bg); color:var(--text); font:inherit; font-size:.78rem; line-height:1.35; text-align:center; overflow-wrap:anywhere; cursor:pointer; }
+body.gt-app .ts-choice:hover { background:var(--gt-control-hover); }
+.ts-choice small { color:var(--muted); font-size:.7rem; }
+.ts-choice-image { position:relative; display:block; width:4.4rem; height:4.4rem; }
+.ts-choice-image > img:first-child { width:100%; height:100%; object-fit:contain; }
+.ts-more { width:100%; margin-top:.8rem; }
+.ts-team-list { display:grid; gap:.6rem; }
+body.gt-app .ts-team { display:grid; gap:.45rem; padding:.7rem; border:1px solid var(--line); border-radius:.7rem; background:var(--bg); color:var(--text); font:inherit; text-align:start; cursor:pointer; }
+body.gt-app .ts-team:hover { background:var(--gt-control-hover); }
+.ts-team span { display:grid; grid-template-columns:repeat(10,minmax(0,3rem)); gap:.25rem; }
+.ts-team img { width:100%; aspect-ratio:1; object-fit:contain; }
+.ts-help { display:grid; gap:.6rem; margin:0; padding-inline-start:1.2rem; line-height:1.6; }
+
+.ts-views { display:none; }
+@media (max-width:900px) {
+  .ts-detail { grid-template-columns:minmax(0,1fr); }
+  .ts-views { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  body.gt-app .ts-views .ts-button[aria-pressed="true"] { background:var(--gt-control-selected); border-color:var(--primary); }
+  .ts-detail[data-view="data"] > #tsSettings, .ts-detail[data-view="settings"] > #tsData { display:none; }
+}
+@media (max-width:650px) {
+  .ts-panel { padding:.85rem; }
+  .ts-toolbar h2 { flex-basis:100%; }
+  .ts-ranger-head, .ts-gear-head { grid-template-columns:auto minmax(0,1fr); }
+  .ts-ranger-head .ts-gear-actions, .ts-gear-head .ts-gear-actions { grid-column:1/-1; justify-content:flex-start; }
+  .ts-stats { grid-template-columns:minmax(0,1fr); }
+  .ts-picker-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
