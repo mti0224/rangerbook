@@ -105,7 +105,6 @@ body.gt-app .ts-detail .ts-level input[type=range] { width:100%; margin:0; paddi
 .ts-dialog { width:min(46rem,calc(100vw - 1.5rem)); max-width:none; max-height:calc(100dvh - 2rem); padding:0; border:1px solid var(--line); border-radius:1rem; background:var(--panel); color:var(--text); overflow:hidden; }
 .ts-dialog[open] { display:flex; flex-direction:column; }
 .ts-picker { width:min(60rem,calc(100vw - 1.5rem)); height:calc(100dvh - 2rem); }
-.ts-dialog::backdrop { background:rgba(15,23,42,.55); }
 .ts-dialog-head { display:flex; align-items:center; justify-content:space-between; padding:.8rem 1rem; border-bottom:1px solid var(--line); }
 .ts-dialog-head h2 { margin:0; font-size:1.05rem; }
 body.gt-app .ts-close { width:2.4rem; height:2.4rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:1.5rem; line-height:1; cursor:pointer; }

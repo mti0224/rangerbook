@@ -13,24 +13,20 @@
       if (pressedOutside && isOutside(event)) close();
       pressedOutside = false;
     });
-    // Personal teams embed the analysis in a same-origin frame, so the page
-    // around that frame is outside the dialog too.
-    if (window.parent !== window) {
-      try {
-        window.parent.document.addEventListener('pointerdown', () => { if (dialog.open) close(); });
-      } catch { /* A cross-origin parent cannot be observed. */ }
-    }
   }
-  // The frame of the personal teams page is as tall as its content, so a centred dialog can
-  // open far outside the screen. Keep it inside the visible part of the frame.
+  // Personal teams embed the analysis in a same-origin frame that is as tall as its content.
+  // A dialog in there could neither be centred on the screen nor dim the page around the
+  // frame, so it opens in the page itself. That page loads team-analysis.css for it.
   function show(dialog) {
-    let frame, page;
-    try { frame = window.frameElement; page = window.parent; } catch { /* Cross-origin parent. */ }
-    if (frame) {
-      const box = frame.getBoundingClientRect(), header = page.document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
-      const top = Math.max(0, header - box.top), bottom = Math.max(0, box.bottom - page.innerHeight);
-      Object.assign(dialog.style, { top: `${top}px`, bottom: `${bottom}px`, maxHeight: `calc(100dvh - ${top + bottom}px - 2rem)` });
+    let page = window;
+    try { if (window.frameElement) page = window.parent; } catch { /* Cross-origin parent. */ }
+    const body = page.document.body;
+    if (dialog.ownerDocument !== page.document) {
+      body.append(dialog);
+      window.addEventListener('pagehide', () => { dialog.close(); dialog.remove(); body.classList.remove('modal-open'); });
     }
+    dialog.addEventListener('close', () => body.classList.remove('modal-open'), { once: true });
+    body.classList.add('modal-open');
     dialog.showModal();
   }
   window.RangerbookDialog = { dismissOutside, show };

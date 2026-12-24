@@ -322,24 +322,28 @@ for(const g of catalogs.equipment) {
    assert.equal(await page.locator('.ta-role-stat').count(),10);
   }
   assert.equal(legendCalls,before,'personal teams do not load legend data');
-  // The analysis is embedded in the personal teams page: clicks around the frame also dismiss its help.
-  await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<body style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:850px;border:0"></iframe></body>'}));
+  // The analysis is embedded in the personal teams page: its help opens in that page, so the
+  // whole screen is dimmed and clicks around the frame dismiss it.
+  await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/assets/css/mobile-interaction-fix.css"><link rel="stylesheet" href="/assets/css/team-analysis.css"><body style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:4000px;border:0"></iframe></body>'}));
   await page.goto(base+'/embed-host/',{waitUntil:'domcontentloaded'});
-  const embedded=page.frameLocator('iframe');
-  // The frame is taller than the screen: help opens in its visible part.
-  await page.locator('iframe').evaluate(f=>f.style.height='4000px');
-  await page.evaluate(()=>scrollTo(0,900));
+  const embedded=page.frameLocator('iframe'),help=page.locator('.ta-help-dialog[open]');
   await embedded.locator('[data-equipment-help]').click();
-  const box=await embedded.locator('.ta-help-dialog[open]').boundingBox();
+  const box=await help.boundingBox();
   assert.ok(box.y>=0&&box.y+box.height<=page.viewportSize().height,'help stays on screen: '+JSON.stringify(box));
-  await embedded.locator('.ta-help-dialog[open] .ta-help-close').click();
-  await page.locator('iframe').evaluate(f=>{f.style.height='850px';scrollTo(0,0);});
-  for(const opener of ['[data-equipment-help]','[data-role-help]']) for(const y of [20,90]) {
+  assert.match(await help.evaluate(d=>getComputedStyle(d,'::backdrop').backdropFilter),/blur/);
+  await help.locator('.ta-help-close').click();
+  await page.evaluate(()=>scrollTo(0,0));
+  for(const opener of ['[data-equipment-help]','[data-role-help]']) for(const y of [2,page.viewportSize().height-2]) {
    await embedded.locator(opener).click();
-   await embedded.locator('.ta-help-dialog[open]').waitFor();
-   await page.mouse.click(20,y);
-   await embedded.locator('.ta-help-dialog[open]').waitFor({state:'detached'});
+   await help.waitFor();
+   assert.equal(await page.evaluate(()=>document.body.classList.contains('modal-open')),true);
+   await page.mouse.click(2,y);
+   await help.waitFor({state:'detached'});
+   await page.waitForFunction(()=>!document.body.classList.contains('modal-open'));
   }
+  await embedded.locator('[data-equipment-help]').click();await help.waitFor();
+  await page.locator('iframe').evaluate(f=>f.src='about:blank');
+  await page.waitForFunction(()=>!document.querySelector('dialog')&&!document.body.classList.contains('modal-open'));
   assert.equal(errors.length,0,errors.join('\n'));
   await context.close();console.log('TEAM_ANALYSIS_BROWSER_OK',locale);
  } finally {await browser.close();}
