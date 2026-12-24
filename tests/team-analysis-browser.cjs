@@ -33,7 +33,7 @@ for(const g of catalogs.equipment) {
   await context.route('**/res.warmycat.com/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
   const errors=[];let playerCalls=0,legendCalls=0,leagueCalls=0,legendFails=false;
   await context.route('**/pvp-data.warmycat.com/player_teams_*',r=>{leagueCalls++;const master1=r.request().url().includes('MASTER_1');return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{generatedAtUtc:'2026-12-22T08:00:00Z'},players:master1?[]:leaguePlayers(r.request().url())}});});
-  // No settlement at first; later one whose Gold III teams are as strong as the searched team.
+  // There is no settlement until the test adds one.
   let weeks=[],settlementCalls=0;
   await context.route('**/pvp-data.warmycat.com/settlement/*',r=>{
    const index=r.request().url().endsWith('index.json');if(!index) settlementCalls++;
