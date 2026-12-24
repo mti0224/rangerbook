@@ -120,6 +120,15 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       // A reload keeps the team.
       await page.reload();await analysis.locator('.ta-columns').waitFor();
       await page.locator('[data-slot-index="3"]').click();await page.locator('#tsDetail').waitFor();assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'2');
+      // Folding hides one item's settings only. A reload keeps it, a new item opens it again.
+      const fold=page.locator('[data-action=fold-gear][data-gear-slot=WEAPON]'),body=page.locator('#tsGear-WEAPON');
+      assert.equal(await body.isVisible(),true);await fold.click();
+      assert.deepEqual([await fold.getAttribute('aria-expanded'),await body.isVisible(),await page.locator('#tsGear-ARMOR').isVisible(),await page.locator('#tsDetail').isVisible()],['false',false,true,true]);
+      await page.keyboard.press('Escape');await page.locator('#tsDetail').waitFor({state:'hidden'});
+      await page.reload();await analysis.locator('.ta-columns').waitFor();await page.locator('[data-slot-index="3"]').click();await page.locator('#tsDetail').waitFor();
+      assert.equal(await body.isVisible(),false);await fold.click();assert.equal(await body.isVisible(),true);await fold.click();
+      await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.locator('.ts-picker [data-code]').first().click();
+      assert.equal(await body.isVisible(),true);await fold.click();
       // Import: every own team except the guild war team, and nothing is written.
       await page.keyboard.press('Escape');await page.locator('#tsDetail').waitFor({state:'hidden'});
       await page.locator('#tsImport').click();await page.locator('[data-team]').first().waitFor();
@@ -127,6 +136,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.locator('[data-team=team1]').click();await page.waitForFunction(()=>document.querySelectorAll('.ts-empty-slot').length===7);
       await analysis.locator('.ta-sim-total').waitFor();assert.ok(parseInt(await score())>parseInt(one),'three legend Rangers score higher than one');
       await page.locator('[data-slot-index="0"]').click();await page.locator('#tsDetail').waitFor();
+      assert.equal(await body.isVisible(),false,'folding applies to every Ranger');await fold.click();
       assert.equal(await page.locator('[data-field=unitLevelNumber]').inputValue(),'171');assert.equal(await page.locator('[data-field=awake]').inputValue(),'aab218_revive');
       assert.equal(await page.locator('[data-field="grade:advanced"][data-gear-slot=WEAPON]').inputValue(),'9');
       assert.ok(calls.every(c=>c.startsWith('GET ')||c.startsWith('OPTIONS ')),calls.join());
@@ -159,7 +169,8 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       const {context,page}=await open(browser,{...options,real:true});await page.locator('#tsContent').waitFor();
       await page.locator('#tsImport').click();await page.locator('[data-team=pvpteam]').click();await page.locator('.ta-columns').waitFor();
       await page.waitForLoadState('networkidle');await page.screenshot({path:path.join(shots,name+'.png'),fullPage:true});
-      await page.locator('[data-slot-index="0"]').click();await page.waitForTimeout(800);await page.screenshot({path:path.join(shots,name+'-dialog.png')});
+      await page.locator('[data-slot-index="0"]').click();await page.waitForTimeout(800);if(await page.locator('#tsViews').isVisible())await page.locator('#tsViews [data-view=settings]').click();
+      await page.locator('[data-action=fold-gear][data-gear-slot=WEAPON]').click();await page.screenshot({path:path.join(shots,name+'-dialog.png')});
       if(name==='desktop-zh'){await page.locator('[data-action=pick-gear][data-gear-slot=WEAPON]').click();await page.waitForTimeout(1500);await page.screenshot({path:path.join(shots,'picker-zh.png')});}
       await context.close();
     }
