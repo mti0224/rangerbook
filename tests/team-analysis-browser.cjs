@@ -159,7 +159,7 @@ for(const g of catalogs.equipment) {
   }
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),6);
-  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),16);
+  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),14);
   assert.ok(!/analysis\.|help\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();

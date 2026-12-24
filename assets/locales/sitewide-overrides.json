@@ -3718,31 +3718,17 @@
   },
   {
     "key": "UI:analysis.similarity.help.gear1",
-    "zh_TW": "每件裝備分開計分，再取全隊平均。沒有穿裝備的部位以 0 分計算。",
-    "en": "Each item is scored separately, then averaged over the team. An empty slot scores 0.",
-    "th": "คิดคะแนนอุปกรณ์ทีละชิ้น แล้วหาค่าเฉลี่ยทั้งทีม ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
-    "jp": "装備1つごとに採点し、チーム全体で平均します。装備していない部位は0点です。"
+    "zh_TW": "高級效果啟用 6 分、強化 6 分，Skill+ 啟用 3 分、強化 3 分，具備 Spec+ 3 分、強化 4 分，計算全隊裝備的平均。",
+    "en": "Active advanced effect 6 points and its enhancement 6; active Skill+ 3 and its enhancement 3; having Spec+ 3 and its enhancement 4. Averaged over all equipment.",
+    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน 6 คะแนน การเสริมพลัง 6, Skill+ ที่ทำงาน 3 การเสริมพลัง 3, มี Spec+ 3 การเสริมพลัง 4 คิดเป็นค่าเฉลี่ยของอุปกรณ์ทั้งทีม",
+    "jp": "上級効果の発動6点・強化6点、Skill+の発動3点・強化3点、Spec+あり3点・強化4点で、チームの全装備の平均です。"
   },
   {
     "key": "UI:analysis.similarity.help.gear2",
-    "zh_TW": "高級效果：啟用 6 分，每強化一級 1.2 分，最高 6 分。未啟用時兩項都是 0 分。",
-    "en": "Advanced effect: 6 points when active, plus 1.2 per enhancement level, up to 6. Both are 0 when it is inactive.",
-    "th": "เอฟเฟกต์ขั้นสูง: ทำงานได้ 6 คะแนน และได้อีก 1.2 คะแนนต่อระดับการเสริมพลัง สูงสุด 6 คะแนน หากไม่ทำงาน ทั้งสองส่วนได้ 0 คะแนน",
-    "jp": "上級効果：発動で6点、強化1段階ごとに1.2点（最大6点）。未発動の場合はどちらも0点です。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.gear3",
-    "zh_TW": "Skill+：啟用 3 分，每強化一級 0.6 分，最高 3 分。角色的技能沒有該效果時不算啟用，兩項都是 0 分。",
-    "en": "Skill+: 3 points when active, plus 0.6 per enhancement level, up to 3. It is inactive when the Ranger's skills do not have that effect, and both are then 0.",
-    "th": "Skill+: ทำงานได้ 3 คะแนน และได้อีก 0.6 คะแนนต่อระดับการเสริมพลัง สูงสุด 3 คะแนน หากสกิลของ Ranger ไม่มีเอฟเฟกต์นั้นจะถือว่าไม่ทำงาน ทั้งสองส่วนได้ 0 คะแนน",
-    "jp": "Skill+：発動で3点、強化1段階ごとに0.6点（最大3点）。レンジャーのスキルにその効果がない場合は未発動とみなし、どちらも0点です。"
-  },
-  {
-    "key": "UI:analysis.similarity.help.gear4",
-    "zh_TW": "Spec+：裝備有 Spec+ 就有 3 分，每強化一級 0.8 分，最高 4 分。",
-    "en": "Spec+: 3 points when the item has Spec+, plus 0.8 per enhancement level, up to 4.",
-    "th": "Spec+: อุปกรณ์ที่มี Spec+ ได้ 3 คะแนน และได้อีก 0.8 คะแนนต่อระดับการเสริมพลัง สูงสุด 4 คะแนน",
-    "jp": "Spec+：Spec+のある装備で3点、強化1段階ごとに0.8点（最大4点）。"
+    "zh_TW": "高級效果或 Skill+ 未啟用時，啟用與強化都是 0 分。角色的技能沒有該效果時，Skill+ 不算啟用。沒有穿裝備的部位以 0 分計算。",
+    "en": "When an advanced effect or Skill+ is inactive, both its activation and enhancement score 0. Skill+ is inactive when the Ranger's skills do not have that effect. An empty slot scores 0.",
+    "th": "หากเอฟเฟกต์ขั้นสูงหรือ Skill+ ไม่ทำงาน ทั้งการทำงานและการเสริมพลังจะได้ 0 คะแนน Skill+ จะถือว่าไม่ทำงานเมื่อสกิลของ Ranger ไม่มีเอฟเฟกต์นั้น ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
+    "jp": "上級効果やSkill+が未発動の場合、発動と強化はどちらも0点です。レンジャーのスキルにその効果がない場合、Skill+は未発動とみなします。装備していない部位は0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.referenceTitle",
