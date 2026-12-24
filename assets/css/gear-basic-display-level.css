@@ -40,10 +40,14 @@
   pointer-events: none;
 }
 
-/* Matches the other selected controls and outranks the muted label color of the filter panel. */
-body.gt-app #gearAdvancedFilters .gear-basic-display-option:has(input:checked) {
+/* Matches the other selected controls. */
+.gear-basic-display-option:has(input:checked) {
   border-color: var(--primary);
   background: var(--gt-control-selected);
+}
+
+/* The filter panel mutes its labels and spans, so the selected text needs to outrank it. */
+body.gt-app #gearAdvancedFilters .gear-basic-display-option:has(input:checked) span {
   color: var(--gt-control-text) !important;
 }
 
