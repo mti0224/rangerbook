@@ -3683,10 +3683,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.total1",
-    "zh_TW": "總相似度滿分 100%，由詞條方向 30 分、裝備培養 28 分、角色培養 27 分與陣容 15 分組成。",
-    "en": "Overall similarity adds up to 100%: effect choice 30 points, equipment growth 28, Ranger growth 27 and line-up 15.",
-    "th": "ความคล้ายโดยรวมเต็ม 100% แบ่งเป็นแนวทางเอฟเฟกต์ 30 คะแนน การพัฒนาอุปกรณ์ 28 การพัฒนา Ranger 27 และการจัดทีม 15",
-    "jp": "総合類似度は100%満点で、効果の方向性30点、装備育成28点、レンジャー育成27点、編成15点の合計です。"
+    "zh_TW": "總相似度滿分 100%，由詞條方向 30 分、角色培養 30 分、裝備培養 25 分與陣容 15 分組成。",
+    "en": "Overall similarity adds up to 100%: effect choice 30 points, Ranger growth 30, equipment growth 25 and line-up 15.",
+    "th": "ความคล้ายโดยรวมเต็ม 100% แบ่งเป็นแนวทางเอฟเฟกต์ 30 คะแนน การพัฒนา Ranger 30 การพัฒนาอุปกรณ์ 25 และการจัดทีม 15",
+    "jp": "総合類似度は100%満点で、効果の方向性30点、レンジャー育成30点、装備育成25点、編成15点の合計です。"
   },
   {
     "key": "UI:analysis.similarity.help.total2",
@@ -3711,17 +3711,17 @@
   },
   {
     "key": "UI:analysis.similarity.help.ranger1",
-    "zh_TW": "等級 13 分、階級 7 分、才能 7 分，計算全隊平均。階級為 9 星 100%、8 星超進化與終極進化 40%、一般 8 星 15%，7 星以下 0%。",
-    "en": "Level 13 points, class 7 and talents 7, averaged over the team. Class gives 100% for 9★, 40% for 8★ Hyper and Ultra Evolution, 15% for regular 8★, and 0% for 7★ or lower.",
-    "th": "เลเวล 13 คะแนน ระดับดาว 7 และพรสวรรค์ 7 คิดเป็นค่าเฉลี่ยทั้งทีม ระดับดาวให้ 9★ 100% 8★ วิวัฒนาการไฮเปอร์และอัลตร้า 40% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
-    "jp": "レベル13点、ランク7点、才能7点で、チーム全体の平均です。ランクは9★が100%、8★ハイパー進化とウルトラ進化が40%、通常の8★が15%、7★以下は0%です。"
+    "zh_TW": "等級 20 分、才能 10 分，計算全隊平均。等級分再依階級調整：9 星可拿 100%、8 星超進化與終極進化 40%、一般 8 星 15%，7 星以下 0%。",
+    "en": "Level 20 points and talents 10, averaged over the team. Level points are then scaled by class: 100% for 9★, 40% for 8★ Hyper and Ultra Evolution, 15% for regular 8★, and 0% for 7★ or lower.",
+    "th": "เลเวล 20 คะแนนและพรสวรรค์ 10 คิดเป็นค่าเฉลี่ยทั้งทีม จากนั้นปรับคะแนนเลเวลตามระดับดาว: 9★ 100% 8★ วิวัฒนาการไฮเปอร์และอัลตร้า 40% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
+    "jp": "レベル20点、才能10点で、チーム全体の平均です。レベルの点数にはランクの割合を掛けます。9★は100%、8★ハイパー進化とウルトラ進化は40%、通常の8★は15%、7★以下は0%です。"
   },
   {
     "key": "UI:analysis.similarity.help.gear1",
-    "zh_TW": "強化 8 分、高級效果啟用 8 分、高級詞條等級 5 分、Spec+ 4 分、Skill+ 3 分，計算全隊裝備的平均。沒有穿裝備的部位以 0 分計算。",
-    "en": "Enhancement 8 points, active advanced effects 8, advanced effect grade 5, Spec+ 4 and Skill+ 3, averaged over all equipment. An empty slot scores 0.",
-    "th": "การเสริมพลัง 8 คะแนน เอฟเฟกต์ขั้นสูงที่ทำงาน 8 ระดับเอฟเฟกต์ขั้นสูง 5 Spec+ 4 และ Skill+ 3 คิดเป็นค่าเฉลี่ยของอุปกรณ์ทั้งทีม ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
-    "jp": "強化8点、上級効果の発動8点、上級効果の等級5点、Spec+4点、Skill+3点で、チームの全装備の平均です。装備していない部位は0点です。"
+    "zh_TW": "高級效果啟用 8 分、強化 5 分、高級詞條等級 4 分、Spec+ 4 分、Skill+ 4 分，計算全隊裝備的平均。沒有穿裝備的部位以 0 分計算。",
+    "en": "Active advanced effects 8 points, enhancement 5, advanced effect grade 4, Spec+ 4 and Skill+ 4, averaged over all equipment. An empty slot scores 0.",
+    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน 8 คะแนน การเสริมพลัง 5 ระดับเอฟเฟกต์ขั้นสูง 4 Spec+ 4 และ Skill+ 4 คิดเป็นค่าเฉลี่ยของอุปกรณ์ทั้งทีม ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
+    "jp": "上級効果の発動8点、強化5点、上級効果の等級4点、Spec+4点、Skill+4点で、チームの全装備の平均です。装備していない部位は0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.referenceTitle",
@@ -3872,10 +3872,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.ranger3",
-    "zh_TW": "8 星以下等級：240 等 100%、221～239 等 60%、141～220 等 30%、140 等以下 10%。",
-    "en": "8★ or lower level: 240 gives 100%, 221–239 60%, 141–220 30%, and 140 or lower 10%.",
-    "th": "เลเวลของ 8★ ลงไป: 240 ได้ 100% 221–239 ได้ 60% 141–220 ได้ 30% และ 140 ลงไปได้ 10%",
-    "jp": "8★以下のレベル：240で100%、221～239で60%、141～220で30%、140以下で10%です。"
+    "zh_TW": "8 星等級：240 等 100%、221～239 等 60%、141～220 等 30%、140 等以下 10%。",
+    "en": "8★ level: 240 gives 100%, 221–239 60%, 141–220 30%, and 140 or lower 10%.",
+    "th": "เลเวลของ 8★: 240 ได้ 100% 221–239 ได้ 60% 141–220 ได้ 30% และ 140 ลงไปได้ 10%",
+    "jp": "8★のレベル：240で100%、221～239で60%、141～220で30%、140以下で10%です。"
   },
   {
     "key": "UI:analysis.similarity.help.ranger4",

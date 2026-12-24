@@ -4,7 +4,7 @@
   'use strict';
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5, TOP_RANK = 50;
   /* Points of each detail; 100 in total. Weights were tuned on teams of every league. */
-  const WEIGHTS = {ranger:{level:13,class:7,talent:7},gear:{enhance:8,active:8,grade:5,skill:3,spec:4},lineup:{lineup:15},fit:{fit:30}};
+  const WEIGHTS = {ranger:{level:20,talent:10},gear:{enhance:5,active:8,grade:4,skill:4,spec:4},lineup:{lineup:15},fit:{fit:30}};
   const MAX = {enhance:5,grade:9,skill:5,spec:5};
   // Share of the talent points for each unlocked stage.
   const TALENT = [0,.4,.5,.6,1];
@@ -22,12 +22,13 @@
   const itemCode = g => typeof g === 'string' ? g : g?.itemCode || g?.equipItemCode || g?.code || '';
   const equipped = (unit,slot) => (unit.equipMap || unit.equipment || {})[slot];
 
-  // Both eight-star evolutions count the same, although they have different base stats.
-  function classScore(ranger) {
+  /* Share of the level points that a class can reach. Both eight-star evolutions count the
+     same, although they have different base stats. */
+  function classShare(ranger) {
     if (ranger?.starGrade === 9) return 1;
     return ranger?.starGrade === 8 ? ['HYPER','ULTRA'].includes(ranger.evolution) ? .4 : .15 : 0;
   }
-  const levelScore = (ranger,level) => ranger ? (ranger.starGrade === 9 ? LEVEL_NINE : LEVEL_OTHER).find(([from]) => level >= from)?.[1] ?? 0 : 0;
+  const levelScore = (ranger,level) => classShare(ranger)*((ranger?.starGrade === 9 ? LEVEL_NINE : LEVEL_OTHER).find(([from]) => level >= from)?.[1] ?? 0);
 
   // helpers.advanced comes from team-analysis-model, so activation rules stay identical to the other panels.
   function create(catalogs,helpers,players) {
@@ -146,8 +147,7 @@
       const all = pick => sum(team.map(pick))/TEAM_SIZE;
       const known = unit => unit.items.filter(i => i.reason !== 'pending');
       const items = pick => all(unit => mean(known(unit).map(pick)) ?? 1);
-      return {level:all(u => levelScore(u.ranger,u.level)),
-        class:all(u => classScore(u.ranger)),talent:all(u => u.hasTalent ? TALENT[Math.max(0,Math.min(4,Math.floor(u.talent)))] : 0),
+      return {level:all(u => levelScore(u.ranger,u.level)),talent:all(u => u.hasTalent ? TALENT[Math.max(0,Math.min(4,Math.floor(u.talent)))] : 0),
         active:items(i => Number(i.active)),...Object.fromEntries(['enhance','grade','skill','spec'].map(k => [k,items(i => i.growth[k])]))};
     }
     // Ranger growth has fixed steps. For equipment, the average of the top legends is full marks.
