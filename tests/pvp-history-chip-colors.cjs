@@ -20,7 +20,7 @@ function rgb(hex) {
         await page.addInitScript(value => { localStorage.setItem("rangerbook-theme", value); }, theme);
         await page.goto(base + "/pvp/usage-history/",{waitUntil:"domcontentloaded",timeout:20000});
         await page.waitForFunction(() => [...document.styleSheets].some(
-          sheet => sheet.href?.includes("game-tech-controls.css?v=20261225-hover1")),null,{timeout:10000});
+          sheet => sheet.href?.includes("game-tech-controls.css?v=20261225-button1")),null,{timeout:10000});
         const chips = await page.evaluate(colors => {
           const temp = document.createElement("div");
           temp.className = "pvp-history-selected";
