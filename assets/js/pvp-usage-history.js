@@ -113,19 +113,16 @@
         .map(([id]) => id);
     }
 
-    filterOptions();
+    updateOptions();
     render();
   }
 
-  function filterOptions() {
-    const query = el.search.value.trim().toLowerCase();
-    const items = rangerOptions.filter((item) =>
-      !selectedIds.includes(item.id)
-      && (!query || item.id.toLowerCase().includes(query) || item.name.toLowerCase().includes(query))
-    ).slice(0, 100);
+  // The search field narrows these options in filter-select.js.
+  function updateOptions() {
+    const items = rangerOptions.filter((item) => !selectedIds.includes(item.id));
 
     el.ranger.innerHTML = items.length
-      ? items.map((item) => `<option value="${item.id}">${item.name} (${item.id})</option>`).join("")
+      ? items.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`).join("")
       : `<option value="">找不到角色</option>`;
   }
 
@@ -307,18 +304,18 @@
       return;
     }
     selectedIds.push(id);
-    filterOptions();
+    updateOptions();
     render();
   });
 
-  el.search.addEventListener("input", filterOptions);
+  window.RangerbookFilterSelect?.enhance(el.ranger, { iconUrl: RANGER_IMAGE, searchField: el.search });
   el.scope.addEventListener("change", render);
   el.range.addEventListener("change", ()=>loadHistory().catch(error=>{console.error(error);render();}));
   el.selected.addEventListener("click", (event) => {
     const button = event.target.closest("[data-remove-id]");
     if (!button) return;
     selectedIds = selectedIds.filter((id) => id !== button.dataset.removeId);
-    filterOptions();
+    updateOptions();
     render();
   });
   el.canvas.addEventListener("mousemove", showTooltip);
