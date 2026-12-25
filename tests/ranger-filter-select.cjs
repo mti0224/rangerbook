@@ -81,16 +81,28 @@ const contrast=(a,b)=>{const [x,y]=[luminance(a),luminance(b)].sort((m,n)=>n-m);
 
   await page.mouse.move(0,0);
   for(const theme of ['light','dark']) {
-   await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},theme);
+   await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))).then(()=>Promise.allSettled(document.getAnimations().map(a=>a.finished))).then(()=>null);},theme);
    const looks=await page.evaluate(()=>{
     const pick=(selector)=>{const s=getComputedStyle(document.querySelector(selector));return {color:s.color,background:s.backgroundColor,font:s.fontSize};};
-    return {button:pick('#skillEffectFilterButton'),native:pick('#talentConditionFilter'),caption:pick('#skillEffectFilterCaption'),nativeCaption:pick('label:has(#talentConditionFilter) > span')};
+    return {button:pick('#skillEffectFilterButton'),native:pick('#talentConditionFilter + .filter-select-button'),caption:pick('#skillEffectFilterCaption'),nativeCaption:pick('label:has(#talentConditionFilter) > span')};
    });
    assert.equal(looks.button.font,looks.native.font,where+' '+theme);
    assert.equal(looks.button.background,looks.native.background,where+' '+theme+': matches the native selects');
    assert.equal(looks.caption.color,looks.nativeCaption.color,where+' '+theme+': captions match');
    assert.ok(contrast(looks.button.color,looks.button.background)>=4.5,where+' '+theme+': readable');
   }
+  // The installed iOS app forces fields to 16px; the visible text must stay one size.
+  await page.addStyleTag({content:'body.gt-app :is(input:not([type=checkbox]),select){font-size:max(16px,1em)}'});
+  const sizes=await page.evaluate(()=>['specialFilter','talentConditionFilter','talentEffectFilter'].map(id=>'#'+id+' + .filter-select-button').concat('#skillEffectFilterButton','#abilityEffectFilterButton')
+   .map(selector=>{const el=document.querySelector(selector);return getComputedStyle(el).fontSize+' '+el.offsetHeight;}));
+  assert.equal(new Set(sizes).size,1,where+': all five dropdowns share one text size and height '+sizes);
+  await page.locator('#talentConditionFilter').selectOption({index:1});
+  assert.equal(await page.locator('#talentConditionFilter + .filter-select-button').innerText(),await page.locator('#talentConditionFilter').evaluate(el=>el.selectedOptions[0].textContent));
+  await press(page.locator('#rangerResetBtn'));
+  assert.equal(await page.locator('#talentConditionFilter + .filter-select-button').innerText(),await page.locator('#talentConditionFilter').evaluate(el=>el.options[0].textContent),where+': reset updates the face');
+  await page.locator('#bottomPaginationSize').selectOption('30');
+  assert.deepEqual(await page.locator('.ranger-pagination .filter-select-button').allInnerTexts(),['30','30'],where+': both page bars stay in step');
+  if(touch)assert.ok(await page.locator('.ranger-pagination').evaluateAll(bars=>bars.length===2 && bars.every(bar=>[...bar.querySelectorAll('.pagination-info,button,.filter-select-button')].every(el=>parseFloat(getComputedStyle(el).fontSize)<=13))),where+': both page bars use the compact text');
   for(const width of touch?[320,375,430,720]:[721,768,1024,1200]) {
    await page.setViewportSize({width,height:900});
    for(const id of ['starFilter','typeFilter','elementFilter']) {

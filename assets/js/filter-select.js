@@ -28,7 +28,9 @@
     let active=null;
 
     function content(option) {
-      const parts=[option?.textContent || ''];
+      const label=node('div','filter-select-text');
+      label.textContent=option?.textContent || '';
+      const parts=[label];
       if(iconUrl && option?.value) {
         const url=iconUrl(option.value),icon=node(url?'img':'i','filter-select-icon');
         if(url) {
@@ -143,5 +145,24 @@
     sync();
     return {sync};
   }
-  window.RangerbookFilterSelect={enhance};
+  // Short lists keep the native picker. The select stays on top, invisible, at the 16px iOS
+  // needs to avoid zooming, while the face shows the choice in the same size as its neighbours.
+  function face(select) {
+    if(!select)return null;
+    const box=document.createElement('div'),shown=document.createElement('div');
+    box.className='select-face';
+    shown.className='filter-select-button';
+    shown.setAttribute('aria-hidden','true');
+    const label=document.createElement('div');
+    label.className='filter-select-text';
+    shown.append(label);
+    select.replaceWith(box);
+    box.append(select,shown);
+    const sync=()=>{label.textContent=select.selectedOptions[0]?.textContent || '';};
+    select.addEventListener('change',sync);
+    new MutationObserver(sync).observe(select,{childList:true,characterData:true,subtree:true});
+    sync();
+    return {sync};
+  }
+  window.RangerbookFilterSelect={enhance,face};
 })();

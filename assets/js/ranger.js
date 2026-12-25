@@ -63,6 +63,7 @@
     page: 1,
     pageSize: 60,
     abilityIcons: {},
+    sizeFaces: [],
     animationIndexPromise: null,
     animationMetaCache: new Map(),
     selectedLevels: new Map()
@@ -488,17 +489,18 @@
     if ($("rangerPaginationBar") || isDetailPage) return;
     const topBar = document.createElement("section");
     topBar.id = "rangerPaginationBar";
-    topBar.className = "pagination-bar";
+    topBar.className = "pagination-bar ranger-pagination";
     topBar.innerHTML = paginationBarHtml(false);
     document.querySelector(".summary-bar")?.insertAdjacentElement("afterend", topBar);
 
     const bottomBar = document.createElement("section");
     bottomBar.id = "bottomPaginationBar";
-    bottomBar.className = "pagination-bar pagination-bar-bottom";
+    bottomBar.className = "pagination-bar pagination-bar-bottom ranger-pagination";
     bottomBar.innerHTML = paginationBarHtml(true);
     document.querySelector(".ranger-list-layout")?.insertAdjacentElement("afterend", bottomBar);
 
     ["paginationSize", "bottomPaginationSize"].forEach((id) => {
+      state.sizeFaces.push(window.RangerbookFilterSelect?.face($(id)));
       $(id)?.addEventListener("change", (event) => {
         state.pageSize = Number(event.target.value) || 60;
         state.page = 1;
@@ -537,6 +539,7 @@
     $(`${prefix}Prev`).disabled = state.page <= 1;
     $(`${prefix}Next`).disabled = state.page >= totalPages;
     $(`${prefix}Size`).value = String(state.pageSize);
+    state.sizeFaces.forEach((face) => face?.sync());
 
     const pages = [...new Set([1, totalPages, state.page - 1, state.page, state.page + 1])]
       .filter((page) => page >= 1 && page <= totalPages)
@@ -1102,7 +1105,8 @@
         window.RangerbookFilterSelect?.enhance(els.skillEffect),
         window.RangerbookFilterSelect?.enhance(els.abilityEffect, {
           iconUrl: (name) => state.abilityIcons[name] ? ABILITY_ICON(state.abilityIcons[name]) : ""
-        })
+        }),
+        ...[els.special, els.talentCondition, els.talentEffect].map((select) => window.RangerbookFilterSelect?.face(select))
       ];
       [els.search, els.special, els.skillEffect, els.abilityEffect, els.talentCondition, els.talentEffect]
         .forEach((element) => {
