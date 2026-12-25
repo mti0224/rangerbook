@@ -580,6 +580,14 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   if (gtPath.startsWith(rootPrefix + "team-simulator/")) simulatorLink.setAttribute("aria-current", "page");
   gtUserGroup.append(simulatorLink);
   gtProtectedLinks.push({ link: simulatorLink, roles: ["admin", "super_admin"] });
+  const pvpRecordLink = document.createElement("a");
+  pvpRecordLink.href = rootPrefix + "personal-pvp-history/";
+  pvpRecordLink.dataset.i18n = "nav.pvpRecord";
+  pvpRecordLink.textContent = "歷史PvP紀錄";
+  pvpRecordLink.hidden = true;
+  if (gtPath.startsWith(rootPrefix + "personal-pvp-history/")) pvpRecordLink.setAttribute("aria-current", "page");
+  gtUserGroup.append(pvpRecordLink);
+  gtProtectedLinks.push({ link: pvpRecordLink, roles: ["user", "admin", "super_admin"] });
   const accountLink = document.createElement("a");
   accountLink.href = rootPrefix + "account/";
   accountLink.dataset.i18n = "member.security";
@@ -599,7 +607,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
         window.dispatchEvent(new CustomEvent("rangerbook:auth-changed",{detail:{logged_in:false,role:"user"}}));
       }
       gtLogoutStatus.textContent="";gtLogoutStatus.hidden=true;
-      if(/\/(?:account|personal-teams|team-simulator|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
+      if(/\/(?:account|personal-teams|team-simulator|personal-pvp-history|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
     }catch {gtLogoutStatus.textContent=window.RangerbookI18n?.t("member.logoutFailed","登出失敗，請檢查網路後重試。");}
     finally{gtLogout.disabled=false;}
   });

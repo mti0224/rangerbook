@@ -4415,5 +4415,117 @@
     "en": "Super Giant Rangers",
     "jp": "超ド級レンジャー",
     "th": "เรนเจอร์ไซส์ยักษ์"
+  },
+  {
+    "key": "UI:nav.pvpRecord",
+    "zh_TW": "歷史PvP紀錄",
+    "en": "PvP history",
+    "th": "ประวัติ PvP",
+    "jp": "PvP履歴"
+  },
+  {
+    "key": "UI:member.pvpRecord.intro",
+    "zh_TW": "查看每週結算時的 PvP 段位",
+    "en": "Your PvP league at each weekly settlement",
+    "th": "ดูลีก PvP ของคุณในการสรุปผลแต่ละสัปดาห์",
+    "jp": "毎週の集計時点のPvPリーグを確認できます"
+  },
+  {
+    "key": "UI:member.pvpRecord.rule",
+    "zh_TW": "每週六 23:00（台灣時間）結算時，自動記錄已匯入隊伍的遊戲帳號段位。解除綁定後會保留原有紀錄，但不再新增；改綁其他帳號後，會接著記錄新帳號。",
+    "en": "The league of your game account is recorded automatically at the settlement every Saturday at 23:00 (Taiwan time), once you have imported your teams. Unlinking keeps the existing records but adds no new ones. If you link another account, its leagues are recorded from then on.",
+    "th": "ระบบจะบันทึกลีกของบัญชีเกมที่นำเข้าทีมแล้วโดยอัตโนมัติเมื่อสรุปผลทุกวันเสาร์ เวลา 23:00 น. (เวลาไต้หวัน) หากยกเลิกการเชื่อม บันทึกเดิมจะยังอยู่แต่จะไม่มีการบันทึกเพิ่ม หากเชื่อมบัญชีอื่น ระบบจะบันทึกบัญชีใหม่ต่อไป",
+    "jp": "毎週土曜日23:00（台湾時間）の集計時に、チームを取り込んだゲームアカウントのリーグを自動で記録します。連携を解除しても記録は残りますが、新しい記録は追加されません。別のアカウントを連携すると、以降はそのアカウントを記録します。"
+  },
+  {
+    "key": "UI:member.pvpRecord.week",
+    "zh_TW": "結算日期",
+    "en": "Settlement date",
+    "th": "วันที่สรุปผล",
+    "jp": "集計日"
+  },
+  {
+    "key": "UI:member.pvpRecord.account",
+    "zh_TW": "遊戲帳號",
+    "en": "Game account",
+    "th": "บัญชีเกม",
+    "jp": "ゲームアカウント"
+  },
+  {
+    "key": "UI:member.pvpRecord.league",
+    "zh_TW": "段位",
+    "en": "League",
+    "th": "ลีก",
+    "jp": "リーグ"
+  },
+  {
+    "key": "UI:member.pvpRecord.empty",
+    "zh_TW": "目前還沒有紀錄，下次結算後會顯示在這裡。",
+    "en": "No records yet. They will appear here after the next settlement.",
+    "th": "ยังไม่มีบันทึก บันทึกจะแสดงที่นี่หลังการสรุปผลครั้งถัดไป",
+    "jp": "まだ記録がありません。次回の集計後にここに表示されます。"
+  },
+  {
+    "key": "UI:member.pvpRecord.needImport",
+    "zh_TW": "目前沒有已匯入隊伍的遊戲帳號，因此不會新增紀錄。",
+    "en": "No game account with imported teams, so no new records will be added.",
+    "th": "ยังไม่มีบัญชีเกมที่นำเข้าทีม จึงจะไม่มีการบันทึกเพิ่ม",
+    "jp": "チームを取り込んだゲームアカウントがないため、新しい記録は追加されません。"
+  },
+  {
+    "key": "UI:member.pvpRecord.goImport",
+    "zh_TW": "前往綁定並匯入",
+    "en": "Link and import",
+    "th": "ไปเชื่อมบัญชีและนำเข้า",
+    "jp": "連携して取り込む"
+  },
+  {
+    "key": "UI:member.pvpRecord.error",
+    "zh_TW": "無法載入歷史PvP紀錄，請稍後再試。",
+    "en": "PvP history could not be loaded. Try again later.",
+    "th": "โหลดประวัติ PvP ไม่ได้ โปรดลองอีกครั้งภายหลัง",
+    "jp": "PvP履歴を読み込めません。しばらくしてからもう一度お試しください。"
+  },
+  {
+    "key": "UI:league.LEGEND",
+    "zh_TW": "傳奇",
+    "en": "Legend",
+    "th": "ตำนาน",
+    "jp": "レジェンド"
+  },
+  {
+    "key": "UI:league.SILVER_1",
+    "zh_TW": "白銀 I",
+    "en": "SILVER Ⅰ",
+    "th": "เงินⅠ",
+    "jp": "シルバーⅠ"
+  },
+  {
+    "key": "UI:league.SILVER_2",
+    "zh_TW": "白銀 II",
+    "en": "SILVER Ⅱ",
+    "th": "เงินⅡ",
+    "jp": "シルバーⅡ"
+  },
+  {
+    "key": "UI:league.SILVER_3",
+    "zh_TW": "白銀 III",
+    "en": "SILVER Ⅲ",
+    "th": "เงินⅢ",
+    "jp": "シルバーⅢ"
+  },
+  {
+    "key": "UI:league.BRONZE",
+    "zh_TW": "青銅",
+    "en": "BRONZE",
+    "th": "ทองแดง",
+    "jp": "ブロンズ"
+  },
+  {
+    "key": "UI:member.pvpRecord.pageTitle",
+    "zh_TW": "歷史PvP紀錄｜LINE Rangers Database",
+    "en": "PvP history | LINE Rangers Database",
+    "th": "ประวัติ PvP | LINE Rangers Database",
+    "jp": "PvP履歴｜LINE Rangers Database"
   }
 ]

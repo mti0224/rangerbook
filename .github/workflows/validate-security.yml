@@ -13,6 +13,9 @@ on:
       - 'account/**'
       - 'account-action/**'
       - 'personal-teams/**'
+      - 'personal-pvp-history/**'
+      - 'assets/js/personal-pvp-history.js'
+      - 'tests/personal-pvp-history.cjs'
       - 'assets/js/member-*.js'
       - 'tests/member-*'
       - 'tests/test_membership*.py'
@@ -53,6 +56,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/member-ui"
           node tests/security-browser.cjs
           node tests/admin-account-directory.cjs
+          node tests/personal-pvp-history.cjs
           QA_SCREENSHOTS="$RUNNER_TEMP/member-ui" node tests/member-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
