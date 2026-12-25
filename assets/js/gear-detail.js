@@ -515,6 +515,10 @@
     details.outerHTML = rangerDetails(rows, rangers);
     const updated = context.root.querySelector(".gear-skillplus-ranger-details");
     if (updated) updated.open = true;
+    // Phones show the choices in the small text of the rest of the page.
+    if (window.matchMedia?.("(max-width: 620px)").matches) {
+      updated?.querySelectorAll(".gear-skillplus-ranger-filters select").forEach((select) => window.RangerbookFilterSelect?.face(select));
+    }
   }, true);
 
   document.addEventListener("change", (event) => {
