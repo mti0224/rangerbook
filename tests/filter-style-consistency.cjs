@@ -141,6 +141,10 @@ async function style(page,selector,properties) {
     }
     if(phone!==width)await gear.setViewportSize({width,height:900});
    }
+   if(width>720)for(const [filterPage,id] of [[ranger,'ranger'],[gear,'gear']]) {
+    const [search,toggle,reset]=await filterPage.evaluate(id=>[`${id}SearchInput`,`${id}AdvancedToggleBtn`,`${id}ResetBtn`].map(name=>{const el=document.getElementById(name),r=el.getBoundingClientRect();return {y:Math.round(r.y),height:Math.round(r.height),font:getComputedStyle(el).fontSize};}),id);
+    assert.deepEqual([toggle,reset],[search,search],`${locale} ${width}: ${id} filter buttons match the search field`);
+   }
    if(locale==='zh-Hant' && [1200,375].includes(width)) {
     for(const [page,name] of [[ranger,'ranger'],[gear,'gear']]) {
      const drawer=page.locator('#gt-site-drawer');if(width<1120)await drawer.waitFor({state:'hidden'});
