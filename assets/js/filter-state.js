@@ -11,7 +11,7 @@
       checks:['gearStarFilter','gearTypeFilter','gearSeasonFilter','gearBasicEffectFilter','gearSkillPlusFilter','gearTriggerAttrFilter','gearTriggerTypeFilter','gearBasicDisplayLevel'],
       tabs:['.gear-mode-switch button','mode'],ready:'#gearStarFilter input'},
     'ranger/ranger/':{text:['rangerSearchInput'],checks:['starFilter','typeFilter','elementFilter'],panel:'rangerAdvancedToggleBtn',
-      select:['specialFilter','skillEffectFilter','abilityEffectFilter','talentConditionFilter','talentEffectFilter','paginationSize'],ready:'#skillEffectFilter option:nth-child(2)'},
+      select:['specialFilter','skillEffectFilter','skillTriggerFilter','abilityEffectFilter','talentConditionFilter','talentEffectFilter','paginationSize'],ready:'#skillEffectFilter option:nth-child(2)'},
     'ranger/ranking/':{select:['rankingStarFilter','rankingTypeFilter','rankingElementFilter','paginationSize'],
       tabs:['.ranking-metric-button','metric'],ready:'#rankingList > *'},
     'ranger/stats/':{select:['statsTrendMetricSelect'],details:'statsTrendPanel',tabs:['.stats-type-button','type'],ready:'#statsTrendMetricSelect option'},

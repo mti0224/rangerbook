@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <script src="../../assets/js/pwa-head.js"></script>
-  <script src="../../assets/js/filter-state.js?v=20261222-1"></script>
+  <script src="../../assets/js/filter-state.js?v=20261225-trigger1"></script>
 
   <script>
     (() => {
@@ -104,6 +104,16 @@
           </select>
         </div>
 
+        <label>
+          <span data-i18n="site.ranger.skillTrigger">技能觸發基準</span>
+          <select id="skillTriggerFilter">
+            <option value="" data-i18n="ranger.all">全部</option>
+            <option value="自身" data-i18n="trigger.self">自身</option>
+            <option value="前方敵人" data-i18n="trigger.frontEnemy">前方敵人</option>
+            <option value="後方敵人" data-i18n="trigger.rearEnemy">後方敵人</option>
+          </select>
+        </label>
+
         <div class="filter-select-field">
           <span>能力 / 覺醒能力包含</span>
           <select id="abilityEffectFilter">
@@ -159,7 +169,7 @@
   </script>
   <script src="../assets/js/filter-select.js?v=20261225-filter2" defer></script>
   <script src="../assets/js/ranger-evolution.js?v=20261025-cardsonly1" defer></script>
-  <script src="../assets/js/ranger.js?v=20261225-unaffected1" defer></script>
+  <script src="../assets/js/ranger.js?v=20261225-trigger1" defer></script>
   <script>
     if (new URLSearchParams(location.search).get('detail')?.trim()) {
       document.write('<script src="../assets/js/ranger-animation-target.js" defer><\/script>\n  <script src="../assets/js/ranger-animation-hit-effect.js" defer><\/script>');
