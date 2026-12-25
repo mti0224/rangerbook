@@ -13,7 +13,12 @@
     return item?.dataset.detailLabel || item?.querySelector(":scope > div > span")?.textContent?.trim() || "";
   }
 
-  function addTalentToName(headCopy, talentItem, removeTalentItem = false) {
+  // Phones show these values as fields instead of in the head, so the items stay in the card.
+  function moveToHead(item) {
+    item.classList.add("is-in-head");
+  }
+
+  function addTalentToName(headCopy, talentItem) {
     if (!headCopy || !talentItem || headCopy.querySelector(":scope > .pvp-player-name-with-talent")) return;
 
     const talentText = talentItem.querySelector(":scope > div > strong")?.textContent?.trim() || "";
@@ -37,7 +42,7 @@
       }
     }
 
-    if (removeTalentItem) talentItem.remove();
+    moveToHead(talentItem);
   }
 
   function enhancePvpDetailCard(card) {
@@ -64,11 +69,10 @@
       }
       line.append(document.createTextNode(`雷納德點數：${value === "-" ? "-" : `${value}點`}`));
       headCopy.appendChild(line);
-      leonardItem.remove();
+      moveToHead(leonardItem);
     }
 
-    addTalentToName(headCopy, talentItem, true);
-    if (!extraList.children.length) extraList.remove();
+    addTalentToName(headCopy, talentItem);
   }
 
   function enhanceGuildDetailCard(card) {
@@ -81,8 +85,7 @@
 
     const talentItem = [...extraList.querySelectorAll(".pvp-player-extra-item")]
       .find((item) => itemLabel(item) === "解放才能");
-    addTalentToName(headCopy, talentItem, true);
-    if (!extraList.children.length) extraList.remove();
+    addTalentToName(headCopy, talentItem);
   }
 
   function ensureImageWrap(button) {
