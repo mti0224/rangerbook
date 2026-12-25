@@ -34,9 +34,13 @@ const expectNumber=v=>Number(v).toLocaleString('zh-Hant',{maximumFractionDigits:
   async function geometry(host) {
    await host.locator('.ranger-element-icon').first().waitFor();
    await page.waitForFunction(()=>[...document.querySelectorAll('.ranger-element-icon')].every(image=>image.complete));
+   // A resize starts near-instant reduced-motion transitions, so measure after they end.
+   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(async()=>{await Promise.all(document.getAnimations().filter(x=>x instanceof CSSTransition).map(x=>x.finished.catch(()=>{})));done();}))));
    const failures=await host.locator('.ranger-icon-portrait:has(> .ranger-element-icon)').evaluateAll(wraps=>wraps.flatMap(w=>{
     const icon=w.querySelector(':scope > .ranger-element-icon'),a=icon.getBoundingClientRect(),b=w.getBoundingClientRect(),style=getComputedStyle(w);
-    return Math.abs(a.x+a.width/2-b.x)>1.1||Math.abs(a.y+a.height/2-b.bottom)>1.1||style.overflow==='hidden'||!icon.complete||icon.naturalWidth===0?[{class:w.className,icon:{x:a.x,y:a.y,width:a.width,height:a.height},portrait:{x:b.x,y:b.y,bottom:b.bottom},overflow:style.overflow}]:[];
+    // Five-per-line phone cards keep the badge inside the narrow card instead of straddling its edge.
+    const inset=innerWidth<=560&&w.closest('.pvp-player-team-grid,[data-similarity-section=nearest]'),dx=inset?a.width*.38:0,dy=inset?a.height*.28:0;
+    return Math.abs(a.x+a.width/2-b.x-dx)>1.1||Math.abs(a.y+a.height/2-b.bottom+dy)>1.1||style.overflow==='hidden'||!icon.complete||icon.naturalWidth===0?[{class:w.className,icon:{x:a.x,y:a.y,width:a.width,height:a.height},portrait:{x:b.x,y:b.y,bottom:b.bottom},overflow:style.overflow}]:[];
    }));
    assert.deepEqual(failures,[],`${locale}: centered, visible, loaded badges`);
   }
