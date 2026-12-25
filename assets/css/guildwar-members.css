@@ -28,3 +28,10 @@
 .guildwar-unit-talent-icon { width: 1.05em; height: 1.05em; flex: 0 0 auto; object-fit: contain; }
 @media (max-width: 760px) { .guildwar-team-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 560px) { .guildwar-member-row { grid-template-columns: 1fr; gap: .45rem; } .guildwar-member-team-button { width: 100%; } .guildwar-team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+/* Guild War teams have up to 20 Rangers, so on phones the picked Ranger stays in view below them. */
+@media (max-width: 560px) {
+  .guildwar-team-back { margin-bottom: .6rem; }
+  .guildwar-member-header:has(+ .pvp-player-team-layout) { margin-bottom: 0; }
+  #guildMemberModal .pvp-player-team-layout { display: flex; flex-direction: column; }
+  #guildMemberModal .pvp-player-unit-detail { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -6px 18px rgba(0,0,0,.14); }
+}
