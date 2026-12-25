@@ -14,14 +14,21 @@
   min-width: 0;
 }
 
-/* The native gold symbols have transparent edges and need contrast on light panels. */
-#gearTypeFilter .gear-slot-icon {
-  display: block;
+/* Keep the native glow while zooming past the transparent edges of each slot. */
+#gearTypeFilter .ranger-category-icon {
   width: 2rem;
   height: 2rem;
+  overflow: hidden;
   border-radius: 50%;
   background: #283642;
+}
+
+#gearTypeFilter .gear-slot-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transform: scale(2);
 }
 
 .gear-basic-grid {
