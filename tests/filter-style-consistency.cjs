@@ -55,6 +55,16 @@ async function style(page,selector,properties) {
    assert.deepEqual(await image.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[82,82]);
   }
   fs.mkdirSync(path.join(root,'artifacts/filter-icons'),{recursive:true});
+  // Cards show the star image on the equipment image and the trigger icon before the name, without tags.
+  const cards=gear.locator('.gear-card');
+  assert.equal(await gear.locator('.gear-card .ranger-tags').count(),0,'Gear cards have no tags');
+  assert.equal(await gear.locator('.gear-card .gear-thumb-wrap > .gear-star-badge img').count(),await cards.count(),'Every gear card has a star image');
+  for(const [id,value,icon] of [['gearTriggerAttrFilter','火','element/fire'],['gearTriggerTypeFilter','力量型','type/strength']]) {
+   const box=gear.locator('#'+id+' input[value="'+value+'"]');await box.check();
+   assert.ok(await cards.count()>0);
+   assert.equal(await gear.locator('.gear-card h2 > .gear-condition-icon:first-child img[src$="/'+icon+'.png"]').count(),await cards.count(),value+' icon precedes the name');
+   await box.uncheck();
+  }
   const count=async()=>Number((await gear.locator('#gearResultCount').innerText()).replace(/,/g,''));
   const baseline=await count();assert.ok(baseline>0);
   const stars=gear.locator('#gearStarFilter input');

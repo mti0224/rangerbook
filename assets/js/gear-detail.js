@@ -413,9 +413,26 @@
     return `<section class="detail-section gear-similar-section" data-gear-section="相似的裝備"><h3 data-i18n="gear.similar">相似的裝備</h3>${matches.length ? `<div class="ranger-talent-list"><article class="ranger-talent-card"><div class="gear-similar-list">${matches.map(similarCard).join("")}</div></article></div>` : '<div class="empty-state small">沒有相似的裝備。</div>'}</section>`;
   }
 
+  // Star badge layered over the equipment image, like the Ranger portraits.
+  function starBadge(gear) {
+    const star = getGearStar(gear);
+    const image = star && window.RangerbookUnitIcons?.category("star", star, localText(`${star}星`));
+    return image ? `<span class="gear-star-badge">${image}</span>` : "";
+  }
+
+  // The Ranger element or type that activates the high-level options.
+  function conditionIcon(gear) {
+    const advanced = gear?.["高級效果"];
+    const condition = isObject(advanced) ? scalarText(advanced["觸發條件"] ?? advanced["條件"]) : "";
+    // Written as "火屬性Ranger" or "力量型Ranger" in every display language.
+    const [, element, type] = condition.match(/^(?:([火水木光暗])屬性|(力量型|敏捷型|智慧型))/) || [];
+    const icons = window.RangerbookUnitIcons;
+    const image = (element && icons?.element(element)) || (type && icons?.type(type)) || "";
+    return image ? `<span class="gear-condition-icon">${image}</span>` : "";
+  }
+
   function renderHead(gear, id) {
-    const tags = [getGearStar(gear) ? localText(`${getGearStar(gear)}星`) : "", localText(getGearTypeLabel(gear))].filter(Boolean);
-    return `<div class="ranger-detail-head gear-detail-head"><div class="ranger-detail-image-wrap gear-detail-image-wrap"><img class="ranger-detail-image gear-detail-image" src="${GEAR_ICON(id)}" alt="${escapeHtml(localGearName(gear))}"></div><div><h2 id="gearModalTitle">${escapeHtml(localGearName(gear))}</h2><div class="ranger-tags detail-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div></div></div>`;
+    return `<div class="ranger-detail-head gear-detail-head"><div class="ranger-detail-image-wrap gear-detail-image-wrap"><img class="ranger-detail-image gear-detail-image" src="${GEAR_ICON(id)}" alt="${escapeHtml(localGearName(gear))}">${starBadge(gear)}</div><div><h2 id="gearModalTitle">${conditionIcon(gear)}${escapeHtml(localGearName(gear))}</h2></div></div>`;
   }
 
   async function loadRangers() {
@@ -547,6 +564,6 @@
     if (image.closest(".gear-skillplus-ranger-card")) image.remove();
   }, true);
 
-  window.RangerbookGearDetail = { render, preload };
+  window.RangerbookGearDetail = { render, preload, starBadge, conditionIcon };
 })();
 

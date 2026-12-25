@@ -8,7 +8,7 @@
   // Same files, versions and order as gear/index.html.
   const STYLES = [
     "ranger.css",
-    "gear.css?v=20261202-detail-border1",
+    "gear.css?v=20261225-gear-stars1",
     "gear-specplus.css",
     "gear-page-mode.css",
     "gear-upgrade-levels.css",
@@ -16,7 +16,9 @@
     "gear-advanced-divider-width.css",
     "gear-skillplus-ranger-filters.css?v=20260731-2"
   ];
-  const SCRIPTS = ["gear-detail.js?v=20261202-skill-duration1", "gear-page-mode.js?v=20261013-v2.5"];
+  const SCRIPTS = ["gear-detail.js?v=20261225-gear-stars1", "gear-page-mode.js?v=20261013-v2.5"];
+
+  const UNIT_ICONS = "ranger-unit-icons.js?v=20261225-gear-icons";
 
   let modal = null;
   let content = null;
@@ -51,7 +53,9 @@
       // Shared theme styles must keep overriding the gear styles.
       const before = document.head.querySelector('link[href*="header-responsive.css"]');
       const styles = Promise.all(STYLES.map((file) => loadStyle(file, before)));
-      assetsPromise = SCRIPTS.reduce((ready, file) => ready.then(() => loadScript(file)), Promise.resolve())
+      // The guild war page has no unit icons of its own.
+      const scripts = window.RangerbookUnitIcons ? SCRIPTS : [UNIT_ICONS, ...SCRIPTS];
+      assetsPromise = scripts.reduce((ready, file) => ready.then(() => loadScript(file)), Promise.resolve())
         .then(() => styles);
       assetsPromise.catch(() => { assetsPromise = null; });
     }
