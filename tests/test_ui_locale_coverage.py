@@ -61,9 +61,24 @@ class UITests(unittest.TestCase):
             self.assertTrue(english[key].strip(), key)
 
 
+    def pvp_delta_labels(self):
+        script = (ROOT / "assets/js/pvp-usage.js").read_text(encoding="utf-8")
+        block = re.search(r"const deltaLabels = \{(.*?)\n  \};", script, re.S).group(1)
+        labels = {locale: json.loads(row) for locale, row in re.findall(r"^\s*(\w+): (\[.*\]),?$", block, re.M)}
+        self.assertEqual(set(labels), {"zh", "en", "th", "jp"})
+        for locale, row in labels.items():
+            self.assertEqual(len(row), len(labels["zh"]), locale)
+            self.assertTrue(all(text.strip() for text in row), locale)
+        for locale in ("en", "th"):
+            self.assertFalse(CJK.search("".join(labels[locale])), locale)
+        zh = labels["zh"]
+        # The help text is composed as date label + separator + loading state.
+        return set(zh) | {zh[5] + zh[6] + zh[7]}
+
     def test_all_static_pages_and_accessible_fields_have_english_entries(self):
         source = self.catalog["zh-Hant"]
         known = set(source.values())
+        delta_labels = self.pvp_delta_labels()
         misses = []
         count = 0
         pages = list(ROOT.rglob("*.html"))
@@ -101,6 +116,9 @@ class UITests(unittest.TestCase):
             pwa = json.loads((ROOT / "assets/locales/pwa.json").read_text(encoding="utf-8"))
             page_source = {**page_source, **pwa["zh-Hant"]}
             page_known |= set(pwa["zh-Hant"].values())
+            if page.relative_to(ROOT).as_posix() == "pvp/usage/index.html":
+                # pvp-usage.js replaces these at runtime in all four languages.
+                page_known |= delta_labels
             for text in parser.texts:
                 count += 1
                 if text not in page_known:

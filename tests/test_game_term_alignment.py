@@ -78,7 +78,9 @@ class GameTermAlignmentTests(unittest.TestCase):
         self.assertEqual(self.rows["CUSTOM:LABYRINTH_ARTIFACT_NAME_df_atkrge"]["en"], "Heavy Boomerang")
         self.assertEqual(self.rows["CUSTOM:LABYRINTH_ARTIFACT_NAME_bf_redmg"]["en"], "Divine Mirror")
         artifacts = json.loads((ROOT / "res/v2/labyrinth-artifacts.json").read_text())["artifacts"]
-        self.assertEqual(len(artifacts), 55)
+        # Game updates add artifacts; the 55 audited ones are the minimum.
+        self.assertGreaterEqual(len(artifacts), 55)
+        self.assertEqual(len(artifacts), len({(a["artifactCode"], a["grade"]) for a in artifacts}))
         self.assertTrue(all(a["grade"] in {"A", "B", "C"} and a["pointsByTarget"] and a["effect"] for a in artifacts))
 
     def test_all_authored_inputs_are_complete_unique_five_column_rows(self):

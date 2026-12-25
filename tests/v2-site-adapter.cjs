@@ -74,7 +74,17 @@ const load=n=>JSON.parse(fs.readFileSync(path.join(root,'res/v2',n+'.json'),'utf
    }
    if(name==='projectile_data.json') {assert.equal(result.unitCount,Object.keys(load('projectiles').units).length);assert.equal(result.units['g001-ssonya'].normal.start.x,270);}
    if(name==='困難關卡生產線.json') {assert.equal(Object.keys(result).length,240);assert.equal(result['困難關卡1關']['敵人生產線']['遊戲開始後0秒'][0]['詳細資訊']['體力'],116301155);}
-   if(name==='迷宮關卡生產線.json') {assert.equal(Object.keys(result).length,40);assert.equal(Object.keys(result['1-1']).length,6);}
+   if(name==='迷宮關卡生產線.json') {
+    // Labyrinth maps grow with game updates, so compare with the published source.
+    const source=load('stages/labyrinth');
+    const {_maps,...tiles}=result;
+    assert.ok(source.maps.length>0);assert.deepEqual(_maps,source.maps);
+    const difficulties={};
+    for(const stage of source.stages)(difficulties[stage.tileCode||stage.tile] ||= new Set()).add('等級'+stage.difficulty);
+    assert.ok(Object.keys(difficulties).length>=40,'labyrinth tiles must not disappear');
+    assert.deepEqual(Object.keys(tiles).sort(),Object.keys(difficulties).sort());
+    for(const [tile,levels] of Object.entries(difficulties))assert.deepEqual(Object.keys(tiles[tile]).sort(),[...levels].sort(),'labyrinth difficulties '+tile);
+   }
   }
   const words=await (await win.fetch('https://test.invalid/assets/locales/ui.json')).json();
   assert.ok(words[locale]);

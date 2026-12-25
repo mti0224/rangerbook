@@ -43,20 +43,23 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
       await page.goto(base+pathname,{waitUntil:"domcontentloaded",timeout:20000});
       const sidebar=page.locator(".gt-sidebar");
       await sidebar.waitFor({state:"attached"});
-      const nav=await page.locator(".gt-sidebar-nav > a, .gt-sidebar-nav > .gt-nav-group > .gt-nav-hub").allTextContents();
-      // One shared sidebar nav. The admin shortcut follows Sponsor directly,
-      // while the bottom footer is decorative only.
-      const about=nav.indexOf("關於本站");
-      assert.ok(about>=0,"missing About");
-      assert.equal(nav[about+1],"贊助",pathname+" sponsor must follow About");
+      // The sidebar ends with the personal group, then the "more" group that
+      // holds About and Sponsor. The bottom footer is decorative only.
+      const groups=page.locator(".gt-sidebar-nav > .gt-user-navigation");
+      assert.deepEqual(await groups.locator(".gt-sidebar-label").evaluateAll(labels=>labels.map(label=>label.dataset.i18n)),
+        ["member.user","nav.moreSection"],pathname+" sidebar groups");
+      const personal=groups.nth(0);
+      assert.deepEqual(await groups.nth(1).locator("a").evaluateAll(links=>links.map(link=>link.dataset.i18n)),
+        ["nav.about","nav.sponsor"],pathname+" sponsor must follow About");
       const sponsor=page.locator('.gt-sidebar a[href$="/sponsor/"]');
       assert.equal(await sponsor.count(),1,pathname+" sponsor should not duplicate");
       const admin=page.locator(".gt-sidebar-admin-entry");
       await admin.waitFor({state:"attached"});
       assert.equal(await admin.getAttribute("href"),"/admin/");
-      assert.equal(await page.locator('.gt-user-navigation a[href$="/admin/"]').getAttribute("href"),"/admin/");
+      assert.equal(await personal.locator('a[href$="/admin/"]').getAttribute("href"),"/admin/");
       assert.equal(await page.locator(".gt-sidebar-bottom a").count(),0);
-      assert.equal(await page.locator(".gt-user-navigation > a").count(),4);
+      assert.deepEqual(await personal.locator("a").evaluateAll(links=>links.map(link=>link.dataset.i18n)),
+        ["nav.teamAnalysis","nav.teamSimulator","member.security","nav.admin"]);
       if(["admin","super_admin"].includes(role)){
         await admin.waitFor({state:"visible",timeout:10000});
         assert.equal(await admin.isVisible(),true,pathname+" "+role);
