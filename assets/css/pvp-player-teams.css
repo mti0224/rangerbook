@@ -425,8 +425,72 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
 }
 
 @media (max-width: 560px) {
-  .pvp-player-team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Five Rangers per line, so a ten-Ranger team fits on one phone screen. */
+  .pvp-player-team-pane {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .pvp-player-team-grid,
+  .pvp-player-team-grid:has(> .pvp-player-unit-button--level) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.3rem;
+  }
+
+  /* The empty message uses the whole line, not one narrow column. */
+  .pvp-player-team-grid > :not(.pvp-player-unit-button) {
+    grid-column: 1 / -1;
+  }
+
+  .pvp-player-team-grid > .pvp-player-unit-button {
+    position: relative;
+    grid-template-rows: auto auto 0.95rem;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0.3rem 0.15rem;
+    border-radius: 0.6rem;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-image-wrap {
+    width: 100%;
+    height: auto;
+    --element-icon-size: 0.95rem;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-image-wrap > .ranger-element-icon {
+    transform: translate(-12%, 22%);
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-talent-corner {
+    top: 0;
+    right: 0;
+    width: 38%;
+    height: auto;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-equipment-row {
+    width: 100%;
+    gap: 0.08rem;
+    padding-top: 0.15rem;
+  }
+
+  /* Names stay available to screen readers and in the detail panel. */
+  .pvp-player-team-grid .pvp-player-unit-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pvp-player-team-grid .guildwar-unit-name-line {
+    display: contents;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-level {
+    grid-row: 3;
+    font-size: 0.68rem;
   }
 
   .pvp-player-team-toolbar,

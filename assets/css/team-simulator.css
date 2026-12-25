@@ -144,3 +144,7 @@ body.gt-app .ts-team { display:grid; gap:.45rem; padding:.7rem; border:1px solid
   .ts-stats { grid-template-columns:minmax(0,1fr); }
   .ts-picker-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+@media (max-width:560px) {
+  .team-simulator .pvp-player-team-grid:has(> .pvp-player-unit-button--level) { grid-auto-rows:auto; }
+  body.gt-app .ts-empty-slot { min-height:6.2rem; font-size:.68rem; }
+}
