@@ -14,9 +14,9 @@
     "gear-upgrade-levels.css",
     "gear-detail-level-controls-only.css",
     "gear-advanced-divider-width.css",
-    "gear-skillplus-ranger-filters.css?v=20260731-2"
+    "gear-skillplus-ranger-filters.css?v=20261225-gear-stars2"
   ];
-  const SCRIPTS = ["gear-detail.js?v=20261225-gear-stars1", "gear-page-mode.js?v=20261013-v2.5"];
+  const SCRIPTS = ["gear-detail.js?v=20261225-gear-stars2", "gear-page-mode.js?v=20261013-v2.5"];
 
   const UNIT_ICONS = "ranger-unit-icons.js?v=20261225-gear-icons";
 

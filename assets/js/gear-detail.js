@@ -51,10 +51,6 @@
       ?? gear?.gearType;
   }
 
-  function getGearTypeLabel(gear) {
-    return scalarText(getGearTypeValue(gear));
-  }
-
   function getGearStar(gear) {
     return scalarText(gear?.["裝備星級"] || gear?.["星數"] || gear?.star);
   }
@@ -399,8 +395,7 @@
   function similarCard(gear) {
     const id = getId(gear);
     const name = localGearName(gear);
-    const tags = [getGearStar(gear) ? localText(`${getGearStar(gear)}星`) : "", localText(getGearTypeLabel(gear))].filter(Boolean).join(" / ");
-    return `<a class="gear-similar-card" href="${ROOT}gear/${encodeURIComponent(id)}" title="${escapeHtml(name)}" data-gear-id="${escapeHtml(id)}"><img src="${GEAR_ICON(id)}" alt="${escapeHtml(name)}" loading="lazy"><span class="gear-similar-name">${escapeHtml(name)}</span><span class="gear-similar-tags">${escapeHtml(tags)}</span></a>`;
+    return `<a class="gear-similar-card" href="${ROOT}gear/${encodeURIComponent(id)}" title="${escapeHtml(name)}" data-gear-id="${escapeHtml(id)}"><span class="gear-similar-thumb"><img src="${GEAR_ICON(id)}" alt="${escapeHtml(name)}" loading="lazy">${starBadge(gear)}</span><span class="gear-similar-name">${escapeHtml(name)}</span></a>`;
   }
 
   function renderSimilarSection(gear, id, allGear, isPublicGear) {
@@ -539,6 +534,8 @@
   document.addEventListener("error", (event) => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement) || !image.closest("#gearModalContent")) return;
+    // A missing star badge must not remove the equipment it belongs to.
+    if (image.closest(".gear-star-badge")) return;
 
     const similarCardElement = image.closest(".gear-similar-card");
     if (similarCardElement) {
