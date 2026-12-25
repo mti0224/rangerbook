@@ -8,14 +8,22 @@ html[data-theme="dark"]{
 }
 .pvp-history-page{max-width:1280px}
 .pvp-history-controls{display:grid;grid-template-columns:180px 160px minmax(240px,1fr) auto;gap:14px;align-items:end;margin:24px 0;padding:18px;border:1px solid var(--line,#dfe3e8);border-radius:16px;background:var(--panel,#fff);color:var(--text,#1f2937);box-shadow:var(--shadow,0 14px 40px rgba(15,23,42,.08))}
-.pvp-history-controls label{display:grid;gap:7px;color:var(--muted,#65717d);font-weight:700}
-.pvp-history-controls input,.pvp-history-controls select,.pvp-history-controls button{min-height:44px;border:1px solid var(--line,#cfd6dd);border-radius:10px;background:var(--panel,#fff);color:var(--text,#1f2937);padding:0 12px;font:inherit}
+.pvp-history-controls :is(label,.pvp-history-search){display:grid;gap:7px;color:var(--muted,#65717d);font-weight:700}
+.pvp-history-controls input,.pvp-history-controls select,.pvp-history-controls>button{min-height:44px;border:1px solid var(--line,#cfd6dd);border-radius:10px;background:var(--panel,#fff);color:var(--text,#1f2937);padding:0 12px;font:inherit}
 .pvp-history-controls input::placeholder{color:var(--muted,#65717d)}
 .pvp-history-search{grid-template-columns:minmax(0,1fr) minmax(180px,1fr)}
-.pvp-history-search input{grid-column:1/-1}
-.pvp-history-controls button{cursor:pointer;font-weight:800;padding:0 20px;background:var(--primary,#2563eb);color:#fff}
+.pvp-history-search{position:relative;font-size:.85rem}
+html[data-theme="dark"] #pvpHistoryRangerCaption{color:var(--text)}
+.pvp-history-search :is(span:first-child,input){grid-column:1/-1}
+/* Cropped portraits are larger than the ability icons, so faces stay recognisable. */
+body.gt-app .pvp-history-search .filter-select-button{grid-column:1/-1;padding-block:.25rem}
+html[data-theme="dark"] body.gt-app .pvp-history-search .filter-select-button{background-color:var(--gt-inset)}
+.pvp-history-search .filter-select-icon{flex-basis:2.4rem;width:2.4rem;height:2.5rem}
+.pvp-history-search .filter-select-button .filter-select-icon{flex-basis:1.9rem;width:1.9rem;height:2rem}
+.pvp-history-search .filter-select-list{margin-top:0}
+.pvp-history-controls>button{cursor:pointer;font-weight:800;padding:0 20px;background:var(--primary,#2563eb);color:#fff}
 @media (hover: hover) and (pointer: fine) {
-  .pvp-history-controls button:hover{background:var(--primary-dark,#1d4ed8);color:#fff}
+  .pvp-history-controls>button:hover{background:var(--primary-dark,#1d4ed8);color:#fff}
 }
 .pvp-history-selected{display:flex;flex-wrap:wrap;gap:10px;min-height:40px;margin-bottom:10px}
 .pvp-history-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line,#d7dde3);border-radius:999px;padding:7px 10px;background:var(--panel,#fff);color:var(--text,#1f2937);box-shadow:0 4px 14px rgba(15,23,42,.06)}

@@ -6,6 +6,10 @@ on:
       - "pvp/leaderboard/**"
       - "pvp/search/**"
       - "pvp/usage/**"
+      - "pvp/usage-history/**"
+      - "assets/js/filter-select.js"
+      - "assets/css/pvp-usage-history.css"
+      - "tests/pvp-history-search.cjs"
       - "guildwar/**"
       - "assets/js/pvp-*.js"
       - "assets/js/ranger-unit-icons.js"
@@ -67,6 +71,7 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
           node tests/ranger-unit-icons.cjs
+          node tests/pvp-history-search.cjs
           node tests/player-equipment-values.cjs
           node tests/team-analysis-browser.cjs
           QA_TOUCH=1 QA_LOCALE=en node tests/team-analysis-browser.cjs

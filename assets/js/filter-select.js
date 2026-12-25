@@ -6,7 +6,9 @@
   const t=(key,fallback)=>window.RangerbookI18n?.t(key,fallback) || fallback;
 
   // iconUrl(value) returns an image URL, or "" to reserve an empty icon slot.
-  function enhance(select,{iconUrl}={}) {
+  // searchField uses a search input already on the page instead of one inside the list. Its text
+  // stays after closing, and typing also selects the first match.
+  function enhance(select,{iconUrl,searchField}={}) {
     if(!select)return null;
     const field=select.parentElement,caption=field.querySelector('span');
     const id=select.id,node=(tag,className,attributes={})=>{
@@ -17,11 +19,13 @@
     caption.id=id+'Caption';
     const button=node('button','filter-select-button',{type:'button',id:id+'Button','aria-haspopup':'listbox','aria-expanded':'false','aria-labelledby':caption.id+' '+id+'Button'});
     const panel=node('div','filter-select-panel');
-    const search=node('input','filter-select-search',{type:'search',role:'combobox',autocomplete:'off',enterkeyhint:'search','aria-autocomplete':'list','aria-expanded':'true','aria-controls':id+'List'});
+    const search=searchField || node('input','filter-select-search',{type:'search'});
+    const searchAttributes={role:'combobox',autocomplete:'off',enterkeyhint:'search','aria-autocomplete':'list','aria-expanded':String(!searchField),'aria-controls':id+'List'};
+    for(const name in searchAttributes)search.setAttribute(name,searchAttributes[name]);
     const list=node('ul','filter-select-list',{id:id+'List',role:'listbox','aria-labelledby':caption.id});
     const empty=node('p','filter-select-empty',{role:'status'});
     panel.hidden=true;
-    panel.append(search,list,empty);
+    panel.append(...(searchField ? [] : [search]),list,empty);
     field.classList.add('filter-select-field');
     select.hidden=true;
     select.after(button,panel);
@@ -29,7 +33,7 @@
 
     function content(option) {
       const label=node('div','filter-select-text');
-      label.textContent=option?.textContent || '';
+      label.textContent=option ? option.textContent : searchField && select.options.length ? t('site.filter.noMatch','沒有符合的項目。') : '';
       const parts=[label];
       if(iconUrl && option?.value) {
         const url=iconUrl(option.value),icon=node(url?'img':'i','filter-select-icon');
@@ -55,18 +59,25 @@
         else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=bottom-list.clientHeight;
       } else search.removeAttribute('aria-activedescendant');
     }
+    const searchWords=()=>search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    function matches(label,value,words) {
+      // The original value also matches, so Chinese terms work in every language.
+      const text=(label+' '+value).toLowerCase();
+      return !words.length || (!!value && words.every(word=>text.includes(word)));
+    }
     function filter() {
-      const words=search.value.toLowerCase().split(/\s+/).filter(Boolean);
-      for(const item of list.children) {
-        // The original value also matches, so Chinese terms work in every language.
-        const text=(item.textContent+' '+item.dataset.value).toLowerCase();
-        item.hidden=words.length>0 && (!item.dataset.value || !words.every(word=>text.includes(word)));
-      }
+      const words=searchWords();
+      for(const item of list.children)item.hidden=!matches(item.textContent,item.dataset.value,words);
       const items=visible();
       empty.hidden=items.length>0;
       list.hidden=!items.length;
       list.scrollTop=0;
       activate(words.length ? items[0] : items.find(item=>item.dataset.value===select.value));
+    }
+    // With a search field on the page, the choice always agrees with the text shown there.
+    function follow(first) {
+      const words=searchWords(),fits=option=>option && matches(option.textContent,option.value,words);
+      if(first || !fits(select.selectedOptions[0]))select.selectedIndex=[...select.options].findIndex(fits);
     }
     function sync() {
       button.replaceChildren(...content(select.selectedOptions[0]));
@@ -84,9 +95,12 @@
     }
     function open(typing) {
       if(panel.hidden) {
-        search.value='';
-        search.placeholder=t('member.search','搜尋');
-        search.setAttribute('aria-label',search.placeholder);
+        if(searchField)search.setAttribute('aria-expanded','true');
+        else {
+          search.value='';
+          search.placeholder=t('member.search','搜尋');
+          search.setAttribute('aria-label',search.placeholder);
+        }
         empty.textContent=t('site.filter.noMatch','沒有符合的項目。');
         panel.hidden=false;
         button.setAttribute('aria-expanded','true');
@@ -103,7 +117,10 @@
       panel.hidden=true;
       button.setAttribute('aria-expanded','false');
       list.replaceChildren();
-      search.value='';
+      if(searchField) {
+        search.setAttribute('aria-expanded','false');
+        search.removeAttribute('aria-activedescendant');
+      } else search.value='';
       active=null;
       if(refocus)button.focus({preventScroll:true});
     }
@@ -119,9 +136,19 @@
     button.addEventListener('keydown',event=>{
       if(event.key==='ArrowDown' || event.key==='ArrowUp'){event.preventDefault();open(true);}
     });
-    search.addEventListener('input',filter);
+    search.addEventListener('input',()=>{
+      if(!searchField)return filter();
+      follow(true);
+      sync();
+      open(true);
+    });
+    if(searchField)search.addEventListener('click',()=>open(true));
     search.addEventListener('keydown',event=>{
       if(event.isComposing)return; // Enter and arrows belong to the input method.
+      if(panel.hidden) {
+        if(event.key==='ArrowDown' || event.key==='ArrowUp'){event.preventDefault();open(true);}
+        return;
+      }
       const items=visible(),index=items.indexOf(active);
       if(event.key==='ArrowDown')activate(items[Math.min(index+1,items.length-1)]);
       else if(event.key==='ArrowUp')activate(items[Math.max(index-1,0)]);
@@ -141,7 +168,7 @@
     document.addEventListener('pointerdown',event=>{if(!field.contains(event.target))close();});
     select.addEventListener('change',sync);
     // Options arrive with the data and are translated afterwards.
-    new MutationObserver(sync).observe(select,{childList:true,characterData:true,subtree:true});
+    new MutationObserver(()=>{if(searchField)follow();sync();}).observe(select,{childList:true,characterData:true,subtree:true});
     sync();
     return {sync};
   }
