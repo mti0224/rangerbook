@@ -30,7 +30,7 @@ export async function buildSearch(root, write) {
         return keys.get(value);
       };
       for(const row of records)row.fields=row.fields.map(token);
-      canonical={schemaVersion:2,words,records};
+      canonical={schemaVersion:2,words,records,abilityIcons:env.module.exports.abilityIcons(rows)};
       await write('search',canonical);
     }
     if(locale!=='zh_TW') {

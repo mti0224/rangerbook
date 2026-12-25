@@ -11,6 +11,8 @@ on:
       - 'tests/loading-performance.cjs'
       - 'tests/talent-adapter.cjs'
       - 'tests/ranger-multiselect.cjs'
+      - 'tests/ranger-filter-select.cjs'
+      - 'assets/js/filter-select.js'
       - 'tests/ranger-level-slider.cjs'
       - 'assets/css/ranger-level-slider.css'
       - 'tests/filter-style-consistency.cjs'
@@ -37,6 +39,7 @@ jobs:
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - run: node tests/loading-performance.cjs
       - run: node tests/ranger-multiselect.cjs
+      - run: node tests/ranger-filter-select.cjs
       - run: node tests/ranger-level-slider.cjs
       - run: node tests/filter-style-consistency.cjs
       - name: Save icon filter screenshots

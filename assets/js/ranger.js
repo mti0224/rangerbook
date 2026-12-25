@@ -62,6 +62,7 @@
     preview: false,
     page: 1,
     pageSize: 60,
+    abilityIcons: {},
     animationIndexPromise: null,
     animationMetaCache: new Map(),
     selectedLevels: new Map()
@@ -271,6 +272,13 @@
     return allAbilities(ranger).map((ability) => ability.name).filter((value) => !isNone(value));
   }
 
+  // Filter options are ability names; a few names cover several codes, so the first icon wins.
+  function abilityIconMap(rangers) {
+    const icons={};
+    for(const {name,icon} of rangers.flatMap(allAbilities))if(icon && !icons[name])icons[name]=icon;
+    return icons;
+  }
+
   function talentSearchCategories(ranger) {
     const talents=ranger?.["才能"];
     const mains=[talents?.["主要才能"],talents?.["主要才能2"]].filter(Boolean);
@@ -320,6 +328,7 @@
         skills:skillEffects(ranger),abilities:abilityFilterValues(ranger),
         talent:talentSearchCategories(ranger),hasTalent:!isNone(ranger["才能"])}));
     };
+    module.exports.abilityIcons = abilityIconMap;
     return;
   }
 
@@ -333,6 +342,7 @@
       if(!record)throw Error("Missing Ranger search record");
       return {...row,record,search:searchText(getName(row.ranger))+" "+record.fields.map(i=>words[i]).join(" ")};
     });
+    state.abilityIcons=index.abilityIcons || {};
     fillSelect(els.skillEffect,rows.flatMap(x=>x.record.skills),"技能效果");
     fillSelect(els.abilityEffect,rows.flatMap(x=>x.record.abilities),"能力");
     fillSelect(els.talentCondition,rows.flatMap(x=>x.record.talent.conditions),"才能條件");
@@ -1088,6 +1098,12 @@
 
   function setupEvents() {
     if (!isDetailPage) {
+      const pickers = [
+        window.RangerbookFilterSelect?.enhance(els.skillEffect),
+        window.RangerbookFilterSelect?.enhance(els.abilityEffect, {
+          iconUrl: (name) => state.abilityIcons[name] ? ABILITY_ICON(state.abilityIcons[name]) : ""
+        })
+      ];
       [els.search, els.special, els.skillEffect, els.abilityEffect, els.talentCondition, els.talentEffect]
         .forEach((element) => {
           element?.addEventListener("input", applyFilters);
@@ -1104,6 +1120,7 @@
         [els.star,els.type,els.element].forEach(group=>{
           group?.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=false;});
         });
+        pickers.forEach((picker) => picker?.sync());
         applyFilters();
       });
       els.advancedToggle?.addEventListener("click", () => {
@@ -1167,6 +1184,7 @@
       fillChecks(els.star, state.rows.map((row) => row.ranger["Ranger星數"]));
       fillChecks(els.type, state.rows.map((row) => row.ranger["類型"]));
       fillChecks(els.element, state.rows.map((row) => row.ranger["屬性"]));
+      state.abilityIcons = abilityIconMap(state.rows.map((row) => row.ranger));
       fillSelect(els.skillEffect, state.rows.flatMap((row) => skillEffects(row.ranger)), "技能效果");
       fillSelect(els.abilityEffect, state.rows.flatMap((row) => abilityFilterValues(row.ranger)), "能力");
       fillSelect(els.talentCondition, state.rows.flatMap((row) => talentSearchCategories(row.ranger).conditions), "才能條件");
