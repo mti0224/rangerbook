@@ -901,17 +901,16 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
 .admin-account-toolbar input,.admin-account-toolbar select { width:100%; min-width:0; box-sizing:border-box; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--panel); color:var(--text); font:inherit; }
 .admin-account-list-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:12px; margin-top:24px; }
 .admin-account-list-heading h3 { margin:0; }
-.admin-text-button { border:0; background:transparent; color:var(--text); text-decoration:underline; text-underline-offset:3px; font:inherit; padding:8px; margin-right:-8px; cursor:pointer; }
+.admin-text-button { border:0; background:transparent; color:var(--text); text-decoration:underline; text-underline-offset:3px; font:inherit; padding:8px; cursor:pointer; }
 @media (hover: hover) and (pointer: fine) {
   .admin-text-button:hover { background:var(--gt-control-hover); }
 }
 #superAdminPanel .admin-user-list { display:block; }
-/* Columns fit their content, so spare width never pushes later columns out of view. */
-.admin-account-table { width:max-content; min-width:100%; border-collapse:collapse; text-align:left; font-size:.88rem; }
+.admin-account-table { width:100%; min-width:1100px; border-collapse:collapse; text-align:left; font-size:.88rem; }
 .admin-account-table th,.admin-account-table td { padding:14px 12px; border-bottom:1px solid var(--line); white-space:nowrap; overflow-wrap:normal; word-break:normal; }
 .admin-account-table thead th { color:var(--muted); font-weight:700; background:var(--soft); }
 #superAdminPanel .admin-account-table .admin-user-row { display:table-row; border:0; border-radius:0; background:transparent; }
-.admin-account-table tbody th { font-weight:700; }
+.admin-account-table tbody th { font-weight:700; min-width:140px; }
 @media (hover: hover) and (pointer: fine) {
   .admin-account-table tbody tr:hover { background:var(--soft); }
 }
@@ -920,7 +919,8 @@ html[data-theme="dark"] .admin-user-actions .admin-overflow-menu .danger {
 .admin-account-actions { width:44px; text-align:center; }
 .admin-account-actions .admin-overflow-trigger { margin:auto; background:transparent; }
 .admin-account-actions .admin-locked-note { display:inline-block; width:42px; }
-.admin-account-menu { position:fixed; inset:auto; margin:0; box-sizing:border-box; width:max-content; min-width:220px; max-width:calc(100vw - 16px); max-height:calc(100dvh - 16px); overflow-y:auto; color:var(--text); }
+/* Browsers give popovers height:fit-content, which Safari fills to max-height; auto keeps the content height. */
+.admin-account-menu { position:fixed; inset:auto; height:auto; text-align:left; margin:0; box-sizing:border-box; width:max-content; min-width:220px; max-width:calc(100vw - 16px); max-height:calc(100dvh - 16px); overflow-y:auto; color:var(--text); }
 .admin-overflow:not([open]) .admin-account-menu { display:none; }
 #superAdminPanel .admin-account-menu .admin-role-control { display:grid; justify-content:stretch; gap:6px; padding:8px 10px; font-size:.8rem; }
 .admin-account-menu select { width:100%; min-width:0; }

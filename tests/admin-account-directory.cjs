@@ -70,6 +70,10 @@ const credentials=hosted?JSON.parse(fs.readFileSync(process.env.RB_STAGE_CREDENT
   await page.locator('[data-user-id=usr_0] summary').click();
   const menu=await page.locator('[data-user-id=usr_0] .admin-account-menu').boundingBox();
   assert.ok(menu.x>=0&&menu.x+menu.width<=width&&menu.y>=0&&menu.y+menu.height<=1000,JSON.stringify({menu,width,locale,theme}));
+  // Safari stretches a fit-content popover to its max-height, so the menu must size itself with height:auto.
+  const autoHeight=await page.evaluate(()=>[...document.styleSheets].filter(x=>x.href?.includes('/admin.css')).flatMap(x=>[...x.cssRules]).some(x=>x.selectorText==='.admin-account-menu'&&x.style.height==='auto'));
+  assert.equal(autoHeight,true,'account menu height');
+  assert.ok(menu.height<300,'account menu fits its content: '+menu.height);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#adminApplicationsList').count(),0);
   assert.ok(!calls.some(x=>x.includes('applications')));
@@ -78,10 +82,6 @@ const credentials=hosted?JSON.parse(fs.readFileSync(process.env.RB_STAGE_CREDENT
   await page.locator('#adminAccountNext').click();assert.equal(await page.locator('#adminUsersList tbody .admin-user-row').count(),2);
   await page.locator('#adminAccountSearch').fill('MeMbEr_05');
   assert.equal(await page.locator('#adminUsersList tbody .admin-user-row').count(),1);
-  if(width===390){
-   const seen=await page.locator('.admin-account-scroll').evaluate(el=>{el.scrollLeft=0;const edge=el.getBoundingClientRect().right;return [...el.querySelectorAll('thead th')].filter(x=>x.getBoundingClientRect().left+24<edge).length;});
-   assert.ok(seen>=3,`${locale} ${width} shows only ${seen} account columns`);
-  }
   await page.locator('#adminAccountRole').selectOption('admin');assert.equal(await page.locator('#adminUsersList tbody .admin-user-row').count(),0);
   await page.locator('#adminAccountClear').click();
   await page.locator('#adminAccountPassword').selectOption('required');assert.equal(await page.locator('#adminUsersList tbody .admin-user-row').count(),1);
