@@ -85,6 +85,11 @@ async function style(page,selector,properties) {
   await gear.locator('#gearResetBtn').click();
   assert.ok(await gear.locator('#gearBasicModeOr').evaluate(el=>el.classList.contains('active')));
   await gear.locator('#gearBasicDisplayLevel label:has(input[value="5"])').click();
+  // Spec+ has another translation for this same Chinese name, which must not leave Skill+ in Chinese.
+  const splash=gear.locator('#gearSkillPlusFilter input[value="普通攻擊變為範圍攻擊"]');
+  const splashName={'zh-Hant':'普通攻擊變為範圍攻擊',en:'Change to Area Attack',th:'เปลี่ยนเป็นการโจมตีแบบพื้นที่',jp:'範囲攻撃に変更'}[locale];
+  await gear.waitForFunction(name=>{const input=document.querySelector('#gearSkillPlusFilter input[value="普通攻擊變為範圍攻擊"]');return input?.closest('label').textContent.trim()===name},splashName);
+  await splash.check();const splashCount=await count();assert.ok(splashCount>0 && splashCount<baseline);await splash.uncheck();
   await gear.locator('#gearSkillPlusFilter input').first().check();assert.ok(await count()<baseline);
   await gear.locator('#gearTriggerAttrFilter input').first().check();
   await gear.locator('#gearResetBtn').click();

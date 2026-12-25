@@ -52,7 +52,9 @@ const fixtures = {
         assert.equal(await option.getAttribute('value'), '');
       }
       // Nonempty option values stay canonical and still filter the real records.
-      await page.locator('#abilityEffectFilter').selectOption({index:1});
+      await page.locator('#abilityEffectFilterButton').click();
+      await page.locator('#abilityEffectFilterList [role="option"]').nth(1).click();
+      assert.notEqual(await page.locator('#abilityEffectFilter').inputValue(), '');
       assert.ok(await page.locator('.ranger-card').count() > 0);
       await go('/ranger/ranger/?detail=u1626u-cony');
       await page.locator('.ranger-level-range').waitFor();
