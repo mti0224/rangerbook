@@ -276,3 +276,23 @@ def test_stage_transport_factory_cannot_start_with_production_environment(monkey
     monkeypatch.delenv('RANGERBOOK_STAGE', raising=False)
     with pytest.raises(RuntimeError, match='isolated'):
         create_app()
+
+
+def test_site_mail_limit_allows_500_per_rolling_day(tmp_path):
+    import time
+
+    member = Membership.__new__(Membership)
+    member.mail_ready = lambda: True
+    member.seal = lambda value: value
+    member.frontend = 'https://rangerbook.warmycat.com'
+    con = sqlite3.connect(tmp_path / 'limit.db')
+    con.execute("CREATE TABLE member_outbox (id TEXT PRIMARY KEY, payload TEXT NOT NULL, next_attempt REAL NOT NULL, status TEXT NOT NULL DEFAULT 'sent')")
+    now = time.time()
+    con.executemany('INSERT INTO member_outbox(id,payload,next_attempt) VALUES (?,?,?)',
+                    [(f'recent-{i}', '', now - 60) for i in range(499)] +
+                    [(f'old-{i}', '', now - 86500) for i in range(50)])
+    member.queue(con, 'member@example.test', 'verify', 'token')
+    with pytest.raises(HTTPException) as error:
+        member.queue(con, 'member@example.test', 'verify', 'token')
+    assert error.value.status_code == 429
+    assert con.execute('SELECT COUNT(*) FROM member_outbox').fetchone()[0] == 550
