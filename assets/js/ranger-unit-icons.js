@@ -41,25 +41,24 @@
     } else if (kind === "element") {
       content = icon("element", value);
       if (["NONE", "無", "無屬性"].includes(code)) {
-        content = symbol("neutral", label || window.RangerbookI18n?.uiText("無") || "無");
+        content = neutralSymbol(label || window.RangerbookI18n?.uiText("無") || "無");
       }
     } else if (kind === "type") {
       content = icon("type", value);
     } else if (kind === "gear") {
-      const slots = {WEAPON:"weapon", ARMOR:"armor", ACC:"accessory", "武器":"weapon", "防具":"armor", "飾品":"accessory"};
-      const name = slots[code];
-      if (name) content = symbol(name, label || window.RangerbookI18n?.t("tag."+name,raw) || raw);
+      const slots = {WEAPON:"weapon", ARMOR:"armor", ACC:"acc", "武器":"weapon", "防具":"armor", "飾品":"acc"};
+      const slot = slots[code];
+      if (slot) {
+        const key = "tag." + (slot === "acc" ? "accessory" : slot);
+        const description = label || window.RangerbookI18n?.t(key, raw) || raw;
+        const src = new URL("main_icon/gear_main_slot_icon_" + slot + "_on.png", base);
+        content = `<img class="gear-slot-icon" src="${src.href}" alt="${escape(description)}" title="${escape(description)}" data-unit-icon-label="${key}" decoding="async">`;
+      }
     }
     return content ? `<span class="ranger-category-icon">${content}</span>` : escape(label || raw);
   }
-  function symbol(name, label) {
-    const shapes = {
-      neutral:'<circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/>',
-      weapon:'<path d="m14 3 7 0 0 7-11 11-7-7 11-11ZM3 21l5-5M5 12l7 7M14 6l4 4"/>',
-      armor:'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/>',
-      accessory:'<circle cx="12" cy="15" r="6"/><path d="m8 5 4-3 4 3-4 5-4-5ZM8 5h8"/>'
-    };
-    return `<svg class="ranger-category-symbol" viewBox="0 0 24 24" role="img" aria-label="${escape(label)}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>${escape(label)}</title>${shapes[name]}</svg>`;
+  function neutralSymbol(label) {
+    return `<svg class="ranger-category-symbol" viewBox="0 0 24 24" role="img" aria-label="${escape(label)}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>${escape(label)}</title><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg>`;
   }
   function stats(attack, hp, minerals, detail = false) {
     const format = value => value === undefined || value === null || !Number.isFinite(Number(value)) ? "—" : Number(value).toLocaleString("zh-Hant", {maximumFractionDigits:2});

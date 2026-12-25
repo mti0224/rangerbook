@@ -45,7 +45,15 @@ async function style(page,selector,properties) {
    }
   }
   assert.equal(await ranger.locator('#elementFilter label:has(input[value="無"]) svg[role="img"]').count(),1,'Neutral remains a selectable icon');
-  assert.equal(await gear.locator('#gearTypeFilter svg[role="img"]').count(),3,'All equipment slots have icons');
+  const slots=gear.locator('#gearTypeFilter label');
+  assert.equal(await slots.count(),3);
+  for(const [value,slot] of [['武器','weapon'],['防具','armor'],['飾品','acc']]) {
+   const choice=slots.filter({has:gear.locator('input[value="'+value+'"]')});
+   const image=choice.locator('img.gear-slot-icon');
+   assert.equal(await image.getAttribute('src'),base+'/assets/main_icon/gear_main_slot_icon_'+slot+'_on.png');
+   assert.equal(await image.getAttribute('alt'),await choice.getAttribute('title'));
+   assert.deepEqual(await image.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[82,82]);
+  }
   fs.mkdirSync(path.join(root,'artifacts/filter-icons'),{recursive:true});
   const count=async()=>Number((await gear.locator('#gearResultCount').innerText()).replace(/,/g,''));
   const baseline=await count();assert.ok(baseline>0);
