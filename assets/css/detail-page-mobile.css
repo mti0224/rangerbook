@@ -469,6 +469,9 @@ html[data-theme="dark"] body.gt-app { --detail-tab-bg: #47cbbb; --detail-tab-tex
     padding: 4px 28px 4px 10px;
     font-size: 13px;
   }
+  html[data-theme="dark"] body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters .filter-select-button {
+    background-color: var(--gt-inset); /* Same as the level menus on this page. */
+  }
   body.gear-detail-page #gearModalContent .gear-skillplus-ranger-grid {
     grid-template-columns: repeat(5,minmax(0,1fr));
     gap: 6px;
