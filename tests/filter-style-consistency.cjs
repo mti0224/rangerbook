@@ -99,7 +99,7 @@ async function style(page,selector,properties) {
   for(const id of ['bottomPaginationSize','paginationSize']) {
    const size=id==='paginationSize'?'60':'30';
    await gear.locator('#'+id).selectOption(size);
-   await gear.waitForFunction(size=>[...document.querySelectorAll('.ranger-pagination .filter-select-button')].map(el=>el.textContent).join()===size+','+size,size);
+   await gear.waitForFunction(size=>[...document.querySelectorAll('.pagination-bar .filter-select-button')].map(el=>el.textContent).join()===size+','+size,size);
   }
   await stars.nth(0).check();await ranger.locator('#starFilter input').first().check();
   for(const theme of ['light','dark'])for(const width of [1200,768,375]) {
@@ -136,7 +136,7 @@ async function style(page,selector,properties) {
      const text=el.querySelector('span').getBoundingClientRect(),box=el.getBoundingClientRect();return text.top>=box.top-1 && text.bottom<=box.bottom+1;
     }))),`${locale} ${phone}: wrapped names stay inside their own row`);
     if(phone<=720) {
-     const sizes=await gear.locator('.ranger-pagination').evaluateAll(bars=>bars.map(bar=>[...bar.querySelectorAll('.pagination-info,button,.filter-select-button')].map(el=>parseFloat(getComputedStyle(el).fontSize))));
+     const sizes=await gear.locator('.pagination-bar').evaluateAll(bars=>bars.map(bar=>[...bar.querySelectorAll('.pagination-info,button,.filter-select-button')].map(el=>parseFloat(getComputedStyle(el).fontSize))));
      assert.ok(sizes.length===2 && sizes.flat().every(size=>size<=13),'Both Gear page bars use the compact text');
     }
     if(phone!==width)await gear.setViewportSize({width,height:900});

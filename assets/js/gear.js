@@ -378,7 +378,7 @@
     const summaryBar = document.querySelector(".summary-bar");
     const bar = document.createElement("section");
     bar.id = "gearPaginationBar";
-    bar.className = "pagination-bar ranger-pagination";
+    bar.className = "pagination-bar";
     bar.innerHTML = `
       <div class="pagination-info" id="paginationInfo"></div>
       <div class="pagination-actions">

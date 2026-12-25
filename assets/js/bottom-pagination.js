@@ -55,10 +55,10 @@
       scheduleSync();
     });
     getListAnchor(top).insertAdjacentElement("afterend", bar);
-    // Pages with compact page bars (Gear) use the same look for both.
-    const compact = top.classList.contains("ranger-pagination");
-    bar.classList.toggle("ranger-pagination", compact);
-    sizeFace = compact ? window.RangerbookFilterSelect?.face(bar.querySelector("#bottomPaginationSize")) : null;
+    // Both size menus match the text beside them.
+    sizeFace = window.RangerbookFilterSelect?.face(bar.querySelector("#bottomPaginationSize"));
+    const topSize = top.querySelector("#paginationSize");
+    if (topSize && !topSize.closest(".select-face")) window.RangerbookFilterSelect?.face(topSize);
     pagesMarkup = null;
     return bar;
   }

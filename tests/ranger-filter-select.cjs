@@ -101,8 +101,8 @@ const contrast=(a,b)=>{const [x,y]=[luminance(a),luminance(b)].sort((m,n)=>n-m);
   await press(page.locator('#rangerResetBtn'));
   assert.equal(await page.locator('#talentConditionFilter + .filter-select-button').innerText(),await page.locator('#talentConditionFilter').evaluate(el=>el.options[0].textContent),where+': reset updates the face');
   await page.locator('#bottomPaginationSize').selectOption('30');
-  assert.deepEqual(await page.locator('.ranger-pagination .filter-select-button').allInnerTexts(),['30','30'],where+': both page bars stay in step');
-  if(touch)assert.ok(await page.locator('.ranger-pagination').evaluateAll(bars=>bars.length===2 && bars.every(bar=>[...bar.querySelectorAll('.pagination-info,button,.filter-select-button')].every(el=>parseFloat(getComputedStyle(el).fontSize)<=13))),where+': both page bars use the compact text');
+  assert.deepEqual(await page.locator('.pagination-bar .filter-select-button').allInnerTexts(),['30','30'],where+': both page bars stay in step');
+  if(touch)assert.ok(await page.locator('.pagination-bar').evaluateAll(bars=>bars.length===2 && bars.every(bar=>[...bar.querySelectorAll('.pagination-info,button,.filter-select-button')].every(el=>parseFloat(getComputedStyle(el).fontSize)<=13))),where+': both page bars use the compact text');
   for(const width of touch?[320,375,430,720]:[721,768,1024,1200]) {
    await page.setViewportSize({width,height:900});
    for(const id of ['starFilter','typeFilter','elementFilter']) {
