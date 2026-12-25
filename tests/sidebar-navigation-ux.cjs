@@ -62,7 +62,13 @@ const ui = JSON.parse(fs.readFileSync(path.join(__dirname, "../res/v2/locales/ui
       }
       const main = page.locator('.gt-nav-hub[data-i18n="nav.mainstage"]');
       const hard = page.locator('#gt-submenu-mainstage a[href$="/hard/"]');
+      // Stage menus sit behind "More...", which starts collapsed on every page.
+      const more = page.locator('.gt-nav-hub[data-i18n="nav.moreQueries"]');
       assert.equal(await hard.isVisible(), false);
+      assert.equal(await main.isVisible(), false);
+      assert.equal(await more.getAttribute("aria-expanded"), "false");
+      await more.click();
+      assert.equal(await more.getAttribute("aria-expanded"), "true");
       await main.click();
       assert.equal(new URL(page.url()).pathname, "/sponsor/", "first click expands without navigation");
       assert.equal(await main.getAttribute("aria-expanded"), "true");
@@ -87,12 +93,14 @@ const ui = JSON.parse(fs.readFileSync(path.join(__dirname, "../res/v2/locales/ui
       await hard.click();
       await page.waitForURL("**/mainstage/hard/");
       if (width <= 1120) await toggle.click();
-      await page.locator('.gt-nav-hub[data-i18n="nav.mainstage"]').click();
+      if (!(await main.isVisible())) await more.click();
+      await main.click();
       assert.equal(new URL(page.url()).pathname, "/mainstage/hard/");
       assert.equal(await main.getAttribute("aria-expanded"), "false");
       // Repeated clicks and keyboard activation only toggle, never navigate.
       await page.goto(base + "/sponsor/");
       if (width <= 1120) await toggle.click();
+      if (!(await main.isVisible())) await more.click();
       await main.click();
       await main.press("Enter");
       assert.equal(await main.getAttribute("aria-expanded"), "false");

@@ -73,6 +73,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/build-pwa.mjs
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Backend log viewer role and display checks
         run: |

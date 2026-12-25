@@ -247,11 +247,13 @@ test("shared navigation groups personal pages and admin behind a complete AWS se
   assert.match(shell,/credentials: "include"/);
   assert.match(shell,/rangerbook:auth-changed/);
   assert.match(shell,/gtFoot\.className = "gt-sidebar-bottom"/);
-  assert.match(shell,/gtUserGroup\.append\(gtAdminLink\)/);
-  assert.match(shell,/gtNav\.append\(gtUserGroup\)/);
+  assert.match(shell,/gtUserGroup\.append\(accountLink, gtAdminLink\)/);
+  assert.match(shell,/moreSection\.append\(moreLabel, navItems\.get\("about"\), navItems\.get\("sponsor"\)\)/);
+  assert.match(shell,/gtNav\.append\(gtUserGroup, moreSection\)/);
   assert.match(shell,/gtAdminLink\.hidden = !admin/);
-  assert.match(shell,/gtLoginLink/);
-  assert.match(shell,/gtMemberLinks\.forEach\(link=>link\.hidden=!complete\)/);
+  // Visitors reach the login page through the team analysis entry.
+  assert.match(shell,/teamLink\.href = rootPrefix \+ \(complete \? "personal-teams\/" : "login\/"\)/);
+  assert.match(shell,/accountLink\.hidden = !complete/);
   assert.doesNotMatch(shell,/gtFoot\.append\(gtFootCaption, gtAdminLink\)/);
 });
 
