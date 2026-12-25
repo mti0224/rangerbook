@@ -583,7 +583,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   const pvpRecordLink = document.createElement("a");
   pvpRecordLink.href = rootPrefix + "personal-pvp-history/";
   pvpRecordLink.dataset.i18n = "nav.pvpRecord";
-  pvpRecordLink.textContent = "歷史PvP紀錄";
+  pvpRecordLink.textContent = "歷史PvP結算";
   pvpRecordLink.hidden = true;
   if (gtPath.startsWith(rootPrefix + "personal-pvp-history/")) pvpRecordLink.setAttribute("aria-current", "page");
   gtUserGroup.append(pvpRecordLink);

@@ -35,7 +35,7 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
         const items=await nav.locator("a").allTextContents();
         const sponsor=items.indexOf("贊助");
         assert.ok(sponsor>0,items.join(" -> "));
-        assert.deepEqual(items.slice(-7),["隊伍分析","隊伍模擬","歷史PvP紀錄","隱私權與密碼","管理員頁面","關於本站","贊助"]);
+        assert.deepEqual(items.slice(-7),["隊伍分析","隊伍模擬","歷史PvP結算","隱私權與密碼","管理員頁面","關於本站","贊助"]);
         const userGroup=nav.locator(".gt-user-navigation").first();
         assert.equal(await userGroup.locator(".gt-sidebar-label").textContent(),"個人頁面");
         assert.equal(await userGroup.locator("a").count(),5);

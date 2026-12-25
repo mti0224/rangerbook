@@ -4425,7 +4425,7 @@
   },
   {
     "key": "UI:nav.pvpRecord",
-    "zh_TW": "歷史PvP紀錄",
+    "zh_TW": "歷史PvP結算",
     "en": "PvP history",
     "th": "ประวัติ PvP",
     "jp": "PvP履歴"
@@ -4488,7 +4488,7 @@
   },
   {
     "key": "UI:member.pvpRecord.error",
-    "zh_TW": "無法載入歷史PvP紀錄，請稍後再試。",
+    "zh_TW": "無法載入歷史PvP結算，請稍後再試。",
     "en": "PvP history could not be loaded. Try again later.",
     "th": "โหลดประวัติ PvP ไม่ได้ โปรดลองอีกครั้งภายหลัง",
     "jp": "PvP履歴を読み込めません。しばらくしてからもう一度お試しください。"
@@ -4496,7 +4496,7 @@
   {
     "key": "UI:league.LEGEND",
     "zh_TW": "傳奇",
-    "en": "Legend",
+    "en": "LEGEND",
     "th": "ตำนาน",
     "jp": "レジェンド"
   },
@@ -4530,7 +4530,7 @@
   },
   {
     "key": "UI:member.pvpRecord.pageTitle",
-    "zh_TW": "歷史PvP紀錄｜LINE Rangers Database",
+    "zh_TW": "歷史PvP結算｜LINE Rangers Database",
     "en": "PvP history | LINE Rangers Database",
     "th": "ประวัติ PvP | LINE Rangers Database",
     "jp": "PvP履歴｜LINE Rangers Database"
