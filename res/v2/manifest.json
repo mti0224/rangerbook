@@ -14,7 +14,7 @@
         "stages/labyrinth": "raw/labyrinth_map, labyrinth_battle_stage, labyrinth_ai, labyrinth_prdn_line, unit and reinforcement; map-aware stage compiler",
         "others": "V2-owned private compatibility processors; raw API inputs"
     },
-    "sourceFingerprint": "cbf8e8f643779f01b3e5d80d7e267a1552f2af1939d744fdc2d25dacafe8fc97",
+    "sourceFingerprint": "cd525d179f8bff6f092f41e12ab8a478eae5e6c75e2a55e84ff2e7fb9d05b4bb",
     "status": "standalone_v2",
     "datasets": {
         "rangers": 2348,
