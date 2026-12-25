@@ -378,7 +378,7 @@
     const summaryBar = document.querySelector(".summary-bar");
     const bar = document.createElement("section");
     bar.id = "gearPaginationBar";
-    bar.className = "pagination-bar";
+    bar.className = "pagination-bar ranger-pagination";
     bar.innerHTML = `
       <div class="pagination-info" id="paginationInfo"></div>
       <div class="pagination-actions">
@@ -396,6 +396,7 @@
       </div>
     `;
     summaryBar?.insertAdjacentElement("afterend", bar);
+    window.RangerbookFilterSelect?.face($("paginationSize"));
     $("paginationSize")?.addEventListener("change", (event) => {
       state.pageSize = Number(event.target.value) || 60;
       state.page = 1;
