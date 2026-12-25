@@ -19,7 +19,7 @@ def star_asset_name(ranger):
     grade = int(ranger['starGrade'])
     evolution = ranger.get('evolution')
     level = '04' if grade == 8 and evolution == 'HYPER' else (
-        '02' if 6 <= grade <= 8 and evolution == 'ULTRA' else '01')
+        '02' if 4 <= grade <= 8 and evolution == 'ULTRA' else '01')
     return f'com_level{level}_star{grade:02}.png'
 
 

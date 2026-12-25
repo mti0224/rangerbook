@@ -45,6 +45,15 @@ async function style(page,selector,properties) {
    }
   }
   assert.equal(await ranger.locator('#elementFilter label:has(input[value="無"]) svg[role="img"]').count(),1,'Neutral remains a selectable icon');
+  for(const grade of [4,5]) {
+   for(const [prefix,level] of [['終極進化','02'],['','01']]) {
+    const choice=ranger.locator('#starFilter label:has(input[value="'+prefix+grade+'星"])');
+    const image=choice.locator('img.ranger-star-icon');
+    assert.equal(await image.getAttribute('src'),base+'/assets/star_layer/com_level'+level+'_star0'+grade+'.png');
+    assert.equal(await image.getAttribute('alt'),await choice.getAttribute('title'));
+    assert.equal(await choice.locator('.ranger-evolution-marker').count(),0,'Native badges need no fallback arrows');
+   }
+  }
   const slots=gear.locator('#gearTypeFilter label');
   assert.equal(await slots.count(),3);
   for(const [value,slot] of [['武器','weapon'],['防具','armor'],['飾品','acc']]) {

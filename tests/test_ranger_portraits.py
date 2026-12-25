@@ -16,7 +16,7 @@ class NativePortraitTests(unittest.TestCase):
             self.assertEqual(portraits.star_asset_name({'starGrade':grade,'evolution':'NORMAL'}),
                              f'com_level01_star{grade:02}.png')
         self.assertEqual(portraits.star_asset_name({'starGrade':8,'evolution':'HYPER'}), 'com_level04_star08.png')
-        for grade in [6, 7, 8]:
+        for grade in range(4, 9):
             self.assertEqual(portraits.star_asset_name({'starGrade':grade,'evolution':'ULTRA'}),
                              f'com_level02_star{grade:02}.png')
         rows = json.loads((ROOT / 'res/v2/rangers.json').read_text())['rangers']
@@ -24,6 +24,17 @@ class NativePortraitTests(unittest.TestCase):
             with Image.open(ROOT / 'assets/star_layer' / name) as badge:
                 badge.load()
                 self.assertTrue(badge.getbbox(), name)
+
+    def test_ultimate_4_and_5_badges_fit_the_native_portrait(self):
+        portrait = Image.new('RGBA', (114, 118))
+        for grade in (4, 5):
+            name = portraits.star_asset_name({'starGrade': grade, 'evolution': 'ULTRA'})
+            with Image.open(ROOT / 'assets/star_layer' / name) as badge:
+                self.assertEqual(badge.mode, 'RGBA')
+                self.assertEqual(badge.getchannel('A').getextrema(), (0, 255))
+                self.assertLessEqual(round(badge.width * 20 / badge.height), portrait.width)
+                result = portraits.add_star_layer(portrait, badge)
+                self.assertEqual(result.getbbox()[1:4:2], (96, 116))
 
     def test_star_overlays_bottom_without_changing_face_pixels(self):
         portrait = Image.new('RGBA', (114, 118), (5, 10, 15, 128))
