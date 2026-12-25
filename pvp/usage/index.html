@@ -40,13 +40,17 @@
   <link rel="stylesheet" href="../../assets/css/ranger-unit-icons.css?v=20261108-3">
   <link rel="stylesheet" href="../../assets/css/modal-frame.css?v=20261225-modal1">
   <style>
-    #pvpUsageDeltaField { display: grid; gap: .3rem; min-width: 10rem; flex: 1 1 12rem; position: relative; }
+    /* The select inherits its text style, as the other filters do from their label. */
+    #pvpUsageDeltaField { display: grid; font-size: .85rem; font-weight: 750; gap: .3rem; min-width: 10rem; flex: 1 1 12rem; position: relative; container-type: inline-size; }
     #pvpUsageDeltaField[hidden], #pvpUsageDeltaHelpText[hidden] { display: none !important; }
-    #pvpUsageDeltaField .pvp-delta-heading { display: flex; align-items: center; gap: .35rem; position: relative; min-height: 1.25rem; }
+    #pvpUsageDeltaField .pvp-delta-heading { display: flex; align-items: center; gap: .35rem; position: relative; width: fit-content; min-height: 1.25rem; }
     #pvpUsageDeltaField .pvp-delta-heading label { display: inline; min-width: 0; flex: none; color: var(--muted); font-size: .82rem; font-weight: 700; }
     #pvpUsageDeltaHelp { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 1.1rem; height: 1.1rem; min-width: 0; min-height: 0; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: var(--muted); font-size: .75rem; font-weight: 700; line-height: 1; cursor: pointer; }
     #pvpUsageDeltaHelp:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-    #pvpUsageDeltaHelpText { position: absolute; top: calc(100% + .25rem); right: 0; z-index: 30; width: max-content; max-width: min(18rem, 100%); box-sizing: border-box; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); color: var(--text); box-shadow: var(--shadow); font-size: .82rem; overflow-wrap: anywhere; }
+    #pvpUsageDeltaHelpText { position: absolute; top: calc(100% + .25rem); left: 0; z-index: 30; width: max-content; max-width: min(18rem, 100cqi); box-sizing: border-box; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); color: var(--text); box-shadow: var(--shadow); font-size: .82rem; font-weight: 400; overflow-wrap: anywhere; }
+    @container (min-width: 26rem) {
+      #pvpUsageDeltaHelpText { top: 50%; left: calc(100% + .4rem); transform: translateY(-50%); }
+    }
     .pvp-appearance-delta { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .85em; }
     .pvp-appearance-delta--up { color: #15803d; }
     .pvp-appearance-delta--down { color: #b91c1c; }
