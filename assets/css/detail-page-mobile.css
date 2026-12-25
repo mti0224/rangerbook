@@ -215,6 +215,10 @@ html[data-theme="dark"] body.gt-app { --detail-tab-bg: #47cbbb; --detail-tab-tex
     align-items: start;
     margin: 0;
   }
+  /* An icon that fails to load is removed, so the text takes the whole row. */
+  body.ranger-detail-page #rangerModalContent .ranger-icon-title > :only-child {
+    grid-column: 1 / -1;
+  }
   body.ranger-detail-page #rangerModalContent .ranger-icon-title .small-icon {
     width: 32px;
     height: 32px;
