@@ -5,7 +5,7 @@
   const page = $('teamSimulator');
   if (!page) return;
   const Model = window.RangerbookTeamSimulatorModel, V2 = window.RangerbookV2, auth = window.RangerbookAuth, icons = window.RangerbookUnitIcons;
-  const {SLOTS,TEAM_SIZE,MAX_ENCHANT,MAX_GRADE,MAX_TALENT} = Model;
+  const {SLOTS,TEAM_SIZE,MAX_ENCHANT,MAX_TALENT} = Model;
   const STORE = 'rangerbook-team-simulator', PAGE_SIZE = 60;
   const root = new URL('../../',document.currentScript.src).href;
   const rangerImage = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
@@ -117,7 +117,7 @@
   const iconChoice = (field,label,rows,value) => `<fieldset class="ts-field ts-icon-field"><legend>${escape(label)}</legend>
     <span class="ts-icon-options">${rows.map(row => `<label class="ts-icon-option" title="${escape(row.name)}"><input type="radio" name="ts-${field}" value="${escape(row.value)}" data-field="${field}" aria-label="${escape(row.name)}"${row.value === value ? ' checked' : ''}><img src="${escape(row.icon)}" alt=""></label>`).join('')}</span></fieldset>`;
   const enhanceRows = Array.from({length:MAX_ENCHANT+1},(_,i) => [i,i === MAX_ENCHANT ? 'Max' : '+'+i]);
-  const gradeRows = Array.from({length:MAX_GRADE},(_,i) => [i+1,'Lv. '+(i+1)]);
+  const gradeRows = grades => Array.from({length:grades},(_,i) => [i+1,'Lv. '+(i+1)]);
   const line = (label,value,active,note = '') => `<li class="ts-effect${active ? '' : ' ts-off'}"><span>${escape(label)}</span><strong>${escape(value)}</strong>${note ? `<small>${escape(note)}</small>` : ''}</li>`;
   const conditionText = condition => condition ? game('CUSTOM:EQUIP_RANGER_TYPE_'+condition.value) : '';
   const offNote = reason => `${t('inactive')}：${t(reason)}`;
@@ -125,13 +125,18 @@
   function gearSettings(unit,slot,effects) {
     const state = unit.gear[slot], label = ui(SLOT_LABEL[slot]);
     if (!state) return `<section class="ts-gear ts-gear-empty"><h4>${escape(label)}</h4><button type="button" class="ts-button" data-action="pick-gear" data-gear-slot="${slot}">${escape(t('chooseGear'))}</button></section>`;
-    const {gear,basic,advanced,skill,spec} = effects;
+    const {gear,basic,advanced,skill,spec} = effects, limits = model.gradeLimits(gear,state.option);
     const block = (title,fields,lines) => `<div class="ts-gear-block"><h5>${escape(title)}</h5><div class="ts-fields">${fields}</div><ul class="ts-effects">${lines}</ul></div>`;
     const level = stage => select('level:'+stage,t(LEVEL_FIELD[stage]),enhanceRows,state.levels[stage],slot);
-    const grade = (key,text) => select('grade:'+key,t(text),gradeRows,state.grades[key],slot);
-    const rolls = basic.filter(e => e.range.min !== e.range.max).map(e => {
-      const low = Math.min(e.range.min,e.range.max), high = Math.max(e.range.min,e.range.max);
-      return `<label class="ts-field"><span>${escape(f('startValue',game(e.optionKey)))}</span><input type="number" step="any" min="${low}" max="${high}" value="${e.base}" data-field="roll:${escape(e.optionKey)}" data-gear-slot="${slot}" title="${escape(`${plain(e.range.min)} ~ ${measure(e.range.max,e.unit)}`)}"></label>`;
+    const grade = (key,text) => select('grade:'+key,t(text),gradeRows(limits[key]),Math.min(state.grades[key],limits[key]),slot);
+    // Up to 100 levels are a list. Beyond that a level is about one point, so the value itself is typed.
+    const rolls = basic.filter(e => e.option.range.min !== e.option.range.max).map(e => {
+      const {range,valueGrades} = e.option, low = Math.min(range.min,range.max), high = Math.max(range.min,range.max);
+      if (valueGrades <= 100) return select('roll:'+e.optionKey,`${game(e.optionKey)} ${t('effectLevel')}`,Array.from({length:valueGrades},(_,i) => {
+        const value = model.rollValue(e.option,i+1);
+        return [value,`Lv. ${i+1}（${measure(value,e.unit)}）`];
+      }),e.base,slot);
+      return `<label class="ts-field"><span>${escape(f('startValue',game(e.optionKey)))}</span><input type="number" step="${valueGrades > 1 ? Number(((high-low)/(valueGrades-1)).toFixed(6)) : 'any'}" min="${low}" max="${high}" value="${e.base}" data-field="roll:${escape(e.optionKey)}" data-gear-slot="${slot}" title="${escape(`${plain(range.min)} ~ ${measure(range.max,e.unit)}`)}"></label>`;
     }).join('');
     const html = [block(ui('gear.normalOptions'),level('basic')+rolls,basic.map(e => line(game(e.optionKey),signed(e.value,e.unit),true)).join(''))];
     if (advanced) html.push(block(ui('gear.highLevelOptions'),
@@ -369,7 +374,7 @@
     else if (kind === 'level') model.setLevel(gear,key,Number(element.value));
     else if (kind === 'grade') gear.grades[key] = Number(element.value);
     else if (kind === 'option') gear.option = element.value;
-    else if (kind === 'roll') gear.rolls[key] = Math.min(Number(element.max),Math.max(Number(element.min),element.value === '' ? gear.rolls[key] : Number(element.value)));
+    else if (kind === 'roll') gear.rolls[key] = model.snapRoll(model.gear(gear.code).normalOptions.find(o => o.optionKey === key),element.value === '' ? gear.rolls[key] : element.value);
     render();
   }
   function bind() {
