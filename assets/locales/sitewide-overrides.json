@@ -4389,6 +4389,41 @@
     "th": "ไม่พบตัวเลือกที่ตรงกัน"
   },
   {
+    "key": "UI:site.detail.tab.skills",
+    "zh_TW": "技能",
+    "en": "Skills",
+    "jp": "スキル",
+    "th": "ทักษะ"
+  },
+  {
+    "key": "UI:site.detail.tab.abilities",
+    "zh_TW": "能力",
+    "en": "Abilities",
+    "jp": "アビリティ",
+    "th": "ความสามารถ"
+  },
+  {
+    "key": "UI:site.detail.tab.awakening",
+    "zh_TW": "覺醒",
+    "en": "Awakening",
+    "jp": "覚醒",
+    "th": "ปลุกพลัง"
+  },
+  {
+    "key": "UI:site.detail.tab.talents",
+    "zh_TW": "才能",
+    "en": "Talents",
+    "jp": "才能",
+    "th": "พรสวรรค์"
+  },
+  {
+    "key": "UI:site.detail.tab.animation",
+    "zh_TW": "動畫",
+    "en": "Animation",
+    "jp": "アニメーション",
+    "th": "แอนิเมชัน"
+  },
+  {
     "key": "UI:site.skill.unaffectedTargets",
     "zh_TW": "無法作用的對象",
     "en": "Cannot Affect",

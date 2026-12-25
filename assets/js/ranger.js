@@ -669,7 +669,10 @@
   }
 
   function description(value, className) {
-    return isNone(value) ? "" : `<p class="${className} preline">${html(text(value))}</p>`;
+    if (isNone(value)) return "";
+    // Blank lines sit in their own element so the phone detail page can drop them.
+    const body = html(text(value)).replace(/\n(?:[^\S\n]*\n)+/g, (gap) => `\n<span class="preline-gap">${gap.slice(1)}</span>`);
+    return `<p class="${className} preline">${body}</p>`;
   }
 
   function skillValue(skill, keys) {
@@ -717,6 +720,7 @@
 
   function skillTable(skill) {
     const effects = Array.isArray(skill?.["技能組"]) ? skill["技能組"] : [];
+    const targetsLabel = html(window.RangerbookI18n?.t("site.skill.unaffectedTargets", "無法作用的對象") || "無法作用的對象");
     if (!effects.length) return `<div class="empty-state small">沒有技能效果資料。</div>`;
     return `
       <div class="table-scroll">
@@ -728,7 +732,7 @@
               <td>${html(effect["係數"] || "-")}</td>
               <td>${html(effect["有效時間"] || "-")}</td>
               <td>${html(effect["範圍"] || "-")}</td>
-              <td>${unaffectedCell(effect["無法作用的對象"])}</td>
+              <td data-label="${targetsLabel}"${effect["無法作用的對象"]?.length ? "" : ' class="is-empty"'}>${unaffectedCell(effect["無法作用的對象"])}</td>
             </tr>`).join("")}</tbody>
         </table>
       </div>`;
@@ -863,6 +867,49 @@
     return content ? `<div class="ranger-talent-list ranger-category-box ranger-talent-group">${content}</div>` : "";
   }
 
+  const DETAIL_TABS = [
+    ["skills", "技能"], ["abilities", "能力"], ["awakening", "覺醒"], ["talents", "才能"], ["animation", "動畫"]
+  ];
+
+  // Phones show one of these sections at a time; wider screens hide the tabs and
+  // show every section. The animation section is added later by its own script.
+  function detailTabs() {
+    if (!isDetailPage) return "";
+    const buttons = DETAIL_TABS.map(([id, label], index) => {
+      const key = `site.detail.tab.${id}`;
+      return `<button type="button" role="tab" data-detail-tab-id="${id}" data-i18n="${key}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${html(window.RangerbookI18n?.t(key, label) || label)}</button>`;
+    }).join("");
+    return `<div class="ranger-detail-tabs" role="tablist">${buttons}</div>`;
+  }
+
+  function selectDetailTab(id) {
+    els.modalContent.dataset.detailTab = id;
+    els.modalContent.querySelectorAll("[data-detail-tab-id]").forEach((button) => {
+      const selected = button.dataset.detailTabId === id;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+  }
+
+  function setupDetailTabs() {
+    const list = els.modalContent.querySelector(".ranger-detail-tabs");
+    if (!list) return;
+    selectDetailTab(DETAIL_TABS[0][0]);
+    list.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-detail-tab-id]");
+      if (button) selectDetailTab(button.dataset.detailTabId);
+    });
+    list.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const buttons = [...list.children];
+      const next = buttons[(buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length];
+      selectDetailTab(next.dataset.detailTabId);
+      next.focus();
+    });
+  }
+
   function renderDetail(ranger, animationMeta) {
     const id = getId(ranger);
     const stats = [
@@ -886,10 +933,11 @@
       </div>
       <section class="detail-section"><h3 data-i18n="detail.basicStats">基本數值</h3><div class="ranger-stat-grid">${stats}</div></section>
       ${window.RangerbookEvolution?.render(ranger) || ""}
-      <section class="detail-section"><h3>技能</h3>${renderSkills(ranger, animationMeta)}</section>
-      <section class="detail-section"><h3>能力</h3>${abilityCards(normalAbilities(ranger), "沒有能力資料。", "ranger-ability-group")}</section>
-      <section class="detail-section" data-detail-section="awakening"><h3>覺醒能力</h3>${abilityCards(awakeAbilities(ranger), "沒有覺醒能力資料。", "ranger-awake-ability-group")}</section>
-      <section class="detail-section"><h3>才能</h3>${renderTalent(ranger["才能"], ranger) || `<div class="empty-state small">沒有才能資料。</div>`}</section>`;
+      ${detailTabs()}
+      <section class="detail-section" data-detail-panel="skills"><h3>技能</h3>${renderSkills(ranger, animationMeta)}</section>
+      <section class="detail-section" data-detail-panel="abilities"><h3>能力</h3>${abilityCards(normalAbilities(ranger), "沒有能力資料。", "ranger-ability-group")}</section>
+      <section class="detail-section" data-detail-section="awakening" data-detail-panel="awakening"><h3>覺醒能力</h3>${abilityCards(awakeAbilities(ranger), "沒有覺醒能力資料。", "ranger-awake-ability-group")}</section>
+      <section class="detail-section" data-detail-panel="talents"><h3>才能</h3>${renderTalent(ranger["才能"], ranger) || `<div class="empty-state small">沒有才能資料。</div>`}</section>`;
   }
 
   function pruneSummaryModal(id) {
@@ -1104,6 +1152,7 @@
     els.modalContent.innerHTML = renderDetail(row.ranger, animationMeta);
     if (isDetailPage) {
       mountLevelControl(row.ranger);
+      setupDetailTabs();
       revealDetailPage();
       // Animation timing and sprite hosts must never block the character data.
       loadAnimationMeta(id).then(meta=>{
