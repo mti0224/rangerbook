@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="../assets/css/ranger-level-slider.css?v=20261224-slider1">
   <link rel="stylesheet" href="../assets/css/ranger-pagination.css">
   <link rel="stylesheet" href="../assets/css/card-tag-colors.css">
-  <link rel="stylesheet" href="../assets/css/ranger-advanced-filters.css">
+  <link rel="stylesheet" href="../assets/css/ranger-advanced-filters.css?v=20261225-filter1">
   <link rel="stylesheet" href="../assets/css/ranger-animation-viewer.css">
   <link rel="stylesheet" href="../assets/css/ranger-grouped-detail-items.css">
   <script>
@@ -68,7 +68,7 @@
       </p>
     </section>
 
-    <section class="controls ranger-controls">
+    <section class="controls ranger-controls ranger-list-controls">
       <label class="search-box">
         <span data-i18n="ranger.search">搜尋角色</span>
         <input id="rangerSearchInput" type="search" data-i18n-placeholder="ranger.placeholder" placeholder="輸入角色名稱、ID或關鍵字...">
@@ -97,19 +97,19 @@
           </select>
         </label>
 
-        <label>
+        <div class="filter-select-field">
           <span>技能效果包含</span>
           <select id="skillEffectFilter">
             <option value="" data-i18n="ranger.all">全部</option>
           </select>
-        </label>
+        </div>
 
-        <label>
+        <div class="filter-select-field">
           <span>能力 / 覺醒能力包含</span>
           <select id="abilityEffectFilter">
             <option value="" data-i18n="ranger.all">全部</option>
           </select>
-        </label>
+        </div>
 
         <label>
           <span>才能條件為</span>
@@ -157,8 +157,9 @@
       document.write('<script src="../assets/js/ranger-animation-projectile-data.js?v=20261213-perf1"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-engine.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-engine-adapter.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-shadow.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-double-shadow.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-authority.js"><\/script>\n  <script src="../assets/js/ranger-animation-projectile-double-authority.js"><\/script>\n  <script src="../assets/js/ranger-animation-simulation-bridge.js"><\/script>\n  <script src="../assets/js/ranger-animation-hit-effect-timing.js"><\/script>\n  <script src="../assets/js/ranger-animation-debug-overlay.js"><\/script>');
     }
   </script>
+  <script src="../assets/js/filter-select.js?v=20261225-filter1" defer></script>
   <script src="../assets/js/ranger-evolution.js?v=20261025-cardsonly1" defer></script>
-  <script src="../assets/js/ranger.js?v=20261222-no-survey1" defer></script>
+  <script src="../assets/js/ranger.js?v=20261225-filter1" defer></script>
   <script>
     if (new URLSearchParams(location.search).get('detail')?.trim()) {
       document.write('<script src="../assets/js/ranger-animation-target.js" defer><\/script>\n  <script src="../assets/js/ranger-animation-hit-effect.js" defer><\/script>');

@@ -101,8 +101,8 @@ async function style(page,selector,properties) {
     ['#starFilter','fieldset:has(> #gearStarFilter)',['padding','borderRadius','backgroundColor','gap']],
     ['#starFilter .ranger-filter-option','#gearStarFilter .ranger-filter-option',['padding','gap','minHeight','fontSize','fontWeight','backgroundColor','color']],
     ['#starFilter input','#gearStarFilter input',['width','height','accentColor']]
-   ]) {
-    // Both pages share the same group/option CSS, including checked states.
+   ].slice(0,width<=720?1:undefined)) {
+    // Phones use a tighter Ranger layout for three icons per row. Wider screens share the same group/option CSS, including checked states.
     assert.deepEqual(await style(gear,gearSelector,properties),await style(ranger,rangerSelector,properties),`${locale} ${theme} ${width}: ${gearSelector} matches Ranger styles`);
    }
    for(const page of [ranger,gear])assert.ok(await page.locator('.ranger-controls').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Controls fit the viewport');
