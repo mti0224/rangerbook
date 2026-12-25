@@ -447,6 +447,46 @@ html[data-theme="dark"] body.gt-app { --detail-tab-bg: #47cbbb; --detail-tab-tex
     width: 20%;
   }
 
+  /* Values that wrap keep the other cells of their row centred. */
+  body.gear-detail-page #gearModalContent :is(th,td) {
+    vertical-align: middle;
+  }
+
+  /* Rangers sharing the Skill+ effect: compact filters and five cards per row. */
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters {
+    grid-template-columns: max-content minmax(0,1fr);
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters label {
+    display: contents;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters .filter-select-button {
+    min-height: 34px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-grid {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-card {
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-card img {
+    width: 44px;
+    height: 44px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-card span {
+    font-size: 11px;
+  }
+
   /* Similar equipment is one row that swipes sideways. */
   body.gear-detail-page #gearModalContent .gear-similar-list {
     display: flex;
