@@ -13,6 +13,7 @@
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
   const ABILITY_ICON = (icon) => `https://rangers.lerico.net/res/ability_icon/${encodeURIComponent(icon)}`;
+  const LEONARD_ICON = "../../assets/main_icon/com_icon_leonard_point.png";
   const NO_AWAKE_ICON = "../../assets/main_icon/skill_icon_unawake.png";
   const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png${Number(grade) === 0 ? '?v=20261222-icons1' : ''}`;
   const STAR_LAYER = (level, star) => `../../assets/star_layer/com_level${level}_star${String(star).padStart(2, "0")}.png`;
@@ -308,11 +309,11 @@
     return { name: grade === 0 ? "未解放才能" : `才能解放階段 ${grade}`, icon: TALENT_ICON(grade), badge: String(grade) };
   }
 
-  function extraDetailItem(label, value, icon = "", badge = "") {
+  function extraDetailItem(label, value, icon = "", badge = "", className = "") {
     const iconHtml = icon
       ? `<img class="pvp-player-extra-icon" src="${icon}" alt="" decoding="async" onerror="this.remove();">`
       : `<span class="pvp-player-extra-icon pvp-player-extra-icon-empty" aria-hidden="true">${esc(badge || "—")}</span>`;
-    return `<div class="pvp-player-extra-item" data-detail-label="${esc(label)}">${iconHtml}<div><span>${esc(label)}</span><strong>${esc(value)}</strong></div></div>`;
+    return `<div class="pvp-player-extra-item${className}" data-detail-label="${esc(label)}">${iconHtml}<div><span>${esc(label)}</span><strong>${esc(value)}</strong></div></div>`;
   }
 
   function renderUnitDetail(unit) {
@@ -334,6 +335,7 @@
           <div><strong>${esc(rangerName(code))}</strong><span>等級：Lv. ${esc(unitLevel(unit))}</span></div>
         </div>
         <div class="pvp-player-extra-list">
+          ${extraDetailItem("Leonard 點數", unit.leonardPoint === undefined || unit.leonardPoint === null || unit.leonardPoint === "" ? "-" : num(unit.leonardPoint), LEONARD_ICON, "L", " is-in-head")}
           ${extraDetailItem("覺醒能力", ability.name, abilityIcon)}
           ${extraDetailItem("解放才能", talent.name, talent.icon, talent.badge)}
         </div>

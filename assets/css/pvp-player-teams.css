@@ -414,6 +414,11 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   overflow-wrap: anywhere;
 }
 
+/* Wide screens show this value beside the name; phones show it as a field. */
+.pvp-player-extra-item.is-in-head {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .pvp-player-team-layout {
     grid-template-columns: 1fr;
@@ -591,15 +596,8 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
     font-size: 0.74rem;
   }
 
-  .pvp-player-unit-detail .pvp-player-leonard-icon {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .pvp-player-unit-detail .pvp-player-talent-badge {
-    flex-basis: 1.3rem;
-    width: 1.3rem !important;
-    height: 1.3rem !important;
+  .pvp-player-unit-detail .pvp-player-unit-detail-head :is(.pvp-player-leonard-line, .pvp-player-talent-badge) {
+    display: none;
   }
 
   .pvp-player-extra-list,
@@ -608,18 +606,47 @@ html[data-theme="dark"] .pvp-player-unit-button.is-selected {
   }
 
   .pvp-player-extra-item,
+  .pvp-player-extra-item.is-in-head,
   .pvp-player-equipment-item {
-    grid-template-columns: 2rem minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr);
     gap: 0.45rem;
-    padding: 0.35rem 0.4rem;
+    padding: 0.25rem 0.4rem;
     border-radius: 0.6rem;
+  }
+
+  /* Left: Leonard points, talent, awakened ability. Right: weapon, armour, accessory. */
+  .pvp-player-extra-item {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .pvp-player-extra-item:nth-child(2) {
+    grid-row: 4;
+  }
+
+  .pvp-player-extra-item:nth-child(3) {
+    grid-row: 3;
+  }
+
+  .pvp-player-equipment-item {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .pvp-player-equipment-item:nth-child(2) {
+    grid-row: 3;
+  }
+
+  .pvp-player-equipment-item:nth-child(3) {
+    grid-row: 4;
   }
 
   .pvp-player-extra-icon,
   .pvp-player-equipment-empty-icon,
   .pvp-player-unit-detail .pvp-player-equipment-item > .pvp-player-equipment-detail-slot {
-    width: 2rem;
-    height: 2rem;
+    width: 1.9rem;
+    height: 1.9rem;
   }
 
   .pvp-player-extra-item span,
