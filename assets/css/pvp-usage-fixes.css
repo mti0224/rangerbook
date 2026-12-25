@@ -310,7 +310,13 @@ body[data-pvp-page="usage"] .pvp-usage-stable-table :is(th, td):nth-child(4) { w
 @container (max-width: 52rem) {
   body[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.gt-app[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr > td { width: auto; }
-  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span { display: inline; }
+  html:is(:lang(en), :lang(th)) body[data-pvp-page="usage"] .pvp-usage-stable-table tbody tr { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  /* Player count follows the rate in brackets, wrapping as one piece when a language needs more room. */
+  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number { flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: .1rem .35rem; }
+  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span { display: inline; white-space: nowrap; }
+  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span:lang(zh) { word-spacing: -.28em; }
+  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span::before { content: "("; }
+  body[data-pvp-page="usage"] .pvp-usage-stable-table .pvp-usage-number > span::after { content: ")"; }
 }
 
 /* Equipment in the Ranger popup opens the gear popup on top of it. */
