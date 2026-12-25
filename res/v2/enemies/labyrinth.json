@@ -52,7 +52,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -69,7 +70,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -84,7 +86,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -153,7 +156,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -170,7 +174,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -185,7 +190,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -213,7 +219,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -228,7 +235,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -247,7 +255,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -266,7 +275,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -335,7 +345,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -352,7 +363,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -367,7 +379,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -395,7 +408,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -410,7 +424,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -429,7 +444,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -448,7 +464,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -517,7 +534,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -534,7 +552,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -549,7 +568,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -577,7 +597,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -592,7 +613,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -611,7 +633,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -630,7 +653,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -699,7 +723,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -716,7 +741,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -731,7 +757,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -759,7 +786,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -774,7 +802,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -793,7 +822,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -812,7 +842,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -881,7 +912,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -898,7 +930,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -913,7 +946,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -941,7 +975,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -956,7 +991,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -975,7 +1011,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -994,7 +1031,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -1066,7 +1104,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1083,7 +1122,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -1098,7 +1138,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1169,7 +1210,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1186,7 +1228,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -1201,7 +1244,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1229,7 +1273,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1244,7 +1289,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1264,7 +1310,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -1279,7 +1326,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1350,7 +1398,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1367,7 +1416,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -1382,7 +1432,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1410,7 +1461,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1425,7 +1477,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1445,7 +1498,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -1460,7 +1514,8 @@
                             "rangePoints": 500.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1528,7 +1583,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1545,7 +1601,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1570,7 +1627,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1587,7 +1645,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1656,7 +1715,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1673,7 +1733,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1698,7 +1759,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1715,7 +1777,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1784,7 +1847,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -1804,7 +1868,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1829,7 +1894,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -1849,7 +1915,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1918,7 +1985,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1935,7 +2003,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -1960,7 +2029,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -1977,7 +2047,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -2046,7 +2117,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2063,7 +2135,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -2088,7 +2161,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2105,7 +2179,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -2174,7 +2249,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -2194,7 +2270,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -2219,7 +2296,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -2239,7 +2317,8 @@
                             "rangePoints": 200.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -2315,7 +2394,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2330,7 +2410,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2350,7 +2431,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         },
                         {
@@ -2365,7 +2447,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -2390,7 +2473,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2407,7 +2491,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2419,7 +2504,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -2489,7 +2575,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -2508,7 +2595,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2527,7 +2615,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2544,7 +2633,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -2576,7 +2666,8 @@
                             "rangePoints": 280.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2591,7 +2682,8 @@
                             "rangePoints": 280.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2606,7 +2698,8 @@
                             "rangePoints": 280.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -2683,7 +2776,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2702,7 +2796,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2720,7 +2815,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2735,7 +2831,8 @@
                             "rangePoints": 300.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -2760,7 +2857,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2777,7 +2875,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2796,7 +2895,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         }
                     ]
@@ -2873,7 +2973,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2892,7 +2993,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2911,7 +3013,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -2926,7 +3029,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -2951,7 +3055,8 @@
                             "rangePoints": 310.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -2963,7 +3068,8 @@
                             "rangePoints": 310.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -2980,7 +3086,8 @@
                             "rangePoints": 310.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3051,7 +3158,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3068,7 +3176,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3083,7 +3192,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -3095,7 +3205,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -3120,7 +3231,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3138,7 +3250,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -3153,7 +3266,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3224,7 +3338,8 @@
                             "rangePoints": 250.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3239,7 +3354,8 @@
                             "rangePoints": 250.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3259,7 +3375,8 @@
                             "rangePoints": 250.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3280,7 +3397,8 @@
                             "rangePoints": 250.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -3312,7 +3430,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3330,7 +3449,8 @@
                             "rangePoints": 350.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -3407,7 +3527,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3426,7 +3547,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3445,7 +3567,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3471,7 +3594,8 @@
                             "rangePoints": 360.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3486,7 +3610,8 @@
                             "rangePoints": 360.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         },
                         {
@@ -3501,7 +3626,8 @@
                             "rangePoints": 360.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": false
                             }
                         }
                     ]
@@ -3574,7 +3700,8 @@
                             "rangePoints": 290.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         },
                         {
@@ -3591,7 +3718,8 @@
                             "rangePoints": 290.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3610,7 +3738,8 @@
                             "rangePoints": 290.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3642,7 +3771,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3661,7 +3791,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3680,7 +3811,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3754,7 +3886,8 @@
                             "rangePoints": 360.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3769,7 +3902,8 @@
                             "rangePoints": 360.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3786,7 +3920,8 @@
                             "rangePoints": 360.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3814,7 +3949,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3833,7 +3969,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -3852,7 +3989,8 @@
                             "rangePoints": 330.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
@@ -3923,7 +4061,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": false,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3942,7 +4081,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": false
+                                "guardian": false,
+                                "colossus": true
                             }
                         },
                         {
@@ -3957,7 +4097,8 @@
                             "rangePoints": 320.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": false
                             }
                         }
                     ]
@@ -3989,7 +4130,8 @@
                             "rangePoints": 100.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -4008,7 +4150,8 @@
                             "rangePoints": 100.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         },
                         {
@@ -4027,7 +4170,8 @@
                             "rangePoints": 100.0,
                             "availableIn": {
                                 "events": true,
-                                "guardian": true
+                                "guardian": true,
+                                "colossus": true
                             }
                         }
                     ]
