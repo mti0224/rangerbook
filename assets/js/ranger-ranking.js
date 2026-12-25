@@ -203,10 +203,25 @@
   function skillMetaTable(skill, animationMeta, skillIndex) {
     return `<div class="table-scroll skill-meta-table-wrap"><table class="skill-meta-table"><thead><tr><th>發動率</th><th>技能冷卻時間</th><th>觸發基準</th><th>前搖時間</th></tr></thead><tbody><tr><td>${html(skillValue(skill, ["發動機率", "技能發動率", "技能發動機率"]))}</td><td>${html(skillValue(skill, ["技能冷卻時間", "冷卻時間"]))}</td><td>${html(skillValue(skill, ["觸發基準", "觸發條件", "基準"]))}</td><td>${html(skillStartupValue(skill, animationMeta, skillIndex))}</td></tr></tbody></table></div>`;
   }
+  const unaffectedTargets = {
+    events: ["site.skill.unaffectedEvents", "活動關卡(跑跑)"],
+    guardian: ["site.skill.unaffectedGuardian", "公會守護者"],
+    colossus: ["site.skill.unaffectedColossus", "超重量級Ranger"]
+  };
+  function unaffectedCell(targets) {
+    if (!targets?.length) return "-";
+    const i18n = window.RangerbookI18n;
+    const [mark, gap] = ["en", "th"].includes(i18n?.locale) ? [",", " "] : ["、", ""];
+    return targets.map((target, index) => {
+      const [key, label] = unaffectedTargets[target];
+      return `<span class="unaffected-target"><span data-i18n="${key}">${html(i18n?.t(key, label) || label)}</span>${index < targets.length - 1 ? mark : ""}</span>`;
+    }).join(gap);
+  }
+
   function skillTable(skill) {
     const effects = Array.isArray(skill["技能組"]) ? skill["技能組"] : [];
     if (!effects.length) return `<div class="empty-state small">沒有技能效果資料。</div>`;
-    return `<div class="table-scroll"><table class="skill-effect-table"><thead><tr><th>技能效果</th><th>係數</th><th>時間</th><th>範圍</th><th><span class="break-header">作用於<br>活動關卡</span></th><th><span class="break-header">作用於<br>副本</span></th></tr></thead><tbody>${effects.map((e) => `<tr><th>${html(e["效果"] || "-")}</th><td>${html(e["係數"] || "-")}</td><td>${html(e["有效時間"] || "-")}</td><td>${html(e["範圍"] || "-")}</td><td>${html(e["適用於活動關卡"] || "-")}</td><td>${html(e["適用於守護神"] || "-")}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<div class="table-scroll"><table class="skill-effect-table"><thead><tr><th>技能效果</th><th>係數</th><th>時間</th><th>範圍</th><th data-i18n="site.skill.unaffectedTargets">無法作用的對象</th></tr></thead><tbody>${effects.map((e) => `<tr><th>${html(e["效果"] || "-")}</th><td>${html(e["係數"] || "-")}</td><td>${html(e["有效時間"] || "-")}</td><td>${html(e["範圍"] || "-")}</td><td>${unaffectedCell(e["無法作用的對象"])}</td></tr>`).join("")}</tbody></table></div>`;
   }
   function renderSkills(r, animationMeta) {
     const skills = [getSkill(r, "技能1"), getSkill(r, "技能2")].filter(Boolean);

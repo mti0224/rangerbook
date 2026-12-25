@@ -12,6 +12,7 @@ on:
       - 'tests/talent-adapter.cjs'
       - 'tests/ranger-multiselect.cjs'
       - 'tests/ranger-filter-select.cjs'
+      - 'tests/ranger-skill-targets.cjs'
       - 'assets/js/filter-select.js'
       - 'tests/ranger-level-slider.cjs'
       - 'assets/css/ranger-level-slider.css'
@@ -43,6 +44,7 @@ jobs:
       - run: node tests/loading-performance.cjs
       - run: node tests/ranger-multiselect.cjs
       - run: node tests/ranger-filter-select.cjs
+      - run: node tests/ranger-skill-targets.cjs
       - run: node tests/ranger-level-slider.cjs
       - run: node tests/filter-style-consistency.cjs
       - run: node tests/pagination-consistency.cjs

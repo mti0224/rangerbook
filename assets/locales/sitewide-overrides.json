@@ -4373,5 +4373,33 @@
     "en": "No matching options.",
     "jp": "一致する項目がありません。",
     "th": "ไม่พบตัวเลือกที่ตรงกัน"
+  },
+  {
+    "key": "UI:site.skill.unaffectedTargets",
+    "zh_TW": "無法作用的對象",
+    "en": "Cannot Affect",
+    "jp": "適用対象外",
+    "th": "ใช้ไม่ได้กับ"
+  },
+  {
+    "key": "UI:site.skill.unaffectedEvents",
+    "zh_TW": "活動關卡(跑跑)",
+    "en": "Event Stages",
+    "jp": "イベントステージ",
+    "th": "สเตจอีเว้นท์"
+  },
+  {
+    "key": "UI:site.skill.unaffectedGuardian",
+    "zh_TW": "公會守護者",
+    "en": "Guild Guardian",
+    "jp": "ギルドガーディアン",
+    "th": "ผู้พิทักษ์กิลด์"
+  },
+  {
+    "key": "UI:site.skill.unaffectedColossus",
+    "zh_TW": "超重量級Ranger",
+    "en": "Super Giant Rangers",
+    "jp": "超ド級レンジャー",
+    "th": "เรนเจอร์ไซส์ยักษ์"
   }
 ]
