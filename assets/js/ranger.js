@@ -680,21 +680,35 @@
       </div>`;
   }
 
+  const unaffectedTargets = {
+    events: ["site.skill.unaffectedEvents", "活動關卡(跑跑)"],
+    guardian: ["site.skill.unaffectedGuardian", "公會守護者"],
+    colossus: ["site.skill.unaffectedColossus", "超重量級Ranger"]
+  };
+  function unaffectedCell(targets) {
+    if (!targets?.length) return "-";
+    const i18n = window.RangerbookI18n;
+    const [mark, gap] = ["en", "th"].includes(i18n?.locale) ? [",", " "] : ["、", ""];
+    return targets.map((target, index) => {
+      const [key, label] = unaffectedTargets[target];
+      return `<span class="unaffected-target"><span data-i18n="${key}">${html(i18n?.t(key, label) || label)}</span>${index < targets.length - 1 ? mark : ""}</span>`;
+    }).join(gap);
+  }
+
   function skillTable(skill) {
     const effects = Array.isArray(skill?.["技能組"]) ? skill["技能組"] : [];
     if (!effects.length) return `<div class="empty-state small">沒有技能效果資料。</div>`;
     return `
       <div class="table-scroll">
         <table class="skill-effect-table">
-          <thead><tr><th data-i18n="table.skillEffect">技能效果</th><th data-i18n="table.coefficient">係數</th><th data-i18n="table.duration">時間</th><th data-i18n="table.range">範圍</th><th><span class="break-header"><span data-i18n="table.appliesTo">作用於</span><br><span data-i18n="table.eventStage">活動關卡</span></span></th><th><span class="break-header"><span data-i18n="table.appliesTo">作用於</span><br><span data-i18n="table.raid">副本</span></span></th></tr></thead>
+          <thead><tr><th data-i18n="table.skillEffect">技能效果</th><th data-i18n="table.coefficient">係數</th><th data-i18n="table.duration">時間</th><th data-i18n="table.range">範圍</th><th data-i18n="site.skill.unaffectedTargets">無法作用的對象</th></tr></thead>
           <tbody>${effects.map((effect) => `
             <tr>
               <th>${html(effect["效果"] || "-")}</th>
               <td>${html(effect["係數"] || "-")}</td>
               <td>${html(effect["有效時間"] || "-")}</td>
               <td>${html(effect["範圍"] || "-")}</td>
-              <td>${html(effect["適用於活動關卡"] || "-")}</td>
-              <td>${html(effect["適用於守護神"] || "-")}</td>
+              <td>${unaffectedCell(effect["無法作用的對象"])}</td>
             </tr>`).join("")}</tbody>
         </table>
       </div>`;

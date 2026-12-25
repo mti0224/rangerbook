@@ -226,8 +226,7 @@
       "發動機率":percent(s.activationRate),"觸發基準":trigger,"技能冷卻時間":seconds(s.cooldownSeconds),icon:s.icon,
       "技能組":s.effects.map(e=>({"效果":text("CUSTOM:"+e.effectCode),"係數":effectMagnitude(e),
         "有效時間":effectDuration(e),
-        "範圍":points(e.rangePoints),"適用於活動關卡":e.availableIn.events?"是":"否",
-        "適用於守護神":e.availableIn.guardian?"是":"否",
+        "範圍":points(e.rangePoints),"無法作用的對象":["events","guardian","colossus"].filter(target=>e.availableIn[target]===false),
         ...(e.effectTrigger?{"發動機率":percent(e.effectTrigger.percent)}:{}),
         ...(e.targetLimit?{"對象上限":e.targetLimit.kind==="unlimited"?"無限制":number(e.targetLimit.maxTargets)+"隻"}:{}),
         effectCode:e.effectCode}))};

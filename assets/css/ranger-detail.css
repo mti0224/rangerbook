@@ -29,15 +29,10 @@
 .skill-effect-table th:nth-child(4),
 .skill-effect-table td:nth-child(4) { width: 13.6364%; }
 .skill-effect-table th:nth-child(5),
-.skill-effect-table td:nth-child(5) { width: 13.6364%; }
-.skill-effect-table th:nth-child(6),
-.skill-effect-table td:nth-child(6) { width: 13.6364%; }
+.skill-effect-table td:nth-child(5) { width: 27.2728%; }
 
-.skill-effect-table .break-header {
-  display: inline-block;
-  line-height: 1.25;
-  white-space: pre-line;
-}
+/* Wrap between targets, never inside one. */
+.skill-effect-table .unaffected-target { display: inline-block; }
 
 .ability-effect-table-wrap {
   margin-top: 0.35rem;
