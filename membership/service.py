@@ -34,6 +34,9 @@ GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token'
 GOOGLE_KEYS = 'https://www.googleapis.com/oauth2/v3/certs'
 GENERIC = {'ok': True, 'message_key': 'member.checkEmail'}
 
+# Site-wide messages per rolling 24 hours; registration returns 429 beyond this.
+DAILY_MAIL_LIMIT = 500
+
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
@@ -266,7 +269,7 @@ class Membership:
         if not self.mail_ready() and kind != 'security':
             raise HTTPException(503, 'member.unconfigured')
         # A global cap is also enforced; failures cannot become an SES flood.
-        if con.execute("SELECT COUNT(*) FROM member_outbox WHERE next_attempt>?", (time.time() - 86400,)).fetchone()[0] >= 100:
+        if con.execute("SELECT COUNT(*) FROM member_outbox WHERE next_attempt>?", (time.time() - 86400,)).fetchone()[0] >= DAILY_MAIL_LIMIT:
             raise HTTPException(429, 'member.rateLimited')
         data = {'email': email, 'kind': kind, 'token': token, 'frontend': self.frontend,
                 'expires': time.time() + 900 if token else None, 'locale': locale, 'username': username}
