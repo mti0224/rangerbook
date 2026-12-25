@@ -1,0 +1,76 @@
+/* Phone layout of the Ranger and equipment detail pages, checked against the published V2 data in every language. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),base='https://detail-mobile.invalid';
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6oAAAAABJRU5ErkJggg==','base64');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
+const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
+const rangers=read('res/v2/rangers.json').rangers,gear=read('res/v2/equipment.json').equipment;
+const labels=Object.fromEntries(read('assets/locales/sitewide-overrides.json').map(row=>[row.key,row]));
+const fields={'zh-Hant':'zh_TW',en:'en',jp:'jp',th:'th'};
+const tabs=['skills','abilities','awakening','talents','animation'];
+// The fullest records exercise every section.
+const ranger=rangers.filter(r=>r.awakeningAbilities?.length && r.talents && r.skillSet.length>1)
+ .sort((a,b)=>b.skillSet.flatMap(s=>s.effects).length-a.skillSet.flatMap(s=>s.effects).length)[0].rangerCode;
+const equip=gear.find(g=>g.specPlus && g.skillPlus.length && g.highLevelOptions && !/test/.test(g.equipCode)).equipCode;
+const overflow=()=>({
+ page:document.documentElement.scrollWidth-innerWidth,
+ cut:[...document.querySelectorAll('.table-scroll,.ranger-detail-tabs,.ranger-stat,main td,main th')]
+  .filter(node=>node.offsetWidth && node.scrollWidth>node.clientWidth+1).map(node=>node.className+' '+node.textContent.trim().slice(0,40))
+});
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+ await Promise.all(Object.entries(fields).map(async([locale,field])=>{
+  for(const width of [360,390,1200]) {
+   const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width,height:844}});
+   await context.addInitScript(lang=>localStorage.setItem('rangerbook-language',lang),locale);
+   await context.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!==base)return route.request().resourceType()==='image'?route.fulfill({contentType:'image/png',body:png}):route.abort();
+    let name=decodeURIComponent(url.pathname).slice(1);if(name.endsWith('/'))name+='index.html';
+    const file=path.join(root,name);
+    if(!fs.existsSync(file))return route.fulfill({status:404,body:''});
+    return route.fulfill({contentType:types[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});
+   });
+   const page=await context.newPage(),errors=[],where=locale+' '+width,phone=width<=620;
+   page.setDefaultTimeout(30000);page.on('pageerror',error=>errors.push(error.message));
+
+   await page.goto(base+'/ranger/ranger/?detail='+encodeURIComponent(ranger),{waitUntil:'domcontentloaded'});
+   await page.locator('.ranger-animation-section').waitFor({state:'attached'});
+   const bar=page.locator('.ranger-detail-tabs');
+   assert.equal(await bar.isVisible(),phone,where+': tabs belong to phones');
+   assert.equal(await page.locator('.page-title').isVisible(),!phone,where+': page title');
+   const panels=()=>page.evaluate(()=>[...document.querySelectorAll('[data-detail-panel],.ranger-animation-section')]
+    .filter(node=>node.offsetHeight).map(node=>node.dataset.detailPanel||'animation'));
+   if(phone) {
+    assert.deepEqual(await bar.locator('button').allTextContents(),tabs.map(id=>labels['UI:site.detail.tab.'+id][field]),where);
+    for(const id of tabs) {
+     await bar.locator(`[data-detail-tab-id="${id}"]`).click();
+     assert.deepEqual(await panels(),[id],where+': only the chosen section shows');
+     assert.equal(await bar.locator('[aria-selected="true"]').getAttribute('data-detail-tab-id'),id);
+     const found=await page.evaluate(overflow);
+     assert.ok(found.page<=0,where+' '+id+': page scrolls sideways');
+     assert.deepEqual(found.cut,[],where+' '+id);
+    }
+    await page.keyboard.press('ArrowRight');
+    assert.deepEqual(await panels(),['skills'],where+': arrow keys wrap around');
+    assert.equal(await page.locator('.ability-effect-table thead').first().evaluate(node=>node.querySelectorAll('th').length),5);
+   } else assert.deepEqual(await panels(),tabs,where+': every section shows');
+
+   await page.goto(base+'/gear/?detail='+encodeURIComponent(equip),{waitUntil:'domcontentloaded'});
+   await page.locator('.gear-detail-head').waitFor();
+   if(phone) {
+    await page.locator('.gear-advanced-switchable-summary').click();
+    const found=await page.evaluate(overflow);
+    assert.ok(found.page<=0,where+' equipment: page scrolls sideways');
+    assert.deepEqual(found.cut,[],where+' equipment');
+    const [basic,high]=await page.locator('[data-gear-section]').evaluateAll(list=>list.slice(0,2).map(node=>node.getBoundingClientRect().toJSON()));
+    assert.ok(high.top>=basic.bottom && Math.abs(high.width-basic.width)<1,where+': basic and high-level options are stacked');
+   }
+   assert.deepEqual(errors,[],where);
+   await context.close();
+  }
+ }));
+ await browser.close();
+ console.log('Phone detail pages passed');
+})().catch(error=>{console.error(error);process.exit(1);});
