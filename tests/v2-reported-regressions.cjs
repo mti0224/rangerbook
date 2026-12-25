@@ -91,8 +91,8 @@ const fixture={metadata,rangers:[{rank:1,rangerId:'u1535e-brown',playerCount:2,a
    const mineral=await p.evaluate(()=>window.RangerbookV2.render('ABILITY:ab232_antiminadd_nm',window.RangerbookV2.locale).replace(/\s+/g,' ').trim());
    await p.waitForFunction(expected=>document.getElementById('enemyModalContent')?.textContent.replace(/\s+/g,' ').includes(expected),mineral);
    await go('/gear/?detail=eq_2610_amr_29');await p.locator('.gear-similar-card').first().waitFor();
-   const starLabels=await p.locator('.gear-similar-tags').allTextContents();console.log('STARS',locale,starLabels.slice(0,6));
-   assert.ok(starLabels.length>0);if(locale!=='zh-Hant')assert.ok(starLabels.every(x=>!/[星]/.test(x)||locale==='jp'));
+   const starLabels=await p.locator('.gear-similar-thumb > .gear-star-badge img').evaluateAll(images=>images.map(image=>image.alt));console.log('STARS',locale,starLabels.slice(0,6));
+   assert.equal(starLabels.length,await p.locator('.gear-similar-card').count());assert.equal(await p.locator('.gear-similar-tags,.gear-similar-card .gear-condition-icon').count(),0);if(locale!=='zh-Hant')assert.ok(starLabels.every(x=>!/[星]/.test(x)||locale==='jp'));
    // Official resistance labels must survive layout-only variants.
    const resistance=await p.evaluate(async()=>{await window.RangerbookV2.ready;return ['抵抗：敵方暫停出動','抵抗：增加礦物成本'].map(x=>window.RangerbookI18n.uiText(x));});
    if(locale!=='zh-Hant')assert.ok(resistance.every(x=>!x.startsWith('抵抗：')));
