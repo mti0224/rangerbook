@@ -104,6 +104,42 @@ html[data-theme="dark"] body .gear-mode-switch button.active {
   padding: 0.35rem;
 }
 
+/* Star image layered over the bottom of the equipment image, like the Ranger portraits. */
+.gear-thumb-wrap,
+.gear-detail-image-wrap {
+  position: relative;
+}
+
+.gear-star-badge {
+  position: absolute;
+  inset: auto 0 3%;
+  display: flex;
+  justify-content: center;
+  height: 19%;
+  pointer-events: none;
+}
+
+.gear-star-badge .ranger-category-icon {
+  display: block;
+  height: 100%;
+}
+
+.gear-star-badge .ranger-star-icon {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.gear-condition-icon > img {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.3em;
+  object-fit: contain;
+  vertical-align: -0.2em;
+}
+
 .gear-mini-stats span {
   white-space: normal;
 }

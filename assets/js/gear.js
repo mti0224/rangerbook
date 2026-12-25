@@ -285,11 +285,6 @@
     return { attrs, types };
   }
 
-  function triggerLabels(gear) {
-    const tags = pickTriggerTags(getTriggerText(gear));
-    return [...tags.attrs].map((attr) => `${attr}屬性`).concat([...tags.types]);
-  }
-
   function normalizeSearch(value) {
     return text(value).replaceAll("\\n", "").replace(/\s+/g, "").toLowerCase();
   }
@@ -496,20 +491,15 @@
     const rows = state.filtered.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
     gearList.innerHTML = rows.map(({ gear }) => {
       const id = getId(gear);
-      const tags = [
-        gear?.["裝備星級"] ? `${gear["裝備星級"]}星` : "",
-        getType(gear),
-        ...triggerLabels(gear)
-      ].filter(Boolean);
       const mini = effectText(gear?.["基本效果"], 3);
       return `
         <button class="ranger-card gear-card ${state.selectedId === id ? "active" : ""}" type="button" data-gear-id="${escapeHtml(id)}">
           <div class="ranger-thumb-wrap gear-thumb-wrap">
             <img class="ranger-thumb gear-thumb" src="${GEAR_ICON(id)}" alt="" loading="lazy" data-gear-id="${escapeHtml(id)}">
+            ${window.RangerbookGearDetail?.starBadge(gear) || ""}
           </div>
           <div class="ranger-card-main">
-            <div class="ranger-title-row"><h2>${escapeHtml(getName(gear))}</h2></div>
-            <div class="ranger-tags">${tags.map((tag, index) => `<span${index >= 2 ? ' class="gear-trigger-condition-tag"' : ""}>${escapeHtml(window.RangerbookI18n?.uiText(tag) || tag)}</span>`).join("")}</div>
+            <div class="ranger-title-row"><h2>${window.RangerbookGearDetail?.conditionIcon(gear) || ""}${escapeHtml(getName(gear))}</h2></div>
             <div class="ranger-mini-stats gear-mini-stats">${mini.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>
           </div>
         </button>
@@ -525,8 +515,7 @@
   }
 
   function fallbackDetail(gear, id, message = "") {
-    const tags = [gear?.["裝備星級"] ? `${gear["裝備星級"]}星` : "", getType(gear)].filter(Boolean);
-    return `<div class="ranger-detail-head gear-detail-head"><div class="ranger-detail-image-wrap gear-detail-image-wrap"><img class="ranger-detail-image gear-detail-image" src="${GEAR_ICON(id)}" alt="${escapeHtml(getName(gear))}"></div><div><h2 id="gearModalTitle">${escapeHtml(getName(gear))}</h2><div class="ranger-tags detail-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div></div></div><div class="empty-state">${escapeHtml(message || "裝備詳細資料載入失敗，請重新整理後再試。")}</div>`;
+    return `<div class="ranger-detail-head gear-detail-head"><div class="ranger-detail-image-wrap gear-detail-image-wrap"><img class="ranger-detail-image gear-detail-image" src="${GEAR_ICON(id)}" alt="${escapeHtml(getName(gear))}"></div><div><h2 id="gearModalTitle">${escapeHtml(getName(gear))}</h2></div></div><div class="empty-state">${escapeHtml(message || "裝備詳細資料載入失敗，請重新整理後再試。")}</div>`;
   }
 
   async function openGear(id) {
