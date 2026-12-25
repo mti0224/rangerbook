@@ -8,7 +8,7 @@
   // Same files, versions and order as gear/index.html.
   const STYLES = [
     "ranger.css",
-    "gear.css?v=20261225-gear-stars1",
+    "gear.css?v=20261225-gear-quick1",
     "gear-specplus.css",
     "gear-page-mode.css",
     "gear-upgrade-levels.css",

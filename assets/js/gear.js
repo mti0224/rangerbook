@@ -5,7 +5,7 @@
   const ATTR_OPTIONS = ["火", "水", "木", "光", "暗"];
   const TYPECLASS_OPTIONS = ["智慧型", "敏捷型", "力量型"];
   // Curated by the site owner. Codes, not names, so every language matches;
-  // new seasonal equipment has to be added here by hand.
+  // new equipment in these groups has to be added here by hand.
   const SEASON_GEAR = {
     newYear: [
       "eq_wpn_evt_047", "eq_2301_wpn_07", "eq_2401_wpn_08", "eq_amr_evt_047", "eq_amr_evt_067",
@@ -33,6 +33,25 @@
       "eq_2309_amr_08", "eq_2403_wpn_08", "eq_2403_amr_08", "eq_2403_acc_08", "eq_2409_acc_08",
       "eq_2503_wpn_08", "eq_2503_amr_08", "eq_2503_acc_08", "eq_2509_amr_18", "eq_2603_wpn_08",
       "eq_2603_amr_18", "eq_2603_acc_28", "eq_2609_wpn_39"
+    ],
+    leonard: [
+      "eq_wpn_0007", "eq_wpn_evt_007", "eq_wpn_evt_017", "eq_wpn_evt_027", "eq_wpn_evt_08",
+      "eq_wpn_evt_18", "eq_wpn_evt_28", "eq_wpn_evt_09", "eq_wpn_evt_19", "eq_wpn_evt_29",
+      "eq_amr_0007", "eq_amr_evt_007", "eq_amr_evt_017", "eq_amr_evt_027", "eq_amr_evt_08",
+      "eq_amr_evt_18", "eq_amr_evt_28", "eq_amr_evt_09", "eq_amr_evt_19", "eq_amr_evt_29",
+      "eq_acc_evt_007", "eq_acc_evt_017", "eq_acc_evt_027", "eq_acc_evt_077", "eq_acc_evt_08",
+      "eq_acc_evt_18", "eq_acc_evt_28", "eq_2305_acc_18", "eq_acc_evt_09", "eq_acc_evt_19",
+      "eq_acc_evt_29"
+    ],
+    eventStage: [
+      "eq_wpn_est_007", "eq_wpn_est_0072", "eq_wpn_est_017", "eq_wpn_est_0172", "eq_wpn_est_027",
+      "eq_wpn_est_0272", "eq_wpn_est_037", "eq_wpn_est_0372", "eq_wpn_est_08", "eq_wpn_est_18",
+      "eq_wpn_est_28", "eq_wpn_est_38", "eq_wpn_est_09", "eq_wpn_est_19", "eq_amr_est_007",
+      "eq_amr_est_0072", "eq_amr_est_017", "eq_amr_est_0172", "eq_amr_est_027", "eq_amr_est_0272",
+      "eq_amr_est_037", "eq_amr_est_0372", "eq_amr_est_08", "eq_amr_est_18", "eq_acc_est_007",
+      "eq_acc_est_0072", "eq_acc_est_017", "eq_acc_est_0172", "eq_acc_est_027", "eq_acc_est_0272",
+      "eq_acc_est_037", "eq_acc_est_0372", "eq_acc_est_08", "eq_2310_est_18", "eq_acc_est_28",
+      "eq_acc_est_38", "eq_acc_est_09", "eq_acc_est_19"
     ]
   };
   const SEASON_BY_GEAR = new Map(Object.entries(SEASON_GEAR).flatMap(([season, ids]) => ids.map((id) => [id, season])));
