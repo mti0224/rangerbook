@@ -271,8 +271,8 @@
     return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-Hant", { numeric: true }));
   }
 
-  function filterOptions(label, values) {
-    return `<option value="">${escapeHtml(localText(label))}: ${escapeHtml(gt("ui.all","全部"))}</option>${unique(values).map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(localText(value))}</option>`).join("")}`;
+  function filterSelect(label, values) {
+    return `<label><span>${escapeHtml(localText(label))}</span><select><option value="">${escapeHtml(gt("ui.all","全部"))}</option>${unique(values).map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(localText(value))}</option>`).join("")}</select></label>`;
   }
 
   function rangerCard(ranger) {
@@ -297,7 +297,7 @@
     const stars = matches.map((ranger) => rangerValue(ranger, ["星數", "Ranger星數", "star"]));
     const types = matches.map((ranger) => rangerValue(ranger, ["類型", "type"]));
     const elements = matches.map((ranger) => rangerValue(ranger, ["屬性", "attribute", "element"]));
-    return `<details class="gear-skillplus-ranger-details"><summary class="gear-skillplus-ranger-summary">${escapeHtml(gt("gear.skillRangers","具有此技能效果的角色"))} (${matches.length})</summary><div class="gear-skillplus-ranger-filters"><select aria-label="篩選星數">${filterOptions("星數", stars)}</select><select aria-label="篩選類型">${filterOptions("類型", types)}</select><select aria-label="篩選屬性">${filterOptions("屬性", elements)}</select></div>${matches.length ? `<div class="gear-skillplus-ranger-grid">${matches.map(rangerCard).join("")}</div>` : '<div class="empty-state small gear-skillplus-ranger-empty">沒有符合的角色資料。</div>'}<div class="empty-state small gear-skillplus-ranger-filter-empty" hidden>沒有符合篩選條件的角色。</div></details>`;
+    return `<details class="gear-skillplus-ranger-details"><summary class="gear-skillplus-ranger-summary">${escapeHtml(gt("gear.skillRangers","具有此技能效果的角色"))} (${matches.length})</summary><div class="gear-skillplus-ranger-filters">${filterSelect("星數", stars)}${filterSelect("類型", types)}${filterSelect("屬性", elements)}</div>${matches.length ? `<div class="gear-skillplus-ranger-grid">${matches.map(rangerCard).join("")}</div>` : '<div class="empty-state small gear-skillplus-ranger-empty">沒有符合的角色資料。</div>'}<div class="empty-state small gear-skillplus-ranger-filter-empty" hidden>沒有符合篩選條件的角色。</div></details>`;
   }
 
   function renderSkillSection(gear, id, rangers) {

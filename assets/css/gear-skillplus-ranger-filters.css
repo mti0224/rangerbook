@@ -72,6 +72,10 @@ body:not(.gear-detail-page) #gearModalContent .gear-advanced-divider:has(+ .gear
   list-style: revert !important;
 }
 
+.gear-skillplus-ranger-summary {
+  font-size: 0.9rem;
+}
+
 .gear-skillplus-ranger-summary::-webkit-details-marker,
 .gear-advanced-switchable-summary::-webkit-details-marker {
   display: inline !important;
@@ -84,11 +88,24 @@ body:not(.gear-detail-page) #gearModalContent .gear-advanced-divider:has(+ .gear
 .gear-skillplus-ranger-filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
+  gap: 0.55rem 1rem;
   margin-top: 0.8rem;
 }
 
+.gear-skillplus-ranger-filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.gear-skillplus-ranger-filters label > span {
+  flex: none;
+}
+
+/* Text size and weight come from the label, like every other dropdown. */
 .gear-skillplus-ranger-filters select {
+  flex: 1;
   width: 100%;
   min-width: 0;
   padding: 0.55rem 0.65rem;
@@ -198,15 +215,6 @@ body:not(.gear-detail-page) #gearModalContent .gear-advanced-divider:has(+ .gear
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gear-skillplus-ranger-filters {
-    gap: 0.4rem;
-  }
-
-  .gear-skillplus-ranger-filters select {
-    padding: 0.5rem 0.35rem;
-    font-size: 0.82rem;
-  }
-
   .gear-skillplus-ranger-grid,
   .gear-similar-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -227,5 +235,18 @@ body:not(.gear-detail-page) #gearModalContent .gear-advanced-divider:has(+ .gear
   .gear-skillplus-ranger-card span,
   .gear-similar-name {
     font-size: 0.74rem;
+  }
+}
+
+/* One filter per row, with the names in a shared column. */
+@media (max-width: 560px) {
+  .gear-skillplus-ranger-filters {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+  }
+
+  .gear-skillplus-ranger-filters label {
+    display: contents;
   }
 }
