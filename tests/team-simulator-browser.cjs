@@ -112,6 +112,19 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       await page.locator('.ts-picker [data-filter=usable]').uncheck();await page.locator('.ts-picker [data-code=eq_2612_amr_49]').click();
       assert.equal(await page.locator('.is-selected .pvp-player-unit-equipment-slot.ts-off').count(),1);
       assert.ok(await page.locator('.ts-effect.ts-off').count()>=1);
+      // Basic effects are chosen by the levels that the game divides their range into.
+      const armour=await page.evaluate(()=>sessionStorage.getItem('rangerbook-team-simulator'));
+      await page.locator('[data-action=pick-gear][data-gear-slot=ARMOR]').click();await page.locator('.ts-picker .ts-search').waitFor();
+      await page.locator('.ts-picker [data-filter=star]').selectOption('6');
+      for(let i=0;i<20&&!await page.locator('.ts-picker [data-code=eq_amr_0046]').count();i++)await page.locator('.ts-picker .ts-more').click();
+      await page.locator('.ts-picker [data-code=eq_amr_0046]').click();await page.locator('[data-action=fold-gear][data-gear-slot=ARMOR]').click();
+      const roll=page.locator('[data-field="roll:EQUIP:GEAR_FILTER_SKLRE_PROB_MUL_nm"][data-gear-slot=ARMOR]');
+      assert.equal(await roll.locator('option').count(),21);await roll.selectOption({index:5});
+      assert.equal(await roll.inputValue(),'10.3');assert.match(await page.locator('#tsGear-ARMOR .ts-effects').first().innerText(),/61\.8%/);
+      assert.ok(await fits(page));if(shots&&locale==='zh-Hant'){await roll.scrollIntoViewIfNeeded();await page.locator('#tsGear-ARMOR').evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:path.join(shots,'levels-zh.png')});}
+      await page.locator('[data-action=fold-gear][data-gear-slot=ARMOR]').click();
+      await page.locator('[data-action=pick-gear][data-gear-slot=ARMOR]').click();await page.locator('.ts-picker [data-code=eq_2612_amr_49]').click();
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('rangerbook-team-simulator')),armour);
       // Closing the dialog shows the same sections as the team analysis page.
       await page.locator('#tsDetailClose').click();await analysis.locator('.ta-columns').waitFor();
       assert.deepEqual(await analysis.locator('.ta-panel').evaluateAll(n=>n.map(x=>x.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);

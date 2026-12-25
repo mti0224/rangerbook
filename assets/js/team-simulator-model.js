@@ -55,14 +55,24 @@
       return [...found.values()];
     };
     const stagesOf = gear => STAGES.filter(stage => stage === 'basic' || (stage === 'advanced' ? gear.highLevelOptions : stage === 'skill' ? gear.skillPlus?.length : gear.specPlus));
-    const rolled = (range,grade) => range.min+(range.max-range.min)*(grade-1)/(MAX_GRADE-1);
-    const grown = (range,grade,step,level) => round(rolled(range,grade)+(Number(step) || 0)*level);
+    // `valueGrades` is the official number of effect levels in a range: level 1 is the minimum, the last one the maximum.
+    const gradesOf = option => option?.valueGrades || MAX_GRADE;
+    const rolled = (range,grade,grades) => range.min+(range.max-range.min)*(Math.min(grade,grades)-1)/(grades-1);
+    const grown = (option,range,grade,step,level) => round(rolled(range,grade,gradesOf(option))+(Number(step) || 0)*level);
+    const gradeLimits = (gear,optionKey) => ({advanced:gradesOf(advancedOptions(gear).find(o => o.optionKey === optionKey)),
+      skill:gradesOf(gear.skillPlus?.[0]),specBasic:gradesOf(gear.specPlus?.basicOptions[0]),specSpecial:gradesOf(gear.specPlus?.specialOptions[0])});
+    // Basic effects keep their value. Every option has its own number of levels, from 2 to more than 50,000.
+    const rollValue = (option,grade) => round(rolled(option.range,grade,option.valueGrades));
+    function snapRoll(option,value) {
+      const {min,max} = option.range, inside = clamp(Number(value),Math.min(min,max),Math.max(min,max));
+      return option.valueGrades > 1 ? rollValue(option,Math.round((inside-min)/(max-min)*(option.valueGrades-1))+1) : inside;
+    }
 
     function newGear(code) {
       const gear = equipment.get(code);
       if (!gear) return null;
       return {code,levels:{basic:MAX_ENCHANT,advanced:MAX_ENCHANT,skill:MAX_ENCHANT,spec:MAX_ENCHANT},
-        grades:{advanced:MAX_GRADE,skill:MAX_GRADE,specBasic:MAX_GRADE,specSpecial:MAX_GRADE},
+        grades:gradeLimits(gear,gear.highLevelOptions?.defaultOption?.optionKey),
         option:gear.highLevelOptions?.defaultOption?.optionKey || '',
         rolls:Object.fromEntries((gear.normalOptions || []).filter(o => o.range.min !== o.range.max).map(o => [o.optionKey,o.range.max]))};
     }
@@ -77,10 +87,10 @@
       if (!gear || gear.equipType !== slot) return null;
       const result = newGear(value.code);
       for (const key of STAGES) result.levels[key] = whole(value.levels?.[key],0,MAX_ENCHANT,result.levels[key]);
-      for (const key of Object.keys(result.grades)) result.grades[key] = whole(value.grades?.[key],1,MAX_GRADE,MAX_GRADE);
       if (advancedOptions(gear).some(o => o.optionKey === value.option)) result.option = value.option;
+      for (const [key,grades] of Object.entries(gradeLimits(gear,result.option))) result.grades[key] = whole(value.grades?.[key],1,grades,grades);
       for (const option of gear.normalOptions || []) if (option.optionKey in result.rolls && finite(value.rolls?.[option.optionKey]))
-        result.rolls[option.optionKey] = clamp(Number(value.rolls[option.optionKey]),Math.min(option.range.min,option.range.max),Math.max(option.range.min,option.range.max));
+        result.rolls[option.optionKey] = snapRoll(option,value.rolls[option.optionKey]);
       return result;
     }
     function cleanUnit(value,ranger) {
@@ -102,7 +112,7 @@
        Skill+ or Spec+ effect level is not part of an older import and therefore stays at the highest level. */
     function importUnit(source) {
       const value = {code:String(source?.unitCode || ''),level:source?.level,talent:source?.talentGrade,awake:source?.awakeAbilityCode,gear:{}}, missing = [];
-      const gradeOf = grade => finite(grade) ? Number(grade)+1 : MAX_GRADE;
+      const gradeOf = grade => finite(grade) ? Number(grade)+1 : undefined;
       for (const slot of SLOTS) {
         const item = (source?.equipMap || {})[slot], gear = equipment.get(item?.itemCode);
         if (!gear) continue;
@@ -123,29 +133,29 @@
       const gear = equipment.get(state.code), {levels,grades} = state;
       const basic = (gear.normalOptions || []).map(o => {
         const base = state.rolls[o.optionKey] ?? o.range.max;
-        return {optionKey:o.optionKey,unit:o.range.unit,base,range:o.range,value:round(base*(levels.basic+1)),active:true};
+        return {optionKey:o.optionKey,unit:o.range.unit,base,option:o,value:round(base*(levels.basic+1)),active:true};
       });
       const selected = advancedOptions(gear).find(o => o.optionKey === state.option);
       const condition = gear.highLevelOptions?.targetCondition || null;
       const advanced = selected ? {optionKey:selected.optionKey,unit:selected.range.unit,condition,
-        value:grown(selected.range,grades.advanced,selected.upgradeStep ?? steps.get(selected.optionKey),levels.advanced),
+        value:grown(selected,selected.range,grades.advanced,selected.upgradeStep ?? steps.get(selected.optionKey),levels.advanced),
         active:analysis.conditionMatches(condition,ranger) === true} : null;
       const own = new Set((ranger.skillSet || []).flatMap(s => s.effects.map(e => e.effectCode)));
       const skill = (gear.skillPlus || []).map(e => ({effectCode:e.effectCode,dimension:e.dimension,unit:e.range.unit,
-        value:grown(e.range,grades.skill,e.upgradeStep,levels.skill),active:own.has(e.effectCode)}));
+        value:grown(e,e.range,grades.skill,e.upgradeStep,levels.skill),active:own.has(e.effectCode)}));
       const spec = gear.specPlus ? {nameKey:gear.specPlus.nameKey,
         basic:gear.specPlus.basicOptions.map(o => ({optionKey:o.optionKey,unit:o.valueRange.unit,
-          value:grown(o.valueRange,grades.specBasic,o.upgradeStep,levels.spec),active:true})),
+          value:grown(o,o.valueRange,grades.specBasic,o.upgradeStep,levels.spec),active:true})),
         special:specialEffects(gear.specPlus.specialOptions,grades.specSpecial,levels.spec),
         rolls:gear.specPlus.specialOptions.some(o => [o.effect.magnitudeRange,o.effect.durationRange,o.effect.chance].some(r => r && r.min !== r.max))} : null;
       return {gear,basic,advanced,skill,spec};
     }
     function specialEffects(options,grade,level) {
       const same = (a,b) => a && b && a.min === b.min && a.max === b.max;
-      const current = options.map(({effect}) => ({
-        chance:grown(effect.chance,grade,effect.chanceUpgrade,level),
-        value:effect.magnitudeRange ? grown(effect.magnitudeRange,grade,effect.magnitudeUpgrade,level) : null,
-        seconds:effect.durationRange ? grown(effect.durationRange,grade,effect.durationUpgradeSeconds,level) : null}));
+      const current = options.map(({effect,valueGrades}) => ({
+        chance:grown({valueGrades},effect.chance,grade,effect.chanceUpgrade,level),
+        value:effect.magnitudeRange ? grown({valueGrades},effect.magnitudeRange,grade,effect.magnitudeUpgrade,level) : null,
+        seconds:effect.durationRange ? grown({valueGrades},effect.durationRange,grade,effect.durationUpgradeSeconds,level) : null}));
       // The official sentence holds ranges, sometimes of the item's other effect. Put the current value into it.
       const valueOf = (range,own) => {
         for (const i of [own,...options.keys()]) {
@@ -253,7 +263,7 @@
       result.overview = summary;
       return result;
     }
-    return {awakenings,newUnit,newGear,cleanUnit,importUnit,exportUnit,setLevel,calculate,analyzeTeam,advancedOptions,stagesOf,gear:code => equipment.get(code)};
+    return {awakenings,newUnit,newGear,cleanUnit,importUnit,exportUnit,setLevel,calculate,analyzeTeam,advancedOptions,gradeLimits,rollValue,snapRoll,stagesOf,gear:code => equipment.get(code)};
   }
   // Every team that belongs to the member, except the guild war team.
   function importableTeams(teams) {

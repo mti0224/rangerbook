@@ -42,6 +42,18 @@ near(model.calculate({...model.newUnit(fire),talent:0,gear:{WEAPON:gear}},fire).
 model.setLevel(gear,'spec',1);assert.deepEqual(gear.levels,{basic:5,advanced:5,skill:5,spec:1});
 model.setLevel(gear,'advanced',3);assert.deepEqual(gear.levels,{basic:5,advanced:3,skill:0,spec:0});
 
+// Effect levels follow the official number of levels of every option: 9.8~11.8 has 21, 8~9 has 2 and -5.3~-6.3 has 11.
+const boots=model.gear('eq_amr_0046'),[resistance,speed,energy]=boots.normalOptions;
+assert.deepEqual(boots.normalOptions.map(o=>o.valueGrades),[21,2,11]);
+assert.deepEqual([model.rollValue(resistance,1),model.rollValue(resistance,6),model.rollValue(resistance,21)],[9.8,10.3,11.8]);
+assert.deepEqual([model.snapRoll(resistance,10.337),model.snapRoll(speed,8.4),model.snapRoll(energy,-5.72),model.snapRoll(energy,-99)],[10.3,8,-5.7,-6.3]);
+const rolledBoots=model.cleanUnit({gear:{ARMOR:{code:'eq_amr_0046',rolls:{[resistance.optionKey]:10.34}}}},tree).gear.ARMOR;
+assert.equal(rolledBoots.rolls[resistance.optionKey],10.3);
+for(const item of catalogs.equipment){
+ const limits=model.gradeLimits(item,item.highLevelOptions?.defaultOption?.optionKey);assert.deepEqual(Object.values(limits),[10,10,10,10],item.equipCode);
+ for(const o of item.normalOptions)if(o.range.min!==o.range.max){assert.ok(o.valueGrades>1,item.equipCode);assert.equal(model.snapRoll(o,o.range.max),o.range.max);assert.equal(model.snapRoll(o,o.range.min),o.range.min);}
+}
+
 // Every item can be calculated, and every value in an official Spec+ sentence is resolved.
 for(const item of catalogs.equipment){
  const state=model.newGear(item.equipCode),effects=model.calculate({...unit,gear:{[item.equipType]:state}},tree).gear[item.equipType];
