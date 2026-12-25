@@ -4415,5 +4415,12 @@
     "en": "Super Giant Rangers",
     "jp": "超ド級レンジャー",
     "th": "เรนเจอร์ไซส์ยักษ์"
+  },
+  {
+    "key": "UI:site.ranger.skillTrigger",
+    "zh_TW": "技能觸發基準",
+    "en": "Skill Trigger Condition",
+    "jp": "スキル発動条件",
+    "th": "เงื่อนไขแสดงผลทักษะ"
   }
 ]

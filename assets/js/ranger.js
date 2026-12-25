@@ -77,6 +77,7 @@
     element: $("elementFilter"),
     special: $("specialFilter"),
     skillEffect: $("skillEffectFilter"),
+    skillTrigger: $("skillTriggerFilter"),
     abilityEffect: $("abilityEffectFilter"),
     talentCondition: $("talentConditionFilter"),
     talentEffect: $("talentEffectFilter"),
@@ -217,12 +218,24 @@
     return value && typeof value === "object" && !Array.isArray(value) ? value : null;
   }
 
-  function skillEffects(ranger) {
+  // One entry per skill effect, with the trigger target of the skill it belongs to.
+  function skillEntries(ranger) {
     return ["技能1", "技能2"].flatMap((key) => {
       const skill = getSkill(ranger, key);
       const group = Array.isArray(skill?.["技能組"]) ? skill["技能組"] : [];
-      return group.map((effect) => text(effect?.["效果"])).filter((value) => !isNone(value));
+      // Rear triggers also carry a range multiplier: 後方敵人（倍率:1.5倍）.
+      const trigger = text(skill?.["觸發基準"]).split("（")[0];
+      return group.map((effect) => ({ effect: text(effect?.["效果"]), trigger })).filter(({ effect }) => !isNone(effect));
     });
+  }
+
+  function skillEffects(ranger) {
+    return skillEntries(ranger).map(({ effect }) => effect);
+  }
+
+  // Same order and length as skillEffects.
+  function skillTriggers(ranger) {
+    return skillEntries(ranger).map(({ trigger }) => trigger);
   }
 
   function abilityEffects(ability) {
@@ -326,7 +339,7 @@
     module.exports.searchRecords = (rows,abilities) => {
       state.abilityMap=abilities;
       return rows.map(ranger=>({id:getId(ranger),fields:searchFields(ranger).slice(1),
-        skills:skillEffects(ranger),abilities:abilityFilterValues(ranger),
+        skills:skillEffects(ranger),triggers:skillTriggers(ranger),abilities:abilityFilterValues(ranger),
         talent:talentSearchCategories(ranger),hasTalent:!isNone(ranger["才能"])}));
     };
     module.exports.abilityIcons = abilityIconMap;
@@ -566,6 +579,7 @@
     if (isDetailPage) return;
     const query = els.search?.value.trim().toLowerCase() || "";
     const selectedSkillEffect = text(els.skillEffect?.value);
+    const selectedSkillTrigger = text(els.skillTrigger?.value);
     const selectedAbility = text(els.abilityEffect?.value);
     const selectedTalentCondition = text(els.talentCondition?.value);
     const selectedTalentEffect = text(els.talentEffect?.value);
@@ -580,7 +594,13 @@
       if (els.special?.value === "nft" && !isYes(ranger["nft角色"])) return false;
       if (els.special?.value === "event" && !isYes(ranger["降臨關卡角色"])) return false;
       if (els.special?.value === "talent" && (record ? !record.hasTalent : isNone(ranger["才能"]))) return false;
-      if (selectedSkillEffect && !(record?.skills || skillEffects(ranger)).includes(selectedSkillEffect)) return false;
+      if (selectedSkillEffect || selectedSkillTrigger) {
+        // Both choices must hold for the same skill.
+        const effects = record?.skills || skillEffects(ranger);
+        const triggers = record?.triggers || skillTriggers(ranger);
+        if (!effects.some((effect, index) => (!selectedSkillEffect || effect === selectedSkillEffect)
+          && (!selectedSkillTrigger || triggers[index] === selectedSkillTrigger))) return false;
+      }
       if (selectedAbility && !(record?.abilities || abilityFilterValues(ranger)).includes(selectedAbility)) return false;
       if (selectedTalentCondition && !talent.conditions.includes(selectedTalentCondition)) return false;
       if (selectedTalentEffect && !talent.effects.includes(selectedTalentEffect)) return false;
@@ -1120,9 +1140,9 @@
         window.RangerbookFilterSelect?.enhance(els.abilityEffect, {
           iconUrl: (name) => state.abilityIcons[name] ? ABILITY_ICON(state.abilityIcons[name]) : ""
         }),
-        ...[els.special, els.talentCondition, els.talentEffect].map((select) => window.RangerbookFilterSelect?.face(select))
+        ...[els.special, els.skillTrigger, els.talentCondition, els.talentEffect].map((select) => window.RangerbookFilterSelect?.face(select))
       ];
-      [els.search, els.special, els.skillEffect, els.abilityEffect, els.talentCondition, els.talentEffect]
+      [els.search, els.special, els.skillEffect, els.skillTrigger, els.abilityEffect, els.talentCondition, els.talentEffect]
         .forEach((element) => {
           element?.addEventListener("input", applyFilters);
           element?.addEventListener("change", applyFilters);
@@ -1133,7 +1153,7 @@
         if (card) openRanger(card.dataset.rangerId || "");
       });
       els.reset?.addEventListener("click", () => {
-        [els.search, els.special, els.skillEffect, els.abilityEffect, els.talentCondition, els.talentEffect]
+        [els.search, els.special, els.skillEffect, els.skillTrigger, els.abilityEffect, els.talentCondition, els.talentEffect]
           .forEach((element) => { if (element) element.value = ""; });
         [els.star,els.type,els.element].forEach(group=>{
           group?.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=false;});
