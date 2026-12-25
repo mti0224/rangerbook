@@ -55,6 +55,9 @@ const overflow=()=>({
     await page.keyboard.press('ArrowRight');
     assert.deepEqual(await panels(),['skills'],where+': arrow keys wrap around');
     assert.equal(await page.locator('.ability-effect-table thead').first().evaluate(node=>node.querySelectorAll('th').length),5);
+    const widths=await page.locator('.ranger-skill-card .ranger-icon-title').first().evaluate(node=>{
+     node.querySelector('.small-icon')?.remove();return [node.clientWidth,node.firstElementChild.offsetWidth];});
+    assert.equal(widths[1],widths[0],where+': a missing icon leaves the row to the text');
    } else assert.deepEqual(await panels(),tabs,where+': every section shows');
 
    await page.goto(base+'/gear/?detail='+encodeURIComponent(equip),{waitUntil:'domcontentloaded'});
