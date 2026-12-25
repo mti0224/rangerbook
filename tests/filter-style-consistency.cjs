@@ -46,7 +46,7 @@ async function style(page,selector,properties) {
   }
   assert.equal(await ranger.locator('#elementFilter label:has(input[value="無"]) svg[role="img"]').count(),1,'Neutral remains a selectable icon');
   const slots=gear.locator('#gearTypeFilter label');
-  assert.equal(await slots.count(),3);
+  assert.deepEqual(await slots.locator('input').evaluateAll(inputs=>inputs.map(input=>input.value)),['武器','防具','飾品'],'Slots keep the owner-chosen order');
   for(const [value,slot] of [['武器','weapon'],['防具','armor'],['飾品','acc']]) {
    const choice=slots.filter({has:gear.locator('input[value="'+value+'"]')});
    const image=choice.locator('img.gear-slot-icon');
