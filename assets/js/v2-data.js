@@ -105,12 +105,12 @@
     }
     throw new Error("Unknown V2 text reference");
   }
-  function text(ref) {
+  function text(ref, priority=2) {
     const source = render(ref,"zh_TW");
     const localized = render(ref,locale);
     // A placeholder is shared across keys and cannot identify a translation.
     if (source === MISSING_TRANSLATION) return localized;
-    pair(source,localized,2);
+    pair(source,localized,priority);
     return source;
   }
   const catalogPromises={};
@@ -404,7 +404,9 @@
       if(a) out["高級效果"]={"觸發條件":text("CUSTOM:EQUIP_RANGER_TYPE_"+a.targetCondition.value),"預設效果":text(a.defaultOption.optionKey),
         "預設效果係數":range(a.defaultOption.range),"可切換的效果":Object.fromEntries(a.switchOptions.map(e=>
           [text(e.optionKey),{"係數":range(e.range),"每次升級增加":range({min:e.upgradeStep,max:e.upgradeStep,unit:e.range.unit})}]))};
-      out["Skill+"]=x.skillPlus.map(e=>({"技能效果":text("CUSTOM:"+e.effectCode),
+      // A Spec+ effect can share this Chinese name with another translation. The Skill+ name,
+      // also used on the Ranger pages, wins; a tie would leave both in Chinese.
+      out["Skill+"]=x.skillPlus.map(e=>({"技能效果":text("CUSTOM:"+e.effectCode,2.5),
         "係數":e.dimension==="MAGNITUDE"?range(e.range):"-","有效時間":e.dimension==="DURATION"?range(e.range):"-",
         "每次升級係數增加":e.dimension==="MAGNITUDE"?range({min:e.upgradeStep,max:e.upgradeStep,unit:e.range.unit}):"-",
         "每次升級時間增加":e.dimension==="DURATION"?seconds(e.upgradeStep):"-"}));
