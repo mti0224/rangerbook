@@ -228,6 +228,11 @@ body.gt-app .select-face > select {
   .ranger-pagination .pagination-actions { gap: .4rem; }
   body.gt-app .ranger-pagination button { min-height: 2.5rem; padding: .4rem .65rem; font-size: .8rem; }
 }
+/* On wider screens the buttons match the search field beside them. */
+@media (min-width: 721px) {
+  body.gt-app .ranger-list-controls > button { min-height: 44px; padding: .5rem 1rem; font-size: .85rem; }
+  body.gt-app .ranger-list-controls .gear-mode-switch button { font-size: .8rem; }
+}
 /* iOS zooms the page when a focused field is smaller than 16px. */
 @supports (-webkit-touch-callout: none) {
   .filter-select-search { font-size: 16px; }
