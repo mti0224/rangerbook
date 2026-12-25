@@ -85,3 +85,10 @@ html[data-theme="dark"] .personal-binding-card .personal-primary { color:#082e29
 .personal-import-confirm p { margin:0 0 12px; line-height:1.6; overflow-wrap:anywhere; }
 .personal-import-confirm button { min-height:44px; }
 .personal-import-confirm button:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+
+/* Weekly PvP league records. The table look itself is shared by the whole site. */
+.pvp-record table { width:100%; table-layout:fixed; }
+.pvp-record :is(th,td) { padding:12px 10px; text-align:left; overflow-wrap:anywhere; }
+.pvp-record p { line-height:1.7; }
+.pvp-record .pvp-record-note { margin:16px 0 0; color:var(--muted); font-size:.9rem; }
+.pvp-record a { color:var(--primary-dark); font-weight:700; }

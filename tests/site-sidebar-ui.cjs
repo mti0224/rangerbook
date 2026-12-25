@@ -59,7 +59,7 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
       assert.equal(await personal.locator('a[href$="/admin/"]').getAttribute("href"),"/admin/");
       assert.equal(await page.locator(".gt-sidebar-bottom a").count(),0);
       assert.deepEqual(await personal.locator("a").evaluateAll(links=>links.map(link=>link.dataset.i18n)),
-        ["nav.teamAnalysis","nav.teamSimulator","member.security","nav.admin"]);
+        ["nav.teamAnalysis","nav.teamSimulator","nav.pvpRecord","member.security","nav.admin"]);
       if(["admin","super_admin"].includes(role)){
         await admin.waitFor({state:"visible",timeout:10000});
         assert.equal(await admin.isVisible(),true,pathname+" "+role);
