@@ -2,6 +2,7 @@
   const ROOT = window.location.pathname.includes("/rangerbook/") ? "/rangerbook/" : "/";
   const DATA_URL = `${ROOT}res/%E8%A3%9D%E5%82%99%E8%B3%87%E6%96%99%E5%BA%AB.json`;
   const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
+  const SLOT_OPTIONS = ["武器", "防具", "飾品"];
   const ATTR_OPTIONS = ["火", "水", "木", "光", "暗"];
   const TYPECLASS_OPTIONS = ["智慧型", "敏捷型", "力量型"];
   // Curated by the site owner. Codes, not names, so every language matches;
@@ -332,7 +333,11 @@
 
   function renderCheckbox(container, values, formatter = (value) => value, kind = "") {
     if (!container) return;
-    container.innerHTML = uniqueSorted(values).map((value) => `
+    const options = uniqueSorted(values);
+    // Fixed slot order; a slot the list does not know yet stays at the end.
+    const slotRank = (value) => (SLOT_OPTIONS.indexOf(value) + 1) || SLOT_OPTIONS.length + 1;
+    if (kind === "gear") options.sort((a, b) => slotRank(a) - slotRank(b));
+    container.innerHTML = options.map((value) => `
       <label class="gear-checkbox ranger-filter-option${kind ? " ranger-icon-filter-option" : ""}" title="${escapeHtml(window.RangerbookI18n.uiText(formatter(value)))}">
         <input type="checkbox" value="${escapeHtml(value)}" aria-label="${escapeHtml(window.RangerbookI18n.uiText(formatter(value)))}">
         <span>${kind ? window.RangerbookUnitIcons.category(kind,value,window.RangerbookI18n.uiText(formatter(value))) : escapeHtml(formatter(value))}</span>
