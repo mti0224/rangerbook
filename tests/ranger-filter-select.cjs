@@ -7,6 +7,11 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
 const records=JSON.parse(fs.readFileSync(path.join(root,'res/v2/fast/search.json'),'utf8')).records;
 // The same skill effect is searchable by its local name and by its Chinese name.
 const terms={'zh-Hant':'攻擊力提升',en:'atk increase',jp:'攻撃力',th:'พลังโจมตี'};
+// Expected results come from the official data, not from the generated search index.
+const triggers={'自身':'SELF','前方敵人':'SEARCH','後方敵人':'RSEARCH'};
+const official=JSON.parse(fs.readFileSync(path.join(root,'res/v2/rangers.json'),'utf8')).rangers;
+const triggerNames={'zh-Hant':['技能觸發基準','全部','自身','前方敵人','後方敵人'],en:['Skill Trigger Condition','All','Self','Front Enemy','Rear Enemy'],
+ jp:['スキル発動条件','すべて','自身','前方の敵','後方の敵'],th:['เงื่อนไขแสดงผลทักษะ','ทั้งหมด','ตนเอง','ศัตรูด้านหน้า','ศัตรูด้านหลัง']};
 const rgb=value=>value.match(/[\d.]+/g).slice(0,3).map(Number);
 const luminance=value=>rgb(value).map(v=>v/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
 const contrast=(a,b)=>{const [x,y]=[luminance(a),luminance(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05);};
@@ -66,6 +71,24 @@ const contrast=(a,b)=>{const [x,y]=[luminance(a),luminance(b)].sort((m,n)=>n-m);
   assert.equal(await count(),all);
   assert.equal(await ability.button.locator('img').count(),0,where+': reset also clears the shown choice');
 
+  // Skill trigger target sits between the skill effect and ability filters.
+  const trigger=page.locator('#skillTriggerFilter');
+  const order=await page.locator('#rangerAdvancedFilters select').evaluateAll(items=>items.map(el=>el.id));
+  assert.deepEqual(order.slice(1,4),['skillEffectFilter','skillTriggerFilter','abilityEffectFilter']);
+  assert.deepEqual([await page.locator('label:has(#skillTriggerFilter) > span').innerText(),...await trigger.locator('option').allTextContents()],triggerNames[locale]);
+  for(const [value,type] of Object.entries(triggers)) {
+   await trigger.selectOption(value);
+   assert.equal(await count(),official.filter(r=>r.skillSet.some(s=>s.trigger.type===type)).length,where+': '+value);
+  }
+  // Together with a skill effect, one single skill has to match both.
+  await press(skill.button);await skill.search.fill('攻擊力提升');await press(skill.options.first());
+  for(const value of Object.keys(triggers)) {
+   await trigger.selectOption(value);
+   assert.equal(await count(),records.filter(r=>r.skills.some((effect,i)=>effect==='攻擊力提升' && r.triggers[i]===value)).length,where+': same skill '+value);
+  }
+  await press(page.locator('#rangerResetBtn'));
+  assert.equal(await trigger.inputValue(),'');assert.equal(await count(),all);
+
   // Outside presses and Escape close without changing the filter.
   await press(ability.button);await press(page.locator('#starFilter legend'));
   assert.equal(await ability.panel.isVisible(),false);
@@ -93,9 +116,9 @@ const contrast=(a,b)=>{const [x,y]=[luminance(a),luminance(b)].sort((m,n)=>n-m);
   }
   // The installed iOS app forces fields to 16px; the visible text must stay one size.
   await page.addStyleTag({content:'body.gt-app :is(input:not([type=checkbox]),select){font-size:max(16px,1em)}'});
-  const sizes=await page.evaluate(()=>['specialFilter','talentConditionFilter','talentEffectFilter'].map(id=>'#'+id+' + .filter-select-button').concat('#skillEffectFilterButton','#abilityEffectFilterButton')
+  const sizes=await page.evaluate(()=>['specialFilter','skillTriggerFilter','talentConditionFilter','talentEffectFilter'].map(id=>'#'+id+' + .filter-select-button').concat('#skillEffectFilterButton','#abilityEffectFilterButton')
    .map(selector=>{const el=document.querySelector(selector);return getComputedStyle(el).fontSize+' '+el.offsetHeight;}));
-  assert.equal(new Set(sizes).size,1,where+': all five dropdowns share one text size and height '+sizes);
+  assert.equal(new Set(sizes).size,1,where+': all six dropdowns share one text size and height '+sizes);
   await page.locator('#talentConditionFilter').selectOption({index:1});
   assert.equal(await page.locator('#talentConditionFilter + .filter-select-button').innerText(),await page.locator('#talentConditionFilter').evaluate(el=>el.selectedOptions[0].textContent));
   await press(page.locator('#rangerResetBtn'));
