@@ -489,13 +489,13 @@
     if ($("rangerPaginationBar") || isDetailPage) return;
     const topBar = document.createElement("section");
     topBar.id = "rangerPaginationBar";
-    topBar.className = "pagination-bar ranger-pagination";
+    topBar.className = "pagination-bar";
     topBar.innerHTML = paginationBarHtml(false);
     document.querySelector(".summary-bar")?.insertAdjacentElement("afterend", topBar);
 
     const bottomBar = document.createElement("section");
     bottomBar.id = "bottomPaginationBar";
-    bottomBar.className = "pagination-bar pagination-bar-bottom ranger-pagination";
+    bottomBar.className = "pagination-bar pagination-bar-bottom";
     bottomBar.innerHTML = paginationBarHtml(true);
     document.querySelector(".ranger-list-layout")?.insertAdjacentElement("afterend", bottomBar);
 

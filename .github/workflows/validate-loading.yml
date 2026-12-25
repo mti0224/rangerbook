@@ -16,6 +16,9 @@ on:
       - 'tests/ranger-level-slider.cjs'
       - 'assets/css/ranger-level-slider.css'
       - 'tests/filter-style-consistency.cjs'
+      - 'tests/pagination-consistency.cjs'
+      - 'assets/js/bottom-pagination.js'
+      - 'assets/css/ranger-pagination.css'
       - 'assets/js/gear.js'
       - 'assets/js/gear-detail.js'
       - 'tests/gear-detail-loading.cjs'
@@ -42,6 +45,7 @@ jobs:
       - run: node tests/ranger-filter-select.cjs
       - run: node tests/ranger-level-slider.cjs
       - run: node tests/filter-style-consistency.cjs
+      - run: node tests/pagination-consistency.cjs
       - name: Save icon filter screenshots
         if: always()
         uses: actions/upload-artifact@v4
