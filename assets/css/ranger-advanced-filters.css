@@ -110,7 +110,7 @@ body.gt-app .ranger-controls .ranger-filter-option span {
   .ranger-filter-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Ranger page only: the choices are icons, so at least three always share a row. */
+/* The choices are icons, so at least three always share a row. */
 :is(#starFilter, #typeFilter, #elementFilter).ranger-filter-options {
   grid-template-columns: repeat(auto-fit, minmax(min(135px, calc((100% - .7rem) / 3)), 1fr));
 }
@@ -211,17 +211,18 @@ body.gt-app .select-face > select {
 .filter-select-empty { margin: .4rem 0 0; padding: .5rem; color: var(--muted); }
 .filter-select-field [hidden] { display: none !important; }
 
-/* Compact Ranger filters on phones. Gear keeps its own text-based geometry. */
+/* Compact Ranger and Gear filters on phones. */
 @media (max-width: 720px) {
   .ranger-list-controls :is(label, legend, .filter-select-field) { font-size: .78rem; }
   body.gt-app .ranger-list-controls > button { min-height: 42px; font-size: .8rem; }
   .ranger-list-controls .advanced-filters { padding: .65rem; }
-  .ranger-list-controls .ranger-filter-options { gap: .25rem; padding: .4rem; }
+  .ranger-list-controls :is(.ranger-filter-options, .gear-checkbox-grid) { gap: .25rem; }
+  .ranger-list-controls .ranger-filter-options { padding: .4rem; }
   body.gt-app .ranger-list-controls .ranger-filter-option { gap: .35rem; padding: .3rem .2rem; }
   .ranger-list-controls .ranger-filter-option input[type="checkbox"] { width: 16px; height: 16px; min-height: 16px; flex-basis: 16px; }
   .ranger-list-controls .ranger-icon-filter-option .ranger-star-icon { height: 1.1rem; }
   /* The installed app keeps typed text at 16px; only the hint can match the other fields. */
-  #rangerSearchInput::placeholder { font-size: .78rem; }
+  .ranger-list-controls input[type="search"]::placeholder { font-size: .78rem; }
   .ranger-pagination { gap: .6rem; padding: .75rem .85rem; }
   .ranger-pagination :is(.pagination-info, .pagination-size, .pagination-ellipsis) { font-size: .78rem; }
   .ranger-pagination .pagination-actions { gap: .4rem; }

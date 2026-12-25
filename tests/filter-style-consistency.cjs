@@ -83,14 +83,20 @@ async function style(page,selector,properties) {
   assert.equal(await gear.locator('#gearAdvancedFilters input[type=checkbox]:checked').count(),0);
   assert.ok(await gear.locator('#gearBasicDisplayLevel input[value="0"]').isChecked());
   assert.equal(await count(),baseline);
+  for(const id of ['bottomPaginationSize','paginationSize']) {
+   const size=id==='paginationSize'?'60':'30';
+   await gear.locator('#'+id).selectOption(size);
+   await gear.waitForFunction(size=>[...document.querySelectorAll('.ranger-pagination .filter-select-button')].map(el=>el.textContent).join()===size+','+size,size);
+  }
   await stars.nth(0).check();await ranger.locator('#starFilter input').first().check();
   for(const theme of ['light','dark'])for(const width of [1200,768,375]) {
    for(const page of [ranger,gear]) {
     await page.setViewportSize({width,height:900});
-    // Reduced-motion transitions still last one frame, so let the new colors settle.
+    // Reduced-motion transitions still last a frame or more on a busy machine, so wait for them to finish.
     await page.evaluate(theme=>{
      document.documentElement.dataset.theme=theme;
-     return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+     return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+      .then(()=>Promise.allSettled(document.getAnimations().map(animation=>animation.finished))).then(()=>null);
     },theme);
     const drawer=page.locator('.site-menu-toggle');
     if(await drawer.isVisible() && await drawer.getAttribute('aria-expanded')==='true')await drawer.click();
@@ -101,11 +107,27 @@ async function style(page,selector,properties) {
     ['#starFilter','fieldset:has(> #gearStarFilter)',['padding','borderRadius','backgroundColor','gap']],
     ['#starFilter .ranger-filter-option','#gearStarFilter .ranger-filter-option',['padding','gap','minHeight','fontSize','fontWeight','backgroundColor','color']],
     ['#starFilter input','#gearStarFilter input',['width','height','accentColor']]
-   ].slice(0,width<=720?1:undefined)) {
-    // Phones use a tighter Ranger layout for three icons per row. Wider screens share the same group/option CSS, including checked states.
+   ]) {
+    // Both pages share the same group/option CSS, including checked states.
     assert.deepEqual(await style(gear,gearSelector,properties),await style(ranger,rangerSelector,properties),`${locale} ${theme} ${width}: ${gearSelector} matches Ranger styles`);
    }
    for(const page of [ranger,gear])assert.ok(await page.locator('.ranger-controls').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Controls fit the viewport');
+   if(theme==='light')for(const phone of width===375?[375,320]:[width]) {
+    if(phone!==width)await gear.setViewportSize({width:phone,height:900});
+    const groups=['gearStarFilter','gearTypeFilter','gearTriggerAttrFilter','gearTriggerTypeFilter',...(['zh-Hant','jp'].includes(locale)?['gearSeasonFilter','gearBasicEffectFilter','gearSkillPlusFilter']:[])];
+    for(const id of groups) {
+     const perRow=await gear.locator('#'+id+' label').evaluateAll(labels=>labels.filter(el=>el.offsetTop===labels[0].offsetTop).length);
+     assert.ok(perRow>=3,`${locale} ${phone}: ${id} has ${perRow} per row`);
+    }
+    assert.ok(await gear.locator('#gearAdvancedFilters .gear-checkbox-grid').evaluateAll(grids=>grids.every(grid=>[...grid.children].every(el=>{
+     const text=el.querySelector('span').getBoundingClientRect(),box=el.getBoundingClientRect();return text.top>=box.top-1 && text.bottom<=box.bottom+1;
+    }))),`${locale} ${phone}: wrapped names stay inside their own row`);
+    if(phone<=720) {
+     const sizes=await gear.locator('.ranger-pagination').evaluateAll(bars=>bars.map(bar=>[...bar.querySelectorAll('.pagination-info,button,.filter-select-button')].map(el=>parseFloat(getComputedStyle(el).fontSize))));
+     assert.ok(sizes.length===2 && sizes.flat().every(size=>size<=13),'Both Gear page bars use the compact text');
+    }
+    if(phone!==width)await gear.setViewportSize({width,height:900});
+   }
    if(locale==='zh-Hant' && [1200,375].includes(width)) {
     for(const [page,name] of [[ranger,'ranger'],[gear,'gear']]) {
      const drawer=page.locator('#gt-site-drawer');if(width<1120)await drawer.waitFor({state:'hidden'});

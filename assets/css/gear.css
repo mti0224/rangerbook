@@ -15,6 +15,7 @@
 }
 
 .gear-basic-grid {
+  grid-auto-rows: max-content; /* Wrapped names must not overlap when the list is height-limited. */
   max-height: 17rem;
   overflow: auto;
 }
@@ -152,6 +153,14 @@ html[data-theme="dark"] body .gear-mode-switch button.active {
 
 @media (max-width: 720px) {
   .gear-controls .gear-checkbox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.gt-app .gear-controls :is(.gear-basic-display-option, .gear-mode-switch button) { font-size: .8rem; }
+}
+
+/* At least three choices per row, like the Ranger page. English and Thai names are too long
+   for a third of a phone screen, so their text lists keep two; icons always use three. */
+.gear-controls :is(#gearStarFilter, #gearTypeFilter, #gearTriggerAttrFilter, #gearTriggerTypeFilter),
+html:is([lang^="zh"], [lang="ja"]) .gear-controls .gear-checkbox-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, calc((100% - .7rem) / 3)), 1fr));
 }
 
 /* Gear detail lists contain their own rounded cards. Do not paint the

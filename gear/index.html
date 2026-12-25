@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="../assets/css/ranger.css">
   <link rel="stylesheet" href="../assets/css/ranger-pagination.css">
   <link rel="stylesheet" href="../assets/css/card-tag-colors.css">
-  <link rel="stylesheet" href="../assets/css/gear.css?v=20261202-detail-border1">
+  <link rel="stylesheet" href="../assets/css/gear.css?v=20261225-filter3">
   <link rel="stylesheet" href="../assets/css/gear-specplus.css">
   <link rel="stylesheet" href="../assets/css/gear-trigger-tags.css">
   <link rel="stylesheet" href="../assets/css/gear-page-mode.css">
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="../assets/css/gear-detail-level-controls-only.css">
   <link rel="stylesheet" href="../assets/css/gear-advanced-divider-width.css">
   <link rel="stylesheet" href="../assets/css/gear-skillplus-ranger-filters.css?v=20260731-2">
-  <link rel="stylesheet" href="../assets/css/ranger-advanced-filters.css">
+  <link rel="stylesheet" href="../assets/css/ranger-advanced-filters.css?v=20261225-filter3">
   <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20261225-hover1">
   <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20261225-modal1">
@@ -58,7 +58,7 @@
       <p data-i18n="gear.intro">查詢裝備的詳細數據。</p>
     </section>
 
-    <section class="controls ranger-controls gear-controls">
+    <section class="controls ranger-controls ranger-list-controls gear-controls">
       <label class="search-box gear-search-box">
         <span data-i18n="gear.search">搜尋裝備</span>
         <input id="gearSearchInput" type="search" placeholder="輸入裝備名稱、種類、效果或數值..." data-i18n-placeholder="gear.placeholder">
@@ -151,12 +151,13 @@
   <script src="../assets/js/admin-auth-compat.js"></script>
   <script>
     RangerbookAdminCompat.loadScripts([
+      "../assets/js/filter-select.js?v=20261225-filter2",
       "../assets/js/gear-detail.js?v=20261202-skill-duration1",
-      "../assets/js/gear.js?v=20261222-season1",
+      "../assets/js/gear.js?v=20261225-filter3",
       "../assets/js/card-tag-colors.js",
       "../assets/js/gear-detail-scroll-guard.js",
       "../assets/js/gear-page-mode.js?v=20261013-v2.5",
-      "../assets/js/bottom-pagination.js"
+      "../assets/js/bottom-pagination.js?v=20261225-filter3"
     ]).catch(console.error);
   </script>
 </body>

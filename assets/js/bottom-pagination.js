@@ -3,6 +3,7 @@
   const LIST = ".ranger-list-layout, .layout.modal-list-layout, .ranger-list, .ability-list, .gear-list, .ranking-list";
   let topBar = null;
   let bottomBar = null;
+  let sizeFace = null;
   let pagesMarkup = null;
   let queued = false;
 
@@ -54,6 +55,10 @@
       scheduleSync();
     });
     getListAnchor(top).insertAdjacentElement("afterend", bar);
+    // Pages with compact page bars (Gear) use the same look for both.
+    const compact = top.classList.contains("ranger-pagination");
+    bar.classList.toggle("ranger-pagination", compact);
+    sizeFace = compact ? window.RangerbookFilterSelect?.face(bar.querySelector("#bottomPaginationSize")) : null;
     pagesMarkup = null;
     return bar;
   }
@@ -92,6 +97,7 @@
         }));
       }
       if (size.value !== topSize.value) size.value = topSize.value;
+      sizeFace?.sync();
       if (size.disabled !== topSize.disabled) size.disabled = topSize.disabled;
     }
     setText(bottomBar.querySelector(".bottom-pagination-info"), topBar.querySelector("#paginationInfo")?.textContent || "");
