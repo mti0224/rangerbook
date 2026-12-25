@@ -3956,10 +3956,10 @@
   },
   {
     "key": "UI:site.gear.season",
-    "zh_TW": "季節分類",
-    "en": "Season",
-    "th": "เทศกาล",
-    "jp": "シーズン"
+    "zh_TW": "快速分類",
+    "en": "Quick Categories",
+    "th": "หมวดหมู่ด่วน",
+    "jp": "クイック分類"
   },
   {
     "key": "UI:site.gear.season.newYear",
@@ -3995,6 +3995,20 @@
     "en": "Anniversary Limited",
     "th": "ฉลองครบรอบ",
     "jp": "周年限定"
+  },
+  {
+    "key": "UI:site.gear.season.leonard",
+    "zh_TW": "雷納德系列",
+    "en": "Leonard Series",
+    "th": "ซีรีส์ลีโอนาร์ด",
+    "jp": "レナードシリーズ"
+  },
+  {
+    "key": "UI:site.gear.season.eventStage",
+    "zh_TW": "活動關卡",
+    "en": "Event Stages",
+    "th": "สเตจอีเว้นท์",
+    "jp": "イベントステージ"
   },
   {
     "key": "UI:update.log.2026-12-22.1",

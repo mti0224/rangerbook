@@ -80,8 +80,8 @@ async function style(page,selector,properties) {
   await gear.locator('#gearResetBtn').click();assert.equal(await count(),baseline);
   // Option order and owner-confirmed equipment counts are the same in every language.
   const seasons=gear.locator('#gearSeasonFilter input');
-  assert.deepEqual(await seasons.evaluateAll(inputs=>inputs.map(input=>input.value)),['newYear','summer','moon','christmas','anniversary']);
-  for(const [index,total] of [11,11,16,20,13].entries()) {
+  assert.deepEqual(await seasons.evaluateAll(inputs=>inputs.map(input=>input.value)),['newYear','summer','moon','christmas','anniversary','leonard','eventStage']);
+  for(const [index,total] of [11,11,16,20,13,31,38].entries()) {
    await seasons.nth(index).check();assert.equal(await count(),total,'Season '+index+' lists its curated equipment');await seasons.nth(index).uncheck();
   }
   await seasons.nth(0).check();await seasons.nth(1).check();assert.equal(await count(),22,'Multiple seasons form a union');
