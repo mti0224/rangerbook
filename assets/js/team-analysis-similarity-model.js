@@ -226,10 +226,11 @@
   }
 
   /* Estimates a league from the median overall score of each league, lowest league first.
-     A score within LEAGUE_NEAR of a median names that league; anything else names the two
-     leagues around it. A higher league can have a lower median while it has few teams. Such
+     A score near a median names that league; anything else names the two leagues around it.
+     Near means 1 point, or 2 points between medians that are at least 6 points apart, counted
+     in whole percentages as the page shows them. A higher league can have a lower median while it has few teams. Such
      neighbours share one median, weighted by team count, until their order is clear. */
-  const LEAGUE_NEAR = .01;
+  const LEAGUE_NEAR = 1, LEAGUE_NEAR_WIDE = 2, LEAGUE_WIDE_GAP = 6;
   function estimateLeague(value,leagues) {
     const groups = [];
     for (const {code,median,count} of leagues) {
@@ -241,11 +242,14 @@
     }
     if (!groups.length) return null;
     const range = codes => ({below:false,codes:codes.length > 1 ? [codes[0],codes.at(-1)] : codes});
-    const distance = g => Math.abs(g.median-value);
-    const nearest = groups.reduce((a,b) => distance(b) < distance(a) ? b : a);
-    if (distance(nearest) <= LEAGUE_NEAR+1e-9 || value > groups.at(-1).median) return range(nearest.codes);
+    const points = x => Math.round(x*100), distance = g => Math.abs(points(g.median)-points(value));
     const next = groups.findIndex(g => value < g.median);
-    return next === 0 ? {below:true,codes:[groups[0].codes.at(-1)]} : range([groups[next-1].codes.at(-1),groups[next].codes[0]]);
+    if (next < 0) return range(groups.at(-1).codes);
+    const high = groups[next], low = groups[next-1];
+    if (!low) return distance(high) <= LEAGUE_NEAR ? range(high.codes) : {below:true,codes:[high.codes.at(-1)]};
+    const near = points(high.median)-points(low.median) >= LEAGUE_WIDE_GAP ? LEAGUE_NEAR_WIDE : LEAGUE_NEAR;
+    const nearest = (distance(low)-distance(high) || (value-low.median)-(high.median-value)) <= 0 ? low : high;
+    return range(distance(nearest) <= near ? nearest.codes : [low.codes.at(-1),high.codes[0]]);
   }
   const api = {create,estimateLeague,middle,TEAM_SIZE,WEIGHTS};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

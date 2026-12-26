@@ -120,7 +120,14 @@ const reference=model.reference();assert.ok(reference.total>0&&reference.total<1
 // League estimate: one league near a median, otherwise its neighbours; inverted medians are pooled by team count.
 const leagues=Object.entries({G3:[.30,60],G2:[.40,80],G1:[.47,90],D3:[.55,90],M3:[.74,100],M2:[.79,75],M1:[.77,25],L:[.81,198]}).map(([code,[median,count]])=>({code,median,count}));
 const league=(v,rows=leagues)=>{const r=estimateLeague(v,rows);return (r.below?'<':'')+r.codes.join('~');};
-assert.deepEqual([.1,.29,.31,.32,.39,.44,.55,.6,.73,.763,.785,.80,.95].map(v=>league(v)),['<G3','G3','G3','G3~G2','G2','G2~G1','D3','D3~M3','M3','M3~M2','M2~M1','L','L']);
+assert.deepEqual([.1,.29,.31,.32,.39,.44,.55,.6,.73,.763,.785,.80,.95].map(v=>league(v)),['<G3','G3','G3','G3','G2','G2~G1','D3','D3~M3','M3','M3~M2','M2~M1','L','L']);
+// Medians at least 6 points apart: within 2 points names the league. Closer ones keep 1 point.
+const wide=[['D2',.50],['D1',.55],['M3',.63]].map(([code,median])=>({code,median,count:50}));
+assert.deepEqual([50,51,52,53,54,55,56,57,58,59,60,61,62,63].map(v=>league(v/100,wide)),
+  ['D2','D2','D2~D1','D2~D1','D1','D1','D1','D1','D1~M3','D1~M3','D1~M3','M3','M3','M3']);
+assert.deepEqual([.5149,.5151,.5749,.5751].map(v=>league(v,wide)),['D2','D2~D1','D1','D1~M3'],'compares the percentages on screen');
+const gap=(m,v)=>league(v,[{code:'A',median:.5,count:50},{code:'B',median:m,count:50}]);
+assert.deepEqual([gap(.55,.52),gap(.56,.52),gap(.56,.53),gap(.56,.54)],['A~B','A','A~B','B']);
 const ordered=leagues.map(l=>l.code==='M1'?{...l,median:.80}:l);
 assert.deepEqual([.785,.80,.81,.77].map(v=>league(v,ordered)),['M2','M1','L','M3~M2'],'leagues separate again once their medians are in order');
 assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',median:.4,count:9}]),'L');
