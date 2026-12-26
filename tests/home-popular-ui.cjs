@@ -74,7 +74,9 @@ const details={...report,pages:[
           const b=a.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height};
         }));
         assert.ok(Math.abs(boxes[1].y-boxes[2].y)<1);
-        assert.ok(boxes[0].y+boxes[0].height <= boxes[1].y+1);
+        // Phones show the three pages side by side; wider screens put the first above the others.
+        if(width<=620)assert.ok(Math.abs(boxes[0].y-boxes[1].y)<1 && boxes[0].x+boxes[0].width<=boxes[1].x+1);
+        else assert.ok(boxes[0].y+boxes[0].height <= boxes[1].y+1);
         assert.ok(Math.abs(boxes[0].height-boxes[1].height)<1,'Top and bottom halves must match');
         assert.ok(boxes[1].x < boxes[2].x);
         if (width>960) assert.ok(Math.abs(popular.y-updates.y)<1);
@@ -82,7 +84,7 @@ const details={...report,pages:[
           assert.ok(popular.y+popular.height <= updates.y+1);
           assert.ok(updates.y+updates.height <= tools.y+1);
           const cards=await page.locator('.home-tool-card').evaluateAll(a=>a.map(x=>x.getBoundingClientRect().x));
-          assert.ok(cards.every(x=>Math.abs(x-cards[0])<1));
+          assert.equal(new Set(cards.map(Math.round)).size,width<=620?2:1,'Tool cards use two columns on phones and one on tablets');
         }
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No horizontal overflow');
         const clipped=await page.locator('.home-popular-link').evaluateAll(a=>a.filter(x=>x.scrollWidth>x.clientWidth+1).length);

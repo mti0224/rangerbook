@@ -5,13 +5,26 @@ const root=path.resolve(__dirname,'..'),base='https://page-mobile.invalid';
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6oAAAAABJRU5ErkJggg==','base64');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
 const locales=['zh-Hant','en','th','jp'];
+// Synthetic public statistics; the Rangers come from the real catalog.
+const rangers=JSON.parse(fs.readFileSync(path.join(root,'res/v2/fast/ranger-list.json'))).rangers.slice(0,8);
+const metadata={generatedAtUtc:'2026-12-25T10:58:28Z',league:'LEGEND',rankingCount:200,sampleCount:2304,guildCount:50};
+const usage=rangers.map((ranger,index)=>({rank:index+1,rangerId:ranger.rangerCode,unitCode:ranger.rangerCode,name:ranger.rangerCode,usageRate:88.06-index,playerCount:2029-index,appearanceCount:2219-index,guildCount:50}));
+const statistics={
+ 'usage.json':{metadata,rangers:usage},
+ 'guildwar_usage_index_LEGEND.json':{metadata,rangers:usage},
+ 'leaderboard.json':{metadata,players:[{rank:1,detailKey:'qa',displayName:'QA Player',score:12345,level:300}]},
+ 'player_teams.json':{metadata,players:[{rank:1,detailKey:'qa',teams:{pvpteam:rangers.slice(0,7).map(ranger=>({unitCode:ranger.rangerCode,level:240}))}}]},
+ 'guildwar_ranking.json':{metadata,guilds:[{rank:1,uid:'qa',guildName:'QA Guild',score:1234567,curMemberCount:50,maxMemberCount:50,tier:'LEGEND'}]}
+};
 // Path, and the element that appears once the data has been drawn.
 const pages=[
  ['/','.home-tool-card'],['/settings/','.rb-settings-header'],['/ability/','.ability-card'],['/gear/','.gear-card'],['/ranger/ranger/','.ranger-card'],
  ['/labyrinth/stage/','.page-title'],['/ranger/ranking/','.ranking-card'],['/ranger/stats/','.stats-table td'],
  ['/mainstage/hard/stage/hs100/','#hsStageDetail .endless-detail-btn'],
  ['/mainstage/extreme/stage/es1/','#hsStageDetail .endless-detail-btn'],
- ['/endless/stage/end100/','#endlessStageDetail .endless-detail-btn']
+ ['/endless/stage/end100/','#endlessStageDetail .endless-detail-btn'],
+ ['/pvp/usage/','#pvpUsageBody .pvp-ranger-trigger'],['/pvp/leaderboard/','.pvp-player-row'],
+ ['/guildwar/usage/','#guildUsageBody .pvp-ranger-trigger'],['/guildwar/ranking/','.guildwar-rank-row']
 ];
 const popups=[['/ability/','.ability-card'],['/mainstage/hard/enemy/','.enemy-card'],['/ranger/ranger/','.ranger-card'],['/gear/','.gear-card']];
 const measure=()=>{
@@ -19,10 +32,10 @@ const measure=()=>{
  const banner=[...document.querySelectorAll('main :is(.page-title,.hero,.endless-stage-head,.rb-settings-header)')].filter(shown);
  // Words and numbers in table cells must not be broken across two lines.
  const split=[];
- for(const cell of document.querySelectorAll('.stats-table :is(th,td),.endless-stage-table :is(th,td)')) {
+ for(const cell of document.querySelectorAll('.stats-table :is(th,td),.endless-stage-table :is(th,td),.pvp-usage-stable-table :is(th,td:nth-child(n+3))')) {
   if(!shown(cell))continue;
   const walk=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT);
-  for(let node;(node=walk.nextNode());)for(const word of node.data.matchAll(/[A-Za-z0-9,]+/g)) {
+  for(let node;(node=walk.nextNode());)for(const word of node.data.matchAll(/[A-Za-z0-9,.%]+/g)) {
    const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
    if(new Set([...range.getClientRects()].map(box=>Math.round(box.top))).size>1)split.push(word[0]);
   }
@@ -31,7 +44,7 @@ const measure=()=>{
   page:document.documentElement.scrollWidth-innerWidth,
   card:(card=>card && {top:card.getBoundingClientRect().top+scrollY,height:card.offsetHeight})(document.querySelector('main .ranger-list .ranger-card')),
   bars:[...document.querySelectorAll('main .pagination-bar')].filter(shown).map(node=>node.offsetHeight),
-  cut:[...document.querySelectorAll('.stats-table-wrap,.ranger-ranking-table-scroll,.endless-table-wrap,.stats-table :is(th,td),.endless-stage-table :is(th,td),.ranking-card,.modal-frame-body .table-scroll')]
+  cut:[...document.querySelectorAll('.stats-table-wrap,.pvp-usage-stable-table td:nth-child(n+3),.home-popular-link,.home-tool-content,.ranger-ranking-table-scroll,.endless-table-wrap,.stats-table :is(th,td),.endless-stage-table :is(th,td),.ranking-card,.modal-frame-body .table-scroll')]
    .filter(node=>shown(node) && node.scrollWidth>node.clientWidth+1).map(node=>node.className+' '+node.textContent.trim().slice(0,40)).slice(0,5)};
 };
 async function open(browser,locale,width,name) {
@@ -39,6 +52,8 @@ async function open(browser,locale,width,name) {
  await context.addInitScript(lang=>localStorage.setItem('rangerbook-language',lang),locale);
  await context.route('**/*',route=>{
   const request=route.request(),url=new URL(request.url());
+  if(url.hostname==='pvp-data.warmycat.com')return route.fulfill({json:statistics[url.pathname.split('/').pop()]||{}});
+  if(url.hostname==='rangerbook-auth.warmycat.com')return route.fulfill({json:name==='/guildwar/usage/'?{logged_in:true,role:'admin',account:'qa'}:{logged_in:false}});
   if(url.origin!==base)return request.resourceType()==='image'?route.fulfill({contentType:'image/png',body:png}):route.abort();
   let file=decodeURIComponent(url.pathname).slice(1);if(!file || file.endsWith('/'))file+='index.html';
   file=path.join(root,file);
@@ -56,6 +71,7 @@ async function open(browser,locale,width,name) {
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
  const jobs=locales.flatMap(locale=>[360,390,1200].flatMap(width=>pages.map(([name,ready])=>({locale,width,name,ready}))))
+  .concat(locales.map(locale=>({locale,width:320,name:'/pvp/usage/',ready:'#pvpUsageBody .pvp-ranger-trigger'})))
   .concat(locales.flatMap(locale=>popups.map(([name,ready])=>({locale,width:360,name,ready,popup:true}))));
  const failed=[];
  try {
