@@ -7,7 +7,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
 const locales=['zh-Hant','en','th','jp'];
 // Path, and the element that appears once the data has been drawn.
 const pages=[
- ['/','.home-tool-card'],['/settings/','.rb-settings-header'],['/ability/','.ability-card'],['/gear/','.gear-card'],
+ ['/','.home-tool-card'],['/settings/','.rb-settings-header'],['/ability/','.ability-card'],['/gear/','.gear-card'],['/ranger/ranger/','.ranger-card'],
  ['/labyrinth/stage/','.page-title'],['/ranger/ranking/','.ranking-card'],['/ranger/stats/','.stats-table td'],
  ['/mainstage/hard/stage/hs100/','#hsStageDetail .endless-detail-btn'],
  ['/mainstage/extreme/stage/es1/','#hsStageDetail .endless-detail-btn'],
@@ -19,6 +19,8 @@ const measure=()=>{
  const banner=[...document.querySelectorAll('main :is(.page-title,.hero,.endless-stage-head,.rb-settings-header)')].filter(shown);
  return {banners:banner.length,height:banner[0]?.offsetHeight,edge:banner[0] && getComputedStyle(banner[0]).borderLeftWidth,
   page:document.documentElement.scrollWidth-innerWidth,
+  card:(card=>card && {top:card.getBoundingClientRect().top+scrollY,height:card.offsetHeight})(document.querySelector('main .ranger-list .ranger-card')),
+  bars:[...document.querySelectorAll('main .pagination-bar')].filter(shown).map(node=>node.offsetHeight),
   cut:[...document.querySelectorAll('.stats-table-wrap,.ranger-ranking-table-scroll,.endless-table-wrap,.stats-table :is(th,td),.endless-stage-table :is(th,td),.ranking-card,.modal-frame-body .table-scroll')]
    .filter(node=>shown(node) && node.scrollWidth>node.clientWidth+1).map(node=>node.className+' '+node.textContent.trim().slice(0,40)).slice(0,5)};
 };
@@ -68,6 +70,10 @@ async function open(browser,locale,width,name) {
      assert.ok(found.height>=40 && found.height<=165,where+': banner height '+found.height);
      assert.ok(found.page<=0,where+': page scrolls sideways');
      assert.deepEqual(found.cut,[],where+': values are cut off');
+     for(const height of found.bars)assert.ok(height<=115,where+': page bar takes two rows, height '+height);
+     // The list pages reach their cards within the first half of the screen.
+     if(['/gear/','/ranger/ranger/'].includes(name) && !popup)
+      assert.ok(found.card.top<=430 && found.card.height<=100,where+': compact list '+JSON.stringify(found.card));
     }
     } catch(error) {failed.push(error.message+' '+JSON.stringify(found.cut));}
     await context.close();

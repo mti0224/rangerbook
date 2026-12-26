@@ -75,6 +75,42 @@
     font-size: 20px !important;
   }
 
+  /* Pagination of every list page: the count and page size, then the page buttons. */
+  html body.gt-app main .pagination-bar:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    gap: 6px 8px;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+  }
+  html body.gt-app main .pagination-bar-bottom:not([hidden]) {
+    margin: 8px 0 0;
+  }
+  html body.gt-app main .pagination-bar .pagination-actions {
+    display: contents;
+  }
+  html body.gt-app main .pagination-bar .pagination-size {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  html body.gt-app main .pagination-bar .pagination-pages {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  html body.gt-app main .pagination-bar .pagination-actions > button {
+    grid-row: 2;
+  }
+  html body.gt-app main .pagination-bar .pagination-actions > button:first-of-type {
+    grid-column: 1;
+    justify-self: start;
+  }
+  html body.gt-app main .pagination-bar .pagination-actions > button:last-of-type {
+    grid-column: 2;
+    justify-self: end;
+  }
+
   /* Long English ability names wrap instead of widening the page. */
   html body.gt-app main .ability-list {
     grid-template-columns: minmax(0,1fr);
