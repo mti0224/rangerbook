@@ -11,9 +11,14 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
   align-items:start;
   gap:1rem;
 }
-/* The similarity panel is much taller than the radar. The flexible middle row lets the overview
-   start right below the radar and the equipment right below the similarity panel. */
-.ta-similarity-columns { grid-template-areas:"radar role" "overview role" "overview equipment"; grid-template-rows:auto 1fr auto; }
+/* Next to the similarity panel both columns stack on their own, whatever the height of the other one. */
+@media(min-width:761px) {
+  .ta-similarity-columns { display:flow-root; }
+  .ta-similarity-columns > .ta-panel { width:calc(50% - .5rem); }
+  .ta-similarity-columns > :is(.ta-radar-panel,.ta-overview-panel) { float:left; clear:left; }
+  .ta-similarity-columns > :is(.ta-role-panel,.ta-equipment-panel) { float:right; clear:right; }
+  .ta-similarity-columns > :is(.ta-overview-panel,.ta-equipment-panel) { margin-top:1rem; }
+}
 .ta-radar-panel { grid-area:radar; }
 .ta-overview-panel { grid-area:overview; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
 .ta-role-panel { grid-area:role; }
@@ -26,6 +31,12 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
 .ta-distribution-item:first-child { padding-top:0; }
 .ta-dist-heading { display:flex; align-items:baseline; justify-content:space-between; gap:.7rem;
   font-size:.83rem; font-weight:750; margin-bottom:.5rem; }
+.ta-dist-heading > span { flex:1; min-width:0; }
+.ta-distribution-item:not([open]) > .ta-dist-heading { margin-bottom:0; }
+summary.ta-dist-heading { cursor:pointer; list-style:none; }
+summary.ta-dist-heading::-webkit-details-marker { display:none; }
+summary.ta-dist-heading::before { content:""; flex:none; align-self:center; border:.32rem solid transparent; border-inline-end-width:0; border-inline-start:.5rem solid currentColor; }
+[open] > summary.ta-dist-heading::before { transform:rotate(90deg); }
 .ta-dist-heading small { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; }
 .ta-dist-rows { display:grid; gap:.6rem; }
 .ta-dist-row { display:grid; gap:.25rem; min-width:0; }
@@ -157,9 +168,9 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-pass { background:#21
 html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#462b33 !important; border-color:#87545f !important; color:#f3d0d6 !important; }
 .team-analysis button:focus-visible,.ta-metric-list > div:focus-visible,.ta-radar-target:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
 @media(max-width:760px) {
-  .ta-columns { grid-template-columns:minmax(0,1fr);
+  .ta-columns { grid-template-columns:minmax(0,1fr); grid-template-rows:none;
     grid-template-areas:"radar" "overview" "role" "equipment"; }
-  .ta-similarity-columns { grid-template-areas:"radar" "role" "overview" "equipment"; grid-template-rows:none; }
+  .ta-similarity-columns { grid-template-areas:"radar" "role" "overview" "equipment"; }
   .ta-overview-panel { height:auto !important; }
   .ta-overview-inner { max-height:none; overflow:visible; }
   .ta-panel { padding:.9rem; }

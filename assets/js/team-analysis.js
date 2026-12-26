@@ -12,6 +12,10 @@
   // Average of the first 50 Legend players, loaded when a visitor asks for it.
   const TOP_URL = 'https://pvp-data.warmycat.com/legend_top50.json', TOP_KEY = 'rangerbook-radar-top50';
   let topPromise, topRadar, topShown = false;
+  // Distribution groups start folded. A group that the visitor opens stays open for every team.
+  const OPEN_KEY = 'rangerbook-distribution-open';
+  let openGroups = [];
+  try { openGroups = (localStorage.getItem(OPEN_KEY) || '').split(',').filter(Boolean); } catch {}
   try { topShown = localStorage.getItem(TOP_KEY) === '1'; } catch {}
   let helpDialog;
   function closeHelp() {
@@ -150,8 +154,8 @@
         ' aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Number(pct.toFixed(1))+'">'+
         '<span class="ta-dist-fill" style="width:'+pct+'%"></span></div></div>';
     }).join('');
-    return '<div class="ta-distribution-item" data-distribution="'+name+'"><div class="ta-dist-heading">'+escape(t('overview.'+name))+
-      '<small>'+total+'</small></div><div class="ta-dist-rows">'+rows+'</div></div>';
+    return '<details class="ta-distribution-item" data-distribution="'+name+'"'+(openGroups.includes(name)?' open':'')+'><summary class="ta-dist-heading"><span>'+escape(t('overview.'+name))+'</span>'+
+      '<small>'+total+'</small></summary><div class="ta-dist-rows">'+rows+'</div></details>';
   }
   function overview(){
     const data=result.overview;
@@ -309,6 +313,13 @@
     try { localStorage.setItem(TOP_KEY,topShown ? '1' : '0'); } catch {}
     showTop();
   });
+  // "toggle" does not bubble.
+  host.addEventListener('toggle',e => {
+    const name = e.target.dataset?.distribution;
+    if (!name || e.target.open === openGroups.includes(name)) return;
+    openGroups = e.target.open ? [...openGroups,name] : openGroups.filter(group => group !== name);
+    try { localStorage.setItem(OPEN_KEY,openGroups.join(',')); } catch {}
+  },true);
   host.addEventListener('keydown',e => {
     const roleButton=e.target.closest('[data-role]');
     if(roleButton && ['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
