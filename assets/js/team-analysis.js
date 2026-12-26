@@ -254,22 +254,26 @@
     host.hidden = false;
     host.setAttribute('aria-label',t('title'));
     const similarity = window.RangerbookTeamSimilarity?.enabled() ? window.RangerbookTeamSimilarity.panel() : '';
-    host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns${similarity ? ' ta-similarity-columns' : ''}">
-      <section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>
+    const radarPanel = `<section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>
         <label class="ta-radar-top-toggle"><input type="checkbox" data-radar-top${topShown ? ' checked' : ''}><span class="ta-radar-top-key" aria-hidden="true"></span><span>${escape(t('radarTop'))}</span></label>
         <span class="ta-radar-top-status" role="status"></span>
-        <div class="ta-radar-body">${radar()}</div></section>
-      ${similarity}
-      <section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>
-      ${similarity ? '' : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
-        <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
-        <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
-        <div class="ta-role-body" role="tabpanel"></div></section>`}
-      <section class="ta-panel ta-equipment-panel"><div class="ta-panel-heading"><h3>${escape(t('equipment'))}</h3>
+        <div class="ta-radar-body">${radar()}</div></section>`;
+    const overviewPanel = `<section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>`;
+    const equipmentPanel = `<section class="ta-panel ta-equipment-panel"><div class="ta-panel-heading"><h3>${escape(t('equipment'))}</h3>
         <button type="button" class="ta-help-button" data-equipment-help aria-haspopup="dialog" aria-label="${escape(t('help.open'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs" role="tablist" aria-label="${escape(t('equipment'))}">${['WEAPON','ARMOR','ACC','surehit','element'].map(id => `<button type="button" id="taTab-${id}" role="tab" data-analysis-tab="${id}" aria-controls="taTabPanel">${escape(t('tab.'+id))}</button>`).join('')}</div>
         <div class="ta-tab-panel" id="taTabPanel" role="tabpanel"><p class="ta-note">${escape(t('barHint'))}</p><div class="ta-bars"></div><div id="taMembers" class="ta-members" aria-live="polite"></div></div>
-      </section></div>`;
+      </section>`;
+    // Administrators: two columns that stack on their own. Phones show one column in the order of the grid areas.
+    const panels = similarity
+      ? `<div class="ta-column">${radarPanel}${overviewPanel}</div><div class="ta-column">${similarity}${equipmentPanel}</div>`
+      : `${radarPanel}${overviewPanel}
+      <section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
+        <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
+        <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
+        <div class="ta-role-body" role="tabpanel"></div></section>
+      ${equipmentPanel}`;
+    host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns${similarity ? ' ta-similarity-columns' : ''}">${panels}</div>`;
     bars();
     roleStats();
     syncOverview();

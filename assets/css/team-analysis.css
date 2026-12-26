@@ -12,12 +12,11 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
   gap:1rem;
 }
 /* Next to the similarity panel both columns stack on their own, whatever the height of the other one. */
+.ta-column { display:contents; }
 @media(min-width:761px) {
-  .ta-similarity-columns { display:flow-root; }
-  .ta-similarity-columns > .ta-panel { width:calc(50% - .5rem); }
-  .ta-similarity-columns > :is(.ta-radar-panel,.ta-overview-panel) { float:left; clear:left; }
-  .ta-similarity-columns > :is(.ta-role-panel,.ta-equipment-panel) { float:right; clear:right; }
-  .ta-similarity-columns > :is(.ta-overview-panel,.ta-equipment-panel) { margin-top:1rem; }
+  .ta-similarity-columns { grid-template-areas:none; grid-template-rows:none; }
+  .ta-column { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .ta-column > .ta-panel { grid-area:auto; }
 }
 .ta-radar-panel { grid-area:radar; }
 .ta-overview-panel { grid-area:overview; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
