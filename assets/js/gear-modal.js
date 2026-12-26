@@ -16,7 +16,7 @@
     "gear-advanced-divider-width.css",
     "gear-skillplus-ranger-filters.css?v=20261225-gear-skill-filters1"
   ];
-  const SCRIPTS = ["gear-detail.js?v=20261225-gear-skill-filters1", "gear-page-mode.js?v=20261013-v2.5"];
+  const SCRIPTS = ["gear-detail.js?v=20261226-detail3", "gear-page-mode.js?v=20261013-v2.5"];
 
   const UNIT_ICONS = "ranger-unit-icons.js?v=20261225-gear-icons";
 

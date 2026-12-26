@@ -67,6 +67,20 @@ const overflow=()=>({
     const found=await page.evaluate(overflow);
     assert.ok(found.page<=0,where+' equipment: page scrolls sideways');
     assert.deepEqual(found.cut,[],where+' equipment');
+    await page.locator('.gear-skillplus-ranger-summary').click();
+    await page.locator('.gear-skillplus-ranger-card').first().waitFor();
+    const list=await page.evaluate(()=>{
+     const cards=[...document.querySelectorAll('.gear-skillplus-ranger-card')],tops=cards.map(node=>node.getBoundingClientRect().top);
+     return {perRow:tops.filter(top=>top===tops[0]).length,total:cards.length,
+      filters:[...document.querySelectorAll('.gear-skillplus-ranger-filters .filter-select-button')].map(node=>node.offsetHeight),
+      aligned:[...document.querySelectorAll('#gearModalContent td')].every(node=>getComputedStyle(node).verticalAlign==='middle')};});
+    assert.equal(list.perRow,Math.min(5,list.total),where+': five Rangers per row');
+    assert.ok(list.filters.length===3 && list.filters.every(height=>height<=36),where+': compact filters '+list.filters);
+    assert.ok(list.aligned,where+': equipment cells are centred');
+    const type=page.locator('.gear-skillplus-ranger-filters select').nth(1);
+    await type.selectOption({index:1});
+    assert.equal(await page.locator('.gear-skillplus-ranger-filters .filter-select-text').nth(1).textContent(),await type.evaluate(node=>node.selectedOptions[0].textContent));
+    assert.ok(await page.locator('.gear-skillplus-ranger-card[hidden]').count()<list.total);
     const [basic,high]=await page.locator('[data-gear-section]').evaluateAll(list=>list.slice(0,2).map(node=>node.getBoundingClientRect().toJSON()));
     assert.ok(high.top>=basic.bottom && Math.abs(high.width-basic.width)<1,where+': basic and high-level options are stacked');
    }
