@@ -17,7 +17,17 @@ const popups=[['/ability/','.ability-card'],['/mainstage/hard/enemy/','.enemy-ca
 const measure=()=>{
  const shown=node=>node.offsetWidth && node.offsetHeight;
  const banner=[...document.querySelectorAll('main :is(.page-title,.hero,.endless-stage-head,.rb-settings-header)')].filter(shown);
- return {banners:banner.length,height:banner[0]?.offsetHeight,edge:banner[0] && getComputedStyle(banner[0]).borderLeftWidth,
+ // Words and numbers in table cells must not be broken across two lines.
+ const split=[];
+ for(const cell of document.querySelectorAll('.stats-table :is(th,td),.endless-stage-table :is(th,td)')) {
+  if(!shown(cell))continue;
+  const walk=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT);
+  for(let node;(node=walk.nextNode());)for(const word of node.data.matchAll(/[A-Za-z0-9,]+/g)) {
+   const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+   if(new Set([...range.getClientRects()].map(box=>Math.round(box.top))).size>1)split.push(word[0]);
+  }
+ }
+ return {split:[...new Set(split)],banners:banner.length,height:banner[0]?.offsetHeight,edge:banner[0] && getComputedStyle(banner[0]).borderLeftWidth,
   page:document.documentElement.scrollWidth-innerWidth,
   card:(card=>card && {top:card.getBoundingClientRect().top+scrollY,height:card.offsetHeight})(document.querySelector('main .ranger-list .ranger-card')),
   bars:[...document.querySelectorAll('main .pagination-bar')].filter(shown).map(node=>node.offsetHeight),
@@ -69,6 +79,7 @@ async function open(browser,locale,width,name) {
      assert.equal(found.edge,'3px',where+': banner edge');
      assert.ok(found.height>=40 && found.height<=165,where+': banner height '+found.height);
      assert.ok(found.page<=0,where+': page scrolls sideways');
+     assert.deepEqual(found.split,[],where+': split words '+found.split);
      assert.deepEqual(found.cut,[],where+': values are cut off');
      for(const height of found.bars)assert.ok(height<=115,where+': page bar takes two rows, height '+height);
      // The list pages reach their cards within the first half of the screen.

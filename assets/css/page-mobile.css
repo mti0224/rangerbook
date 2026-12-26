@@ -704,6 +704,26 @@
   html:not(:lang(zh)) body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .table-scroll table thead th {
     white-space: normal !important;
   }
+
+  /* Table headers in other languages: smaller text instead of splitting words. */
+  html:not(:lang(zh)) body.gt-app main .stats-table :is(th,td):first-child {
+    font-size: 10.5px !important;
+  }
+  html:not(:lang(zh)) body.gt-app main .stats-table th:not(:first-child) {
+    padding-inline: 1px !important;
+    font-size: 9.4px !important;
+    letter-spacing: -.03em !important;
+  }
+  html:not(:lang(zh)) body.gt-app main .endless-stage-table:not(.endless-stage-info-table,.endless-gimmick-table) thead th {
+    padding-inline: 2px !important;
+    font-size: 10px !important;
+    letter-spacing: -.02em;
+  }
+  html:not(:lang(zh)) body.gt-app main .endless-stage-info-table :is(th,td) {
+    padding-inline: 6px !important;
+    font-size: 11px !important;
+    letter-spacing: -.02em;
+  }
 }
 
 /* Keep six-digit numbers and percentile headers whole on the narrowest phones. */
@@ -713,7 +733,7 @@
     letter-spacing: -.03em !important;
     padding-inline: 1px !important;
   }
-  html body.gt-app main .stats-table th {
+  html body.gt-app main .stats-table.stats-table th:not(:first-child) {
     font-size: 8.8px !important;
     letter-spacing: -.03em !important;
     padding-inline: 1px !important;
@@ -721,6 +741,10 @@
     word-break: normal !important;
   }
   html body.gt-app main .stats-table :is(th,td):first-child {
+    font-size: 10.5px !important;
+  }
+  html:not(:lang(zh)) body.gt-app main .endless-stage-info-table :is(th,td) {
+    padding-inline: 4px !important;
     font-size: 10.5px !important;
   }
 }
