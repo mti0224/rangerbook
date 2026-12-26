@@ -85,7 +85,7 @@ near(sum('mineralCost'),expected.mineral,'mineral');near(sum('respawn'),expected
 // Team analysis: same figures as the shared models, plus Spec+ basic options and the two rates they lack.
 const abilities=read('abilities').abilities,shared={...catalogs,abilities};
 let team=model.analyzeTeam([state,{...unit,talent:3}],[strong,tree],abilities);
-const raw=[source,{unitCode:tree.rangerCode,level:unit.level,talentGrade:3,equipMap:{}}];
+const raw=[source,{unitCode:tree.rangerCode,level:unit.level,talentGrade:3,awakeAbilityCode:unit.awake,equipMap:{}}];
 const plainAnalysis=analysis.create(shared).analyze(raw),plainOverview=overview.create(shared).summarize(raw);
 team.radar.forEach((m,i)=>{assert.equal(m.average===null,plainAnalysis.radar[i].average===null,m.id);if(m.average!==null)near(m.average,plainAnalysis.radar[i].average,m.id);});
 assert.deepEqual(team.overview.distribution,plainOverview.distribution);

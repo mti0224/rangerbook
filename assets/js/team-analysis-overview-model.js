@@ -34,21 +34,18 @@
   }
   // Attack skills look for an enemy or deal damage; the others start from the Ranger itself.
   const isAttackSkill=skill=>skill.trigger?.type!=='SELF'||(skill.effects||[]).some(e=>e.effectCode==='SKILLEFF_DMG');
-  // How many Rangers have each effect. A Ranger counts once per effect and kind of skill.
-  function skillEffects(rangers){
-    const count=attack=>{
-      const counts=new Map();
-      for(const r of rangers){
-        const codes=new Set((r.skillSet||[]).filter(s=>isAttackSkill(s)===attack).flatMap(s=>(s.effects||[]).map(e=>e.effectCode)));
-        for(const code of codes)counts.set(code,(counts.get(code)||0)+1);
-      }
-      return [...counts].map(([key,count])=>({key,count})).sort((a,b)=>b.count-a.count);
-    };
-    return {attackSkill:count(true),supportSkill:count(false),total:rangers.length};
+  const skillEffects=(r,attack)=>(r.skillSet||[]).filter(skill=>isAttackSkill(skill)===attack)
+    .flatMap(skill=>(skill.effects||[]).map(effect=>effect.effectCode));
+  // The Rangers that have each effect or ability, the most common first. A Ranger counts once per key.
+  function owners(lists){
+    const found=new Map();
+    lists.forEach((keys,index)=>new Set(keys).forEach(key=>found.set(key,[...(found.get(key)||[]),index])));
+    return [...found].map(([key,members])=>({key,count:members.length,members})).sort((a,b)=>b.count-a.count);
   }
   function create(catalogs){
     const rangerByCode=new Map((catalogs.rangers||[]).map(r=>[r.rangerCode,r]));
     const gearByCode=new Map((catalogs.equipment||[]).map(g=>[g.equipCode,g]));
+    const abilityNames=new Map((catalogs.abilities||[]).map(ability=>[ability.abilityCode,ability.nameKey]));
     const effects=new Map((catalogs.effects||[]).map(e=>[String(e.attributeId),e.optionKey]));
     function item(u,slot){
       const actual=(u.equipMap||u.equipment||{})[slot];
@@ -150,6 +147,11 @@
         star:numericSort(present.map(m=>star(m.ranger)),labels),
         role:numericSort(present.map(m=>m.ranger.roleType),ROLES),
         element:numericSort(present.map(m=>m.ranger.elementType),ELEMENTS.concat(['NONE'])),
+        attackSkill:owners(present.map(m=>skillEffects(m.ranger,true))),
+        supportSkill:owners(present.map(m=>skillEffects(m.ranger,false))),
+        // The Ranger's own abilities and the chosen awakened one. Different codes can share a name.
+        ability:owners(present.map(m=>[...(m.ranger.abilityCodes||[]),m.unit.awakeAbilityCode].filter(Boolean)
+          .map(code=>abilityNames.get(code)||code))),
         talent:numericSort(present.map(m=>String(talentCount(m.unit)??'unknown')),['0','1','2','3','4','unknown']),
         gearStar:numericSort(equip.map(x=>String(x.definition?.starGrade??'unknown')),gearLabels),
         condition:numericSort(equip.map(x=>x.category),advKeys)
@@ -163,7 +165,7 @@
         role[type]={count:values.length,stats:Object.fromEntries(fields.map(field=>
           [field,mean(values.map(m=>m.stats[field]))]))};
       }
-      return {distribution,skills:skillEffects(present.map(m=>m.ranger)),overall,roles:role,membersCount:members.length};
+      return {distribution,overall,roles:role,membersCount:members.length,rangersCount:present.length};
     }
     return {summarize,member};
   }

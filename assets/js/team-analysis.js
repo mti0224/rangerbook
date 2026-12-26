@@ -8,7 +8,7 @@
   const t = id => window.RangerbookI18n?.t('analysis.'+id) || id;
   const percent = value => `${Number(value.toFixed(2))}%`;
   let modelPromise, openUnit, sequence = 0, result, tab = 'WEAPON', category, role = 'INT';
-  let topObserver, roleHelpDialog;
+  let roleHelpDialog;
   // Average of the first 50 Legend players, loaded when a visitor asks for it.
   const TOP_URL = 'https://pvp-data.warmycat.com/legend_top50.json', TOP_KEY = 'rangerbook-radar-top50';
   let topPromise, topRadar, topShown = false;
@@ -109,9 +109,11 @@
     t('role.noData') : Number(n.toFixed(2)).toLocaleString(window.RangerbookI18n?.locale === 'th' ? 'th-TH' : window.RangerbookI18n?.locale === 'jp' ? 'ja-JP' : 'en-US') + suffix;
   const roleFields = ['attack','hp','range','resistance','evade','surehit','invalid','penetration','mineral','respawn'];
   const percentFields = new Set(['resistance','evade','surehit','invalid','penetration']);
+  // Groups in which one Ranger can appear in several rows. Their share is of all Rangers.
+  const MULTIPLE = {attackSkill:'CUSTOM:',supportSkill:'CUSTOM:',ability:''};
   const labelFor = (group,item) => {
     const key=item.key;
-    if(group==='attackSkill'||group==='supportSkill') return window.RangerbookV2.render('CUSTOM:'+key,window.RangerbookV2.locale)||key;
+    if(group in MULTIPLE) return window.RangerbookV2.render(MULTIPLE[group]+key,window.RangerbookV2.locale)||key;
     if(group==='star' && key==='ultra8') return t('overview.ultra8');
     if(group==='star' && key==='hyper8') return t('overview.hyper8');
     if(group==='star'||group==='gearStar') return key==='unknown'?t('overview.unknown'):
@@ -141,7 +143,18 @@
     const src=new URL(`com_level${level}_star${String(grade).padStart(2,'0')}.png`,starAssetRoot).href;
     return '<img class="ta-dist-stars" src="'+escape(src)+'" alt="'+escape(label)+'" title="'+escape(label)+'">';
   }
-  function distributionBar(name,items,total=items.reduce((sum,x)=>sum+x.count,0)){
+  // Own and awakened abilities can have separate name keys with the same text: show them as one row.
+  function mergeNames(name,items){
+    const rows=new Map();
+    for(const item of items){
+      const label=labelFor(name,item),row=rows.get(label);
+      rows.set(label,{key:row?.key||item.key,members:[...(row?.members||[]),...item.members]});
+    }
+    return [...rows.values()].map(({key,members})=>({key,count:new Set(members).size})).sort((a,b)=>b.count-a.count);
+  }
+  function distributionBar(name,items){
+    const total=name in MULTIPLE?result.overview.rangersCount:items.reduce((sum,x)=>sum+x.count,0);
+    if(name in MULTIPLE) items=mergeNames(name,items);
     const rows=items.map(item=>{
       const label=labelFor(name,item);
       const pct=total>0?Math.max(0,Math.min(100,100*item.count/total)):0;
@@ -158,18 +171,14 @@
   }
   function overview(){
     const data=result.overview;
-    const groups=['star','role','element','talent','gearStar','condition'];
-    return '<div class="ta-overview-inner" tabindex="0">'+
+    const groups=['star','role','element','attackSkill','supportSkill','ability','talent','gearStar','condition'];
+    return '<div class="ta-overview-inner">'+
       (data.membersCount?groups.map(k=>distributionBar(k,data.distribution[k])).join(''):
         '<p class="ta-note">'+escape(t('overview.none'))+'</p>')+
       '<h4 class="ta-overview-production-title">'+escape(t('overview.production'))+'</h4>'+
       '<div class="ta-production-grid">'+
       '<div><span>'+escape(t('overview.mineral'))+'</span><strong>'+escape(formatValue(data.overall.mineral))+'</strong></div>'+
       '<div><span>'+escape(t('overview.respawn'))+'</span><strong>'+escape(formatValue(data.overall.respawn,'s'))+'</strong></div></div></div>';
-  }
-  function skillEffects(){
-    const {total,...groups}=result.overview.skills;
-    return Object.entries(groups).map(([name,items])=>distributionBar(name,items,total)).join('');
   }
   function roleStats(){
     const row=result.overview.roles[role];
@@ -204,25 +213,6 @@
     }
     window.RangerbookDialog.show(roleHelpDialog);
   }
-  function alignOverview(){
-    // Next to the similarity panel the overview has a place of its own and keeps its full height.
-    const radar=host.querySelector('.ta-radar-panel'),panel=host.querySelector('.ta-columns:not(.ta-similarity-columns) .ta-overview-panel');
-    if(!radar||!panel)return;
-    const height=radar.getBoundingClientRect().height;
-    if(window.matchMedia('(min-width: 761px)').matches && height>0)
-      panel.style.height=Math.ceil(height)+'px';
-    else panel.style.removeProperty('height');
-  }
-  function syncOverview(){
-    topObserver?.disconnect();
-    const radar=host.querySelector('.ta-radar-panel');
-    if(window.ResizeObserver&&radar){
-      topObserver=new ResizeObserver(alignOverview);
-      topObserver.observe(radar);
-    }
-    requestAnimationFrame(alignOverview);
-  }
-  window.addEventListener('resize',alignOverview);
   function memberList() {
     const row = result.tabs[tab].find(r => r.category === category);
     const panel = host.querySelector('.ta-members');
@@ -262,25 +252,22 @@
         <span class="ta-radar-top-status" role="status"></span>
         <div class="ta-radar-body">${radar()}</div></section>`;
     const overviewPanel = `<section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>`;
-    const skillPanel = `<section class="ta-panel ta-skill-panel"><h3>${escape(t('overview.skills'))}</h3>${skillEffects()}</section>`;
     const equipmentPanel = `<section class="ta-panel ta-equipment-panel"><div class="ta-panel-heading"><h3>${escape(t('equipment'))}</h3>
         <button type="button" class="ta-help-button" data-equipment-help aria-haspopup="dialog" aria-label="${escape(t('help.open'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs" role="tablist" aria-label="${escape(t('equipment'))}">${['WEAPON','ARMOR','ACC','surehit','element'].map(id => `<button type="button" id="taTab-${id}" role="tab" data-analysis-tab="${id}" aria-controls="taTabPanel">${escape(t('tab.'+id))}</button>`).join('')}</div>
         <div class="ta-tab-panel" id="taTabPanel" role="tabpanel"><p class="ta-note">${escape(t('barHint'))}</p><div class="ta-bars"></div><div id="taMembers" class="ta-members" aria-live="polite"></div></div>
       </section>`;
-    // Administrators: two columns that stack on their own. Phones show one column in the order of the grid areas.
-    const panels = similarity
-      ? `<div class="ta-column">${radarPanel}${overviewPanel}${skillPanel}</div><div class="ta-column">${similarity}${equipmentPanel}</div>`
-      : `${radarPanel}${overviewPanel}${skillPanel}
-      <section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
+    const rolePanel = similarity || `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
         <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
-        <div class="ta-role-body" role="tabpanel"></div></section>
-      ${equipmentPanel}`;
+        <div class="ta-role-body" role="tabpanel"></div></section>`;
+    // Two columns that stack on their own: administrators have the similarity at the top right.
+    // Phones show one column in the order of the grid areas.
+    const columns = similarity ? [[radarPanel,overviewPanel],[rolePanel,equipmentPanel]] : [[radarPanel,rolePanel],[overviewPanel,equipmentPanel]];
+    const panels = columns.map(column => `<div class="ta-column">${column.join('')}</div>`).join('');
     host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns${similarity ? ' ta-similarity-columns' : ''}">${panels}</div>`;
     bars();
     roleStats();
-    syncOverview();
     if (topShown && !topRadar) showTop();
   }
   // Runs after the panels are drawn, so that a slow legend snapshot never delays them.
@@ -346,7 +333,7 @@
     tab=tabs[next].dataset.analysisTab; bars(); tabs[next].focus();
   });
   window.RangerbookTeamAnalysis = {
-    clear() {closeHelp();if(roleHelpDialog?.open)roleHelpDialog.close();window.RangerbookTeamSimilarity?.close();topObserver?.disconnect();
+    clear() {closeHelp();if(roleHelpDialog?.open)roleHelpDialog.close();window.RangerbookTeamSimilarity?.close();
       sequence++; result=null;host.hidden=true;host.replaceChildren();},
     // A result calculated by the page itself (team simulator). The selected type stays.
     // `units` is the same team as player data for the legend comparison.

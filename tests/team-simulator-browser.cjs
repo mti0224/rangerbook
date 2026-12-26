@@ -127,7 +127,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       assert.equal(await page.evaluate(()=>sessionStorage.getItem('rangerbook-team-simulator')),armour);
       // Closing the dialog shows the same sections as the team analysis page.
       await page.locator('#tsDetailClose').click();await analysis.locator('.ta-columns').waitFor();
-      assert.deepEqual(await analysis.locator('.ta-panel').evaluateAll(n=>n.map(x=>x.classList[1])),['ta-radar-panel','ta-overview-panel','ta-skill-panel','ta-role-panel','ta-equipment-panel']);
+      assert.deepEqual(await analysis.locator('.ta-panel').evaluateAll(n=>n.map(x=>x.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);
       // The legend comparison replaces the Ranger breakdown and follows every change of the team.
       const score=()=>analysis.locator('.ta-sim-total strong').textContent();
       // The analysis drawn before the equipment was chosen stays until the close event.
