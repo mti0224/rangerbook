@@ -3711,10 +3711,10 @@
   },
   {
     "key": "UI:analysis.similarity.help.ranger1",
-    "zh_TW": "等級 20 分、才能 10 分，計算全隊平均。等級分再依階級調整：9 星可拿 100%、8 星超進化與終極進化 40%、一般 8 星 15%，7 星以下 0%。",
-    "en": "Level 20 points and talents 10, averaged over the team. Level points are then scaled by class: 100% for 9★, 40% for 8★ Hyper and Ultra Evolution, 15% for regular 8★, and 0% for 7★ or lower.",
-    "th": "เลเวล 20 คะแนนและพรสวรรค์ 10 คิดเป็นค่าเฉลี่ยทั้งทีม จากนั้นปรับคะแนนเลเวลตามระดับดาว: 9★ 100% 8★ วิวัฒนาการไฮเปอร์และอัลตร้า 40% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
-    "jp": "レベル20点、才能10点で、チーム全体の平均です。レベルの点数にはランクの割合を掛けます。9★は100%、8★ハイパー進化とウルトラ進化は40%、通常の8★は15%、7★以下は0%です。"
+    "zh_TW": "等級 16 分、才能 8 分、覺醒能力 6 分，計算全隊平均。等級分再依階級調整：9 星可拿 100%、8 星超進化與終極進化 40%、一般 8 星 15%，7 星以下 0%。",
+    "en": "Level 16 points, talents 8 and awakened ability 6, averaged over the team. Level points are then scaled by class: 100% for 9★, 40% for 8★ Hyper and Ultra Evolution, 15% for regular 8★, and 0% for 7★ or lower.",
+    "th": "เลเวล 16 คะแนน พรสวรรค์ 8 และความสามารถปลุกพลัง 6 คิดเป็นค่าเฉลี่ยทั้งทีม จากนั้นปรับคะแนนเลเวลตามระดับดาว: 9★ 100% 8★ วิวัฒนาการไฮเปอร์และอัลตร้า 40% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
+    "jp": "レベル16点、才能8点、覚醒アビリティ6点で、チーム全体の平均です。レベルの点数にはランクの割合を掛けます。9★は100%、8★ハイパー進化とウルトラ進化は40%、通常の8★は15%、7★以下は0%です。"
   },
   {
     "key": "UI:analysis.similarity.help.gear1",
@@ -3746,10 +3746,24 @@
   },
   {
     "key": "UI:analysis.similarity.league",
-    "zh_TW": "預估段位",
-    "en": "Estimated league",
-    "th": "ลีกโดยประมาณ",
-    "jp": "推定リーグ"
+    "zh_TW": "預估目前段位",
+    "en": "Estimated current league",
+    "th": "ลีกปัจจุบันโดยประมาณ",
+    "jp": "現在の推定リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.none",
+    "zh_TW": "暫無資料",
+    "en": "No data yet",
+    "th": "ยังไม่มีข้อมูล",
+    "jp": "データはまだありません"
+  },
+  {
+    "key": "UI:analysis.similarity.league.noneBasis",
+    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，第一次結算資料統計完成後就會顯示。",
+    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This appears once the first settlement data is ready.",
+    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) และจะแสดงเมื่อข้อมูลการสรุปผลครั้งแรกพร้อม",
+    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。最初の集計データが揃うと表示されます。"
   },
   {
     "key": "UI:analysis.similarity.league.current",
@@ -3781,10 +3795,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.currentBasis",
-    "zh_TW": "目前沒有結算資料，先以各段位排行榜上現在的隊伍為依據。",
-    "en": "There is no settlement data yet, so the teams currently on each league's leaderboard are used.",
-    "th": "ยังไม่มีข้อมูลการสรุปผล จึงใช้ทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้",
-    "jp": "まだ集計データがないため、各リーグのランキングに現在載っているチームを基準にしています。"
+    "zh_TW": "以各段位排行榜上現在的隊伍為依據。",
+    "en": "Based on the teams currently on each league's leaderboard.",
+    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้",
+    "jp": "各リーグのランキングに現在載っているチームを基準にしています。"
   },
   {
     "key": "UI:analysis.similarity.league.open",
@@ -3925,6 +3939,13 @@
     "en": "Talents: stage 4 gives 100%, stage 3 60%, stage 2 50%, stage 1 40%, and none unlocked 0%.",
     "th": "พรสวรรค์: ปลดล็อกถึงขั้น 4 ได้ 100% ขั้น 3 ได้ 60% ขั้น 2 ได้ 50% ขั้น 1 ได้ 40% และยังไม่ปลดล็อกได้ 0%",
     "jp": "才能：第4段階まで解放で100%、第3段階で60%、第2段階で50%、第1段階で40%、未解放は0%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger5",
+    "zh_TW": "覺醒能力：和傳奇玩家在同角色上最常用的相同 6 分，不是最常用但使用率達 20% 得 2 分，其他能力或沒有覺醒能力 0 分。",
+    "en": "Awakened ability: 6 points for the one Legend players use most on the same Ranger, 2 points for another one with a usage rate of at least 20%, and 0 for any other or none.",
+    "th": "ความสามารถปลุกพลัง: ตรงกับที่ผู้เล่นระดับตำนานใช้มากที่สุดใน Ranger เดียวกันได้ 6 คะแนน หากไม่ใช่แต่มีอัตราการใช้ตั้งแต่ 20% ได้ 2 คะแนน แบบอื่นหรือไม่มีได้ 0 คะแนน",
+    "jp": "覚醒アビリティ：同じレンジャーでレジェンドの使用率が最も高いものは6点、それ以外で使用率20%以上なら2点、その他または覚醒アビリティなしは0点です。"
   },
   {
     "key": "UI:analysis.similarity.help.lineup1",

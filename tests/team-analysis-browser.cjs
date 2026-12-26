@@ -153,21 +153,21 @@ for(const g of catalogs.equipment) {
   assert.deepEqual(await page.locator('.ta-sim-total,.ta-sim-parts').allInnerTexts(),totals,'scores do not depend on the range');
   await rangeSelect.selectOption('0');
   // Six Rangers cannot be compared with the league medians; the medians load on demand.
-  const notApplicable=await page.locator('[data-similarity-league]').innerText();
+  const notApplicable=await page.locator('[data-similarity-league="now"]').innerText();
   assert.equal(leagueCalls,0);
   // The league the player is in stands right before the estimate.
   const leagueRows=page.locator('.ta-sim-league');
-  assert.equal(await leagueRows.count(),2);
-  assert.equal((await leagueRows.first().innerText()).split('\n')[0],({'zh-Hant':'當前段位',en:'Current league',th:'ลีกปัจจุบัน',jp:'現在のリーグ'})[locale]);
+  assert.deepEqual((await leagueRows.allInnerTexts()).map(x=>x.split('\n')[0].trim()),({'zh-Hant':['當前段位','預估目前段位','預估結算段位'],en:['Current league','Estimated current league','Estimated settlement league'],
+    th:['ลีกปัจจุบัน','ลีกปัจจุบันโดยประมาณ','ลีกโดยประมาณตอนสรุปผล'],jp:['現在のリーグ','現在の推定リーグ','週間集計時の推定リーグ']})[locale]);
   assert.equal(await page.locator('[data-similarity-current-league]').innerText(),({'zh-Hant':'黃金 II',en:'GOLD Ⅱ',th:'ทองⅡ',jp:'ゴールドⅡ'})[locale]);
-  await page.locator('[data-similarity-league-help]').click();
+  await page.locator('[data-similarity-league-help="now"]').click();
   await page.locator('.ta-help-dialog[open] .ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);assert.equal(leagueCalls,9);
   assert.ok((await page.locator('.ta-sim-leagues tbody tr').nth(1).innerText()).includes('—'),'a league with too few teams has no median');
   assert.ok(!/league\.|analysis\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   // Every help dialog closes from outside its box, but not from inside it.
-  for(const opener of ['[data-similarity-league-help]','[data-similarity-help]','[data-equipment-help]']) {
+  for(const opener of ['[data-similarity-league-help="now"]','[data-similarity-help]','[data-equipment-help]']) {
    await page.locator(opener).click();
    await page.locator('.ta-help-dialog[open] h2').click();
    assert.equal(await page.locator('.ta-help-dialog[open]').count(),1,opener+' stays open when clicked inside');
@@ -176,7 +176,7 @@ for(const g of catalogs.equipment) {
   }
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),6);
-  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),14);
+  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),15);
   assert.ok(!/analysis\.|help\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
@@ -239,11 +239,12 @@ for(const g of catalogs.equipment) {
   // Equal-width panels on desktop, stacked on narrow devices, and both theme colors.
   const panels=page.locator('.ta-panel');let p=await panels.evaluateAll(a=>a.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));
   assert.ok(Math.abs(p[0].width-p[1].width)<1);assert.equal(p[0].y,p[1].y);
-  assert.ok(p[2].y>p[0].y && p[2].y===p[3].y,'two rows, two columns'); 
-  await page.waitForFunction(()=>{
-    const a=document.querySelector('.ta-radar-panel'),b=document.querySelector('.ta-overview-panel');
-    return Math.abs(a.getBoundingClientRect().height-b.getBoundingClientRect().height)<2;
-  });
+  // Administrators: the similarity panel is at the top right, the overview below the radar, without gaps in the left column.
+  assert.deepEqual(await panels.evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-role-panel','ta-overview-panel','ta-equipment-panel']);
+  const placed=await panels.evaluateAll(a=>a.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,bottom:r.bottom};}));
+  assert.ok(placed[1].left>placed[0].left&&placed[2].left===placed[0].left&&placed[3].left===placed[1].left);
+  assert.ok(Math.abs(placed[2].top-placed[0].bottom-16)<2,'the overview follows the radar');assert.ok(placed[3].top>=placed[1].bottom+15);
+  assert.ok(await page.locator('.ta-overview-inner').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'the overview is shown in full');
   for(const theme of ['light','dark']) {
    await page.evaluate(v=>document.documentElement.dataset.theme=v,theme);
    for(const width of [390,320]) {
@@ -273,26 +274,33 @@ for(const g of catalogs.equipment) {
    assert.equal(await page.locator('.ta-metric-list dd').nth(5).innerText(),'250%');
   }
   await page.locator('#pvpPlayerSearchInput').fill('QC');await page.locator('.pvp-search-suggestion').nth(2).click();
-  const estimate=page.locator('[data-similarity-league]');
-  await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league]')?.textContent||''));
+  const estimate=page.locator('[data-similarity-league="now"]');
+  await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league="now"]')?.textContent||''));
   assert.notEqual(await estimate.innerText(),notApplicable);assert.ok(!/league\.|%N/.test(await estimate.innerText()));
   // Teams 1 to 5 use the same medians, so the same line-up gets the same estimate.
   const defence=await estimate.innerText();
   for(const key of ['team1','team2']) {
    await page.locator('#pvpPlayerSearchTeamSelect').selectOption(key);
-   await page.waitForFunction(text=>document.querySelector('[data-similarity-league]')?.textContent===text,defence);
+   await page.waitForFunction(text=>document.querySelector('[data-similarity-league="now"]')?.textContent===text,defence);
   }
   // A failed legend request must leave the other three panels usable.
-  // Once a settlement is saved, its teams replace the current leaderboards.
-  const currentLabel=await page.locator('[data-similarity-league-label]').innerText(),liveCalls=leagueCalls;
+  // The settlement estimate has a row of its own: no data until the first settlement is saved.
+  const none={'zh-Hant':'暫無資料',en:'No data yet',th:'ยังไม่มีข้อมูล',jp:'データはまだありません'}[locale],settled=page.locator('[data-similarity-league="settled"]');
+  assert.equal(await settled.innerText(),none);
+  await page.locator('[data-similarity-league-help="settled"]').click();
+  await page.waitForFunction(text=>document.querySelector('.ta-help-dialog[open] [data-similarity-leagues]')?.textContent===text,none);
+  assert.match(await page.locator('[data-similarity-basis]').innerText(),/23:00/);
+  await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   weeks=['2026-12-26','2026-12-19'];await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QC');await page.locator('.pvp-search-suggestion').nth(2).click();
-  await page.waitForFunction(old=>{const label=document.querySelector('[data-similarity-league-label]')?.textContent;return label&&label!==old;},currentLabel);
-  assert.equal(await page.locator('[data-similarity-league-label]').innerText(),({'zh-Hant':'預估結算段位',en:'Estimated settlement league',th:'ลีกโดยประมาณตอนสรุปผล',jp:'週間集計時の推定リーグ'})[locale]);
-  await page.locator('[data-similarity-league-help]').click();await page.locator('.ta-sim-leagues').waitFor();
+  await page.waitForFunction(()=>[...document.querySelectorAll('[data-similarity-league]')].filter(e=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(e.textContent)).length===2);
+  await page.locator('[data-similarity-league-help="settled"]').click();await page.locator('.ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);
   assert.ok(/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the settlement date is shown');
-  assert.deepEqual([settlementCalls,leagueCalls],[1,liveCalls],'only the newest week is loaded');
+  assert.equal(settlementCalls,1,'only the newest week is loaded');
+  await page.locator('.ta-help-dialog[open] .ta-help-close').click();
+  await page.locator('[data-similarity-league-help="now"]').click();await page.locator('.ta-sim-leagues').waitFor();
+  assert.ok(!/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the other estimate keeps the current leaderboards');
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
@@ -312,6 +320,12 @@ for(const g of catalogs.equipment) {
   role='user';const before=legendCalls;
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-role-stat').first().waitFor();
+  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel'],'members keep the order');
+  await page.setViewportSize({width:1280,height:1000});
+  await page.waitForFunction(()=>{
+    const a=document.querySelector('.ta-radar-panel'),b=document.querySelector('.ta-overview-panel');
+    return Math.abs(a.getBoundingClientRect().height-b.getBoundingClientRect().height)<2;
+  });
   assert.equal(await page.locator('.ta-similarity-panel').count(),0);
   assert.equal(await page.locator('.ta-role-stat').count(),10,'role averages contain ten requested metrics');
   assert.equal(await page.locator('.ta-role-tabs .ranger-type-icon').count(),3,'Role tabs use icons');
