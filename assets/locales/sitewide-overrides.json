@@ -4590,5 +4590,54 @@
     "en": "PvP history | LINE Rangers Database",
     "th": "ประวัติ PvP | LINE Rangers Database",
     "jp": "PvP履歴｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:nav.dataQueries",
+    "zh_TW": "資料查詢",
+    "en": "Data queries",
+    "th": "ค้นหาข้อมูล",
+    "jp": "データ検索"
+  },
+  {
+    "key": "UI:site.admin.signedIn",
+    "zh_TW": "已登入",
+    "en": "Signed in",
+    "th": "เข้าสู่ระบบแล้ว",
+    "jp": "ログイン済み"
+  },
+  {
+    "key": "UI:site.compare.cooldown",
+    "zh_TW": "冷卻",
+    "en": "Cooldown",
+    "th": "คูลดาวน์",
+    "jp": "クールタイム"
+  },
+  {
+    "key": "UI:site.compare.ability1",
+    "zh_TW": "能力1",
+    "en": "Ability 1",
+    "th": "ความสามารถ 1",
+    "jp": "アビリティ1"
+  },
+  {
+    "key": "UI:site.compare.ability2",
+    "zh_TW": "能力2",
+    "en": "Ability 2",
+    "th": "ความสามารถ 2",
+    "jp": "アビリティ2"
+  },
+  {
+    "key": "UI:site.compare.conditionChance",
+    "zh_TW": "條件觸發機率",
+    "en": "Condition trigger chance",
+    "th": "โอกาสเกิดเงื่อนไข",
+    "jp": "条件の発動確率"
+  },
+  {
+    "key": "UI:site.compare.effectChance",
+    "zh_TW": "效果觸發機率",
+    "en": "Effect trigger chance",
+    "th": "โอกาสเกิดเอฟเฟกต์",
+    "jp": "効果の発動確率"
   }
 ]

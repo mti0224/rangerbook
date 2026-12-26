@@ -232,7 +232,7 @@
         <tr>
           <td class="pvp-rank-cell"><span class="pvp-rank-medal">${rank}</span></td>
           <td>
-            <button class="pvp-ranger-main pvp-ranger-trigger" type="button" data-ranger-id="${escapeHtml(row.rangerId)}" aria-label="${escapeHtml(window.RangerbookI18n.format("site.pvp.viewBuild",[row.name || row.rangerId],`查看 ${row.name || row.rangerId} 的配裝、覺醒能力與才能解放狀態`))}">
+            <button class="pvp-ranger-main pvp-ranger-trigger" type="button" data-ranger-id="${escapeHtml(row.rangerId)}" aria-label="${escapeHtml(window.RangerbookI18n.format("site.pvp.viewBuild",[window.RangerbookI18n.uiText(row.name || row.rangerId)],`查看 ${row.name || row.rangerId} 的配裝、覺醒能力與才能解放狀態`))}">
               <span class="pvp-ranger-portrait ranger-icon-portrait"><img class="pvp-ranger-thumb" src="${RANGER_IMAGE(row.rangerId)}" alt="" loading="lazy" onerror="this.remove();">${window.RangerbookUnitIcons.element(rangerByCode[row.rangerId] || row)}</span>
               <span>
                 <span class="pvp-ranger-name">${window.RangerbookUnitIcons.type(rangerByCode[row.rangerId] || row)}${escapeHtml(row.name || row.rangerId)}</span>

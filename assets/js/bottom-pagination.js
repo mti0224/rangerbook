@@ -58,7 +58,7 @@
     // Both size menus match the text beside them.
     sizeFace = window.RangerbookFilterSelect?.face(bar.querySelector("#bottomPaginationSize"));
     const topSize = top.querySelector("#paginationSize");
-    if (topSize && !topSize.closest(".select-face")) window.RangerbookFilterSelect?.face(topSize);
+    if (topSize) window.RangerbookFilterSelect?.face(topSize);
     pagesMarkup = null;
     return bar;
   }
