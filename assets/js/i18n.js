@@ -224,14 +224,23 @@
   }
   async function loadUi(selected) {
     try {
-      const [baseResult,pwaResult,overridesResult] = await Promise.allSettled([
-        json(root + "assets/locales/ui.json?v=20261224-simulator3"),
+      // Sign-in pages do not load v2-data.js, and the V1 file has few Thai or Japanese rows.
+      const needsRows = !window.RangerbookV2 && (selected === "th" || selected === "jp");
+      const [baseResult,pwaResult,overridesResult,rowsResult] = await Promise.allSettled([
+        json(root + "assets/locales/ui.json?v=20261226-select1"),
         json(root + "assets/locales/pwa.json"),
-        json(root + "assets/locales/sitewide-overrides.json?v=20261224-simulator3")
+        json(root + "assets/locales/sitewide-overrides.json?v=20261226-select1"),
+        needsRows ? json(root + "res/v2/locales/ui.json") : []
       ]);
       const all = baseResult.status === "fulfilled" ? baseResult.value : {};
       const pwa = pwaResult.status === "fulfilled" ? pwaResult.value : {};
       for (const lang of supported) all[lang] = {...all[lang],...pwa[lang]};
+      if (rowsResult.status === "fulfilled") {
+        for (const row of rowsResult.value) for (const lang of supported) {
+          const key=row.key.replace(/^UI:/,""),value=row[lang === "zh-Hant" ? "zh_TW" : lang];
+          if (value && !all[lang][key]) all[lang][key]=value;
+        }
+      }
       if (overridesResult.status === "fulfilled") {
         for (const row of overridesResult.value) for (const lang of supported) {
           const value=row[lang === "zh-Hant" ? "zh_TW" : lang];
