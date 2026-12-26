@@ -154,8 +154,7 @@
         ' aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Number(pct.toFixed(1))+'">'+
         '<span class="ta-dist-fill" style="width:'+pct+'%"></span></div></div>';
     }).join('');
-    return '<details class="ta-distribution-item" data-distribution="'+name+'"'+(openGroups.includes(name)?' open':'')+'><summary class="ta-dist-heading"><span>'+escape(t('overview.'+name))+'</span>'+
-      '<small>'+total+'</small></summary><div class="ta-dist-rows">'+rows+'</div></details>';
+    return '<details class="ta-distribution-item" data-distribution="'+name+'"'+(openGroups.includes(name)?' open':'')+'><summary class="ta-dist-heading"><span>'+escape(t('overview.'+name))+'</span></summary><div class="ta-dist-rows">'+rows+'</div></details>';
   }
   function overview(){
     const data=result.overview;

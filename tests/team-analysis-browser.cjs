@@ -130,7 +130,9 @@ for(const g of catalogs.equipment) {
   assert.equal((await page.locator('.ta-overview-panel > h3').innerText()).trim(),
     ({'zh-Hant':'隊伍分佈',en:'Team distribution',th:'การกระจายของทีม',jp:'チーム分布'})[locale]);
   // Every group starts folded; opening one leaves the others alone.
-  assert.equal(await page.locator('.ta-distribution-item[open]').count(),0);assert.equal(await page.locator('.ta-dist-row').first().isVisible(),false);
+  assert.equal(await page.locator('.ta-distribution-item[open]').count(),0);
+  assert.ok((await page.locator('.ta-dist-heading').allInnerTexts()).every(text=>!/\d/.test(text)),'the headings show no total');
+ assert.equal(await page.locator('.ta-dist-row').first().isVisible(),false);
   await page.locator('[data-distribution="star"] > summary').click();
   assert.equal(await page.locator('.ta-distribution-item[open]').count(),1);
   assert.ok((await page.locator('.ta-dist-row').first().innerText()).includes('%'),
