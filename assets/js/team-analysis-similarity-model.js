@@ -4,10 +4,12 @@
   'use strict';
   const SLOTS = ['WEAPON','ARMOR','ACC'], TEAM_SIZE = 10, NEAREST = 5, MIN_USERS = 5, TOP_RANK = 50;
   /* Points of each detail; 100 in total. */
-  const WEIGHTS = {ranger:{level:20,talent:10},gear:{active:6,enhance:6,skillActive:3,skill:3,hasSpec:3,spec:4},lineup:{lineup:15},fit:{fit:30}};
+  const WEIGHTS = {ranger:{level:16,talent:8,awake:6},gear:{active:6,enhance:6,skillActive:3,skill:3,hasSpec:3,spec:4},lineup:{lineup:15},fit:{fit:30}};
   const MAX_ENCHANT = 5;
   // Share of the talent points for each unlocked stage.
   const TALENT = [0,.4,.5,.6,1];
+  // Share of the awakening points for the ability that most legend users pick, and for one that at least AWAKE_COMMON of them pick.
+  const AWAKE_BEST = 1, AWAKE_OTHER = 1/3, AWAKE_COMMON = .2;
   /* Share of the level points from each level on. Levels get much harder to gain near the cap,
      so the steps are not linear. Nine-star Rangers stop at 180, evolved eight-star ones at 240. */
   const LEVEL_NINE = [[180,1],[175,.85],[170,.7],[165,.55],[1,.4]], LEVEL_OTHER = [[240,1],[221,.6],[141,.3],[1,.1]];
@@ -20,6 +22,7 @@
   const clamp = value => Math.max(0,Math.min(1,value));
   const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
   const itemCode = g => typeof g === 'string' ? g : g?.itemCode || g?.equipItemCode || g?.code || '';
+  const awakening = unit => {const code = String(unit.awakeAbilityCode ?? '').trim();return code === 'NONE' ? '' : code;};
   const equipped = (unit,slot) => (unit.equipMap || unit.equipment || {})[slot];
 
   /* Share of the level points that a class can reach. Both eight-star evolutions count the
@@ -63,7 +66,7 @@
     function read(unit,index) {
       const ranger = rangers.get(unit.unitCode), items = SLOTS.map(slot => readItem(unit,slot,ranger));
       return {index,code:unit.unitCode,family:family(unit.unitCode),ranger,hasTalent:Boolean(ranger?.talents),
-        talent:number(unit.talentGrade),level:number(unit.level ?? unit.unitLevel),
+        talent:number(unit.talentGrade),level:number(unit.level ?? unit.unitLevel),awake:awakening(unit),
         items,kind:pool(items)};
     }
     // Public snapshots omit the trigger condition; the catalog defines it per item.
@@ -83,7 +86,7 @@
     const users = new Map(), builds = new Map();
     const push = (map,key,value) => {if (!map.has(key)) map.set(key,[]);map.get(key).push(value);};
     legends.forEach((legend,owner) => legend.units.forEach(u => {
-      push(users,u.code,{owner,talent:u.talent,level:u.level});
+      push(users,u.code,{owner,talent:u.talent,level:u.level,awake:u.awake});
       for (const item of u.items) if (item.basic) push(builds,u.code+'/'+item.slot,{owner,effects:item.basic});
       if (!u.kind.unknown) push(builds,u.code+'/kind',{owner,effects:u.kind.effects});
     }));
@@ -98,7 +101,9 @@
     const standard = (code,exclude) => cached('s'+code,exclude,() => {
       const all = (users.get(code) || []).filter(x => x.owner !== exclude), best = all.filter(x => top[x.owner]);
       const topOnly = best.length >= MIN_USERS, rows = topOnly ? best : all;
-      return {topOnly,count:rows.length,talent:lowerMedian(rows.map(x => x.talent)),level:lowerMedian(rows.map(x => x.level))};
+      const awake = new Map();
+      for (const x of rows) if (x.awake) awake.set(x.awake,(awake.get(x.awake) || 0)+1);
+      return {topOnly,count:rows.length,awake,talent:lowerMedian(rows.map(x => x.talent)),level:lowerMedian(rows.map(x => x.level))};
     });
     // The three most common effect sets among legend users, per slot or for the whole Ranger.
     const popular = (code,key,exclude) => cached('b'+code+'/'+key,exclude,() => {
@@ -148,12 +153,18 @@
       return mean(unit.items.filter(i => i.reason !== 'pending').map(i => !i.basic ? 0
         : Math.max(0,...popular(unit.code,i.slot,exclude).map(c => shared(i.basic,c)/Math.max(i.basic.length,c.length,1)))));
     }
+    // Usage is the share among all legend users of the Ranger, also those without an awakening ability.
+    function awakeScore(unit,exclude) {
+      const {awake,count} = standard(unit.code,exclude), used = awake.get(unit.awake);
+      if (!used) return 0;
+      return used === Math.max(...awake.values()) ? AWAKE_BEST : used/count >= AWAKE_COMMON ? AWAKE_OTHER : 0;
+    }
     // Growth of a whole team from 0 to 1. Empty places in the team count as zero.
-    function growth(team) {
+    function growth(team,exclude) {
       const all = pick => sum(team.map(pick))/TEAM_SIZE;
       const known = unit => unit.items.filter(i => i.reason !== 'pending');
       const items = pick => all(unit => mean(known(unit).map(pick)) ?? 1);
-      return {level:all(u => levelScore(u.ranger,u.level)),talent:all(u => u.hasTalent ? TALENT[Math.max(0,Math.min(4,Math.floor(u.talent)))] : 0),
+      return {level:all(u => levelScore(u.ranger,u.level)),talent:all(u => u.hasTalent ? TALENT[Math.max(0,Math.min(4,Math.floor(u.talent)))] : 0),awake:all(u => awakeScore(u,exclude)),
         ...Object.fromEntries(Object.keys(WEIGHTS.gear).map(k => [k,items(i => i.growth[k])]))};
     }
     function evaluate(team,exclude) {
@@ -161,7 +172,7 @@
         .sort((a,b) => b.overlap-a.overlap).slice(0,NEAREST);
       const filled = Math.min(1,team.length/TEAM_SIZE);
       const fits = [team.map(u => basicScore(u,exclude)),team.map(u => kindScore(u,exclude))].map(a => mean(a.filter(x => x !== null))).filter(x => x !== null);
-      const details = {...growth(team),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 1)*filled};
+      const details = {...growth(team,exclude),lineup:(mean(nearest.map(n => n.overlap)) ?? 0)/TEAM_SIZE,fit:(mean(fits) ?? 1)*filled};
       const parts = Object.fromEntries(Object.entries(WEIGHTS).map(([part,weights]) => {
         const keys = Object.keys(weights);
         return [part,sum(keys.map(k => weights[k]*details[k]))/sum(Object.values(weights))];

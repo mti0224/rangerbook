@@ -15,7 +15,7 @@ const equipment=[gear('fan',['ALL_ATK_MUL',...B]),gear('sword',['GATK_MUL',...B]
 const effects=[{attributeId:1,optionKey:K('PRD_SPE_MUL')},{attributeId:2,optionKey:K('HP_MUL')}];
 const catalogs={rangers,equipment,effects,abilities:[]},helpers={advanced:A.create(catalogs).advanced};
 const item=(code='fan',attr=1,live=false)=>({itemCode:code,attr4No:code==='low'?0:attr,attr4Value:-18,attr4Unit:'PERCENT',currentAdvancedEnchant:5,attr4ValueGrade:9,currentSkillPlusEnchant:5,currentSpecialEnchant:5,...(live?{attr4Condition:equipment.find(g=>g.equipCode===code).highLevelOptions?.targetCondition}:{})});
-const unit=(unitCode,o={},live=false)=>({unitCode,level:180,talentGrade:4,equipMap:Object.fromEntries(['WEAPON','ARMOR','ACC'].map(s=>[s,{...item(o.gear,o.attr,live),...o.grow}])),...o.unit});
+const unit=(unitCode,o={},live=false)=>({unitCode,level:180,talentGrade:4,awakeAbilityCode:'most',equipMap:Object.fromEntries(['WEAPON','ARMOR','ACC'].map(s=>[s,{...item(o.gear,o.attr,live),...o.grow}])),...o.unit});
 const team=(codes,o,live)=>codes.map(c=>unit(c,o,live)),ten=[...Array(10)].map((_,i)=>'r'+i);
 const legend=(rank,codes)=>({rank,detailKey:'k'+rank,teams:{pvpteam:team(codes)}});
 const swap=(...x)=>[...ten.slice(0,10-x.length),...x];
@@ -34,8 +34,8 @@ assert.deepEqual([full.activation.active,full.activation.total],[30,30]);
 // Ranger growth has fixed steps; so does every equipment effect.
 const uniform=create(catalogs,helpers,[...Array(6)].map((_,i)=>legend(i+1,ten)));
 const lose=(o,points,message)=>close(1-of(o,uniform).total,points/100,message);
-for(const [stage,value] of [[0,0],[1,.4],[2,.5],[3,.6],[4,1]]) lose({unit:{talentGrade:stage}},10*(1-value),'talent '+stage);
-for(const [level,value] of [[1,.4],[164,.4],[165,.55],[169,.55],[170,.7],[174,.7],[175,.85],[179,.85],[180,1]]) lose({unit:{level}},20*(1-value),'nine-star level '+level);
+for(const [stage,value] of [[0,0],[1,.4],[2,.5],[3,.6],[4,1]]) lose({unit:{talentGrade:stage}},8*(1-value),'talent '+stage);
+for(const [level,value] of [[1,.4],[164,.4],[165,.55],[169,.55],[170,.7],[174,.7],[175,.85],[179,.85],[180,1]]) lose({unit:{level}},16*(1-value),'nine-star level '+level);
 for(const code of ['hyper','ultra']) for(const [level,value] of [[1,.1],[140,.1],[141,.3],[220,.3],[221,.6],[239,.6],[240,1]])
   close(evaluate(uniform,live(Array(10).fill(code),{unit:{level}})).details.level,.4*value,code+' level '+level);
 for(const [key,points] of [['currentAdvancedEnchant',1.2],['currentSkillPlusEnchant',.6],['currentSpecialEnchant',.8]]) for(const level of [0,1,4]) lose({grow:{[key]:level}},points*(5-level),key+' '+level);
@@ -43,6 +43,15 @@ lose({grow:{attr4ValueGrade:0}},0,'the value grade earns no points');
 const levelOf=(code,level)=>evaluate(uniform,live(Array(10).fill(code),{unit:{level}})).details.level;
 for(const [code,value] of [['r0',1],['hyper',.4],['ultra',.4],['base',.15],['low7',0]]) close(levelOf(code,240),value,'the class limits the level points of '+code);
 close(levelOf('r0',160),levelOf('hyper',240),'a nine-star Ranger at 160 equals a Hyper one at 240');
+
+// Awakening: 6 points for the most used ability of the Ranger, 2 from 20% usage on, otherwise none.
+const awakened=codes=>create(catalogs,helpers,codes.map((code,i)=>({rank:i+1,teams:{pvpteam:team(ten,{unit:{awakeAbilityCode:code}})}})));
+const awakeOf=(m,code)=>of({unit:{awakeAbilityCode:code}},m);
+const usage=awakened([...Array(6).fill('most'),'second','second','NONE','rare']);
+for(const [code,points] of [['most',6],['second',2],['rare',0],['unused',0],['NONE',0],['',0],[undefined,0]]) close(awakeOf(usage,'most').total-awakeOf(usage,code).total,(6-points)/100,'awakening '+code);
+const tied=awakened(['a','a','a','b','b','b']);close(awakeOf(tied,'a').details.awake,1);close(awakeOf(tied,'b').details.awake,1,'equally used abilities both count as the most used one');
+close(awakeOf(awakened(['a',...Array(9).fill('NONE')]),'a').details.awake,1,'Rangers without an ability do not compete for the most used one');
+close(evaluate(uniform,live(Array(10).fill('low7'))).details.awake,0,'no legend player uses this Ranger');
 
 // An effect that does nothing earns no points, even at full enhancement.
 for(const code of ['low','wrong']) {const d=of({gear:code},uniform).details;close(d.active,0);close(d.enhance,0,code+' enhancement');}

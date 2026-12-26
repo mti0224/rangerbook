@@ -176,7 +176,7 @@ for(const g of catalogs.equipment) {
   }
   await page.locator('[data-similarity-help]').click();
   assert.equal(await page.locator('.ta-help-dialog[open] section').count(),6);
-  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),14);
+  assert.equal(await page.locator('.ta-help-dialog[open] section p').count(),15);
   assert.ok(!/analysis\.|help\.|%N/.test(await page.locator('.ta-help-dialog[open]').innerText()));
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
@@ -239,11 +239,12 @@ for(const g of catalogs.equipment) {
   // Equal-width panels on desktop, stacked on narrow devices, and both theme colors.
   const panels=page.locator('.ta-panel');let p=await panels.evaluateAll(a=>a.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));
   assert.ok(Math.abs(p[0].width-p[1].width)<1);assert.equal(p[0].y,p[1].y);
-  assert.ok(p[2].y>p[0].y && p[2].y===p[3].y,'two rows, two columns'); 
-  await page.waitForFunction(()=>{
-    const a=document.querySelector('.ta-radar-panel'),b=document.querySelector('.ta-overview-panel');
-    return Math.abs(a.getBoundingClientRect().height-b.getBoundingClientRect().height)<2;
-  });
+  // Administrators: the similarity panel is at the top right, the overview below the radar, without gaps in the left column.
+  assert.deepEqual(await panels.evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-role-panel','ta-overview-panel','ta-equipment-panel']);
+  const placed=await panels.evaluateAll(a=>a.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,bottom:r.bottom};}));
+  assert.ok(placed[1].left>placed[0].left&&placed[2].left===placed[0].left&&placed[3].left===placed[1].left);
+  assert.ok(Math.abs(placed[2].top-placed[0].bottom-16)<2,'the overview follows the radar');assert.ok(placed[3].top>=placed[1].bottom+15);
+  assert.ok(await page.locator('.ta-overview-inner').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'the overview is shown in full');
   for(const theme of ['light','dark']) {
    await page.evaluate(v=>document.documentElement.dataset.theme=v,theme);
    for(const width of [390,320]) {
@@ -312,6 +313,12 @@ for(const g of catalogs.equipment) {
   role='user';const before=legendCalls;
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-role-stat').first().waitFor();
+  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel'],'members keep the order');
+  await page.setViewportSize({width:1280,height:1000});
+  await page.waitForFunction(()=>{
+    const a=document.querySelector('.ta-radar-panel'),b=document.querySelector('.ta-overview-panel');
+    return Math.abs(a.getBoundingClientRect().height-b.getBoundingClientRect().height)<2;
+  });
   assert.equal(await page.locator('.ta-similarity-panel').count(),0);
   assert.equal(await page.locator('.ta-role-stat').count(),10,'role averages contain ten requested metrics');
   assert.equal(await page.locator('.ta-role-tabs .ranger-type-icon').count(),3,'Role tabs use icons');
