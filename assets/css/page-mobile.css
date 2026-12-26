@@ -120,8 +120,8 @@
     overflow-wrap: anywhere;
   }
 
-  /* Filters of the ranking, compare and guild ranking pages. */
-  html body.gt-app main :is(.ranking-controls,.compare-controls,.guildwar-ranking-controls) {
+  /* Filters of the ranking, compare, PvP and Guild War pages. */
+  html body.gt-app main :is(.ranking-controls,.compare-controls,.pvp-data-controls,.pvp-history-controls) {
     display: grid !important;
     grid-template-columns: repeat(2,minmax(0,1fr)) !important;
     gap: 7px 8px !important;
@@ -129,18 +129,18 @@
     padding: 10px !important;
     align-items: end;
   }
-  html body.gt-app main :is(.ranking-controls,.compare-controls,.guildwar-ranking-controls) > :is(label,div) {
+  html body.gt-app main :is(.ranking-controls,.compare-controls,.pvp-data-controls,.pvp-history-controls) > :is(label,div) {
     display: grid;
     gap: 3px !important;
     min-width: 0;
     margin: 0 !important;
     font-size: 12px;
   }
-  html body.gt-app main :is(.ranking-controls,.compare-controls,.guildwar-ranking-controls) > :is(label,div) > span {
+  html body.gt-app main :is(.ranking-controls,.compare-controls,.pvp-data-controls,.pvp-history-controls) > :is(label,div) > span {
     font-size: 12px !important;
     line-height: 1.3;
   }
-  html body.gt-app main :is(.ranking-controls,.compare-controls,.guildwar-ranking-controls) :is(input:not([type=checkbox]),select) {
+  html body.gt-app main :is(.ranking-controls,.compare-controls,.pvp-data-controls,.pvp-history-controls) :is(input:not([type=checkbox]),select) {
     height: 38px !important;
     min-height: 38px !important;
     margin: 0 !important;
@@ -284,8 +284,8 @@
     box-shadow: none !important;
   }
 
-  /* Guild ranking. */
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) .pvp-data-meta.pvp-data-meta {
+  /* PvP and Guild War summaries, and the guild ranking. */
+  html body.gt-app main.pvp-data-page .pvp-data-meta.pvp-data-meta {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 2px 14px !important;
@@ -295,7 +295,7 @@
     background: none !important;
     box-shadow: none !important;
   }
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) .pvp-meta-item {
+  html body.gt-app main.pvp-data-page .pvp-meta-item {
     display: flex !important;
     justify-content: flex-start;
     align-items: baseline;
@@ -305,16 +305,23 @@
     border: 0 !important;
     background: none !important;
   }
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) .pvp-meta-item > span {
+  html body.gt-app main.pvp-data-page .pvp-meta-item > span {
     margin: 0 !important;
     font-size: 12px !important;
     white-space: nowrap;
   }
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) .pvp-meta-item strong {
+  html body.gt-app main.pvp-data-page .pvp-meta-item strong {
     font-size: 12.5px !important;
     line-height: 1.5;
   }
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) .pvp-meta-item:first-child {
+  html:not(:lang(zh)) body.gt-app main.pvp-data-page .pvp-meta-item > span {
+    white-space: normal;
+  }
+  html body.gt-app main.pvp-data-page .pvp-meta-item strong {
+    flex: none;
+    white-space: nowrap;
+  }
+  html body.gt-app main.pvp-data-page .pvp-meta-item:first-child {
     grid-column: 1 / -1;
   }
   html body.gt-app main .guildwar-ranking-table {
@@ -351,14 +358,14 @@
     height: 26px !important;
     font-size: 12px;
   }
-  html body.gt-app.gt-app.gt-app main.pvp-data-page:has(.guildwar-ranking-table) :is(.pvp-data-meta,.pvp-meta-item) {
+  html body.gt-app.gt-app.gt-app main.pvp-data-page :is(.pvp-data-meta,.pvp-meta-item) {
     background: none !important;
     box-shadow: none !important;
   }
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) {
+  html body.gt-app main.pvp-data-page {
     gap: 0 !important;
   }
-  html body.gt-app main.pvp-data-page:has(.guildwar-ranking-table) :is(section,.pvp-data-panel) {
+  html body.gt-app main.pvp-data-page :is(section,.pvp-data-panel) {
     margin-top: 0 !important;
   }
   html:not(:lang(zh)) body.gt-app main .guildwar-ranking-table.pvp-table th {
@@ -614,6 +621,513 @@
   html body.gt-app :is(main :is(.stats-table,.compare-table,.guildwar-ranking-table,.endless-stage-table)) thead th {
     overflow-wrap: break-word !important;
     word-break: normal !important;
+  }
+
+  /* Usage tables: one Ranger per row, with column headers. */
+  html body.gt-app main .pvp-data-controls #pvpUsageDeltaField {
+    min-width: 0;
+  }
+  html body.gt-app main .pvp-data-controls #pvpUsageDeltaField .pvp-delta-heading {
+    min-height: 0;
+  }
+  html body.gt-app main .pvp-usage-stable-table {
+    display: table !important;
+    width: 100% !important;
+    table-layout: fixed;
+  }
+  html body.gt-app main .pvp-usage-stable-table thead {
+    display: table-header-group !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    clip-path: none !important;
+    overflow: visible !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table tbody {
+    display: table-row-group !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table tr {
+    display: table-row !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(th,td) {
+    display: table-cell !important;
+    padding: 5px 4px !important;
+    font-size: 12px !important;
+    line-height: 1.3;
+    vertical-align: middle !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table th {
+    padding-block: 7px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table tbody tr td {
+    border-bottom: 1px solid var(--line) !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(th,td):nth-child(1) {
+    width: 38px !important;
+    text-align: center;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(th,td):nth-child(2) {
+    width: auto !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(th,td):nth-child(n+3) {
+    width: 74px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(.pvp-usage-stat-label,.pvp-usage-bar) {
+    display: none !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-ranger-main {
+    display: grid !important;
+    grid-template-columns: 38px minmax(0,1fr);
+    gap: 7px !important;
+    align-items: center;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(.pvp-ranger-portrait,.pvp-ranger-thumb) {
+    width: 38px !important;
+    height: 38px !important;
+    --element-icon-size: .85rem;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-ranger-name {
+    font-size: 12.5px !important;
+    line-height: 1.3;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-ranger-sub {
+    font-size: 11px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-usage-number {
+    display: block !important;
+    margin: 0 !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-usage-number > * {
+    display: block !important;
+    font-size: 12.5px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-usage-number > span {
+    font-size: 11px !important;
+  }
+  html body.gt-app main #guildUsageBody .pvp-usage-number > span {
+    display: none !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table :is(.pvp-appearance-delta,.pvp-rank-delta) {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-rank-medal {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 0;
+    font-size: 12px;
+  }
+  html body.gt-app main .pvp-usage-stable-table .pvp-usage-number > span {
+    white-space: normal !important;
+  }
+  html:is(:lang(en),:lang(th)) body.gt-app main .pvp-usage-stable-table :is(th,td):nth-child(3) {
+    width: 80px !important;
+  }
+  html:not(:lang(zh)) body.gt-app main .pvp-usage-stable-table th {
+    font-size: 10.5px !important;
+    padding-inline: 3px !important;
+    letter-spacing: -.02em;
+  }
+  html body.gt-app main .pvp-usage-stable-table thead th {
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  /* The guild table has five columns, so its numbers take less room. */
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) :is(th,td):nth-child(1) {
+    width: 32px !important;
+    padding-inline: 2px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) :is(th,td):nth-child(n+3) {
+    width: 55px !important;
+    padding-inline: 2px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) :is(th,td):nth-child(3) {
+    width: 44px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) td:nth-child(n+3) * {
+    letter-spacing: -.02em;
+    white-space: nowrap !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) td:nth-child(5) :is(span,.pvp-ranger-sub) {
+    font-size: 10.5px !important;
+  }
+  html:not(:lang(zh)) body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) th {
+    font-size: 9px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) .pvp-ranger-main {
+    grid-template-columns: 34px minmax(0,1fr);
+    gap: 6px !important;
+  }
+  html body.gt-app main .pvp-usage-stable-table:has(#guildUsageBody) :is(.pvp-ranger-portrait,.pvp-ranger-thumb) {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* PvP leaderboard. */
+  html body.gt-app main .pvp-leaderboard-table .pvp-player-row > td {
+    padding-block: 5px !important;
+  }
+  html body.gt-app main .pvp-leaderboard-table tbody > tr.pvp-player-row {
+    row-gap: 4px !important;
+    padding-block: 7px !important;
+  }
+  html body.gt-app main .pvp-leaderboard-table tbody > tr.pvp-player-row > td {
+    padding-block: 0 !important;
+  }
+  html body.gt-app main .pvp-defense-team {
+    row-gap: 3px !important;
+  }
+
+  /* Usage history. */
+  html body.gt-app main .pvp-history-controls > .pvp-history-search {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 8px !important;
+  }
+  html body.gt-app main .pvp-history-controls > .pvp-history-search > #pvpHistoryRangerCaption {
+    grid-column: 1 / -1;
+  }
+  html body.gt-app main .pvp-history-controls > button {
+    grid-column: 1 / -1;
+    min-height: 38px !important;
+    height: 38px;
+    padding: 4px !important;
+  }
+  html body.gt-app main .pvp-history-selected {
+    gap: 5px !important;
+    margin: 0 0 8px !important;
+  }
+  html body.gt-app main .pvp-history-selected > * {
+    padding: 2px 8px 2px 4px !important;
+    font-size: 12px !important;
+  }
+  html body.gt-app main .pvp-history-selected img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  html body.gt-app main .pvp-history-chart-panel {
+    padding: 10px !important;
+  }
+  html body.gt-app main .pvp-history-chart-head {
+    gap: 2px !important;
+    margin-bottom: 6px !important;
+  }
+  html body.gt-app main .pvp-history-chart-head h2 {
+    font-size: 15px !important;
+    margin: 0 !important;
+  }
+  html body.gt-app main .pvp-history-chart-head :is(p,span) {
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4;
+  }
+  html body.gt-app main.pvp-history-page > section {
+    margin-top: 0 !important;
+  }
+
+  /* Home page. */
+  html body.gt-app main .home-section-title {
+    margin: 0 0 6px !important;
+    font-size: 15px !important;
+  }
+  html body.gt-app main .home-feature-grid {
+    gap: 12px !important;
+  }
+  html body.gt-app main .home-popular-card {
+    min-height: 0 !important;
+    padding: 8px !important;
+  }
+  html body.gt-app main .home-popular-period {
+    margin: 0 0 6px 2px !important;
+    font-size: 12px !important;
+  }
+  html body.gt-app main .home-popular-pages {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 6px !important;
+  }
+  html body.gt-app main .home-popular-link {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px !important;
+    min-height: 0 !important;
+    padding: 8px 4px !important;
+    text-align: center;
+  }
+  html body.gt-app main .home-popular-link img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  html body.gt-app main .home-popular-content {
+    display: grid !important;
+    gap: 1px !important;
+    justify-items: center;
+  }
+  html body.gt-app main .home-popular-content > span {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+  html body.gt-app main .home-popular-content > .home-popular-name {
+    font-size: 12.5px !important;
+  }
+  html body.gt-app main .home-update-card {
+    min-height: 0 !important;
+    padding: 10px 12px !important;
+  }
+  html body.gt-app main .home-update-date {
+    margin: 0 0 4px !important;
+    font-size: 13.5px !important;
+  }
+  html body.gt-app main .home-update-list {
+    gap: 2px !important;
+    margin: 0 !important;
+  }
+  html body.gt-app main .home-update-list li {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+  }
+  html body.gt-app main .home-update-more {
+    margin-top: 5px !important;
+    font-size: 12.5px !important;
+  }
+  html body.gt-app main .home-all-pages {
+    margin-top: 12px !important;
+  }
+  html body.gt-app main .home-tool-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 7px !important;
+  }
+  html body.gt-app main .home-tool-card {
+    display: grid !important;
+    grid-template-columns: 52px minmax(0,1fr) !important;
+    align-items: center;
+    min-height: 52px !important;
+    height: auto !important;
+  }
+  html body.gt-app main .home-tool-image-wrap {
+    width: 52px !important;
+    height: 100% !important;
+    min-height: 52px !important;
+  }
+  html body.gt-app main .home-tool-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+  html body.gt-app main .home-tool-content {
+    padding: 5px 8px !important;
+  }
+  html body.gt-app main .home-tool-content h2 {
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    line-height: 1.3;
+  }
+  html body.gt-app main .home-tool-content p {
+    display: none;
+  }
+  html body.gt-app main .home-feature-section {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  html body.gt-app main .home-popular-pages > .home-popular-link {
+    grid-column: auto !important;
+    width: auto !important;
+  }
+  html body.gt-app main .home-popular-pages {
+    flex: none !important;
+    min-height: 0 !important;
+    grid-template-rows: auto !important;
+    align-items: stretch;
+  }
+  html body.gt-app main .home-popular-link {
+    grid-row: auto !important;
+  }
+
+  /* Usage and guild member popups. */
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .guildwar-member-list {
+    gap: 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .guildwar-member-row {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto !important;
+    align-items: center;
+    gap: 8px !important;
+    padding: 6px 2px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    border-radius: 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .guildwar-member-row > div {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 62px;
+    align-items: center;
+    gap: 6px;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body :is(.guildwar-member-name,.guildwar-member-level) {
+    margin: 0 !important;
+    font-size: 13px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .guildwar-member-team-button {
+    width: auto !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    font-size: 12.5px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-ranger-header {
+    grid-template-columns: 56px minmax(0,1fr) !important;
+    gap: 4px 10px !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body :is(.pvp-modal-ranger-portrait,.pvp-modal-ranger-image) {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-ranger-copy > p {
+    margin: 0 !important;
+    font-size: 12px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-summary {
+    gap: 2px 12px !important;
+    margin: 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-summary > span {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: 12px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-detail-link {
+    grid-column: 2;
+    margin: 0 !important;
+    font-size: 12.5px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-section {
+    margin-top: 8px !important;
+    padding-top: 0 !important;
+    border: 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-section-heading {
+    margin: 0 0 5px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-section-heading h3 {
+    margin: 0 !important;
+    font-size: 15px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-equipment-grid {
+    gap: 7px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-equipment-card {
+    padding: 7px 9px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-equipment-card h4 {
+    margin: 0 0 3px !important;
+    font-size: 13px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-list {
+    gap: 3px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-row {
+    min-height: 0 !important;
+    padding: 1px 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-stats {
+    display: flex !important;
+    align-items: baseline;
+    gap: 6px;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-pagination {
+    margin: 3px 0 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-pagination button {
+    width: 34px !important;
+    height: 30px !important;
+    min-height: 0 !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-row {
+    grid-template-columns: 24px minmax(0,1fr) auto !important;
+    gap: 8px !important;
+    padding: 7px 8px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-rank {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 12px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-gears {
+    grid-column: 2 !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 6px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-gear {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px !important;
+    text-align: center;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-gear-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-gear span {
+    display: none;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-gear strong {
+    font-size: 11px !important;
+    line-height: 1.3;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-stats {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    display: grid !important;
+    justify-items: end;
+    width: auto !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-stats strong {
+    font-size: 12.5px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-stats span {
+    font-size: 11px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-row {
+    grid-template-columns: 28px minmax(0,1fr) auto !important;
+    gap: 9px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-pagination {
+    margin-top: 6px !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-ranger-header > :is(.pvp-modal-ranger-portrait,.pvp-modal-ranger-image) {
+    grid-row: 1 / span 2;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-modal-ranger-header {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body :is(.pvp-option-title,.pvp-option-title strong) {
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip;
+    line-height: 1.3;
   }
 
   /* Popups. The detail pages reuse this markup but keep their own layout. */
