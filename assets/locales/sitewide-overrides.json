@@ -3780,6 +3780,48 @@
     "jp": "週間集計時の推定リーグ"
   },
   {
+    "key": "UI:analysis.similarity.rating",
+    "zh_TW": "評級",
+    "en": "Rating",
+    "th": "การประเมิน",
+    "jp": "評価"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.match",
+    "zh_TW": "你走在正常的道路上",
+    "en": "You are on the right track",
+    "th": "คุณมาถูกทางแล้ว",
+    "jp": "順調な道を歩んでいます"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.high",
+    "zh_TW": "越級打怪",
+    "en": "Punching above your weight",
+    "th": "สู้ข้ามรุ่น",
+    "jp": "格上に挑戦中"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.highest",
+    "zh_TW": "疑似外掛！",
+    "en": "Suspected cheating!",
+    "th": "สงสัยว่าใช้โปร!",
+    "jp": "チート疑惑！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.low",
+    "zh_TW": "請加把勁",
+    "en": "Time to step it up",
+    "th": "พยายามอีกนิดนะ",
+    "jp": "もうひと頑張り"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.lowest",
+    "zh_TW": "你就繼續混！",
+    "en": "Just keep slacking off!",
+    "th": "อู้ต่อไปเถอะ!",
+    "jp": "そのままサボっていなさい！"
+  },
+  {
     "key": "UI:analysis.similarity.league.settledBasis",
     "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，以各段位上次結算時排行榜上的隊伍為依據，所有段位都與傳奇前50名做比較。",
     "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This is based on the teams from the last settlement, and every league is compared with the Legend top 50.",

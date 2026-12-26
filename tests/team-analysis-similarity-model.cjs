@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const js=n=>require(path.join(__dirname,'../assets/js',n));
-const {create,estimateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
+const {create,estimateLeague,rateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
 const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
 const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
   stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
@@ -128,6 +128,14 @@ assert.deepEqual([50,51,52,53,54,55,56,57,58,59,60,61,62,63].map(v=>league(v/100
 assert.deepEqual([.5149,.5151,.5749,.5751].map(v=>league(v,wide)),['D2','D2~D1','D1','D1~M3'],'compares the percentages on screen');
 const gap=(m,v)=>league(v,[{code:'A',median:.5,count:50},{code:'B',median:m,count:50}]);
 assert.deepEqual([gap(.55,.52),gap(.56,.52),gap(.56,.53),gap(.56,.54)],['A~B','A','A~B','B']);
+// Rating: the player's league against the estimate. Ranges count from the nearer end.
+const rate=(now,...codes)=>rateLeague(now,{below:false,codes});
+assert.deepEqual(['MASTER_2','MASTER_1','LEGEND','DIAMOND_1','MASTER_3','DIAMOND_2','BRONZE'].map(n=>rate(n,'MASTER_2')),['match','high','highest','lowest','low','lowest','lowest']);
+assert.deepEqual(['DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','LEGEND','DIAMOND_3','GOLD_1'].map(n=>rate(n,'DIAMOND_2')),['match','high','high','highest','highest','low','lowest']);
+assert.deepEqual(['LEGEND','MASTER_1','MASTER_2'].map(n=>rate(n,'LEGEND_1_50')),['match','low','lowest']);
+assert.deepEqual(['DIAMOND_1','MASTER_3','MASTER_2','MASTER_1','DIAMOND_2','DIAMOND_3'].map(n=>rate(n,'DIAMOND_1','MASTER_3')),['match','match','high','highest','low','lowest']);
+assert.deepEqual(['SILVER_1','GOLD_3','GOLD_1','DIAMOND_3'].map(n=>rateLeague(n,{below:true,codes:['GOLD_3']})),['match','match','high','highest']);
+assert.equal(rate(null,'MASTER_1'),null);assert.equal(rate('UNKNOWN','MASTER_1'),null);
 const ordered=leagues.map(l=>l.code==='M1'?{...l,median:.80}:l);
 assert.deepEqual([.785,.80,.81,.77].map(v=>league(v,ordered)),['M2','M1','L','M3~M2'],'leagues separate again once their medians are in order');
 assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',median:.4,count:9}]),'L');

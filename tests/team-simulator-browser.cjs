@@ -135,6 +135,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       assert.equal(await analysis.locator('.ta-role-tabs').count(),0);
       assert.equal(await analysis.locator('[data-similarity-part]').count(),5);
       assert.equal(await analysis.locator('[data-similarity-current-league]').count(),0,'a simulated team has no player league');
+      assert.equal(await analysis.locator('[data-similarity-rating]').count(),0,'nor a rating');
       await analysis.locator('.ta-members [data-analysis-unit="0"]').click();await page.locator('#tsDetail').waitFor();
       await page.mouse.click(3,3);await page.locator('#tsDetail').waitFor({state:'hidden'});
       // A reload keeps the team.
