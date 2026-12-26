@@ -201,6 +201,14 @@ for(const g of catalogs.equipment) {
   assert.equal(await page.locator('.ta-bars .ranger-category-icon').count(),await page.locator('.ta-bar').count(),'Equipment categories use icons');
   assert.equal(await page.locator('.ta-metric-list dd').nth(4).innerText(),'4%');
   assert.equal(await page.locator('.ta-metric-list dd').nth(5).innerText(),'125%');
+  // Ability rows: names on one line, values inside the row and centred, also on a phone.
+  for(const width of [390,1280]) {
+   await page.setViewportSize({width,height:900});
+   for(const row of await page.locator('.ta-metric-list > div').evaluateAll(rows=>rows.map(r=>{const [box,name,value]=[r,r.children[0],r.children[1]].map(e=>e.getBoundingClientRect());
+    const range=document.createRange();range.selectNodeContents(r.children[0]);
+    return {lines:new Set([...range.getClientRects()].map(x=>Math.round(x.top))).size,inside:value.right<=box.right&&value.left>=name.right&&r.scrollWidth<=r.clientWidth,off:Math.abs((name.top+name.bottom-value.top-value.bottom)/2)};})))
+    assert.ok(row.lines===1&&row.inside&&row.off<=1,`${width} ${JSON.stringify(row)}`);
+  }
   for(const [tab,counts] of Object.entries(expected)) {
    await page.locator(`[data-analysis-tab="${tab}"]`).click();
    for(const [category,[pass,total]] of Object.entries(counts)) {
