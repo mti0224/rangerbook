@@ -3,16 +3,6 @@
 @media (max-width: 620px) {
   body.gt-app:not(.ranger-detail-page,.gear-detail-page) main.ranger-page { padding-top: 10px; }
 
-  /* Title: one line without its box. The introduction only repeats the title. */
-  body.gt-app:not(.ranger-detail-page,.gear-detail-page) .ranger-page > .page-title {
-    margin: 0 0 8px;
-    padding: 0;
-    border: 0 !important; /* The theme files set these with !important. */
-    background: none !important;
-  }
-  body.gt-app:not(.ranger-detail-page,.gear-detail-page) .ranger-page > .page-title h1 { margin: 0; font-size: 20px; line-height: 1.3; }
-  body.gt-app:not(.ranger-detail-page,.gear-detail-page) .ranger-page > .page-title p { display: none; }
-
   /* Search and filters. The placeholder already says what to type. */
   body.gt-app .ranger-list-controls { gap: 8px; margin-bottom: 8px; padding: 10px; }
   body.gt-app .ranger-list-controls .search-box { gap: 0; }
