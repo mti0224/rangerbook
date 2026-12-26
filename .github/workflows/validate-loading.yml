@@ -27,6 +27,8 @@ on:
       - 'assets/css/gear.css'
       - 'gear/index.html'
       - 'assets/css/ranger-advanced-filters.css'
+      - 'assets/css/page-mobile.css'
+      - 'tests/page-mobile.cjs'
       - 'ranger/ranger/index.html'
       - '.github/workflows/validate-loading.yml'
 jobs:
