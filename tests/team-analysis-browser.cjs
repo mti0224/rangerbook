@@ -296,11 +296,12 @@ for(const g of catalogs.equipment) {
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-similarity-league]')].filter(e=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(e.textContent)).length===2);
   await page.locator('[data-similarity-league-help="settled"]').click();await page.locator('.ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);
-  assert.ok(/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the settlement date is shown');
+  assert.match(await page.locator('[data-similarity-basis]').innerText(),/23:00/);
   assert.equal(settlementCalls,1,'only the newest week is loaded');
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-league-help="now"]').click();await page.locator('.ta-sim-leagues').waitFor();
-  assert.ok(!/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the other estimate keeps the current leaderboards');
+  assert.doesNotMatch(await page.locator('[data-similarity-basis]').innerText(),/23:00/,'the other estimate keeps the current leaderboards');
+  assert.equal(await page.locator('.ta-help-dialog[open] .ta-help-content p').count(),1,'one short explanation above the table');
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();

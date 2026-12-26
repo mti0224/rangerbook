@@ -3759,13 +3759,6 @@
     "jp": "データはまだありません"
   },
   {
-    "key": "UI:analysis.similarity.league.noneBasis",
-    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，第一次結算資料統計完成後就會顯示。",
-    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This appears once the first settlement data is ready.",
-    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) และจะแสดงเมื่อข้อมูลการสรุปผลครั้งแรกพร้อม",
-    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。最初の集計データが揃うと表示されます。"
-  },
-  {
     "key": "UI:analysis.similarity.league.current",
     "zh_TW": "當前段位",
     "en": "Current league",
@@ -3788,17 +3781,17 @@
   },
   {
     "key": "UI:analysis.similarity.league.settledBasis",
-    "zh_TW": "以 %N1 每週結算前，各段位排行榜上的隊伍為依據。每週結算後，會改用最新一週的隊伍。",
-    "en": "Based on the leaderboard teams of each league just before the weekly settlement on %N1. After each settlement, the newest week is used.",
-    "th": "อ้างอิงทีมบนตารางอันดับของแต่ละลีกก่อนการสรุปผลประจำสัปดาห์เมื่อ %N1 หลังสรุปผลแต่ละครั้งจะเปลี่ยนไปใช้สัปดาห์ล่าสุด",
-    "jp": "%N1の週間集計直前に、各リーグのランキングに載っていたチームを基準にしています。集計のたびに最新の週へ切り替わります。"
+    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，以各段位上次結算時排行榜上的隊伍為依據，所有段位都與傳奇前50名做比較。",
+    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This is based on the teams from the last settlement, and every league is compared with the Legend top 50.",
+    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) โดยอ้างอิงทีมบนตารางอันดับของแต่ละลีกในการสรุปผลครั้งล่าสุด และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก",
+    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。前回の集計時のチームを基準に、すべてのリーグをレジェンド上位50名と比較します。"
   },
   {
     "key": "UI:analysis.similarity.league.currentBasis",
-    "zh_TW": "以各段位排行榜上現在的隊伍為依據。",
-    "en": "Based on the teams currently on each league's leaderboard.",
-    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้",
-    "jp": "各リーグのランキングに現在載っているチームを基準にしています。"
+    "zh_TW": "以各段位排行榜上現在的隊伍為依據，所有段位都與傳奇前50名做比較。",
+    "en": "Based on the teams currently on each league's leaderboard. Every league is compared with the Legend top 50.",
+    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้ และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก",
+    "jp": "各リーグのランキングに現在載っているチームを基準に、すべてのリーグをレジェンド上位50名と比較します。"
   },
   {
     "key": "UI:analysis.similarity.league.open",
@@ -3855,20 +3848,6 @@
     "en": "Median overall similarity by league",
     "th": "ค่ามัธยฐานความคล้ายโดยรวมของแต่ละลีก",
     "jp": "リーグ別の総合類似度の中央値"
-  },
-  {
-    "key": "UI:analysis.similarity.league.body",
-    "zh_TW": "所有段位都與傳奇前 50 名比較。傳奇依名次分成三組，各自計算中位數。總相似度與某個段位的中位數相差 1 個百分點以內時，直接顯示該段位；否則顯示前後兩個段位。較高段位因隊伍數少等原因，中位數反而較低時，會與相鄰段位合併顯示。相鄰段位的分數有不少重疊，這只是參考，不代表實際排名。",
-    "en": "Every league is compared with the Legend top 50. Legend is split into three rank groups with their own medians. If the overall similarity is within 1 point of a league's median, that league is shown. Otherwise the two leagues around it are shown. When a higher league has a lower median, for example because it has few teams, it is combined with its neighbor. Scores of neighboring leagues overlap, so this is a guide, not an actual ranking.",
-    "th": "ทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก ระดับตำนานแบ่งตามอันดับเป็นสามกลุ่ม แต่ละกลุ่มมีค่ามัธยฐานของตัวเอง หากความคล้ายโดยรวมห่างจากค่ามัธยฐานของลีกใดไม่เกิน 1 จุด จะแสดงลีกนั้น มิฉะนั้นจะแสดงสองลีกที่อยู่รอบคะแนน หากลีกที่สูงกว่ามีค่ามัธยฐานต่ำกว่า เช่น เพราะมีทีมน้อย จะแสดงรวมกับลีกที่ติดกัน คะแนนของลีกที่ติดกันซ้อนทับกันมาก จึงใช้เป็นแนวทางเท่านั้น ไม่ใช่อันดับจริง",
-    "jp": "すべてのリーグをレジェンド上位50名と比較します。レジェンドは順位で3つに分け、それぞれ中央値を計算します。総合類似度とあるリーグの中央値の差が1ポイント以内なら、そのリーグを表示します。それ以外は前後2つのリーグを表示します。チーム数が少ないなどの理由で上のリーグの中央値が低い場合は、隣のリーグとまとめて表示します。隣り合うリーグは点数が重なるため、目安であり、実際の順位ではありません。"
-  },
-  {
-    "key": "UI:analysis.similarity.league.scope",
-    "zh_TW": "中位數只取自各段位排行榜上玩家的 PvP 防守隊伍，隊伍 1～5 也以此預估。未滿 10 隻角色的隊伍不預估。%N1 以下沒有資料。",
-    "en": "Medians come only from the PvP defense teams of players on each league's leaderboard. Teams 1–5 are estimated against them too. Teams with fewer than 10 Rangers are not estimated. There is no data below %N1.",
-    "th": "ค่ามัธยฐานมาจากทีมป้องกัน PvP ของผู้เล่นบนตารางอันดับของแต่ละลีกเท่านั้น และใช้ประมาณทีม 1–5 ด้วย ไม่ประมาณทีมที่มี Ranger ไม่ครบ 10 ตัว ไม่มีข้อมูลของลีกที่ต่ำกว่า %N1",
-    "jp": "中央値は各リーグのランキングに載っているプレイヤーのPvP防衛チームだけから算出し、チーム1～5の推定にも使います。レンジャーが10体未満のチームは推定しません。%N1より下のデータはありません。"
   },
   {
     "key": "UI:analysis.similarity.league.col.name",

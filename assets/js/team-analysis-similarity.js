@@ -56,14 +56,14 @@
     // No rows until the first settlement is saved.
     settled:{label:'league.settled',async load(similarity) {
       const {weeks} = await json(SETTLEMENT_BASE+'index.json');
-      if (!weeks.length) return {rows:null,basis:t('league.noneBasis')};
-      const {leagues:saved,settledAtUtc} = await json(`${SETTLEMENT_BASE}${weeks[0]}.json`), rows = await medians(similarity,saved);
+      if (!weeks.length) return {rows:null,basis:t('league.settledBasis')};
+      const {leagues:saved} = await json(`${SETTLEMENT_BASE}${weeks[0]}.json`), rows = await medians(similarity,saved);
       const {players,generatedAtUtc} = saved.LEGEND;
       for (const [from,to] of LEGEND_RANKS) {
         const scores = await scoresOf(similarity,players.filter(p => p.rank >= from && p.rank <= to));
         rows.push(row(`LEGEND_${from}_${to}`,scores.length,window.RangerbookTeamSimilarityModel.middle(scores),generatedAtUtc));
       }
-      return {rows,basis:f('league.settledBasis',dateText(settledAtUtc))};
+      return {rows,basis:t('league.settledBasis')};
     }}
   };
   const row = (code,count,median,updated) => ({code,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated});
@@ -179,7 +179,7 @@
     window.RangerbookDialog.show(help);
   }
   async function showLeagueHelp(similarity,kind) {
-    leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p data-similarity-basis></p><p>${escape(t('league.body'))}</p><div data-similarity-leagues></div><p>${escape(f('league.scope',leagueName(LEAGUES[0])))}</p>`);
+    leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p data-similarity-basis></p><div data-similarity-leagues></div>`);
     const target = leagueHelp.querySelector('[data-similarity-leagues]');
     const basisText = leagueHelp.querySelector('[data-similarity-basis]');
     leagueHelpKind = kind;
