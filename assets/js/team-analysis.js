@@ -165,7 +165,8 @@
     window.RangerbookDialog.show(roleHelpDialog);
   }
   function alignOverview(){
-    const radar=host.querySelector('.ta-radar-panel'),panel=host.querySelector('.ta-overview-panel');
+    // Next to the similarity panel the overview has a place of its own and keeps its full height.
+    const radar=host.querySelector('.ta-radar-panel'),panel=host.querySelector('.ta-columns:not(.ta-similarity-columns) .ta-overview-panel');
     if(!radar||!panel)return;
     const height=radar.getBoundingClientRect().height;
     if(window.matchMedia('(min-width: 761px)').matches && height>0)
@@ -215,10 +216,12 @@
   function render() {
     host.hidden = false;
     host.setAttribute('aria-label',t('title'));
-    host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns">
+    const similarity = window.RangerbookTeamSimilarity?.enabled() ? window.RangerbookTeamSimilarity.panel() : '';
+    host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns${similarity ? ' ta-similarity-columns' : ''}">
       <section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>${radar()}</section>
+      ${similarity}
       <section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>
-      ${window.RangerbookTeamSimilarity?.enabled() ? window.RangerbookTeamSimilarity.panel() : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
+      ${similarity ? '' : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
         <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
         <div class="ta-role-body" role="tabpanel"></div></section>`}

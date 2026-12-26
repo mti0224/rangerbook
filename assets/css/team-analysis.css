@@ -11,6 +11,9 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
   align-items:start;
   gap:1rem;
 }
+/* The similarity panel is much taller than the radar. The flexible middle row lets the overview
+   start right below the radar and the equipment right below the similarity panel. */
+.ta-similarity-columns { grid-template-areas:"radar role" "overview role" "overview equipment"; grid-template-rows:auto 1fr auto; }
 .ta-radar-panel { grid-area:radar; }
 .ta-overview-panel { grid-area:overview; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
 .ta-role-panel { grid-area:role; }
@@ -146,6 +149,7 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 @media(max-width:760px) {
   .ta-columns { grid-template-columns:minmax(0,1fr);
     grid-template-areas:"radar" "overview" "role" "equipment"; }
+  .ta-similarity-columns { grid-template-areas:"radar" "role" "overview" "equipment"; grid-template-rows:none; }
   .ta-overview-panel { height:auto !important; }
   .ta-overview-inner { max-height:none; overflow:visible; }
   .ta-panel { padding:.9rem; }

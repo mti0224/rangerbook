@@ -20,12 +20,12 @@
   const nameOf = unit => unit.ranger ? window.RangerbookV2.render(unit.ranger.nameKey,window.RangerbookV2.locale) : unit.code;
   const RANGES = [0,100,50,10];
   // Help sections: text key, title key and number of paragraphs.
-  const HELP = [['total','total',4],['ranger','part.ranger',4],['gear','part.gear',2],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
-  let modelPromise, leaguePromise, loadedAt = 0, help, leagueHelp, range = 0;
+  const HELP = [['total','total',4],['ranger','part.ranger',5],['gear','part.gear',2],['lineup','part.lineup',1],['fit','part.fit',2],['reference','help.referenceTitle',1]];
+  let modelPromise, leaguePromises = {}, loadedAt = 0, help, leagueHelp, leagueHelpKind, range = 0;
 
   function model(catalogs,helpers) {
     if (!modelPromise || Date.now()-loadedAt > REFRESH_MS) {
-      loadedAt = Date.now();leaguePromise = null;
+      loadedAt = Date.now();leaguePromises = {};
       modelPromise = fetch(DATA_URL).then(response => {
         if (!response.ok) throw new Error('player_teams HTTP '+response.status);
         return response.json();
@@ -44,42 +44,50 @@
     if (!response.ok) throw new Error(url+' HTTP '+response.status);
     return response.json();
   }
-  async function settlement() {
-    try {
+  /* Two estimates: against the current leaderboards and against the teams of the last weekly settlement.
+     Each one loads its teams after the main result. */
+  const ESTIMATES = {
+    now:{label:'league',async load(similarity) {
+      const current = await Promise.all(LEAGUES.map(code => json(`${DATA_BASE}_${code}.json`)));
+      const rows = await medians(similarity,Object.fromEntries(LEAGUES.map((code,i) => [code,{players:current[i].players,generatedAtUtc:current[i].metadata?.generatedAtUtc}])));
+      for (const {from,to,count,median} of similarity.legendMedians(LEGEND_RANKS)) rows.push(row(`LEGEND_${from}_${to}`,count,median,similarity.updated));
+      return {rows,basis:t('league.currentBasis')};
+    }},
+    // No rows until the first settlement is saved.
+    settled:{label:'league.settled',async load(similarity) {
       const {weeks} = await json(SETTLEMENT_BASE+'index.json');
-      return weeks.length ? await json(`${SETTLEMENT_BASE}${weeks[0]}.json`) : null;
-    } catch (error) {
-      console.warn('Settlement teams unavailable, using the current leaderboards',error);
-      return null;
-    }
+      if (!weeks.length) return {rows:null,basis:t('league.noneBasis')};
+      const {leagues:saved,settledAtUtc} = await json(`${SETTLEMENT_BASE}${weeks[0]}.json`), rows = await medians(similarity,saved);
+      const {players,generatedAtUtc} = saved.LEGEND;
+      for (const [from,to] of LEGEND_RANKS) {
+        const scores = await scoresOf(similarity,players.filter(p => p.rank >= from && p.rank <= to));
+        rows.push(row(`LEGEND_${from}_${to}`,scores.length,window.RangerbookTeamSimilarityModel.middle(scores),generatedAtUtc));
+      }
+      return {rows,basis:f('league.settledBasis',dateText(settledAtUtc))};
+    }}
+  };
+  const row = (code,count,median,updated) => ({code,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated});
+  // Yields first, so that the page stays responsive between leagues.
+  async function scoresOf(similarity,players) {
+    await new Promise(resolve => setTimeout(resolve));
+    return (players || []).filter(p => p?.teams?.pvpteam?.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE)
+      .map(p => similarity.score(p.teams.pvpteam,p.detailKey));
   }
-  /* Loaded after the main result. Uses the teams of the last settlement, or the current
-     leaderboards while there is none. Yields between leagues so that the page stays responsive. */
-  function leagues(similarity) {
-    if (!leaguePromise) {
-      const promise = leaguePromise = settlement().then(async settled => {
-        const {TEAM_SIZE,middle} = window.RangerbookTeamSimilarityModel, rows = [];
-        const add = (code,scores,updated) => rows.push({code,count:scores.length,median:scores.length < LEAGUE_MIN_TEAMS ? null : middle(scores),updated});
-        const score = async players => {
-          await new Promise(resolve => setTimeout(resolve));
-          return (players || []).filter(p => p?.teams?.pvpteam?.length === TEAM_SIZE).map(p => similarity.score(p.teams.pvpteam,p.detailKey));
-        };
-        const current = settled ? null : await Promise.all(LEAGUES.map(code => json(`${DATA_BASE}_${code}.json`)));
-        for (const [i,code] of LEAGUES.entries()) {
-          const league = settled?.leagues[code];
-          add(code,await score((league || current?.[i])?.players),league?.generatedAtUtc || current?.[i].metadata?.generatedAtUtc);
-        }
-        if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
-        if (settled) {
-          const {players,generatedAtUtc} = settled.leagues.LEGEND;
-          for (const [from,to] of LEGEND_RANKS) add(`LEGEND_${from}_${to}`,await score(players.filter(p => p.rank >= from && p.rank <= to)),generatedAtUtc);
-        } else for (const {from,to,count,median} of similarity.legendMedians(LEGEND_RANKS))
-          rows.push({code:`LEGEND_${from}_${to}`,count,median:count < LEAGUE_MIN_TEAMS ? null : median,updated:similarity.updated});
-        return {rows,settledAt:settled?.settledAtUtc || ''};
-      });
-      promise.catch(() => {if (leaguePromise === promise) leaguePromise = null;});
+  async function medians(similarity,leagues) {
+    const rows = [];
+    for (const code of LEAGUES) {
+      const scores = await scoresOf(similarity,leagues[code]?.players);
+      rows.push(row(code,scores.length,window.RangerbookTeamSimilarityModel.middle(scores),leagues[code]?.generatedAtUtc));
     }
-    return leaguePromise;
+    if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
+    return rows;
+  }
+  function leagues(similarity,kind) {
+    if (!leaguePromises[kind]) {
+      const promise = leaguePromises[kind] = ESTIMATES[kind].load(similarity);
+      promise.catch(() => {if (leaguePromises[kind] === promise) delete leaguePromises[kind];});
+    }
+    return leaguePromises[kind];
   }
   function leagueName(code) {
     if (!code.startsWith('LEGEND_')) return window.RangerbookI18n?.t('league.'+code,code.replace('_',' ')) || code;
@@ -143,9 +151,9 @@
     return `<div class="ta-sim-total"><span>${escape(t('total'))}</span><strong>${percent(result.total)}</strong></div>
       ${meter('total',t('total'),result.total,r.total)}
       ${currentLeagueHtml(context)}
-      <div class="ta-sim-league"><span class="ta-sim-league-label"><span data-similarity-league-label>${escape(t('league'))}</span>
-        <button type="button" class="ta-help-button" data-similarity-league-help aria-haspopup="dialog" aria-label="${escape(t('league.open'))}"><span aria-hidden="true">?</span></button></span>
-        <strong data-similarity-league>${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>
+      ${Object.entries(ESTIMATES).map(([kind,{label}]) => `<div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t(label))}
+        <button type="button" class="ta-help-button" data-similarity-league-help="${kind}" aria-haspopup="dialog" aria-label="${escape(t(label)+': '+t('league.open'))}"><span aria-hidden="true">?</span></button></span>
+        <strong data-similarity-league="${kind}">${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>`).join('')}
       ${note(f(result.self ? 'scopeSelf' : 'scope',result.sampleCount))}
       <div class="ta-sim-parts">${['ranger','gear','lineup','fit'].map(k => partMeter(k,result)).join('')}</div>
       <div class="ta-role-stat ta-sim-activation"><span>${escape(t('activation'))}<small>${escape(f('activationReference',percent(r.activation)))}</small></span><strong>${activation.active} / ${activation.total}</strong></div>
@@ -170,17 +178,21 @@
       `<section><h3>${escape(t(title))}</h3>${Array.from({length:lines},(_,i) => `<p>${escape(t(`help.${key}${i+1}`))}</p>`).join('')}</section>`).join(''));
     window.RangerbookDialog.show(help);
   }
-  async function showLeagueHelp(similarity) {
+  async function showLeagueHelp(similarity,kind) {
     leagueHelp ||= dialog('taLeagueHelpTitle',t('league.title'),`<p data-similarity-basis></p><p>${escape(t('league.body'))}</p><div data-similarity-leagues></div><p>${escape(f('league.scope',leagueName(LEAGUES[0])))}</p>`);
     const target = leagueHelp.querySelector('[data-similarity-leagues]');
+    const basisText = leagueHelp.querySelector('[data-similarity-basis]');
+    leagueHelpKind = kind;
+    basisText.textContent = '';
     target.innerHTML = note(t('league.loading'));
     window.RangerbookDialog.show(leagueHelp);
     try {
-      const {rows,settledAt} = await leagues(similarity);
-      leagueHelp.querySelector('[data-similarity-basis]').textContent = settledAt ? f('league.settledBasis',dateText(settledAt)) : t('league.currentBasis');
-      target.innerHTML = `<table class="ta-sim-leagues"><thead><tr>${['name','median','teams','updated'].map(k => `<th scope="col">${escape(t('league.col.'+k))}</th>`).join('')}</tr></thead>
+      const {rows,basis} = await leagues(similarity,kind);
+      if (leagueHelpKind !== kind) return;
+      basisText.textContent = basis;
+      target.innerHTML = !rows ? note(t('league.none')) : `<table class="ta-sim-leagues"><thead><tr>${['name','median','teams','updated'].map(k => `<th scope="col">${escape(t('league.col.'+k))}</th>`).join('')}</tr></thead>
         <tbody>${[...rows].reverse().map(r => `<tr><th scope="row">${escape(leagueName(r.code))}</th><td>${percent(r.median)}</td><td>${r.count}</td><td>${escape(dateText(r.updated))}</td></tr>`).join('')}</tbody></table>`;
-    } catch {target.innerHTML = note(t('league.error'));}
+    } catch {if (leagueHelpKind === kind) target.innerHTML = note(t('league.error'));}
   }
 
   window.RangerbookTeamSimilarity = {
@@ -204,16 +216,14 @@
         // The medians come from full PvP defence teams; a smaller team always scores lower.
         const leagueApplies = units.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE;
         body.innerHTML = resultHtml(result,leagueApplies,context);
-        body.querySelector('[data-similarity-league-help]').addEventListener('click',() => showLeagueHelp(similarity));
+        body.querySelectorAll('[data-similarity-league-help]').forEach(button => button.addEventListener('click',() => showLeagueHelp(similarity,button.dataset.similarityLeagueHelp)));
         body.querySelector('[data-similarity-range]').addEventListener('change',event => {
           range = Number(event.target.value);
           body.querySelector('[data-similarity-nearest]').innerHTML = nearestHtml(result.nearestWithin(range));
         });
-        if (leagueApplies) {
-          const target = body.querySelector('[data-similarity-league]');
-          leagues(similarity).then(({rows,settledAt}) => {
-            target.textContent = leagueText(result.total,rows);
-            if (settledAt) body.querySelector('[data-similarity-league-label]').textContent = t('league.settled');
+        if (leagueApplies) for (const target of body.querySelectorAll('[data-similarity-league]')) {
+          leagues(similarity,target.dataset.similarityLeague).then(({rows}) => {
+            target.textContent = rows ? leagueText(result.total,rows) : t('league.none');
           },error => {
             target.textContent = t('league.error');
             console.error('League medians unavailable',error);
