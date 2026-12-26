@@ -185,14 +185,14 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
     }));
     const none=await open(browser,{bound:false});await none.page.locator('#tsContent').waitFor();await none.page.locator('#tsImport').click();
     await none.page.locator('.ts-dialog a[href$="/personal-teams/"]').waitFor();await none.context.close();
-    // Phones reopen the menu of a select that is focused again; keyboards keep their place.
+    // Choosing on a phone leaves the menu closed and unfocused; keyboards keep their place.
     for(const touch of [true,false]) {
       const {context,page,errors}=await open(browser,{touch});await page.locator('#tsContent').waitFor();
       await page.locator('#tsImport').click();await page.locator('[data-team=pvpteam]').click();await page.locator('[data-slot-index="0"]').click();
       await page.locator('[data-action=fold-gear][data-gear-slot=WEAPON]').click();
       const level=page.locator('[data-field="level:basic"][data-gear-slot=WEAPON]');
       await level.focus();await level.selectOption('1');assert.equal(await level.inputValue(),'1');
-      assert.equal(await level.evaluate(e=>e===document.activeElement),!touch,touch?'a chosen menu stays closed':'keyboard focus is kept');
+      assert.equal(await level.evaluate(e=>e.nextElementSibling===document.activeElement),!touch,touch?'a chosen menu stays closed':'keyboard focus is kept');
       assert.deepEqual(errors,[]);await context.close();
     }
     if(shots)for(const [name,options] of [['desktop-zh',{viewport:{width:1360,height:1000}}],['mobile-dark-zh',{viewport:{width:390,height:844},theme:'dark'}],['desktop-en',{viewport:{width:1360,height:1000},locale:'en'}]]) {

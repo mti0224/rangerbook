@@ -51,6 +51,8 @@
     : Promise.resolve();
   const cache = new Map(), catalog = new Map(), phrases = new Map(), ambiguous = new Set(), priorities = new Map();
   const normalized = s => String(s || "").replace(/\\+n/g," ").replace(/\s+/g," ").trim();
+  // Line breaks inside a name do not make it a different translation.
+  const compact = s => s.replace(/\s+/g,"");
   const types = {STR:"力量型",AGI:"敏捷型",INT:"智慧型"};
   const elements = {NONE:"無",FIRE:"火",WATER:"水",TREE:"木",LIGHT:"光",DARK:"暗",
     // Localized by CUSTOM:RANGER_TYPE_boss_1 / boss_2.
@@ -63,7 +65,7 @@
     const current=priorities.get(source) ?? -1;
     if (priority < current || (priority === current && ambiguous.has(source))) return;
     if (priority > current) {ambiguous.delete(source);phrases.set(source,target);priorities.set(source,priority);}
-    else if (phrases.has(source) && phrases.get(source)!==target) {phrases.delete(source);ambiguous.add(source);}
+    else if (phrases.has(source) && compact(phrases.get(source))!==compact(target)) {phrases.delete(source);ambiguous.add(source);}
     else {phrases.set(source,target);priorities.set(source,priority);}
   }
   function arg(x, lang) {
@@ -136,8 +138,8 @@
     let effectiveRows=rows;
     if (name==="ui") {
       const overrides=(await Promise.all([
-        "personal-analysis-overrides.json?v=20261224-simulator3",
-        "sitewide-overrides.json?v=20261224-simulator3"
+        "personal-analysis-overrides.json?v=20261226-select1",
+        "sitewide-overrides.json?v=20261226-select1"
       ].map(async file=>{
         const response=await nativeFetch(root+"assets/locales/"+file);
         if (!response.ok) throw new Error("UI overrides unavailable: "+file);

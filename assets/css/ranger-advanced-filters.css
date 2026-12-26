@@ -115,62 +115,8 @@ body.gt-app .ranger-controls .ranger-filter-option span {
   grid-template-columns: repeat(auto-fit, minmax(min(135px, calc((100% - .7rem) / 3)), 1fr));
 }
 
-/* Searchable dropdown (filter-select.js). */
-.filter-select-field {
-  position: relative;
-  display: grid;
-  gap: .35rem;
-  min-width: 0;
-  color: var(--muted);
-  font-size: .85rem;
-  font-weight: 750;
-}
 /* Fields in a row line up even when one caption wraps. */
 #rangerAdvancedFilters > :is(label, .filter-select-field) { align-content: space-between; }
-html[data-theme="light"] .filter-select-field { --muted: #50636c; } /* Same as field labels. */
-@media (hover: hover) and (pointer: fine) {
-  html body.gt-app .filter-select-field .filter-select-button:hover { background-color: var(--gt-control-hover, var(--soft)); color: var(--text); }
-  body.gt-app .filter-select-option:hover { background: var(--gt-control-hover, var(--soft)); }
-}
-.filter-select-panel {
-  position: absolute;
-  z-index: 30;
-  top: calc(100% + .3rem);
-  left: 0;
-  width: max(100%, 17rem);
-  padding: .5rem;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--panel);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
-}
-.filter-select-panel.align-end { left: auto; right: 0; }
-.filter-select-list {
-  position: relative;
-  max-height: min(19rem, 45vh);
-  margin: .4rem 0 0;
-  padding: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  list-style: none;
-}
-.filter-select-option {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 2.5rem;
-  padding: .3rem .5rem;
-  border-radius: 6px;
-  color: var(--text);
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.filter-select-option.active { background: var(--gt-control-hover, var(--soft)); }
-.filter-select-option[aria-selected="true"] { background: var(--gt-control-selected, var(--soft)); }
-.filter-select-option.active[aria-selected="true"] { outline: 1px solid var(--primary); outline-offset: -1px; }
-.filter-select-icon { flex: 0 0 1.75rem; width: 1.75rem; height: 1.75rem; object-fit: contain; }
-.filter-select-empty { margin: .4rem 0 0; padding: .5rem; color: var(--muted); }
-.filter-select-field [hidden] { display: none !important; }
 
 /* Compact Ranger and Gear filters on phones. */
 @media (max-width: 720px) {
@@ -189,9 +135,4 @@ html[data-theme="light"] .filter-select-field { --muted: #50636c; } /* Same as f
 @media (min-width: 721px) {
   body.gt-app .ranger-list-controls > button { min-height: 44px; padding: .5rem 1rem; font-size: .85rem; }
   body.gt-app .ranger-list-controls .gear-mode-switch button { font-size: .8rem; }
-}
-/* iOS zooms the page when a focused field is smaller than 16px. */
-@supports (-webkit-touch-callout: none) {
-  .filter-select-search { font-size: 16px; }
-  .filter-select-search::placeholder { font-size: .8rem; }
 }
