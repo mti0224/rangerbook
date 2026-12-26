@@ -3746,10 +3746,24 @@
   },
   {
     "key": "UI:analysis.similarity.league",
-    "zh_TW": "預估段位",
-    "en": "Estimated league",
-    "th": "ลีกโดยประมาณ",
-    "jp": "推定リーグ"
+    "zh_TW": "預估目前段位",
+    "en": "Estimated current league",
+    "th": "ลีกปัจจุบันโดยประมาณ",
+    "jp": "現在の推定リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.none",
+    "zh_TW": "暫無資料",
+    "en": "No data yet",
+    "th": "ยังไม่มีข้อมูล",
+    "jp": "データはまだありません"
+  },
+  {
+    "key": "UI:analysis.similarity.league.noneBasis",
+    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，第一次結算資料統計完成後就會顯示。",
+    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This appears once the first settlement data is ready.",
+    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) และจะแสดงเมื่อข้อมูลการสรุปผลครั้งแรกพร้อม",
+    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。最初の集計データが揃うと表示されます。"
   },
   {
     "key": "UI:analysis.similarity.league.current",
@@ -3781,10 +3795,10 @@
   },
   {
     "key": "UI:analysis.similarity.league.currentBasis",
-    "zh_TW": "目前沒有結算資料，先以各段位排行榜上現在的隊伍為依據。",
-    "en": "There is no settlement data yet, so the teams currently on each league's leaderboard are used.",
-    "th": "ยังไม่มีข้อมูลการสรุปผล จึงใช้ทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้",
-    "jp": "まだ集計データがないため、各リーグのランキングに現在載っているチームを基準にしています。"
+    "zh_TW": "以各段位排行榜上現在的隊伍為依據。",
+    "en": "Based on the teams currently on each league's leaderboard.",
+    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้",
+    "jp": "各リーグのランキングに現在載っているチームを基準にしています。"
   },
   {
     "key": "UI:analysis.similarity.league.open",
