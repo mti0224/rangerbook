@@ -47,6 +47,21 @@ assert.deepEqual(data.distribution.gearStar.map(x=>[x.key,x.count]),[['7',1],['6
 assert.deepEqual(data.distribution.condition.map(x=>[x.key,x.count]),[['none',1],['always',1]]);
 assert.equal(data.distribution.star[0].key,'9');
 assert.equal(data.distribution.talent[0].key,'4');
+// Skill effects and abilities: a Ranger counts once per key; a self skill that deals damage is an attack skill.
+{
+ const skill=(type,...codes)=>({trigger:{type},effects:codes.map(effectCode=>({effectCode}))});
+ const team=create({abilities:[{abilityCode:'own',nameKey:'OWN'},{abilityCode:'own2',nameKey:'OWN'},{abilityCode:'awake',nameKey:'AWAKE'}],rangers:[
+  {...r,rangerCode:'one',abilityCodes:['own'],skillSet:[skill('SELF','BUFF','HEAL'),skill('SEARCH','SKILLEFF_DMG','STUN')]},
+  {...r,rangerCode:'two',abilityCodes:['own'],skillSet:[skill('SELF','JUMP','SKILLEFF_DMG'),skill('RSEARCH','SKILLEFF_DMG')]},
+  {...r,rangerCode:'three',skillSet:[]}]})
+  .summarize([{unitCode:'one',awakeAbilityCode:'own2'},{unitCode:'two',awakeAbilityCode:'awake'},{unitCode:'three',awakeAbilityCode:''},{unitCode:'gone',awakeAbilityCode:'awake'}]);
+ const counts=name=>team.distribution[name].map(x=>[x.key,x.count]);
+ assert.equal(team.rangersCount,3);
+ assert.deepEqual(counts('attackSkill'),[['SKILLEFF_DMG',2],['STUN',1],['JUMP',1]]);
+ assert.deepEqual(counts('supportSkill'),[['BUFF',1],['HEAL',1]]);
+ assert.deepEqual(counts('ability'),[['OWN',2],['AWAKE',1]]);
+ assert.deepEqual(team.distribution.ability[0].members,[0,1]);
+}
 const noGear=model.summarize([{unitCode:'test-int',level:10,talentGrade:0}]);
 assert.equal(noGear.roles.INT.stats.invalid,0,'zero base when no equipment');
 assert.equal(noGear.roles.INT.stats.surehit,0,'surehit starts at zero');
