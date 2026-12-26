@@ -173,8 +173,8 @@ for(const g of catalogs.equipment) {
   assert.equal(leagueCalls,0);
   // The league the player is in stands right before the estimate.
   const leagueRows=page.locator('.ta-sim-league');
-  assert.deepEqual((await leagueRows.allInnerTexts()).map(x=>x.split('\n')[0].trim()),({'zh-Hant':['當前段位','預估目前段位','預估結算段位'],en:['Current league','Estimated current league','Estimated settlement league'],
-    th:['ลีกปัจจุบัน','ลีกปัจจุบันโดยประมาณ','ลีกโดยประมาณตอนสรุปผล'],jp:['現在のリーグ','現在の推定リーグ','週間集計時の推定リーグ']})[locale]);
+  assert.deepEqual((await leagueRows.allInnerTexts()).map(x=>x.split('\n')[0].trim()),({'zh-Hant':['當前段位','預估目前段位','預估結算段位','評級'],en:['Current league','Estimated current league','Estimated settlement league','Rating'],
+    th:['ลีกปัจจุบัน','ลีกปัจจุบันโดยประมาณ','ลีกโดยประมาณตอนสรุปผล','การประเมิน'],jp:['現在のリーグ','現在の推定リーグ','週間集計時の推定リーグ','評価']})[locale]);
   assert.equal(await page.locator('[data-similarity-current-league]').innerText(),({'zh-Hant':'黃金 II',en:'GOLD Ⅱ',th:'ทองⅡ',jp:'ゴールドⅡ'})[locale]);
   await page.locator('[data-similarity-league-help="now"]').click();
   await page.locator('.ta-help-dialog[open] .ta-sim-leagues').waitFor();
@@ -303,6 +303,8 @@ for(const g of catalogs.equipment) {
   const estimate=page.locator('[data-similarity-league="now"]');
   await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league="now"]')?.textContent||''));
   assert.notEqual(await estimate.innerText(),notApplicable);assert.ok(!/league\.|%N/.test(await estimate.innerText()));
+  // A gold player with a legend line-up.
+  assert.equal(await page.locator('[data-similarity-rating]').innerText(),({'zh-Hant':'你就繼續混！',en:'Just keep slacking off!',th:'อู้ต่อไปเถอะ!',jp:'そのままサボっていなさい！'})[locale]);
   // Teams 1 to 5 use the same medians, so the same line-up gets the same estimate.
   const defence=await estimate.innerText();
   for(const key of ['team1','team2']) {
@@ -340,6 +342,7 @@ for(const g of catalogs.equipment) {
   await page.locator('.ta-sim-total').waitFor();
   assert.equal(await page.locator('#pvpPlayerSearchTeamSelect').inputValue(),'team1');
   assert.ok(({'zh-Hant':/重新匯入/,en:/import/,th:/นำเข้า/,jp:/読み込む/})[locale].test(await page.locator('[data-similarity-current-league]').innerText()),'teams imported before the league was recorded ask for a new import');
+  assert.ok(await page.locator('[data-similarity-rating]').count(),'the rating stays in place without a league');
   assert.equal(await page.locator('.ta-role-tabs').count(),0);
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
   assert.equal(await page.locator('#pvpPlayerSearchTeamGrid .is-selected').getAttribute('data-unit-index'),'0');

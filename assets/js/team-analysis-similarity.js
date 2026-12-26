@@ -94,8 +94,7 @@
     const [from,to] = code.split('_').slice(1);
     return from === '1' ? f('league.legendTop',to) : f('league.legendRanks',from,to);
   }
-  function leagueText(value,rows) {
-    const estimate = window.RangerbookTeamSimilarityModel.estimateLeague(value,rows.filter(r => r.median !== null));
+  function leagueText(estimate) {
     const names = estimate.codes.map(leagueName);
     return estimate.below ? f('league.below',names[0]) : names.join('～');
   }
@@ -139,6 +138,12 @@
     const {league} = context, text = league ? leagueName(league) : league === null ? '—' : t('league.currentMissing');
     return `<div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t('league.current'))}</span><strong data-similarity-current-league>${escape(text)}</strong></div>`;
   }
+  // Compares the league the player is in with the estimate for the current leaderboards.
+  function ratingHtml(leagueApplies,context) {
+    if (!context || !('league' in context)) return '';
+    const text = !leagueApplies ? t('league.unavailable') : context.league ? t('league.loading') : '—';
+    return `<div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t('rating'))}</span><strong data-similarity-rating>${escape(text)}</strong></div>`;
+  }
   function resultHtml(result,leagueApplies,context) {
     const {reference:r,activation,below} = result;
     const near = `<label class="ta-sim-range"><span>${escape(t('range'))}</span><select data-similarity-range>${RANGES.map(n =>
@@ -154,6 +159,7 @@
       ${Object.entries(ESTIMATES).map(([kind,{label}]) => `<div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t(label))}
         <button type="button" class="ta-help-button" data-similarity-league-help="${kind}" aria-haspopup="dialog" aria-label="${escape(t(label)+': '+t('league.open'))}"><span aria-hidden="true">?</span></button></span>
         <strong data-similarity-league="${kind}">${escape(t(leagueApplies ? 'league.loading' : 'league.unavailable'))}</strong></div>`).join('')}
+      ${ratingHtml(leagueApplies,context)}
       ${note(f(result.self ? 'scopeSelf' : 'scope',result.sampleCount))}
       <div class="ta-sim-parts">${['ranger','gear','lineup','fit'].map(k => partMeter(k,result)).join('')}</div>
       <div class="ta-role-stat ta-sim-activation"><span>${escape(t('activation'))}<small>${escape(f('activationReference',percent(r.activation)))}</small></span><strong>${activation.active} / ${activation.total}</strong></div>
@@ -222,10 +228,17 @@
           body.querySelector('[data-similarity-nearest]').innerHTML = nearestHtml(result.nearestWithin(range));
         });
         if (leagueApplies) for (const target of body.querySelectorAll('[data-similarity-league]')) {
-          leagues(similarity,target.dataset.similarityLeague).then(({rows}) => {
-            target.textContent = rows ? leagueText(result.total,rows) : t('league.none');
+          const kind = target.dataset.similarityLeague, rating = kind === 'now' && context?.league ? body.querySelector('[data-similarity-rating]') : null;
+          leagues(similarity,kind).then(({rows}) => {
+            const {estimateLeague,rateLeague} = window.RangerbookTeamSimilarityModel;
+            const estimate = rows && estimateLeague(result.total,rows.filter(r => r.median !== null));
+            target.textContent = estimate ? leagueText(estimate) : t('league.none');
+            if (!rating) return;
+            const id = rateLeague(context.league,estimate);
+            rating.textContent = id ? t('rating.'+id) : '—';
           },error => {
             target.textContent = t('league.error');
+            if (rating) rating.textContent = t('league.error');
             console.error('League medians unavailable',error);
           });
         }
