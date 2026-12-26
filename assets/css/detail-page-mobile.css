@@ -5,12 +5,8 @@ body.gt-app { --detail-tab-bg: #006e66; --detail-tab-text: #ffffff; }
 html[data-theme="dark"] body.gt-app { --detail-tab-bg: #47cbbb; --detail-tab-text: #042820; }
 
 @media (max-width: 620px) {
-  /* The detail header already names the item, so the page title box is dropped. */
-  body:is(.ranger-detail-page,.gear-detail-page) .page-title {
-    display: none;
-  }
   body:is(.ranger-detail-page,.gear-detail-page) main.page {
-    padding-top: 12px;
+    padding-top: 10px;
   }
   body:is(.ranger-detail-page,.gear-detail-page) .ranger-detail-content,
   body:is(.ranger-detail-page,.gear-detail-page) .gear-detail-content {

@@ -27,6 +27,8 @@ const bars=page=>page.locator('.pagination-bar').evaluateAll(all=>all.map(bar=>(
   await page.waitForFunction(()=>{const all=[...document.querySelectorAll('.pagination-bar')];return all.length===2 && all.every(bar=>!bar.hidden && bar.querySelector('.pagination-info').textContent && bar.querySelector('.filter-select-button'));});
   for(const [width,fonts] of [[1200,[13.6]],[375,[12.48,12.8]]]) {
    await page.setViewportSize({width,height:900});
+   // Reduced motion still gives every property a .01ms transition, so sizes settle on the next frame.
+   await page.evaluate(()=>{document.body.offsetHeight;return Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished.catch(()=>{})));});
    const all=await bars(page);
    for(const bar of all)assert.deepEqual({fonts:bar.fonts,heights:bar.heights,fits:bar.fits},{fonts,heights:[40],fits:true},`${where} ${width}: compact page bar`);
   }

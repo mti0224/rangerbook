@@ -1,0 +1,85 @@
+/* Compact phone banner and the pages whose values used to be cut off, in every language. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),base='https://page-mobile.invalid';
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6oAAAAABJRU5ErkJggg==','base64');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
+const locales=['zh-Hant','en','th','jp'];
+// Path, and the element that appears once the data has been drawn.
+const pages=[
+ ['/','.home-tool-card'],['/settings/','.rb-settings-header'],['/ability/','.ability-card'],['/gear/','.gear-card'],['/ranger/ranger/','.ranger-card'],
+ ['/labyrinth/stage/','.page-title'],['/ranger/ranking/','.ranking-card'],['/ranger/stats/','.stats-table td'],
+ ['/mainstage/hard/stage/hs100/','#hsStageDetail .endless-detail-btn'],
+ ['/mainstage/extreme/stage/es1/','#hsStageDetail .endless-detail-btn'],
+ ['/endless/stage/end100/','#endlessStageDetail .endless-detail-btn']
+];
+const popups=[['/ability/','.ability-card'],['/mainstage/hard/enemy/','.enemy-card'],['/ranger/ranger/','.ranger-card'],['/gear/','.gear-card']];
+const measure=()=>{
+ const shown=node=>node.offsetWidth && node.offsetHeight;
+ const banner=[...document.querySelectorAll('main :is(.page-title,.hero,.endless-stage-head,.rb-settings-header)')].filter(shown);
+ return {banners:banner.length,height:banner[0]?.offsetHeight,edge:banner[0] && getComputedStyle(banner[0]).borderLeftWidth,
+  page:document.documentElement.scrollWidth-innerWidth,
+  card:(card=>card && {top:card.getBoundingClientRect().top+scrollY,height:card.offsetHeight})(document.querySelector('main .ranger-list .ranger-card')),
+  bars:[...document.querySelectorAll('main .pagination-bar')].filter(shown).map(node=>node.offsetHeight),
+  cut:[...document.querySelectorAll('.stats-table-wrap,.ranger-ranking-table-scroll,.endless-table-wrap,.stats-table :is(th,td),.endless-stage-table :is(th,td),.ranking-card,.modal-frame-body .table-scroll')]
+   .filter(node=>shown(node) && node.scrollWidth>node.clientWidth+1).map(node=>node.className+' '+node.textContent.trim().slice(0,40)).slice(0,5)};
+};
+async function open(browser,locale,width,name) {
+ const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width,height:844}});
+ await context.addInitScript(lang=>localStorage.setItem('rangerbook-language',lang),locale);
+ await context.route('**/*',route=>{
+  const request=route.request(),url=new URL(request.url());
+  if(url.origin!==base)return request.resourceType()==='image'?route.fulfill({contentType:'image/png',body:png}):route.abort();
+  let file=decodeURIComponent(url.pathname).slice(1);if(!file || file.endsWith('/'))file+='index.html';
+  file=path.join(root,file);
+  if(!fs.existsSync(file)) {
+   // Stage detail addresses are served by 404.html, as on GitHub Pages.
+   if(request.resourceType()!=='document')return route.fulfill({status:404,body:''});
+   return route.fulfill({status:404,contentType:'text/html',body:fs.readFileSync(path.join(root,'404.html'))});
+  }
+  return route.fulfill({contentType:types[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});
+ });
+ const page=await context.newPage();page.setDefaultTimeout(30000);
+ await page.goto(base+name,{waitUntil:'domcontentloaded'});
+ return {context,page};
+}
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const jobs=locales.flatMap(locale=>[360,390,1200].flatMap(width=>pages.map(([name,ready])=>({locale,width,name,ready}))))
+  .concat(locales.flatMap(locale=>popups.map(([name,ready])=>({locale,width:360,name,ready,popup:true}))));
+ const failed=[];
+ try {
+  await Promise.all([0,1,2,3].map(async()=>{
+   for(let job;(job=jobs.shift());) {
+    const {locale,width,name,ready,popup}=job,where=[locale,width,name,popup?'popup':''].join(' ');
+    const {context,page}=await open(browser,locale,width,name);
+    await page.locator(ready).first().waitFor();
+    await page.waitForFunction(()=>window.RangerbookI18n?.ready);
+    await page.evaluate(()=>window.RangerbookI18n.ready);
+    if(popup) {
+     await page.locator(ready).first().click();
+     await page.locator('.modal-frame-body :is(h2,h3):visible').first().waitFor();
+    }
+    await page.waitForTimeout(350);
+    const found=await page.evaluate(measure);
+    try {
+    if(width>620) assert.ok(found.height>130 || name.includes('stage/') || name==='/settings/',where+': desktop banner keeps its size');
+    else {
+     assert.equal(found.banners,1,where+': one banner');
+     assert.equal(found.edge,'3px',where+': banner edge');
+     assert.ok(found.height>=40 && found.height<=165,where+': banner height '+found.height);
+     assert.ok(found.page<=0,where+': page scrolls sideways');
+     assert.deepEqual(found.cut,[],where+': values are cut off');
+     for(const height of found.bars)assert.ok(height<=115,where+': page bar takes two rows, height '+height);
+     // The list pages reach their cards within the first half of the screen.
+     if(['/gear/','/ranger/ranger/'].includes(name) && !popup)
+      assert.ok(found.card.top<=430 && found.card.height<=100,where+': compact list '+JSON.stringify(found.card));
+    }
+    } catch(error) {failed.push(error.message+' '+JSON.stringify(found.cut));}
+    await context.close();
+   }
+  }));
+  assert.deepEqual(failed,[]);
+  console.log('PAGE_MOBILE_OK',pages.length,'pages and',popups.length,'popups, four languages');
+ } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

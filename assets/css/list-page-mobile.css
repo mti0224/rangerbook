@@ -1,8 +1,6 @@
 /* Phone layout of the Ranger and equipment list pages. Desktop, the detail pages
    and the popups keep their own layout. */
 @media (max-width: 620px) {
-  body.gt-app:not(.ranger-detail-page,.gear-detail-page) main.ranger-page { padding-top: 10px; }
-
   /* Search and filters. The placeholder already says what to type. */
   body.gt-app .ranger-list-controls { gap: 8px; margin-bottom: 8px; padding: 10px; }
   body.gt-app .ranger-list-controls .search-box { gap: 0; }
@@ -23,22 +21,6 @@
 
   /* The pagination line repeats the total. */
   body.gt-app .ranger-page > .summary-bar { display: none; }
-  body.gt-app .ranger-page > .pagination-bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 6px 8px;
-    margin-bottom: 8px;
-    padding: 8px 10px;
-  }
-  body.gt-app .ranger-page > .pagination-bar[hidden] { display: none; }
-  body.gt-app .ranger-page > .pagination-bar-bottom { margin: 8px 0 0; }
-  body.gt-app .ranger-page > .pagination-bar .pagination-actions { display: contents; }
-  body.gt-app .ranger-page > .pagination-bar .pagination-size { grid-column: 2; grid-row: 1; }
-  body.gt-app .ranger-page > .pagination-bar .pagination-pages { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
-  body.gt-app .ranger-page > .pagination-bar .pagination-actions > button { grid-row: 2; }
-  body.gt-app .ranger-page > .pagination-bar .pagination-actions > button:first-of-type { grid-column: 1; justify-self: start; }
-  body.gt-app .ranger-page > .pagination-bar .pagination-actions > button:last-of-type { grid-column: 2; justify-self: end; }
 
   /* Cards: small portrait, name, then the figures as plain text. */
   body.gt-app .ranger-page .ranger-list { grid-template-columns: minmax(0, 1fr); gap: 6px; }

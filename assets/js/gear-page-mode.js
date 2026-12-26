@@ -52,8 +52,8 @@
 
     const title = document.querySelector(".page-title h1");
     const intro = document.querySelector(".page-title p:last-child");
-    if (title) title.textContent = "裝備詳細資料";
-    if (intro) intro.textContent = "查詢裝備的完整數據。";
+    if (title) { title.textContent = "裝備詳細資料"; title.dataset.i18n = "site.gear.detailTitle"; }
+    if (intro) { intro.textContent = "查詢裝備的完整數據。"; intro.dataset.i18n = "site.gear.detailIntro"; }
     document.title = "裝備詳細資料｜LINE Rangers Database";
 
     const main = document.querySelector("main.ranger-page");
