@@ -27,6 +27,8 @@ on:
       - 'assets/css/gear.css'
       - 'gear/index.html'
       - 'assets/css/ranger-advanced-filters.css'
+      - 'assets/css/page-mobile.css'
+      - 'tests/page-mobile.cjs'
       - 'ranger/ranger/index.html'
       - '.github/workflows/validate-loading.yml'
 jobs:
@@ -46,6 +48,7 @@ jobs:
       - run: node tests/ranger-filter-select.cjs
       - run: node tests/ranger-skill-targets.cjs
       - run: node tests/detail-page-mobile.cjs
+      - run: node tests/page-mobile.cjs
       - run: node tests/ranger-level-slider.cjs
       - run: node tests/filter-style-consistency.cjs
       - run: node tests/pagination-consistency.cjs

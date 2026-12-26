@@ -7,6 +7,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
 const rangers=read('res/v2/rangers.json').rangers,gear=read('res/v2/equipment.json').equipment;
 const labels=Object.fromEntries(read('assets/locales/sitewide-overrides.json').map(row=>[row.key,row]));
+const rangerTitle=read('res/v2/locales/ui.json').find(row=>row.key==='UI:copy.ranger.details');
 const fields={'zh-Hant':'zh_TW',en:'en',jp:'jp',th:'th'};
 const tabs=['skills','abilities','awakening','talents','animation'];
 // The fullest records exercise every section.
@@ -39,10 +40,13 @@ const overflow=()=>({
    await page.locator('.ranger-animation-section').waitFor({state:'attached'});
    const bar=page.locator('.ranger-detail-tabs');
    assert.equal(await bar.isVisible(),phone,where+': tabs belong to phones');
-   assert.equal(await page.locator('.page-title').isVisible(),!phone,where+': page title');
+   assert.equal(await page.locator('.page-title h1').textContent(),rangerTitle[field],where+': banner title');
+   const banner=await page.locator('.page-title').evaluate(node=>node.offsetHeight);
+   assert.ok(phone ? banner>0 && banner<=130 : banner>130,where+': banner height '+banner);
    const panels=()=>page.evaluate(()=>[...document.querySelectorAll('[data-detail-panel],.ranger-animation-section')]
     .filter(node=>node.offsetHeight).map(node=>node.dataset.detailPanel||'animation'));
    if(phone) {
+    assert.equal(await page.locator('.ranger-stat-grid').first().evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length),3,where+': popup rules stay out of the page');
     assert.deepEqual(await bar.locator('button').allTextContents(),tabs.map(id=>labels['UI:site.detail.tab.'+id][field]),where);
     for(const id of tabs) {
      await bar.locator(`[data-detail-tab-id="${id}"]`).click();
@@ -62,6 +66,7 @@ const overflow=()=>({
 
    await page.goto(base+'/gear/?detail='+encodeURIComponent(equip),{waitUntil:'domcontentloaded'});
    await page.locator('.gear-detail-head').waitFor();
+   assert.equal(await page.locator('.page-title h1').textContent(),labels['UI:site.gear.detailTitle'][field],where+': equipment banner title');
    if(phone) {
     await page.locator('.gear-advanced-switchable-summary').click();
     const found=await page.evaluate(overflow);
