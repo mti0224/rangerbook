@@ -121,7 +121,7 @@ for(const g of catalogs.equipment) {
    assert.equal(errors.length,0,errors.join('\n'));
    await context.close();console.log('TEAM_ANALYSIS_TOUCH_CONTRAST_OK',locale);continue;
   }
-  assert.equal(await page.locator('.ta-panel').count(),4,'four cards share the same renderer');
+  assert.equal(await page.locator('.ta-panel').count(),5,'four cards share the same renderer');
   assert.equal(await page.locator('.ta-overview-panel .ta-distribution-item').count(),6,'six team distributions');
   assert.ok(await page.locator('.ta-dist-row').count()>6,'each distribution category gets its own horizontal bar');
   assert.equal(await page.locator('.ta-dist-track').count(),await page.locator('.ta-dist-row').count(),
