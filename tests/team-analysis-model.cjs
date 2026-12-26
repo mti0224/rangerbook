@@ -28,6 +28,18 @@ assert.equal(result.tabs.ACC.find(r=>r.category==='FIRE').entries[1].reason,'con
 assert.equal(result.radar[4].average,4,'skill hit 80% is NOT surehit');
 assert.equal(result.radar[5].average,125); assert.equal(result.radar[5].count,4);
 const clone=x=>structuredClone(x);
+// Mean of several teams: every team counts once; a team with an unknown value is left out for that metric only.
+{
+ const unknown=clone(units);unknown[0].equipMap.WEAPON.normalOptions=[];
+ const parts=[units.slice(0,2),units.slice(2),unknown].map(team=>run(team).radar);
+ const mean=create(catalogs).averageRadar([units.slice(0,2),units.slice(2),unknown]);
+ mean.forEach((m,i)=>{
+  const values=parts.map(p=>p[i].average).filter(v=>v!==null);
+  assert.equal(m.average,values.reduce((a,b)=>a+b,0)/values.length,m.id);assert.ok(m.normalized>=0&&m.normalized<=1);
+ });
+ assert.ok(parts[2].some(m=>m.average===null)&&parts[2][5].average!==null,'the unknown team is only partly unknown');
+ assert.equal(create(catalogs).averageRadar([])[0].normalized,null);
+}
 // Unlocked talent stage, per-Ranger 100% cap, zero in denominator, unclamped mineral average.
 const c=clone(catalogs),u=clone(units.slice(0,2));
 c.rangers[0].stats.skillDodgeChancePercent=95;

@@ -42,6 +42,8 @@ for(const g of catalogs.equipment) {
     ...Object.fromEntries(leagueOrder.map(code=>[code,league(leaguePlayers(code))]))}}});
   });
   await context.route('**/pvp-data.warmycat.com/player_teams.json',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legendPlayers}});});
+  let topCalls=0,topFails=false;
+  await context.route('**/pvp-data.warmycat.com/legend_top50.json',r=>{topCalls++;return topFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},teams:[ten,ten]}});});
   await context.route(base+'/**',r=>{
    let filename=decodeURIComponent(new URL(r.request().url()).pathname);if(filename.endsWith('/'))filename+='index.html';
    if(filename==='/pwa-data.json') {
@@ -296,11 +298,12 @@ for(const g of catalogs.equipment) {
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-similarity-league]')].filter(e=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(e.textContent)).length===2);
   await page.locator('[data-similarity-league-help="settled"]').click();await page.locator('.ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);
-  assert.ok(/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the settlement date is shown');
+  assert.match(await page.locator('[data-similarity-basis]').innerText(),/23:00/);
   assert.equal(settlementCalls,1,'only the newest week is loaded');
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   await page.locator('[data-similarity-league-help="now"]').click();await page.locator('.ta-sim-leagues').waitFor();
-  assert.ok(!/12.?26|26.?12/.test(await page.locator('[data-similarity-basis]').innerText()),'the other estimate keeps the current leaderboards');
+  assert.doesNotMatch(await page.locator('[data-similarity-basis]').innerText(),/23:00/,'the other estimate keeps the current leaderboards');
+  assert.equal(await page.locator('.ta-help-dialog[open] .ta-help-content p').count(),1,'one short explanation above the table');
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
   legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
@@ -336,6 +339,24 @@ for(const g of catalogs.equipment) {
    assert.equal(await page.locator('.ta-role-stat').count(),10);
   }
   assert.equal(legendCalls,before,'personal teams do not load legend data');
+  // The average of the top 50 is loaded on request and lies below the player's shape.
+  const top=page.locator('[data-radar-top]'),status=page.locator('.ta-radar-top-status');
+  assert.equal(await top.isChecked(),false);assert.equal(topCalls,0,'no top 50 request before the box is checked');
+  topFails=true;await top.check();
+  await page.waitForFunction(()=>/暫時|Could not|โหลดไม่ได้|読み込めません/.test(document.querySelector('.ta-radar-top-status').textContent));
+  assert.equal(await page.locator('.ta-radar-top').count(),0);assert.equal(await page.locator('.ta-metric-list > div').count(),6,'the player radar stays');
+  topFails=false;await top.uncheck();assert.equal(await status.innerText(),'');
+  await top.check();await page.locator('.ta-radar-top').waitFor({state:'attached'});
+  assert.equal(await status.innerText(),'');assert.equal(topCalls,2);
+  assert.ok(await page.evaluate(()=>{const a=document.querySelector('.ta-radar-top'),b=document.querySelector('.ta-radar-value')||document.querySelector('.ta-radar-dot');
+   return Boolean(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the average is drawn below the player');
+  assert.equal(await page.locator('.ta-metric-top').count(),6);
+  await page.locator('.ta-metric-list > div').nth(4).focus();
+  assert.equal((await page.locator('.ta-radar-tooltip').innerText()).split('%').length,3,'both values in the hint');
+  assert.ok(!/analysis\./.test(await page.locator('.ta-radar-panel').innerText()));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('.ta-radar-top').waitFor({state:'attached'});assert.equal(await top.isChecked(),true,'the choice is remembered');
+  await top.uncheck();assert.equal(await page.locator('.ta-radar-top').count(),0);assert.equal(await page.locator('.ta-metric-top').count(),0);
   // The analysis is embedded in the personal teams page: its help opens in that page, so the
   // whole screen is dimmed and clicks around the frame dismiss it.
   await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/assets/css/team-analysis.css"><link rel="stylesheet" href="/assets/css/modal-frame.css"><body class="gt-app" style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:4000px;border:0"></iframe></body>'}));

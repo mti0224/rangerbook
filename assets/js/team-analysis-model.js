@@ -149,7 +149,16 @@
       }
       return {radar,tabs:Object.fromEntries([...slots,'surehit','element'].map(tab => [tab,rows(tab)]))};
     }
-    return {analyze,advanced};
+    // The mean of the team averages. A team with an unknown value does not count for that metric.
+    function averageRadar(teams) {
+      const radars = teams.map(units => analyze(units).radar);
+      return metrics.map((metric,i) => {
+        const values = radars.map(radar => radar[i].average).filter(value => value !== null);
+        const average = values.length ? values.reduce((a,b) => a+b,0)/values.length : null;
+        return {...metric,average,normalized:average === null ? null : Math.max(0,Math.min(1,average/metric.max))};
+      });
+    }
+    return {analyze,averageRadar,advanced};
   }
   const api = {create,metrics,elements,roles,conditionMatches};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
