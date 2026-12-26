@@ -4569,5 +4569,19 @@
     "en": "PvP history | LINE Rangers Database",
     "th": "ประวัติ PvP | LINE Rangers Database",
     "jp": "PvP履歴｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:analysis.radarTop",
+    "zh_TW": "前 50 名的平均",
+    "en": "Average of the top 50",
+    "th": "ค่าเฉลี่ยของ 50 อันดับแรก",
+    "jp": "上位50名の平均"
+  },
+  {
+    "key": "UI:analysis.radarTopError",
+    "zh_TW": "暫時無法載入，請稍後再試。",
+    "en": "Could not load. Please try again later.",
+    "th": "โหลดไม่ได้ชั่วคราว โปรดลองอีกครั้งภายหลัง",
+    "jp": "読み込めませんでした。しばらくしてからお試しください。"
   }
 ]

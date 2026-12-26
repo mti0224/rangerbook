@@ -78,6 +78,14 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
 .ta-radar-axis { stroke:var(--line); }
 .ta-radar-label { fill:var(--text); font:600 12px system-ui,sans-serif; }
 .ta-radar-label tspan { fill:var(--muted); font-size:10px; }
+/* Average of the top 50, below the player's own shape. */
+.team-analysis { --ta-top:#d97706; }
+html[data-theme="dark"] .team-analysis { --ta-top:#f2a93b; }
+.ta-radar-top { fill:color-mix(in srgb,var(--ta-top) 16%,transparent); stroke:var(--ta-top); stroke-width:2; stroke-dasharray:5 3; }
+.ta-radar-top-toggle { display:inline-flex; align-items:center; gap:.45rem; min-height:2rem; font-size:.85rem; cursor:pointer; }
+.ta-radar-top-toggle input { flex:none; width:1.05rem; height:1.05rem; margin:0; }
+.ta-radar-top-key { flex:none; width:1.1rem; border-top:2px dashed var(--ta-top); }
+.ta-radar-top-status { margin-inline-start:.5rem; font-size:.8rem; color:var(--muted); }
 .ta-radar-value { fill:color-mix(in srgb,var(--primary) 22%,transparent); stroke:var(--primary); stroke-width:2; }
 .ta-radar-hit { fill:transparent; cursor:help; }
 .ta-radar-dot { fill:var(--primary); stroke:var(--panel); stroke-width:2; }
@@ -86,6 +94,7 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
 .ta-metric-list > div { padding:.6rem; background:var(--bg); border-radius:.6rem; }
 .ta-metric-list dt { font-size:.76rem; color:var(--muted); overflow-wrap:anywhere; }
 .ta-metric-list dd { margin:.25rem 0 0; font-size:1rem; font-weight:800; }
+.ta-metric-list .ta-metric-top { font-size:.76rem; font-weight:600; color:var(--muted); }
 .ta-tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.7rem; }
 .ta-tabs button { flex:1 0 auto; border:1px solid var(--line); border-radius:.5rem; padding:.55rem .65rem; background:var(--bg); color:var(--text); font:700 .8rem system-ui,sans-serif; cursor:pointer; }
 .ta-tabs button[aria-selected=true] { color:var(--panel); background:var(--primary); border-color:var(--primary); }

@@ -9,6 +9,10 @@
   const percent = value => `${Number(value.toFixed(2))}%`;
   let modelPromise, openUnit, sequence = 0, result, tab = 'WEAPON', category, role = 'INT';
   let topObserver, roleHelpDialog;
+  // Average of the first 50 Legend players, loaded when a visitor asks for it.
+  const TOP_URL = 'https://pvp-data.warmycat.com/legend_top50.json', TOP_KEY = 'rangerbook-radar-top50';
+  let topPromise, topRadar, topShown = false;
+  try { topShown = localStorage.getItem(TOP_KEY) === '1'; } catch {}
   let helpDialog;
   function closeHelp() {
     if (helpDialog?.open) helpDialog.close();
@@ -47,6 +51,8 @@
     return modelPromise;
   }
   const metricText = m => m.average === null ? t(m.pending ? 'pending' : 'noData') : percent(m.average);
+  const topText = i => topShown && topRadar ? `${t('radarTop')}: ${metricText(topRadar[i])}` : '';
+  const metricLabel = i => [`${t('metric.'+result.radar[i].id)}: ${metricText(result.radar[i])}`,topText(i)].filter(Boolean).join(' · ');
   function radar() {
     const cx=200, cy=150, radius=98;
     const point = (i,r) => {const angle=-Math.PI/2+i*Math.PI/3; return [cx+Math.cos(angle)*r,cy+Math.sin(angle)*r];};
@@ -59,14 +65,41 @@
     }).join('');
     // An incomplete metric has no inferred plotted value. Keep the other axes as points.
     const complete = result.radar.every(m => m.normalized !== null);
-    const shape = complete ? `<polygon class="ta-radar-value" points="${result.radar.map((m,i) => point(i,m.normalized*radius).join(',')).join(' ')}"/>` : '';
+    const area = (name,values) => `<polygon class="${name}" points="${values.map((m,i) => point(i,m.normalized*radius).join(',')).join(' ')}"/>`;
+    const shape = complete ? area('ta-radar-value',result.radar) : '';
+    // Drawn first, so that it stays below the player's own shape.
+    const top = topShown && topRadar?.every(m => m.normalized !== null) ? area('ta-radar-top',topRadar) : '';
     const dots = result.radar.map((m,i) => {
       const [x,y]=point(i,(m.normalized ?? 0)*radius);
-      return `<g class="ta-radar-target" tabindex="0" data-metric="${i}" aria-label="${escape(t('metric.'+m.id)+': '+metricText(m))}"><title>${escape(t('metric.'+m.id)+': '+metricText(m))}</title><circle class="ta-radar-hit" cx="${point(i,radius)[0]}" cy="${point(i,radius)[1]}" r="22"/>${m.normalized !== null ? `<circle class="ta-radar-dot" cx="${x}" cy="${y}" r="4"/>` : ''}</g>`;
+      return `<g class="ta-radar-target" tabindex="0" data-metric="${i}" aria-label="${escape(metricLabel(i))}"><title>${escape(metricLabel(i))}</title><circle class="ta-radar-hit" cx="${point(i,radius)[0]}" cy="${point(i,radius)[1]}" r="22"/>${m.normalized !== null ? `<circle class="ta-radar-dot" cx="${x}" cy="${y}" r="4"/>` : ''}</g>`;
     }).join('');
-    return `<svg class="ta-radar" viewBox="0 0 400 300" role="img" aria-label="${escape(t('radar'))}">${rings}${axes}${shape}${dots}</svg>
+    return `<svg class="ta-radar" viewBox="0 0 400 300" role="img" aria-label="${escape(t('radar'))}">${rings}${axes}${top}${shape}${dots}</svg>
       <div class="ta-radar-tooltip" role="status" aria-live="polite">${escape(t('radarHint'))}</div>
-      <dl class="ta-metric-list">${result.radar.map((m,i) => `<div tabindex="0" data-metric="${i}"><dt>${escape(t('metric.'+m.id))}</dt><dd>${escape(metricText(m))}</dd></div>`).join('')}</dl>`;
+      <dl class="ta-metric-list">${result.radar.map((m,i) => `<div tabindex="0" data-metric="${i}"><dt>${escape(t('metric.'+m.id))}</dt><dd>${escape(metricText(m))}</dd>${topText(i) ? `<dd class="ta-metric-top">${escape(topText(i))}</dd>` : ''}</div>`).join('')}</dl>`;
+  }
+  function drawRadar() {
+    const body = host.querySelector('.ta-radar-body');
+    if (body && result) body.innerHTML = radar();
+  }
+  async function showTop() {
+    const status = text => {
+      const element = host.querySelector('.ta-radar-top-status');
+      if (element) element.textContent = text;
+    };
+    if (!topShown || topRadar) {status('');drawRadar();return;}
+    status(t('loading'));
+    try {
+      if (!topPromise) topPromise = Promise.all([model(),fetch(TOP_URL).then(response => {
+        if (!response.ok) throw new Error('HTTP '+response.status);
+        return response.json();
+      })]).then(([engine,data]) => engine.analysis.averageRadar(data.teams)).catch(error => {topPromise = null;throw error;});
+      topRadar = await topPromise;
+      status('');
+      if (topShown) drawRadar();
+    } catch (error) {
+      console.error('Legend top 50 average unavailable',error);
+      status(topShown ? t('radarTopError') : '');
+    }
   }
   const formatValue = (n, suffix = '') => n === null || !Number.isFinite(n) ?
     t('role.noData') : Number(n.toFixed(2)).toLocaleString(window.RangerbookI18n?.locale === 'th' ? 'th-TH' : window.RangerbookI18n?.locale === 'jp' ? 'ja-JP' : 'en-US') + suffix;
@@ -218,7 +251,10 @@
     host.setAttribute('aria-label',t('title'));
     const similarity = window.RangerbookTeamSimilarity?.enabled() ? window.RangerbookTeamSimilarity.panel() : '';
     host.innerHTML = `<h2>${escape(t('title'))}</h2><div class="ta-columns${similarity ? ' ta-similarity-columns' : ''}">
-      <section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>${radar()}</section>
+      <section class="ta-panel ta-radar-panel"><h3>${escape(t('radar'))}</h3>
+        <label class="ta-radar-top-toggle"><input type="checkbox" data-radar-top${topShown ? ' checked' : ''}><span class="ta-radar-top-key" aria-hidden="true"></span><span>${escape(t('radarTop'))}</span></label>
+        <span class="ta-radar-top-status" role="status"></span>
+        <div class="ta-radar-body">${radar()}</div></section>
       ${similarity}
       <section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>
       ${similarity ? '' : `<section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
@@ -233,6 +269,7 @@
     bars();
     roleStats();
     syncOverview();
+    if (topShown && !topRadar) showTop();
   }
   // Runs after the panels are drawn, so that a slow legend snapshot never delays them.
   function compare(units,context,engine,request) {
@@ -245,8 +282,7 @@
   function showRadarMetric(target) {
     const metric = target.closest('[data-metric]');
     if (metric) {
-      const m = result.radar[Number(metric.dataset.metric)];
-      host.querySelector('.ta-radar-tooltip').textContent = `${t('metric.'+m.id)}: ${metricText(m)}`;
+      host.querySelector('.ta-radar-tooltip').textContent = metricLabel(Number(metric.dataset.metric));
     }
   }
   // Hover and focus only preview radar values. Category selection must be
@@ -266,6 +302,12 @@
     const member=e.target.closest('[data-analysis-unit]');
     if (member && openUnit) openUnit(Number(member.dataset.analysisUnit));
     else if (member) document.querySelector(`#pvpPlayerSearchTeamGrid [data-unit-index="${member.dataset.analysisUnit}"]`)?.click();
+  });
+  host.addEventListener('change',e => {
+    if (!e.target.matches('[data-radar-top]')) return;
+    topShown = e.target.checked;
+    try { localStorage.setItem(TOP_KEY,topShown ? '1' : '0'); } catch {}
+    showTop();
   });
   host.addEventListener('keydown',e => {
     const roleButton=e.target.closest('[data-role]');
