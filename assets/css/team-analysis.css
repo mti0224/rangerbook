@@ -94,7 +94,8 @@ html[data-theme="dark"] .team-analysis { --ta-top:#f2a93b; }
 .ta-metric-list > div { padding:.6rem; background:var(--bg); border-radius:.6rem; }
 .ta-metric-list dt { font-size:.76rem; color:var(--muted); overflow-wrap:anywhere; }
 .ta-metric-list dd { margin:.25rem 0 0; font-size:1rem; font-weight:800; }
-.ta-metric-list .ta-metric-top { font-size:.76rem; font-weight:600; color:var(--muted); }
+.ta-metric-top { display:flex; align-items:center; gap:.25rem; margin-top:.15rem; font-size:.76rem; font-weight:600; color:var(--muted); white-space:nowrap; }
+.ta-metric-top .ta-radar-top-key { width:.45rem; border-top-style:solid; }
 .ta-tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.7rem; }
 .ta-tabs button { flex:1 0 auto; border:1px solid var(--line); border-radius:.5rem; padding:.55rem .65rem; background:var(--bg); color:var(--text); font:700 .8rem system-ui,sans-serif; cursor:pointer; }
 .ta-tabs button[aria-selected=true] { color:var(--panel); background:var(--primary); border-color:var(--primary); }

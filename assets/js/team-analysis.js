@@ -75,7 +75,7 @@
     }).join('');
     return `<svg class="ta-radar" viewBox="0 0 400 300" role="img" aria-label="${escape(t('radar'))}">${rings}${axes}${top}${shape}${dots}</svg>
       <div class="ta-radar-tooltip" role="status" aria-live="polite">${escape(t('radarHint'))}</div>
-      <dl class="ta-metric-list">${result.radar.map((m,i) => `<div tabindex="0" data-metric="${i}"><dt>${escape(t('metric.'+m.id))}</dt><dd>${escape(metricText(m))}</dd>${topText(i) ? `<dd class="ta-metric-top">${escape(topText(i))}</dd>` : ''}</div>`).join('')}</dl>`;
+      <dl class="ta-metric-list">${result.radar.map((m,i) => `<div tabindex="0" data-metric="${i}"><dt>${escape(t('metric.'+m.id))}</dt><dd>${escape(metricText(m))}${topText(i) ? `<small class="ta-metric-top" role="img" title="${escape(topText(i))}" aria-label="${escape(topText(i))}"><span class="ta-radar-top-key"></span>${escape(metricText(topRadar[i]))}</small>` : ''}</dd></div>`).join('')}</dl>`;
   }
   function drawRadar() {
     const body = host.querySelector('.ta-radar-body');
