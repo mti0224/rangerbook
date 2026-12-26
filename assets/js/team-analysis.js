@@ -111,6 +111,7 @@
   const percentFields = new Set(['resistance','evade','surehit','invalid','penetration']);
   const labelFor = (group,item) => {
     const key=item.key;
+    if(group==='attackSkill'||group==='supportSkill') return window.RangerbookV2.render('CUSTOM:'+key,window.RangerbookV2.locale)||key;
     if(group==='star' && key==='ultra8') return t('overview.ultra8');
     if(group==='star' && key==='hyper8') return t('overview.hyper8');
     if(group==='star'||group==='gearStar') return key==='unknown'?t('overview.unknown'):
@@ -140,8 +141,7 @@
     const src=new URL(`com_level${level}_star${String(grade).padStart(2,'0')}.png`,starAssetRoot).href;
     return '<img class="ta-dist-stars" src="'+escape(src)+'" alt="'+escape(label)+'" title="'+escape(label)+'">';
   }
-  function distributionBar(name,items){
-    const total=items.reduce((sum,x)=>sum+x.count,0);
+  function distributionBar(name,items,total=items.reduce((sum,x)=>sum+x.count,0)){
     const rows=items.map(item=>{
       const label=labelFor(name,item);
       const pct=total>0?Math.max(0,Math.min(100,100*item.count/total)):0;
@@ -154,7 +154,7 @@
         ' aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Number(pct.toFixed(1))+'">'+
         '<span class="ta-dist-fill" style="width:'+pct+'%"></span></div></div>';
     }).join('');
-    return '<details class="ta-distribution-item" data-distribution="'+name+'"'+(openGroups.includes(name)?' open':'')+'><summary class="ta-dist-heading"><span>'+escape(t('overview.'+name))+'</span></summary><div class="ta-dist-rows">'+rows+'</div></details>';
+    return '<details class="ta-distribution-item" data-distribution="'+name+'"'+(openGroups.includes(name)?' open':'')+'><summary class="ta-dist-heading"><span>'+escape(t('overview.'+name))+'</span></summary><div class="ta-dist-rows">'+(rows||'<p class="ta-note">'+escape(t('noData'))+'</p>')+'</div></details>';
   }
   function overview(){
     const data=result.overview;
@@ -166,6 +166,10 @@
       '<div class="ta-production-grid">'+
       '<div><span>'+escape(t('overview.mineral'))+'</span><strong>'+escape(formatValue(data.overall.mineral))+'</strong></div>'+
       '<div><span>'+escape(t('overview.respawn'))+'</span><strong>'+escape(formatValue(data.overall.respawn,'s'))+'</strong></div></div></div>';
+  }
+  function skillEffects(){
+    const {total,...groups}=result.overview.skills;
+    return Object.entries(groups).map(([name,items])=>distributionBar(name,items,total)).join('');
   }
   function roleStats(){
     const row=result.overview.roles[role];
@@ -258,6 +262,7 @@
         <span class="ta-radar-top-status" role="status"></span>
         <div class="ta-radar-body">${radar()}</div></section>`;
     const overviewPanel = `<section class="ta-panel ta-overview-panel"><h3>${escape(t('overview.title'))}</h3>${overview()}</section>`;
+    const skillPanel = `<section class="ta-panel ta-skill-panel"><h3>${escape(t('overview.skills'))}</h3>${skillEffects()}</section>`;
     const equipmentPanel = `<section class="ta-panel ta-equipment-panel"><div class="ta-panel-heading"><h3>${escape(t('equipment'))}</h3>
         <button type="button" class="ta-help-button" data-equipment-help aria-haspopup="dialog" aria-label="${escape(t('help.open'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs" role="tablist" aria-label="${escape(t('equipment'))}">${['WEAPON','ARMOR','ACC','surehit','element'].map(id => `<button type="button" id="taTab-${id}" role="tab" data-analysis-tab="${id}" aria-controls="taTabPanel">${escape(t('tab.'+id))}</button>`).join('')}</div>
@@ -265,8 +270,8 @@
       </section>`;
     // Administrators: two columns that stack on their own. Phones show one column in the order of the grid areas.
     const panels = similarity
-      ? `<div class="ta-column">${radarPanel}${overviewPanel}</div><div class="ta-column">${similarity}${equipmentPanel}</div>`
-      : `${radarPanel}${overviewPanel}
+      ? `<div class="ta-column">${radarPanel}${overviewPanel}${skillPanel}</div><div class="ta-column">${similarity}${equipmentPanel}</div>`
+      : `${radarPanel}${overviewPanel}${skillPanel}
       <section class="ta-panel ta-role-panel"><div class="ta-panel-heading"><h3>${escape(t('role.title'))}</h3>
         <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>

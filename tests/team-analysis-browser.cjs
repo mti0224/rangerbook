@@ -122,7 +122,7 @@ for(const g of catalogs.equipment) {
    await context.close();console.log('TEAM_ANALYSIS_TOUCH_CONTRAST_OK',locale);continue;
   }
   assert.equal(await page.locator('.ta-panel').count(),4,'four cards share the same renderer');
-  assert.equal(await page.locator('.ta-distribution-item').count(),6,'six team distributions');
+  assert.equal(await page.locator('.ta-overview-panel .ta-distribution-item').count(),6,'six team distributions');
   assert.ok(await page.locator('.ta-dist-row').count()>6,'each distribution category gets its own horizontal bar');
   assert.equal(await page.locator('.ta-dist-track').count(),await page.locator('.ta-dist-row').count(),
     'every distribution category must have exactly one track');
@@ -133,6 +133,14 @@ for(const g of catalogs.equipment) {
   assert.equal(await page.locator('.ta-distribution-item[open]').count(),0);
   assert.ok((await page.locator('.ta-dist-heading').allInnerTexts()).every(text=>!/\d/.test(text)),'the headings show no total');
  assert.equal(await page.locator('.ta-dist-row').first().isVisible(),false);
+  // Skill effects: attack and support skills, counted against the whole team, with the effect names of this language.
+  const attack=page.locator('[data-distribution="attackSkill"]'),support=page.locator('[data-distribution="supportSkill"]');
+  assert.equal(await page.locator('.ta-skill-panel .ta-distribution-item').count(),2);
+  await attack.locator('summary').click();await support.locator('summary').click();
+  assert.ok(new RegExp(`${units.length} / ${units.length} · 100%`).test(await attack.innerText()),await attack.innerText());
+  assert.equal(await support.locator('.ta-dist-row').count(),0);assert.ok((await support.locator('.ta-note').innerText()).trim());
+  assert.ok(!/SKILLEFF|analysis\./.test(await page.locator('.ta-skill-panel').innerText()));
+  await attack.locator('summary').click();await support.locator('summary').click();
   await page.locator('[data-distribution="star"] > summary').click();
   assert.equal(await page.locator('.ta-distribution-item[open]').count(),1);
   assert.ok((await page.locator('.ta-dist-row').first().innerText()).includes('%'),
@@ -246,14 +254,15 @@ for(const g of catalogs.equipment) {
   assert.equal(await page.locator('.ta-panel').first().evaluate(e=>getComputedStyle(e).overflow),'clip');
   // Equal-width panels on desktop, stacked on narrow devices, and both theme colors.
   const panels=page.locator('.ta-panel');
-  // Reading order: radar, similarity, distribution, equipment.
-  const inOrder=a=>[a[0],a[2],a[1],a[3]];
+  // Reading order: radar, similarity, distribution, equipment. The skill effects follow the distribution.
+  const inOrder=a=>[a[0],a[3],a[1],a[4],a[2]];
   let p=inOrder(await panels.evaluateAll(a=>a.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width}))));
   assert.ok(Math.abs(p[0].width-p[1].width)<1);assert.equal(p[0].y,p[1].y);
   // Administrators: the similarity panel is at the top right, the overview below the radar, without gaps in the left column.
-  assert.deepEqual(await panels.evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);
+  assert.deepEqual(await panels.evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-skill-panel','ta-role-panel','ta-equipment-panel']);
   const placed=inOrder(await panels.evaluateAll(a=>a.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,bottom:r.bottom};})));
   assert.ok(placed[1].left>placed[0].left&&placed[2].left===placed[0].left&&placed[3].left===placed[1].left);
+  assert.ok(placed[4].left===placed[0].left&&Math.abs(placed[4].top-placed[2].bottom-16)<2,'the skill effects follow the distribution');
   assert.ok(Math.abs(placed[2].top-placed[0].bottom-16)<2,'the overview follows the radar');assert.ok(Math.abs(placed[3].top-placed[1].bottom-16)<2,'the equipment follows the similarity panel');
   assert.ok(await page.locator('.ta-overview-inner').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'the overview is shown in full');
   // A long distribution panel does not push the equipment panel down.
@@ -261,7 +270,7 @@ for(const g of catalogs.equipment) {
   for(const group of ['role','element','talent','gearStar','condition']) await page.locator(`[data-distribution="${group}"] > summary`).click();
   assert.equal(await page.locator('.ta-distribution-item[open]').count(),6);
   await page.evaluate(()=>{document.querySelector('.ta-overview-inner').style.minHeight='3000px';});
-  assert.ok(await page.evaluate(()=>{const [,,role,gear]=[...document.querySelectorAll('.ta-panel')].map(e=>e.getBoundingClientRect());return Math.abs(gear.top-role.bottom-16)<2;}),'no gap above the equipment');
+  assert.ok(await page.evaluate(()=>{const [,,,role,gear]=[...document.querySelectorAll('.ta-panel')].map(e=>e.getBoundingClientRect());return Math.abs(gear.top-role.bottom-16)<2;}),'no gap above the equipment');
   await page.evaluate(()=>{document.querySelector('.ta-overview-inner').style.minHeight='';});
   for(const theme of ['light','dark']) {
    await page.evaluate(v=>document.documentElement.dataset.theme=v,theme);
@@ -269,7 +278,7 @@ for(const g of catalogs.equipment) {
     await page.setViewportSize({width,height:844});
     await page.locator('[data-analysis-tab="WEAPON"]').click();await page.locator('[data-category="FIRE"]').click();
     p=inOrder(await panels.evaluateAll(a=>a.map(e=>({y:e.getBoundingClientRect().y}))));
-    assert.ok(p[1].y>p[0].y && p[2].y>p[1].y && p[3].y>p[2].y, 'mobile panels stack');
+    assert.ok(p[1].y>p[0].y && p[2].y>p[1].y && p[4].y>p[2].y && p[3].y>p[4].y, 'mobile panels stack');
     assert.ok(await page.locator('.ta-dist-track').count()>6,'mobile individual distribution bars');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${locale} ${theme} ${width} overflow`);
     assert.equal(await page.locator('#pvpPlayerSearchResult').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
@@ -325,7 +334,7 @@ for(const g of catalogs.equipment) {
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
   await page.locator('.ta-bar').first().waitFor();
   await page.waitForFunction(()=>document.querySelector('.ta-sim-body .ta-note')&&!document.querySelector('.ta-sim-total'));
-  assert.equal(await page.locator('.ta-distribution-item').count(),6);
+  assert.equal(await page.locator('.ta-overview-panel .ta-distribution-item').count(),6);
   // Personal teams: administrators see the comparison, also for teams split into sides A and B.
   legendFails=false;role='admin';
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
@@ -339,7 +348,7 @@ for(const g of catalogs.equipment) {
   role='user';const before=legendCalls;
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-role-stat').first().waitFor();
-  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel'],'members keep the order');
+  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-skill-panel','ta-role-panel','ta-equipment-panel'],'members keep the order');
   await page.setViewportSize({width:1280,height:1000});
   await page.waitForFunction(()=>{
     const a=document.querySelector('.ta-radar-panel'),b=document.querySelector('.ta-overview-panel');

@@ -6,8 +6,8 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
 .ta-columns {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-template-areas:"radar overview" "role equipment";
-  grid-template-rows:auto auto;
+  grid-template-areas:"radar overview" "role skill" "role equipment";
+  grid-template-rows:auto auto 1fr;
   align-items:start;
   gap:1rem;
 }
@@ -22,6 +22,8 @@ body.gt-app #pvpPlayerSearchResult { background:transparent !important; }
 .ta-overview-panel { grid-area:overview; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
 .ta-role-panel { grid-area:role; }
 .ta-equipment-panel { grid-area:equipment; }
+.ta-skill-panel { grid-area:skill; }
+.ta-skill-panel > .ta-distribution-item:last-child { padding-bottom:0; border-bottom:0; }
 .ta-overview-panel > h3 { flex:none; }
 .ta-overview-inner { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-inline-end:.2rem; }
 .ta-overview-inner > h4 { margin:.75rem 0 .5rem; font-size:.85rem; }
@@ -167,8 +169,8 @@ html[data-theme=dark] #pvpPlayerTeamAnalysis .ta-member.ta-fail { background:#46
 .team-analysis button:focus-visible,.ta-metric-list > div:focus-visible,.ta-radar-target:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
 @media(max-width:760px) {
   .ta-columns { grid-template-columns:minmax(0,1fr); grid-template-rows:none;
-    grid-template-areas:"radar" "overview" "role" "equipment"; }
-  .ta-similarity-columns { grid-template-areas:"radar" "role" "overview" "equipment"; }
+    grid-template-areas:"radar" "overview" "skill" "role" "equipment"; }
+  .ta-similarity-columns { grid-template-areas:"radar" "role" "overview" "skill" "equipment"; }
   .ta-overview-panel { height:auto !important; }
   .ta-overview-inner { max-height:none; overflow:visible; }
   .ta-panel { padding:.9rem; }

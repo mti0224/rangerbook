@@ -32,6 +32,20 @@
     const stages=current<=conf.regular?0:Math.min(conf.evolved?20:4,Math.ceil((current-conf.regular)/5));
     return Math.max(1.3,base*(1-(conf.evolved?respawnEvolved:respawnNormal)[stages]));
   }
+  // Attack skills look for an enemy or deal damage; the others start from the Ranger itself.
+  const isAttackSkill=skill=>skill.trigger?.type!=='SELF'||(skill.effects||[]).some(e=>e.effectCode==='SKILLEFF_DMG');
+  // How many Rangers have each effect. A Ranger counts once per effect and kind of skill.
+  function skillEffects(rangers){
+    const count=attack=>{
+      const counts=new Map();
+      for(const r of rangers){
+        const codes=new Set((r.skillSet||[]).filter(s=>isAttackSkill(s)===attack).flatMap(s=>(s.effects||[]).map(e=>e.effectCode)));
+        for(const code of codes)counts.set(code,(counts.get(code)||0)+1);
+      }
+      return [...counts].map(([key,count])=>({key,count})).sort((a,b)=>b.count-a.count);
+    };
+    return {attackSkill:count(true),supportSkill:count(false),total:rangers.length};
+  }
   function create(catalogs){
     const rangerByCode=new Map((catalogs.rangers||[]).map(r=>[r.rangerCode,r]));
     const gearByCode=new Map((catalogs.equipment||[]).map(g=>[g.equipCode,g]));
@@ -149,7 +163,7 @@
         role[type]={count:values.length,stats:Object.fromEntries(fields.map(field=>
           [field,mean(values.map(m=>m.stats[field]))]))};
       }
-      return {distribution,overall,roles:role,membersCount:members.length};
+      return {distribution,skills:skillEffects(present.map(m=>m.ranger)),overall,roles:role,membersCount:members.length};
     }
     return {summarize,member};
   }
