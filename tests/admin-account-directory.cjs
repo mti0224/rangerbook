@@ -64,7 +64,8 @@ const credentials=hosted?JSON.parse(fs.readFileSync(process.env.RB_STAGE_CREDENT
       fits:[...cards,...filters].every(x=>{const b=x.getBoundingClientRect();return b.x>=0&&b.right<=innerWidth;})};
   });
   assert.equal(shape.nowrap,true);assert.equal(shape.fixed,true);assert.equal(shape.fits,true);
-  if(width<=390){assert.equal(shape.scroll,true);assert.equal(shape.cards,2);assert.equal(shape.filters,4);}
+  // Phones keep the four totals in one row and pair the filters; only the table scrolls.
+  if(width<=390){assert.equal(shape.scroll,true);assert.equal(shape.cards,1);assert.equal(shape.filters,2);}
   if(width===1280){assert.equal(shape.cards,1);assert.equal(shape.filters,1);}
   if(shape.scroll)assert.equal(shape.moved,true,'Only the table moves horizontally');
   await page.locator('[data-user-id=usr_0] summary').click();
