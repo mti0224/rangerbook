@@ -33,7 +33,6 @@
     box-shadow: none;
   }
   body.gt-app .ranger-page .ranger-card .ranger-thumb-wrap { width: 52px; height: 52px; border-radius: 9px; --element-icon-size: 1rem; }
-  body.gt-app .ranger-page .ranger-card .ranger-icon-portrait > .ranger-element-icon { transform: translate(-30%, 20%); }
   body.gt-app .ranger-page .ranger-card .ranger-title-row h2 { margin: 0; font-size: 15px; line-height: 1.3; }
   body.gt-app .ranger-page .ranger-card .ranger-mini-stats { gap: 1px 10px; margin-top: 3px; }
   body.gt-app .ranger-page .ranger-card .ranger-mini-stats > span { padding: 0; border: 0; font-size: 12px; line-height: 1.4; }
