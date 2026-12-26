@@ -1086,8 +1086,8 @@
     window.history.replaceState(null, "", detailUrl(detailId));
     const title = document.querySelector(".page-title h1");
     const intro = document.querySelector(".page-title p:last-child");
-    if (title) title.textContent = "角色詳細資料";
-    if (intro) intro.textContent = "查詢每隻角色的詳細數據。";
+    if (title) { title.textContent = "角色詳細資料"; title.dataset.i18n = "copy.ranger.details"; }
+    if (intro) { intro.textContent = "查詢每隻角色的詳細數據。"; intro.dataset.i18n = "ranger.intro"; }
     document.title = "角色詳細資料｜LINE Rangers Database";
 
     const main = document.querySelector("main.ranger-page");
