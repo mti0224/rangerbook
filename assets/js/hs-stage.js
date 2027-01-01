@@ -330,8 +330,7 @@
     `;
   }
 
-  function renderAbilities(enemy) {
-    const abilities = getAbilities(enemy);
+  function renderAbilities(abilities) {
     if (!abilities.length) return `<div class="empty-state small">沒有能力資料。</div>`;
     return `<div class="ranger-ability-list">${abilities.map((ability) => {
       const description = text(display(ability.detail,"descriptionKey",ability.detail?.["敘述"] || ""));
@@ -354,6 +353,8 @@
     const id = getEnemyId(row);
     const enemy = getEnemyBase(row);
     const detail = getLineDetail(row);
+    // Only Extreme enemies have awakened abilities and talents.
+    const awakening = parseAbility(enemy?.["覺醒能力"]);
     return `
       <div class="ranger-detail-head">
         <div class="ranger-detail-image-wrap">
@@ -395,7 +396,9 @@
         </div>
       </section>
       <section class="detail-section"><h3>技能</h3>${renderSkills(enemy)}</section>
-      <section class="detail-section"><h3>能力</h3>${renderAbilities(enemy)}</section>
+      <section class="detail-section"><h3>能力</h3>${renderAbilities(getAbilities(enemy))}</section>
+      ${awakening.length ? `<section class="detail-section" data-enemy-section="awakening"><h3>覺醒能力</h3>${renderAbilities(awakening)}</section>` : ""}
+      ${window.RangerbookEnemyTalent?.section(enemy) || ""}
     `;
   }
 

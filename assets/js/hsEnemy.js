@@ -137,6 +137,15 @@
     ];
   }
 
+  // Only Extreme enemies have awakened abilities and talents.
+  function getAwakeningAbilities(enemy) {
+    return parseAbilityField(enemy["覺醒能力"]);
+  }
+
+  function getAllAbilities(enemy) {
+    return [...getAbilities(enemy), ...getAwakeningAbilities(enemy)];
+  }
+
   function getSearchBlob(enemy) {
     const skillParts = ["技能1", "技能2", "技能3"].flatMap((key) => {
       const skill = getSkill(enemy, key);
@@ -149,7 +158,7 @@
       ];
     });
 
-    const abilityParts = getAbilities(enemy).flatMap((ability) => [
+    const abilityParts = getAllAbilities(enemy).flatMap((ability) => [
       ability.name,
       ability.code,
       ability.detail?.["名稱"],
@@ -160,7 +169,7 @@
     return [
       getEnemyId(enemy), enemy["Ranger星數"], enemy["類型"], enemy["屬性"],
       enemy["移動速度"], enemy["攻擊速度"], enemy["命中率"], enemy["技能命中率"],
-      ...abilityParts, ...skillParts
+      ...abilityParts, ...skillParts, ...(window.RangerbookEnemyTalent?.searchParts(enemy) || [])
     ].map(normalizeText).join(" ").toLowerCase();
   }
 
@@ -180,7 +189,7 @@
   }
 
   function getAbilityNames(enemy) {
-    return getAbilities(enemy).map((ability) => ability.name).filter((name) => !isNone(name));
+    return getAllAbilities(enemy).map((ability) => ability.name).filter((name) => !isNone(name));
   }
 
   function buildFilters() {
@@ -346,6 +355,7 @@
 
   function renderEnemyDetail(enemy) {
     const id = getEnemyId(enemy);
+    const awakening = getAwakeningAbilities(enemy);
     return `
       <div class="ranger-detail-head">
         <div class="ranger-detail-image-wrap">
@@ -383,6 +393,8 @@
 
       <section class="detail-section"><h3>技能</h3>${renderSkills(enemy)}</section>
       <section class="detail-section"><h3>能力</h3>${renderAbilityGroup(getAbilities(enemy), "沒有能力資料。")}</section>
+      ${awakening.length ? `<section class="detail-section" data-enemy-section="awakening"><h3>覺醒能力</h3>${renderAbilityGroup(awakening)}</section>` : ""}
+      ${window.RangerbookEnemyTalent?.section(enemy) || ""}
     `;
   }
 

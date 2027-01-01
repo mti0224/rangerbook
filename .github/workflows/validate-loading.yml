@@ -66,6 +66,7 @@ jobs:
       - run: node tests/ranger-skill-targets.cjs
       - run: node tests/charm-target-count.cjs
       - run: node tests/reflect-coefficient.cjs
+      - run: node tests/extreme-enemy-talents.cjs
       - run: node tests/detail-page-mobile.cjs
       - run: node tests/page-mobile.cjs
       - run: node tests/select-menu.cjs

@@ -29,45 +29,6 @@
     window.URLSearchParams = MainstageURLSearchParams;
   }
 
-  function hasUsableAbility(value) {
-    if (Array.isArray(value)) return value.some(hasUsableAbility);
-    if (value && typeof value === 'object') return true;
-    const text = String(value || '').trim();
-    return Boolean(text && text !== '無' && text !== '(無)');
-  }
-
-  function mergeAwakenAbilities(enemy) {
-    if (!enemy || typeof enemy !== 'object') return enemy;
-    const awaken = Array.isArray(enemy['覺醒能力']) ? enemy['覺醒能力'].filter(hasUsableAbility) : [];
-    if (!awaken.length) return enemy;
-
-    const merged = [];
-    const third = enemy['能力3'];
-    if (Array.isArray(third)) merged.push(...third.filter(hasUsableAbility));
-    else if (hasUsableAbility(third)) merged.push(third);
-    merged.push(...awaken);
-
-    return { ...enemy, '能力3': merged };
-  }
-
-  async function rewriteExtremeEnemyResponse(response) {
-    if (!response || !response.ok) return response;
-    try {
-      const raw = await response.clone().json();
-      const data = Array.isArray(raw) ? raw.map(mergeAwakenAbilities) : raw;
-      const headers = new Headers(response.headers);
-      headers.set('content-type', 'application/json; charset=utf-8');
-      return new Response(JSON.stringify(data), {
-        status: response.status,
-        statusText: response.statusText,
-        headers
-      });
-    } catch (error) {
-      console.warn('極限敵人覺醒能力轉換失敗：', error);
-      return response;
-    }
-  }
-
   if (mode === 'extreme') {
     const originalFetch = window.fetch.bind(window);
     const HARD_STAGE_ENCODED = '%E5%9B%B0%E9%9B%A3%E9%97%9C%E5%8D%A1%E7%94%9F%E7%94%A2%E7%B7%9A.json';
@@ -87,7 +48,7 @@
         });
       }
       if (url.includes('res/hsEnemy_data.json')) {
-        return originalFetch(`${ROOT}res/extremeEnemy_data.json`, options).then(rewriteExtremeEnemyResponse);
+        return originalFetch(`${ROOT}res/extremeEnemy_data.json`, options);
       }
       return originalFetch(resource, options);
     };
