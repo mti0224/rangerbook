@@ -1,0 +1,1 @@
+/* Skill metadata is rendered directly from structured data in hsEnemy.js. */

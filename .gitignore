@@ -1,0 +1,44 @@
+# Local credentials, databases and operational records (public repository)
+latest_LF_AC.txt
+pvp_config.json
+*_session.log
+.env
+.env.*
+**/.env
+**/.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.pem
+*.p12
+*.pfx
+*.key
+*.bak
+*.backup
+*.sql
+*.log
+.aws/
+.ssh/
+docs/
+records/
+runbooks/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Generated Pages/PWA build output
+_site/
+res/sealed/
+
+# Game data comes from the host (scripts/fetch-game-data.mjs). Never commit it to this public repository.
+res/*.json
+!res/更新日誌.json
+!res/ranger_stats_config.json
+!res/data-version.json
+res/i18n/
+res/checks/
+res/v2/

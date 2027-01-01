@@ -1,0 +1,481 @@
+/*
+ * Rangerbook Game-Tech / control and menu visual audit 2026-10-10
+ * This layer follows legacy CSS and game-tech.css. Pure presentation:
+ * don't alter data markers, visibility permissions or button semantics.
+ */
+body.gt-app {
+  --gt-control-bg: #e6f2f0;
+  --gt-control-hover: #d7eae6;
+  --gt-control-selected: #c9e9e3;
+  --gt-control-border: #b4d6d2;
+  --gt-control-text: #0c6660;
+  --gt-control-subtle: #f0f6f6;
+  --gt-table-heading: #e8f0f0;
+}
+html[data-theme="dark"] body.gt-app {
+  --gt-control-bg: #203b44;
+  --gt-control-hover: #2b4952;
+  --gt-control-selected: #22504d;
+  --gt-control-border: #3b5e65;
+  --gt-control-text: #c4eae7;
+  --gt-control-subtle: #192e38;
+  --gt-table-heading: #203943;
+}
+
+/* Shared filter bars and floating panels. */
+body.gt-app :is(
+  .ranger-controls,.gear-controls,.ranking-controls,.compare-controls,.stats-trend-panel,
+  .pvp-data-controls,.pvp-history-controls,.pvp-search-card,.pvp-search-selection,
+  .guild-ranking-controls,.guild-usage-controls,.labyrinth-difficulty-controls,
+  .admin-card,.gear-filter-panel,.ranger-controls .advanced-filters
+) {
+  border-color: var(--line) !important;
+  color: var(--text);
+}
+body.gt-app :is(.pvp-history-controls,.ranking-controls,.stats-trend-panel,.ranger-controls .advanced-filters) {
+  background: var(--panel) !important;
+  border-radius: 10px;
+  box-shadow: none;
+}
+body.gt-app :is(
+  .pvp-history-controls input,.pvp-history-controls select,
+  .pvp-search-input,.pvp-search-team-picker select,.pvp-player-team-toolbar select,
+  .gear-level-select,.labyrinth-difficulty-controls select,
+  .admin-role-control select,.stats-trend-controls select
+) {
+  background: var(--gt-inset) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 7px !important;
+  box-shadow: none;
+  accent-color: var(--primary);
+}
+
+/* All standard secondary and filter-reset actions use one compact geometry. */
+body.gt-app :is(
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,
+  #pvpHistoryAdd,.advanced-toggle-btn,.gear-advanced-toggle-btn,
+  .pvp-admin-export-button,.pvp-option-pagination button,
+  .ranger-animation-controls button,.pvp-history-controls > button,
+  .guildwar-team-back,.endless-stage-nav-link,.labyrinth-stage-help-link
+) {
+  background: var(--gt-control-bg) !important;
+  border: 1px solid var(--gt-control-border) !important;
+  color: var(--gt-control-text) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(
+    #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,
+    #pvpHistoryAdd,.advanced-toggle-btn,.gear-advanced-toggle-btn,
+    .pvp-admin-export-button,.pvp-option-pagination button,
+    .ranger-animation-controls button,.pvp-history-controls > button,
+    .guildwar-team-back,.endless-stage-nav-link,.labyrinth-stage-help-link
+  ):hover:not(:disabled) {
+    background: var(--gt-control-hover) !important;
+    border-color: var(--gt-control-border) !important;
+    color: var(--gt-control-text) !important;
+  }
+}
+body.gt-app :is(button,select):disabled { opacity: .56; cursor: not-allowed; }
+body.gt-app :is(button,select):focus-visible,
+body.gt-app :is(details > summary):focus-visible {
+  outline: 2px solid var(--primary) !important; outline-offset: 2px;
+}
+
+/* Nested menus, suggestion rows and click targets must not become primary-color pills. */
+body.gt-app :is(.pvp-search-suggestions,.compare-suggestions,.site-settings-menu,.admin-overflow-menu) {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu button) {
+  border-radius: 6px;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu button):focus-visible {
+  background: var(--gt-control-hover) !important;
+  color: var(--text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.pvp-search-suggestion,.compare-suggestion,.admin-overflow-menu button):hover {
+    background: var(--gt-control-hover) !important;
+    color: var(--text) !important;
+  }
+}
+body.gt-app :is(.pvp-search-suggestions,.compare-suggestions)[hidden],
+body.gt-app .pvp-search-suggestions:empty,
+body.gt-app .compare-suggestions:empty { display: none !important; }
+body.gt-app :is(.site-settings-toggle,.site-menu-toggle) {
+  border: 1px solid var(--line) !important;
+  color: var(--text) !important;
+  border-radius: 7px !important;
+  background: var(--gt-control-subtle) !important;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.site-settings-toggle,.site-menu-toggle):hover {
+    background: var(--gt-control-hover) !important;
+    color: var(--text) !important;
+  }
+}
+body.gt-app .theme-toggle-row:focus-visible {
+  background: var(--gt-control-hover) !important; color: var(--text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .theme-toggle-row:hover {
+    background: var(--gt-control-hover) !important; color: var(--text) !important;
+  }
+}
+
+/* Tabs and segmented options: selected state is darker and consistent in both modes. */
+body.gt-app :is(.gear-mode-switch,.ranking-metric-tabs,.stats-type-tabs,.gear-max-toggle) {
+  border-color: var(--line) !important;
+}
+body.gt-app .gear-mode-switch { background: var(--gt-control-subtle) !important; }
+body.gt-app :is(.gear-mode-switch button,.ranking-metric-button,.stats-type-button,.pagination-page,
+  .pagination-bar button,.pvp-option-pagination button) {
+  color: var(--gt-control-text) !important;
+  border-color: var(--gt-control-border) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.gear-mode-switch button,.ranking-metric-button,.stats-type-button,.pagination-page,
+    .pagination-bar button):hover:not(:disabled) {
+    background: var(--gt-control-hover) !important;
+    color: var(--gt-control-text) !important;
+  }
+}
+body.gt-app :is(.gear-mode-switch button.active,.ranking-metric-button.active,.stats-type-button.active,
+  .pagination-page.active) {
+  background: var(--gt-control-selected) !important;
+  color: var(--gt-control-text) !important;
+  border-color: var(--gt-control-border) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.gear-mode-switch button.active,.ranking-metric-button.active,.stats-type-button.active,
+    .pagination-page.active):hover {
+    background: var(--gt-control-selected) !important;
+  }
+}
+body.gt-app :is(.ranking-card-meta span,.ranger-mini-stats span,.gear-mini-stats span) {
+  border-radius: 5px;
+}
+body.gt-app :is(.ranger-controls label,.gear-controls label,.ranking-controls label,.pvp-history-controls label) {
+  color: var(--muted);
+}
+
+/* Ranger chart accordion, animation and level selectors. */
+body.gt-app :is(.stats-trend-panel summary,.admin-update-batch summary) {
+  background: var(--gt-table-heading) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.stats-trend-panel summary,.admin-update-batch summary):hover {
+    background: var(--gt-control-hover) !important;
+  }
+}
+body.gt-app .ranger-level-control { background: var(--panel) !important; border-color: var(--line) !important; }
+body.gt-app .ranger-level-range { accent-color: var(--primary); }
+
+/* PvP controls, selected ranger details, chips and chart labels.
+   Do not include .pvp-history-chip here: its inline 5px left border
+   intentionally matches the corresponding chart series color. */
+body.gt-app :is(.pvp-history-chart-panel,
+  .pvp-search-result,.pvp-search-suggestions,.pvp-player-unit-button) {
+  border-color: var(--line) !important;
+}
+body.gt-app :is(.pvp-history-chip,.pvp-history-chart-panel,.pvp-search-result) {
+  background: var(--panel) !important; color: var(--text) !important;
+}
+body.gt-app .pvp-history-chip button,
+body.gt-app .pvp-usage-stable-table .pvp-ranger-trigger {
+  background: transparent !important; color: inherit !important; box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .pvp-history-chip button:hover { background: var(--gt-control-hover) !important; }
+}
+body.gt-app .pvp-player-unit-button { background: var(--panel) !important; color: var(--text) !important; }
+body.gt-app .pvp-player-unit-button.is-selected {
+  background: var(--gt-control-selected) !important;
+  color: var(--text) !important;
+  border-color: var(--gt-control-border) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .pvp-player-unit-button:is(:hover,.is-selected:hover) {
+    background: var(--gt-control-selected) !important;
+    color: var(--text) !important;
+    border-color: var(--gt-control-border) !important;
+  }
+}
+
+/* Unified stage/list cards. Preserve emblem artwork and semantic buff/debuff tags. */
+body.gt-app :is(.endless-stage-card,.endless-entry-card,.labyrinth-stage-card,
+  .labyrinth-entry-card,.labyrinth-artifact-card,.extreme-gimmick-timing span) {
+  border-color: var(--line) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app :is(.endless-stage-card,.endless-entry-card,.labyrinth-stage-card,
+    .labyrinth-entry-card):hover {
+    background: var(--gt-row-hover) !important;
+    border-color: var(--gt-control-border) !important;
+  }
+}
+body.gt-app :is(.endless-line-stat,.extreme-gimmick-timing span) {
+  background: var(--gt-control-subtle) !important;
+}
+html[data-theme="dark"] body.gt-app :is(.ranger-category-box,.ranger-ability-list,.ranger-talent-list) {
+  background: var(--gt-inset) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] body.gt-app :is(.ability-effect,.talent-effect) {
+  background: var(--gt-control-subtle) !important;
+  border-color: var(--line) !important;
+}
+
+/* Admin: consistent visual controls without changing authentication, role gates or visibility. */
+body.gt-app :is(.admin-tabs button,.admin-actions button,.admin-overflow-trigger) { border-radius: 7px; }
+body.gt-app .admin-role-control select {
+  background: var(--gt-inset) !important; color: var(--text) !important;
+  border-color: var(--line) !important; border-radius: 7px !important;
+}
+body.gt-app .admin-overflow-menu { border-radius: 9px; }
+body.gt-app .admin-update-batch { border-color: var(--line) !important; }
+body.gt-app .admin-update-batch summary { cursor: pointer; }
+body.gt-app .admin-tabs button:not(.active) {
+  background: var(--gt-control-bg) !important; color: var(--gt-control-text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .admin-tabs button:not(.active):hover { background: var(--gt-control-hover) !important; }
+}
+
+/* Keep semantic colors for health, elements, warnings, rank and enemy classifications.
+   No universal button:hover or generic .tag rules should override those meanings. */
+@media(max-width: 760px) {
+  body.gt-app :is(.ranger-controls,.gear-controls,.pvp-history-controls) { gap: .75rem; }
+  body.gt-app :is(.pvp-history-controls > button,.advanced-toggle-btn,.gear-advanced-toggle-btn) {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.gt-app :is(button,select,.theme-toggle-row,.pvp-player-unit-button) { transition: none !important; }
+}
+
+
+/* Second pass: active segmented buttons and pagination must override older !important rules. */
+body.gt-app .pagination-bar button:not(.active):not(:disabled),
+body.gt-app .pagination-actions button:not(.active):not(:disabled) {
+  background: var(--gt-control-bg) !important;
+  color: var(--gt-control-text) !important;
+  border: 1px solid var(--gt-control-border) !important;
+}
+html[data-theme="dark"] body.gt-app .gear-mode-switch button.active,
+html[data-theme="dark"] body.gt-app .admin-tabs button.active {
+  background: var(--gt-control-selected) !important;
+  color: var(--gt-control-text) !important;
+  border-color: var(--gt-control-border) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] body.gt-app .gear-mode-switch button.active:hover {
+    background: var(--gt-control-selected) !important;
+    color: var(--gt-control-text) !important;
+    border-color: var(--gt-control-border) !important;
+  }
+  html[data-theme="dark"] body.gt-app :is(.pagination-actions button,.pagination-bar button):hover:not(:disabled) {
+    background: var(--gt-control-hover) !important;
+    color: var(--gt-control-text) !important;
+  }
+}
+
+/* Shared table style: a tinted heading, one thin line between rows, no outer frame or column lines.
+   Applies to every table, so new tables need only their own column widths and spacing. */
+html[data-theme] body.gt-app {
+  --gt-table-head-bg: var(--gt-inset);
+}
+/* These cards already use the inset color, so the heading needs the next step up. */
+html[data-theme] body.gt-app :is(.ranger-category-box,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card,.ability-effect,.talent-effect) {
+  --gt-table-head-bg: var(--gt-table-heading);
+}
+html[data-theme] body.gt-app table {
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-collapse: collapse;
+  background: transparent !important;
+  color: var(--text);
+}
+html[data-theme] body.gt-app table :is(th,td) {
+  border-color: var(--line) !important;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+/* PvP tables turn into stacked rows on narrow screens and draw the same line on the row itself. */
+html[data-theme] body.gt-app table:not(.pvp-table) :is(th,td) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html[data-theme] body.gt-app table :is(thead th,.compare-skill-subhead :is(th,td),.talent-boost-icon-row td),
+html[data-theme] body.gt-app .ranger-ranking-table-head {
+  background: var(--gt-table-head-bg) !important;
+  color: var(--muted) !important;
+  font-weight: 700;
+}
+html[data-theme] body.gt-app :is(.compare-table,.endless-stage-info-table) tr:not(.compare-skill-subhead) th {
+  color: var(--muted) !important;
+  font-weight: 700;
+}
+html[data-theme] body.gt-app :is(.skill-effect-table,.enemy-skill-effect-table,.ability-effect-table,.ability-detail-effect-table,.stats-table) tbody th {
+  font-weight: 400;
+}
+html[data-theme] body.gt-app :is(.skill-effect-table,.skill-meta-table,.enemy-skill-effect-table,.enemy-skill-meta-table,
+  .ability-effect-table,.ability-detail-effect-table,.talent-main-table,.talent-main-effect-table,.talent-boost-table,
+  .gear-effect-table,.labyrinth-score-table) :is(th,td) {
+  padding: .5rem .6rem;
+  font-size: .9rem;
+}
+html[data-theme] body.gt-app .endless-stage-info-table th:first-child {
+  padding-left: .85rem;
+}
+html[data-theme] body.gt-app :is(.compare-section > h3,.stats-section > h2) {
+  background: var(--gt-table-heading) !important;
+  color: var(--text) !important;
+}
+/* Cells are transparent, so a long row label must wrap instead of running under the next column. */
+html[data-theme] body.gt-app :is(.compare-table,.stats-table) tbody th {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+}
+/* Cards draw their own divider or edge below a table, so its last row needs no line. */
+html[data-theme] body.gt-app :is(.ranger-category-box,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card) table > tbody > tr:last-child > :is(th,td),
+html[data-theme] body.gt-app :is(.ranger-category-box,.ranger-skill-card,.ranger-ability-card,.ranger-talent-card) table td[rowspan],
+html[data-theme] body.gt-app table:is(.compare-table,.stats-table,.endless-stage-table) > tbody > tr:last-child > :is(th,td) {
+  border-bottom: 0 !important;
+}
+html[data-theme] body.gt-app .hs-production-line-panel .endless-table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+html[data-theme] body.gt-app .compare-table :is(th,td).compare-better {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+}
+html[data-theme="dark"] body.gt-app .compare-table :is(th,td).compare-better {
+  background: #382c20 !important;
+  color: #f0d49c !important;
+}
+
+/* Shared action buttons: secondary by default, plus one primary and one danger variant.
+   All use the same border, corner and weight. A new button only needs adding to the list below. */
+html[data-theme] body.gt-app {
+  --gt-action-bg: var(--gt-control-bg);
+  --gt-action-hover: var(--gt-control-hover);
+  --gt-action-border: var(--gt-control-border);
+  --gt-action-text: var(--gt-control-text);
+  --gt-primary-bg: #006e66;
+  --gt-primary-hover: #005850;
+  --gt-primary-text: #fff;
+}
+/* The dark accent is bright, so a filled button needs dark text there. */
+html[data-theme="dark"] body.gt-app {
+  --gt-primary-bg: #47cbbb;
+  --gt-primary-hover: #5fd9ca;
+  --gt-primary-text: #042820;
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions .primary,.admin-user-actions > .approve,.personal-primary,
+  .member-page button[type="submit"]
+) {
+  --gt-action-bg: var(--gt-primary-bg);
+  --gt-action-hover: var(--gt-primary-hover);
+  --gt-action-border: transparent;
+  --gt-action-text: var(--gt-primary-text);
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions .danger,.admin-user-actions > :is(.danger,.reject),
+  .personal-unbind-form .danger,.ts-button[data-armed]
+) {
+  --gt-action-bg: #b42332;
+  --gt-action-hover: #941c29;
+  --gt-action-border: transparent;
+  --gt-action-text: #fff;
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions :is(button,a),.admin-user-actions > button,.admin-account-pagination button,
+  .member-page button:not(.modal-frame-close),.member-links a,.member-rescue-actions a,
+  .personal-primary,.personal-import-confirm button,.personal-unbind-form :is(.danger,.secondary),
+  #trafficRefresh,#backendLogsRefresh,.rb-pwa-button,.rb-pwa-actions button,
+  .ts-button,.guildwar-member-team-button,.guildwar-team-back,
+  .endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn,
+  .endless-back-link,.ranger-detail-link,.gear-detail-link,
+  .endless-stage-nav-link,.labyrinth-stage-help-link,
+  .ranger-animation-gif-download,.ranger-animation-controls button,
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,#pvpHistoryAdd,
+  .advanced-toggle-btn,.gear-advanced-toggle-btn,.pvp-admin-export-button,
+  .pvp-option-pagination button,.pagination-bar button,.pagination-actions button
+) {
+  border: 1px solid var(--gt-action-border) !important;
+  border-radius: 8px !important;
+  background: var(--gt-action-bg) !important;
+  color: var(--gt-action-text) !important;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme] body.gt-app :is(
+  .admin-actions :is(button,a),.admin-user-actions > button,.admin-account-pagination button,
+  .member-page button:not(.modal-frame-close),.member-links a,.member-rescue-actions a,
+  .personal-primary,.personal-import-confirm button,.personal-unbind-form :is(.danger,.secondary),
+  #trafficRefresh,#backendLogsRefresh,.rb-pwa-button,.rb-pwa-actions button,
+  .ts-button,.guildwar-member-team-button,.guildwar-team-back,
+  .endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn,
+  .endless-back-link,.ranger-detail-link,.gear-detail-link,
+  .endless-stage-nav-link,.labyrinth-stage-help-link,
+  .ranger-animation-gif-download,.ranger-animation-controls button,
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,#pvpHistoryAdd,
+  .advanced-toggle-btn,.gear-advanced-toggle-btn,.pvp-admin-export-button,
+  .pvp-option-pagination button,.pagination-bar button,.pagination-actions button
+):hover:not(:disabled) {
+    background: var(--gt-action-hover) !important;
+  }
+}
+html[data-theme] body.gt-app :is(
+  .admin-actions :is(button,a),.admin-user-actions > button,.admin-account-pagination button,
+  .member-page button:not(.modal-frame-close),.member-links a,.member-rescue-actions a,
+  .personal-primary,.personal-import-confirm button,.personal-unbind-form :is(.danger,.secondary),
+  #trafficRefresh,#backendLogsRefresh,.rb-pwa-button,.rb-pwa-actions button,
+  .ts-button,.guildwar-member-team-button,.guildwar-team-back,
+  .endless-detail-btn,.hs-detail-btn,.labyrinth-detail-btn,
+  .endless-back-link,.ranger-detail-link,.gear-detail-link,
+  .endless-stage-nav-link,.labyrinth-stage-help-link,
+  .ranger-animation-gif-download,.ranger-animation-controls button,
+  #rangerResetBtn,#gearResetBtn,#enemyResetBtn,#artifactResetBtn,#resetBtn,#pvpHistoryAdd,
+  .advanced-toggle-btn,.gear-advanced-toggle-btn,.pvp-admin-export-button,
+  .pvp-option-pagination button,.pagination-bar button,.pagination-actions button
+):disabled {
+  border-color: var(--line) !important;
+  background: var(--gt-control-subtle) !important;
+  color: var(--muted) !important;
+  opacity: 1;
+}
+/* Tabs and switches share the text style; the chosen one takes the selected tint. */
+html[data-theme] body.gt-app :is(.admin-tabs button,.gear-mode-switch button,.ranking-metric-button,.stats-type-button,.ta-tabs button) {
+  color: var(--gt-control-text) !important;
+  font-weight: 700;
+}
+html[data-theme] body.gt-app :is(
+  .admin-tabs button.active,.gear-mode-switch button.active,.ranking-metric-button.active,
+  .stats-type-button.active,.pagination-page.active,.ta-tabs button[aria-selected="true"],
+  .ts-views .ts-button[aria-pressed="true"]
+) {
+  --gt-action-bg: var(--gt-control-selected);
+  --gt-action-hover: var(--gt-control-selected);
+  background: var(--gt-control-selected) !important;
+}
+/* Small print inside tinted buttons, cards and field labels needs a stronger grey. */
+html[data-theme="light"] body.gt-app :is(button,label,.endless-stage-nav-link,.gear-similar-card,.admin-workspace-panel) { --muted: #50636c; }
+html[data-theme="dark"] body.gt-app :is(button,.endless-stage-nav-link) { --muted: #b0c3cb; }

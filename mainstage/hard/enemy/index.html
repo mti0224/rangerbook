@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../../assets/js/pwa-head.js"></script>
+  <script src="../../../assets/js/filter-state.js?v=20261231-gear1"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>困難關卡敵人資訊｜LINE Rangers Database</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/ranger.css">
+  <link rel="stylesheet" href="../../../assets/css/ranger-pagination.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../../assets/css/hsEnemy.css">
+  <link rel="stylesheet" href="../../../assets/css/card-tag-colors.css">
+  <link rel="stylesheet" href="../../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/modal-frame.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page ranger-page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>困難關卡敵人資訊</h1>
+      <p>查詢困難關卡中敵人的詳細數據。</p>
+    </section>
+
+    <section class="controls ranger-controls">
+      <label class="search-box">
+        <span>搜尋敵人</span>
+        <input id="enemySearchInput" type="search" placeholder="輸入敵人 ID、類型、屬性、技能或能力...">
+      </label>
+      <label><span>能力</span><select id="abilityFilter"><option value="">全部</option></select></label>
+      <label><span>類型</span><select id="typeFilter"><option value="">全部</option></select></label>
+      <label><span>屬性</span><select id="elementFilter"><option value="">全部</option></select></label>
+      <button id="enemyResetBtn" type="button">清除篩選</button>
+    </section>
+
+    <section class="summary-bar"><div><strong id="enemyResultCount">0</strong><span>筆結果</span></div></section>
+    <section class="ranger-list-layout"><div id="enemyList" class="ranger-list"></div></section>
+  </main>
+
+  <div id="enemyModal" class="modal-backdrop" hidden>
+    <div class="modal-panel ranger-modal-panel" role="dialog" aria-modal="true" aria-labelledby="enemyModalTitle">
+      <button id="enemyModalCloseBtn" class="modal-close" type="button" aria-label="關閉敵人詳細資料">×</button>
+      <div id="enemyModalContent"></div>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/modal-frame.js?v=20261225-modal1"></script>
+  <script src="../../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../../assets/js/site.js?v=20270101-inbox2"></script>
+  <script>
+    window.__originalFetchForMainstageHardEnemy = window.fetch.bind(window);
+    window.fetch = function (resource, options) {
+      var url = String(resource);
+      if (url.includes('../res/hsEnemy_data.json')) {
+        return window.__originalFetchForMainstageHardEnemy('../../../res/hsEnemy_data.json', options);
+      }
+      if (url.includes('../res/%E8%83%BD%E5%8A%9B.json')) {
+        return window.__originalFetchForMainstageHardEnemy('../../../res/%E8%83%BD%E5%8A%9B.json', options);
+      }
+      return window.__originalFetchForMainstageHardEnemy(resource, options);
+    };
+  </script>
+  <script src="../../../assets/js/hsEnemy.js?v=20261013-v2.5"></script>
+  <script src="../../../assets/js/hsEnemy-skill-meta-table.js?v=20261013-v2.5"></script>
+  <script src="../../../assets/js/card-tag-colors.js"></script>
+  <script src="../../../assets/js/filter-select.js?v=20261226-select1"></script>
+  <script src="../../../assets/js/bottom-pagination.js?v=20261226-select1"></script>
+</body>
+</html>

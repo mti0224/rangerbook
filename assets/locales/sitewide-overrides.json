@@ -1,0 +1,6575 @@
+[
+  {
+    "key": "UI:site.gear.detailTitle",
+    "zh_TW": "裝備詳細資料",
+    "en": "Equipment Details",
+    "th": "รายละเอียดอุปกรณ์",
+    "jp": "装備詳細"
+  },
+  {
+    "key": "UI:site.gear.detailIntro",
+    "zh_TW": "查詢裝備的完整數據。",
+    "en": "View complete equipment stats.",
+    "th": "ดูค่าสถานะอุปกรณ์ทั้งหมด",
+    "jp": "装備のすべてのデータを確認できます。"
+  },
+  {
+    "key": "UI:site.gear.detailDocument",
+    "zh_TW": "裝備詳細資料｜LINE Rangers Database",
+    "en": "Equipment Details｜LINE Rangers Database",
+    "th": "รายละเอียดอุปกรณ์｜LINE Rangers Database",
+    "jp": "装備詳細｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:site.gear.back",
+    "zh_TW": "返回裝備列表",
+    "en": "Back to equipment",
+    "th": "กลับสู่รายการอุปกรณ์",
+    "jp": "装備一覧に戻る"
+  },
+  {
+    "key": "UI:site.gear.loading",
+    "zh_TW": "裝備資料載入中…",
+    "en": "Loading equipment…",
+    "th": "กำลังโหลดข้อมูลอุปกรณ์…",
+    "jp": "装備データを読み込み中…"
+  },
+  {
+    "key": "UI:site.common.loadFailed",
+    "zh_TW": "資料載入失敗",
+    "en": "Unable to load data",
+    "th": "โหลดข้อมูลไม่สำเร็จ",
+    "jp": "データを読み込めませんでした"
+  },
+  {
+    "key": "UI:site.gear.loadFailed",
+    "zh_TW": "裝備資料載入失敗，請稍後再試。",
+    "en": "Unable to load equipment. Please try again later.",
+    "th": "โหลดข้อมูลอุปกรณ์ไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+    "jp": "装備データを読み込めませんでした。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:site.ranger.detailDocument",
+    "zh_TW": "角色詳細資料｜LINE Rangers Database",
+    "en": "Ranger Details｜LINE Rangers Database",
+    "th": "รายละเอียดเรนเจอร์｜LINE Rangers Database",
+    "jp": "レンジャー詳細｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:site.ranger.loadFailed",
+    "zh_TW": "角色資料載入失敗，請稍後再試。",
+    "en": "Unable to load Rangers. Please try again later.",
+    "th": "โหลดข้อมูลเรนเจอร์ไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+    "jp": "レンジャーデータを読み込めませんでした。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:site.ranger.fullLoadFailed",
+    "zh_TW": "角色完整資料載入失敗。",
+    "en": "Unable to load full Ranger data.",
+    "th": "โหลดข้อมูลเรนเจอร์ทั้งหมดไม่สำเร็จ",
+    "jp": "レンジャーの詳細データを読み込めませんでした。"
+  },
+  {
+    "key": "UI:site.ranger.unnamed",
+    "zh_TW": "未命名角色",
+    "en": "Unnamed Ranger",
+    "th": "เรนเจอร์ไม่มีชื่อ",
+    "jp": "名前のないレンジャー"
+  },
+  {
+    "key": "UI:site.enemy.unnamed",
+    "zh_TW": "未命名敵人",
+    "en": "Unnamed enemy",
+    "th": "ศัตรูไม่มีชื่อ",
+    "jp": "名前のない敵"
+  },
+  {
+    "key": "UI:site.animation.preview",
+    "zh_TW": "角色動畫預覽",
+    "en": "Ranger animation preview",
+    "th": "ตัวอย่างแอนิเมชันเรนเจอร์",
+    "jp": "レンジャーアニメーションのプレビュー"
+  },
+  {
+    "key": "UI:site.animation.target.slotHyper",
+    "zh_TW": "賭徒兔兔的拉霸機（超進化）",
+    "en": "Gambler Cony's slot machine (Hyper)",
+    "th": "ตู้สล็อตของโคนี่นักพนัน (ไฮเปอร์)",
+    "jp": "ギャンブラーコニーのスロットマシン（ハイパー）"
+  },
+  {
+    "key": "UI:site.animation.target.slotNine",
+    "zh_TW": "賭徒兔兔的拉霸機（九星）",
+    "en": "Gambler Cony's slot machine (9 Stars)",
+    "th": "ตู้สล็อตของโคนี่นักพนัน (9 ดาว)",
+    "jp": "ギャンブラーコニーのスロットマシン（星9）"
+  },
+  {
+    "key": "UI:site.animation.target.statue",
+    "zh_TW": "紫衣詹姆士的雕像",
+    "en": "Purple James's statue",
+    "th": "รูปปั้นเจมส์ชุดม่วง",
+    "jp": "紫服ジェームズの像"
+  },
+  {
+    "key": "UI:site.animation.target.ghostHyper",
+    "zh_TW": "冥界熊大的幽魂鬼怪（超進化）",
+    "en": "Underworld Brown's ghost (Hyper)",
+    "th": "วิญญาณของบราวน์แห่งยมโลก (ไฮเปอร์)",
+    "jp": "冥界ブラウンの幽霊（ハイパー）"
+  },
+  {
+    "key": "UI:site.animation.target.ghostNine",
+    "zh_TW": "冥界熊大的幽魂鬼怪（九星）",
+    "en": "Underworld Brown's ghost (9 Stars)",
+    "th": "วิญญาณของบราวน์แห่งยมโลก (9 ดาว)",
+    "jp": "冥界ブラウンの幽霊（星9）"
+  },
+  {
+    "key": "UI:site.history.noSnapshots",
+    "zh_TW": "尚未建立任何每日歷史快照。",
+    "en": "No daily history snapshots yet.",
+    "th": "ยังไม่มีข้อมูลประวัติรายวัน",
+    "jp": "日別の履歴データはまだありません。"
+  },
+  {
+    "key": "UI:site.history.empty",
+    "zh_TW": "尚無歷史資料",
+    "en": "No history data yet",
+    "th": "ยังไม่มีข้อมูลประวัติ",
+    "jp": "履歴データはまだありません"
+  },
+  {
+    "key": "UI:site.history.addRanger",
+    "zh_TW": "請加入至少一名角色",
+    "en": "Add at least one Ranger",
+    "th": "โปรดเพิ่มเรนเจอร์อย่างน้อยหนึ่งตัว",
+    "jp": "レンジャーを1体以上追加してください"
+  },
+  {
+    "key": "UI:site.password.mismatch",
+    "zh_TW": "兩次輸入的新密碼不一致。",
+    "en": "The new passwords do not match.",
+    "th": "รหัสผ่านใหม่ทั้งสองครั้งไม่ตรงกัน",
+    "jp": "新しいパスワードが一致しません。"
+  },
+  {
+    "key": "UI:site.password.same",
+    "zh_TW": "新密碼不得與目前密碼相同。",
+    "en": "Your new password must differ from your current password.",
+    "th": "รหัสผ่านใหม่ต้องไม่เหมือนรหัสผ่านปัจจุบัน",
+    "jp": "新しいパスワードは現在のものと異なる必要があります。"
+  },
+  {
+    "key": "UI:site.password.updating",
+    "zh_TW": "更新密碼中…",
+    "en": "Updating password…",
+    "th": "กำลังเปลี่ยนรหัสผ่าน…",
+    "jp": "パスワードを更新中…"
+  },
+  {
+    "key": "UI:site.password.updated",
+    "zh_TW": "密碼已更新。其他裝置的登入狀態已登出，本裝置仍保持登入。",
+    "en": "Password updated. Other devices have been signed out; this device stays signed in.",
+    "th": "เปลี่ยนรหัสผ่านแล้ว อุปกรณ์อื่นออกจากระบบแล้ว แต่อุปกรณ์นี้ยังอยู่ในระบบ",
+    "jp": "パスワードを更新しました。他の端末はログアウトされ、この端末はログイン状態を維持します。"
+  },
+  {
+    "key": "UI:site.password.failed",
+    "zh_TW": "密碼更新失敗。",
+    "en": "Unable to update password.",
+    "th": "เปลี่ยนรหัสผ่านไม่สำเร็จ",
+    "jp": "パスワードを更新できませんでした。"
+  },
+  {
+    "key": "UI:site.auth.superAdmin",
+    "zh_TW": "最大管理者",
+    "en": "Super administrator",
+    "th": "ผู้ดูแลสูงสุด",
+    "jp": "最高管理者"
+  },
+  {
+    "key": "UI:site.auth.pending",
+    "zh_TW": "等待審核",
+    "en": "Pending approval",
+    "th": "รอการอนุมัติ",
+    "jp": "承認待ち"
+  },
+  {
+    "key": "UI:site.auth.approved",
+    "zh_TW": "已核准",
+    "en": "Approved",
+    "th": "อนุมัติแล้ว",
+    "jp": "承認済み"
+  },
+  {
+    "key": "UI:site.auth.rejected",
+    "zh_TW": "已拒絕",
+    "en": "Rejected",
+    "th": "ปฏิเสธแล้ว",
+    "jp": "却下済み"
+  },
+  {
+    "key": "UI:site.auth.pendingMessage",
+    "zh_TW": "你的管理員申請正在等待最大管理者審核。",
+    "en": "Your admin request is awaiting approval from a super administrator.",
+    "th": "คำขอสิทธิ์ผู้ดูแลของคุณกำลังรอผู้ดูแลสูงสุดอนุมัติ",
+    "jp": "管理者申請は最高管理者の承認待ちです。"
+  },
+  {
+    "key": "UI:site.auth.rejectedMessage",
+    "zh_TW": "你的管理員申請已被拒絕，目前維持非管理員權限。",
+    "en": "Your admin request was declined. Your account retains standard access.",
+    "th": "คำขอสิทธิ์ผู้ดูแลถูกปฏิเสธ บัญชีของคุณยังมีสิทธิ์ทั่วไป",
+    "jp": "管理者申請は却下されました。一般ユーザーの権限が維持されます。"
+  },
+  {
+    "key": "UI:site.auth.account",
+    "zh_TW": "此帳號",
+    "en": "this account",
+    "th": "บัญชีนี้",
+    "jp": "このアカウント"
+  },
+  {
+    "key": "UI:site.auth.loggingIn",
+    "zh_TW": "登入中…",
+    "en": "Signing in…",
+    "th": "กำลังเข้าสู่ระบบ…",
+    "jp": "ログイン中…"
+  },
+  {
+    "key": "UI:site.auth.mismatch",
+    "zh_TW": "兩次輸入的密碼不一致。",
+    "en": "The passwords do not match.",
+    "th": "รหัสผ่านทั้งสองครั้งไม่ตรงกัน",
+    "jp": "パスワードが一致しません。"
+  },
+  {
+    "key": "UI:site.auth.registering",
+    "zh_TW": "建立帳號中…",
+    "en": "Creating account…",
+    "th": "กำลังสร้างบัญชี…",
+    "jp": "アカウントを作成中…"
+  },
+  {
+    "key": "UI:site.auth.registered",
+    "zh_TW": "註冊成功，管理員申請已送出。請等待最大管理者審核後再登入查看權限。",
+    "en": "Account created and admin request submitted. Sign in after a super administrator reviews your request.",
+    "th": "สมัครสำเร็จและส่งคำขอสิทธิ์ผู้ดูแลแล้ว โปรดรอผู้ดูแลสูงสุดตรวจสอบก่อนเข้าสู่ระบบเพื่อดูสิทธิ์",
+    "jp": "登録が完了し、管理者申請を送信しました。最高管理者の審査後にログインして権限を確認してください。"
+  },
+  {
+    "key": "UI:site.auth.accountFormat",
+    "zh_TW": "帳號限 3–32 字元，只能使用英文字母、數字、底線、句點與連字號。",
+    "en": "Accounts must be 3–32 characters: letters, numbers, underscores, periods or hyphens.",
+    "th": "ชื่อบัญชีต้องยาว 3–32 ตัวอักษร ใช้ได้เฉพาะอักษรอังกฤษ ตัวเลข ขีดล่าง จุด และขีดกลาง",
+    "jp": "アカウント名は3～32文字で、英字・数字・アンダースコア・ピリオド・ハイフンのみ使用できます。"
+  },
+  {
+    "key": "UI:site.auth.passwordLength",
+    "zh_TW": "密碼長度必須為 10–128 字元。",
+    "en": "Passwords must be 10–128 characters.",
+    "th": "รหัสผ่านต้องยาว 10–128 ตัวอักษร",
+    "jp": "パスワードは10～128文字にしてください。"
+  },
+  {
+    "key": "UI:site.auth.notLoggedIn",
+    "zh_TW": "尚未登入。",
+    "en": "You are not signed in.",
+    "th": "ยังไม่ได้เข้าสู่ระบบ",
+    "jp": "ログインしていません。"
+  },
+  {
+    "key": "UI:site.auth.adminRequired",
+    "zh_TW": "需要管理員權限。",
+    "en": "Administrator access is required.",
+    "th": "ต้องมีสิทธิ์ผู้ดูแล",
+    "jp": "管理者権限が必要です。"
+  },
+  {
+    "key": "UI:site.auth.superRequired",
+    "zh_TW": "需要最大管理者權限。",
+    "en": "Super administrator access is required.",
+    "th": "ต้องมีสิทธิ์ผู้ดูแลสูงสุด",
+    "jp": "最高管理者権限が必要です。"
+  },
+  {
+    "key": "UI:site.auth.noUser",
+    "zh_TW": "找不到使用者。",
+    "en": "User not found.",
+    "th": "ไม่พบผู้ใช้",
+    "jp": "ユーザーが見つかりません。"
+  },
+  {
+    "key": "UI:site.auth.noSuperEdit",
+    "zh_TW": "不能透過此 API 修改最大管理者。",
+    "en": "Super administrators cannot be modified through this API.",
+    "th": "ไม่สามารถแก้ไขผู้ดูแลสูงสุดผ่าน API นี้",
+    "jp": "このAPIでは最高管理者を変更できません。"
+  },
+  {
+    "key": "UI:site.auth.exists",
+    "zh_TW": "此帳號已存在。",
+    "en": "This account already exists.",
+    "th": "บัญชีนี้มีอยู่แล้ว",
+    "jp": "このアカウントは既に存在します。"
+  },
+  {
+    "key": "UI:site.auth.credentials",
+    "zh_TW": "帳號或密碼錯誤。",
+    "en": "Incorrect account or password.",
+    "th": "ชื่อบัญชีหรือรหัสผ่านไม่ถูกต้อง",
+    "jp": "アカウント名またはパスワードが正しくありません。"
+  },
+  {
+    "key": "UI:site.auth.notAdmin",
+    "zh_TW": "此帳號目前不是管理員。",
+    "en": "This account is not currently an administrator.",
+    "th": "บัญชีนี้ไม่ได้เป็นผู้ดูแล",
+    "jp": "このアカウントは現在管理者ではありません。"
+  },
+  {
+    "key": "UI:site.traffic.noSource",
+    "zh_TW": "尚未設定 GA4 資料來源",
+    "en": "No GA4 data source configured",
+    "th": "ยังไม่ได้ตั้งค่าแหล่งข้อมูล GA4",
+    "jp": "GA4のデータソースが設定されていません"
+  },
+  {
+    "key": "UI:site.traffic.noViews",
+    "zh_TW": "這個日期範圍尚無每日瀏覽資料",
+    "en": "No daily view data for this date range",
+    "th": "ไม่มีข้อมูลยอดเข้าชมรายวันในช่วงวันที่นี้",
+    "jp": "この期間の日別閲覧データはありません"
+  },
+  {
+    "key": "UI:site.traffic.noSources",
+    "zh_TW": "這個日期範圍尚無流量來源資料",
+    "en": "No traffic source data for this date range",
+    "th": "ไม่มีข้อมูลแหล่งที่มาของการเข้าชมในช่วงวันที่นี้",
+    "jp": "この期間の流入元データはありません"
+  },
+  {
+    "key": "UI:site.traffic.other",
+    "zh_TW": "其他",
+    "en": "Other",
+    "th": "อื่น ๆ",
+    "jp": "その他"
+  },
+  {
+    "key": "UI:site.traffic.cacheRead",
+    "zh_TW": "流量快取無法讀取",
+    "en": "Unable to read cached traffic data",
+    "th": "อ่านข้อมูลการเข้าชมที่เก็บไว้ไม่สำเร็จ",
+    "jp": "閲覧データのキャッシュを読み込めません"
+  },
+  {
+    "key": "UI:site.traffic.cacheInvalid",
+    "zh_TW": "流量快取內容無效",
+    "en": "Invalid cached traffic data",
+    "th": "ข้อมูลการเข้าชมที่เก็บไว้ไม่ถูกต้อง",
+    "jp": "閲覧データのキャッシュが無効です"
+  },
+  {
+    "key": "UI:copy.traffic.since.launch",
+    "zh_TW": "發布至今",
+    "en": "Since Launch",
+    "th": "ตั้งแต่เปิดตัวจนถึงปัจจุบัน",
+    "jp": "公開開始から現在まで"
+  },
+  {
+    "key": "UI:site.traffic.days",
+    "zh_TW": "只支援 7、30、90 天或發布至今",
+    "en": "Only 7, 30, 90 days or since launch are supported",
+    "th": "รองรับเฉพาะ 7, 30, 90 วัน หรือตั้งแต่เปิดตัว",
+    "jp": "7日・30日・90日または公開開始から現在までに対応しています"
+  },
+  {
+    "key": "UI:site.resources.invalid",
+    "zh_TW": "資源更新紀錄格式錯誤。",
+    "en": "Invalid resource update log format.",
+    "th": "รูปแบบบันทึกการอัปเดตทรัพยากรไม่ถูกต้อง",
+    "jp": "リソース更新履歴の形式が正しくありません。"
+  },
+  {
+    "key": "UI:site.pvp.noUsage",
+    "zh_TW": "角色使用率資料尚未產生或目前無法載入。",
+    "en": "Ranger usage data is not available yet or could not be loaded.",
+    "th": "ยังไม่มีข้อมูลอัตราการใช้งานเรนเจอร์ หรือโหลดไม่ได้ในขณะนี้",
+    "jp": "レンジャー使用率データがまだないか、現在読み込めません。"
+  },
+  {
+    "key": "UI:site.pvp.noTopUsage",
+    "zh_TW": "此前 N 名統計尚未產生，需等待下一次完整 PvP 資料更新。",
+    "en": "Statistics for this top-N selection are not available yet. Please wait for the next full PvP update.",
+    "th": "ยังไม่มีสถิติอันดับที่เลือก โปรดรอการอัปเดตข้อมูล PvP ทั้งหมดครั้งถัดไป",
+    "jp": "この上位人数の統計はまだありません。次回のPvPデータ全体更新をお待ちください。"
+  },
+  {
+    "key": "UI:site.pvp.noRank",
+    "zh_TW": "排行榜資料尚未產生，或目前無法載入。",
+    "en": "Leaderboard data is not available yet or could not be loaded.",
+    "th": "ยังไม่มีข้อมูลอันดับ หรือโหลดไม่ได้ในขณะนี้",
+    "jp": "ランキングデータがまだないか、現在読み込めません。"
+  },
+  {
+    "key": "UI:site.pvp.searching",
+    "zh_TW": "搜尋中…",
+    "en": "Searching…",
+    "th": "กำลังค้นหา…",
+    "jp": "検索中…"
+  },
+  {
+    "key": "UI:site.pvp.reading",
+    "zh_TW": "正在透過遊戲 API 讀取玩家目前隊伍…",
+    "en": "Loading the player's current teams from the game API…",
+    "th": "กำลังโหลดทีมปัจจุบันของผู้เล่นผ่าน API เกม…",
+    "jp": "ゲームAPIからプレイヤーの現在のチームを読み込み中…"
+  },
+  {
+    "key": "UI:site.pvp.updated",
+    "zh_TW": "隊伍資料已更新。",
+    "en": "Team data updated.",
+    "th": "อัปเดตข้อมูลทีมแล้ว",
+    "jp": "チームデータを更新しました。"
+  },
+  {
+    "key": "UI:site.guild.memberFailed",
+    "zh_TW": "公會成員資料載入失敗，請稍後重試。",
+    "en": "Unable to load guild members. Please try again later.",
+    "th": "โหลดข้อมูลสมาชิกกิลด์ไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+    "jp": "ギルドメンバーを読み込めませんでした。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:site.guild.outOfSync",
+    "zh_TW": "公會排名與成員資料尚未同步，為避免顯示其他公會的成員，暫不顯示名單。",
+    "en": "Guild rankings and member data are not in sync. The member list is temporarily hidden to avoid showing members of another guild.",
+    "th": "ข้อมูลอันดับกิลด์และสมาชิกยังไม่ตรงกัน จึงซ่อนรายชื่อชั่วคราวเพื่อไม่ให้แสดงสมาชิกของกิลด์อื่น",
+    "jp": "ギルド順位とメンバーデータが同期していないため、別のギルドのメンバーを表示しないよう一覧を一時的に非表示にしています。"
+  },
+  {
+    "key": "UI:site.guild.rankFailed",
+    "zh_TW": "公會排名資料尚未產生或目前無法載入。",
+    "en": "Guild ranking data is not available yet or could not be loaded.",
+    "th": "ยังไม่มีข้อมูลอันดับกิลด์ หรือโหลดไม่ได้ในขณะนี้",
+    "jp": "ギルドランキングデータがまだないか、現在読み込めません。"
+  },
+  {
+    "key": "UI:site.export.failed",
+    "zh_TW": "前 20 名角色圖片產生失敗，請重新整理後再試。",
+    "en": "Unable to create the top 20 Rangers image. Refresh and try again.",
+    "th": "สร้างภาพเรนเจอร์ 20 อันดับแรกไม่สำเร็จ โปรดโหลดหน้าใหม่แล้วลองอีกครั้ง",
+    "jp": "上位20体の画像を作成できませんでした。再読み込みして再試行してください。"
+  },
+  {
+    "key": "UI:site.export.pngFailed",
+    "zh_TW": "無法產生 PNG",
+    "en": "Unable to create PNG",
+    "th": "สร้าง PNG ไม่สำเร็จ",
+    "jp": "PNGを作成できません"
+  },
+  {
+    "key": "UI:site.nav.openMenu",
+    "zh_TW": "開啟選單",
+    "en": "Open menu",
+    "th": "เปิดเมนู",
+    "jp": "メニューを開く"
+  },
+  {
+    "key": "UI:site.nav.closeMenu",
+    "zh_TW": "關閉選單",
+    "en": "Close menu",
+    "th": "ปิดเมนู",
+    "jp": "メニューを閉じる"
+  },
+  {
+    "key": "UI:site.nav.main",
+    "zh_TW": "主要導覽",
+    "en": "Main navigation",
+    "th": "เมนูหลัก",
+    "jp": "メインナビゲーション"
+  },
+  {
+    "key": "UI:site.nav.features",
+    "zh_TW": "資料站功能導覽",
+    "en": "Database features",
+    "th": "เมนูฟังก์ชันฐานข้อมูล",
+    "jp": "データベース機能のナビゲーション"
+  },
+  {
+    "key": "UI:site.nav.links",
+    "zh_TW": "資料站主要連結",
+    "en": "Database links",
+    "th": "ลิงก์หลักของฐานข้อมูล",
+    "jp": "データベースの主要リンク"
+  },
+  {
+    "key": "UI:site.gear.filterStars",
+    "zh_TW": "篩選星數",
+    "en": "Filter by star grade",
+    "th": "กรองตามจำนวนดาว",
+    "jp": "星数で絞り込む"
+  },
+  {
+    "key": "UI:site.gear.filterType",
+    "zh_TW": "篩選類型",
+    "en": "Filter by type",
+    "th": "กรองตามประเภท",
+    "jp": "タイプで絞り込む"
+  },
+  {
+    "key": "UI:site.gear.filterElement",
+    "zh_TW": "篩選屬性",
+    "en": "Filter by element",
+    "th": "กรองตามธาตุ",
+    "jp": "属性で絞り込む"
+  },
+  {
+    "key": "UI:site.gear.relatedLoading",
+    "zh_TW": "展開後載入相關角色…",
+    "en": "Expand to load related Rangers…",
+    "th": "ขยายเพื่อโหลดเรนเจอร์ที่เกี่ยวข้อง…",
+    "jp": "展開すると関連レンジャーを読み込みます…"
+  },
+  {
+    "key": "UI:site.stage.towerSwitch",
+    "zh_TW": "無限之塔關卡切換",
+    "en": "Select an Infinite Tower floor",
+    "th": "เลือกชั้นหอคอยไร้สิ้นสุด",
+    "jp": "無限の塔の階を切り替える"
+  },
+  {
+    "key": "UI:site.stage.unnamedGimmick",
+    "zh_TW": "未命名機關",
+    "en": "Unnamed gimmick",
+    "th": "กลไกไม่มีชื่อ",
+    "jp": "名前のないギミック"
+  },
+  {
+    "key": "UI:site.stage.activeFirst",
+    "zh_TW": "主動機關首次發動",
+    "en": "Active gimmick initial delay",
+    "th": "เวลาเริ่มทำงานครั้งแรกของกลไกแอ็กทีฟ",
+    "jp": "アクティブギミックの初回発動"
+  },
+  {
+    "key": "UI:site.stage.activeCooldown",
+    "zh_TW": "主動機關冷卻時間",
+    "en": "Active gimmick cooldown",
+    "th": "คูลดาวน์กลไกแอ็กทีฟ",
+    "jp": "アクティブギミックのクールタイム"
+  },
+  {
+    "key": "UI:site.ranger.basic",
+    "zh_TW": "基本資料",
+    "en": "Basic information",
+    "th": "ข้อมูลพื้นฐาน",
+    "jp": "基本情報"
+  },
+  {
+    "key": "UI:site.ranger.talentCondition",
+    "zh_TW": "才能條件",
+    "en": "Talent condition",
+    "th": "เงื่อนไขพรสวรรค์",
+    "jp": "才能条件"
+  },
+  {
+    "key": "UI:site.ranger.talentEffect",
+    "zh_TW": "才能效果",
+    "en": "Talent effect",
+    "th": "เอฟเฟกต์พรสวรรค์",
+    "jp": "才能効果"
+  },
+  {
+    "key": "UI:site.ranger.splash",
+    "zh_TW": "降臨",
+    "en": "Advent",
+    "th": "จุติ",
+    "jp": "降臨"
+  },
+  {
+    "key": "UI:site.ranger.ultra",
+    "zh_TW": "終極進化",
+    "en": "Ultra Evolution",
+    "th": "วิวัฒนาการอัลตร้า",
+    "jp": "ウルトラ進化"
+  },
+  {
+    "key": "UI:site.dynamic.seconds",
+    "zh_TW": "%N1秒",
+    "en": "%N1 sec",
+    "th": "%N1 วินาที",
+    "jp": "%N1秒"
+  },
+  {
+    "key": "UI:site.dynamic.points",
+    "zh_TW": "%N1點",
+    "en": "%N1 pt",
+    "th": "%N1 หน่วย",
+    "jp": "%N1ポイント"
+  },
+  {
+    "key": "UI:site.dynamic.feathers",
+    "zh_TW": "%N1根",
+    "en": "%N1 feathers",
+    "th": "ขนนก %N1 อัน",
+    "jp": "羽根%N1枚"
+  },
+  {
+    "key": "UI:site.dynamic.attack",
+    "zh_TW": "攻擊力 %N1",
+    "en": "ATK %N1",
+    "th": "ATK %N1",
+    "jp": "攻撃力 %N1"
+  },
+  {
+    "key": "UI:site.dynamic.hp",
+    "zh_TW": "體力 %N1",
+    "en": "HP %N1",
+    "th": "HP %N1",
+    "jp": "HP %N1"
+  },
+  {
+    "key": "UI:site.dynamic.minerals",
+    "zh_TW": "礦物 %N1",
+    "en": "Minerals %N1",
+    "th": "แร่ %N1",
+    "jp": "ミネラル %N1"
+  },
+  {
+    "key": "UI:site.dynamic.levelProgress",
+    "zh_TW": "%N1等，共%N2等",
+    "en": "Level %N1 / %N2",
+    "th": "เลเวล %N1 / %N2",
+    "jp": "レベル%N1 / %N2"
+  },
+  {
+    "key": "UI:site.dynamic.awakened",
+    "zh_TW": "覺醒能力%N1",
+    "en": "Awakened ability %N1",
+    "th": "ความสามารถปลุกพลัง %N1",
+    "jp": "覚醒アビリティ%N1"
+  },
+  {
+    "key": "UI:site.dynamic.removeFiles",
+    "zh_TW": "刪除 %N1",
+    "en": "Deleted %N1",
+    "th": "ลบ %N1",
+    "jp": "削除 %N1"
+  },
+  {
+    "key": "UI:site.dynamic.historyUses",
+    "zh_TW": "使用次數：%N1",
+    "en": "Appearances: %N1",
+    "th": "จำนวนครั้งที่ลงสนาม: %N1",
+    "jp": "使用回数：%N1"
+  },
+  {
+    "key": "UI:site.dynamic.historyLimit",
+    "zh_TW": "最多同時比較 %N1 名角色。",
+    "en": "Compare up to %N1 Rangers at once.",
+    "th": "เปรียบเทียบเรนเจอร์ได้สูงสุด %N1 ตัวพร้อมกัน",
+    "jp": "同時に比較できるレンジャーは%N1体までです。"
+  },
+  {
+    "key": "UI:site.dynamic.searchCount",
+    "zh_TW": "找到 %N1 筆符合結果。",
+    "en": "Found %N1 matching results.",
+    "th": "พบผลลัพธ์ที่ตรงกัน %N1 รายการ",
+    "jp": "%N1件の結果が見つかりました。"
+  },
+  {
+    "key": "UI:site.dynamic.labyrinthRow",
+    "zh_TW": "迷宮第 %N1 行",
+    "en": "Labyrinth row %N1",
+    "th": "แถวที่ %N1 ของเขาวงกต",
+    "jp": "ラビリンス%N1行目"
+  },
+  {
+    "key": "UI:site.dynamic.missingFloor",
+    "zh_TW": "找不到第 %N1 層資料。",
+    "en": "No data found for floor %N1.",
+    "th": "ไม่พบข้อมูลชั้น %N1",
+    "jp": "%N1階のデータが見つかりません。"
+  },
+  {
+    "key": "UI:site.dynamic.missingHard",
+    "zh_TW": "找不到困難關卡第 %N1 關資料。",
+    "en": "No data found for Hard Stage %N1.",
+    "th": "ไม่พบข้อมูลด่านยาก %N1",
+    "jp": "ハードステージ%N1のデータが見つかりません。"
+  },
+  {
+    "key": "UI:site.dynamic.ultraAlias",
+    "zh_TW": "終極進化%N1星",
+    "en": "Ultra %N1 Stars",
+    "th": "อัลตร้า %N1 ดาว",
+    "jp": "ウルトラ進化・星%N1"
+  },
+  {
+    "key": "UI:site.title.ranger",
+    "zh_TW": "%N1｜角色詳細資料",
+    "en": "%N1｜Ranger Details",
+    "th": "%N1｜รายละเอียดเรนเจอร์",
+    "jp": "%N1｜レンジャー詳細"
+  },
+  {
+    "key": "UI:site.title.gear",
+    "zh_TW": "%N1｜裝備詳細資料",
+    "en": "%N1｜Equipment Details",
+    "th": "%N1｜รายละเอียดอุปกรณ์",
+    "jp": "%N1｜装備詳細"
+  },
+  {
+    "key": "UI:site.title.hard",
+    "zh_TW": "第%N1關｜困難關卡資訊",
+    "en": "Stage %N1｜Hard Stage Info",
+    "th": "ด่าน %N1｜ข้อมูลด่านยาก",
+    "jp": "ステージ%N1｜ハードステージ情報"
+  },
+  {
+    "key": "UI:site.title.extreme",
+    "zh_TW": "第%N1關｜極限關卡資訊",
+    "en": "Stage %N1｜Extreme Stage Info",
+    "th": "ด่าน %N1｜ข้อมูลด่านเอ็กซ์ตรีม",
+    "jp": "ステージ%N1｜エクストリームステージ情報"
+  },
+  {
+    "key": "UI:site.title.endless",
+    "zh_TW": "第%N1層｜無限之塔關卡資訊",
+    "en": "Floor %N1｜Infinite Tower Info",
+    "th": "ชั้น %N1｜ข้อมูลหอคอยไร้สิ้นสุด",
+    "jp": "%N1階｜無限の塔ステージ情報"
+  },
+  {
+    "key": "UI:site.title.labyrinth",
+    "zh_TW": "關卡%N1｜迷宮關卡資訊",
+    "en": "Stage %N1｜Labyrinth Stage Info",
+    "th": "ด่าน %N1｜ข้อมูลด่านเขาวงกต",
+    "jp": "ステージ%N1｜ラビリンス情報"
+  },
+  {
+    "key": "UI:site.admin.roleConfirm",
+    "zh_TW": "確定要將「%N1」的權限更改為「%N2」？ 變更後該帳號目前所有登入狀態會立即失效。",
+    "en": "Change permissions for “%N1” to “%N2”? All sessions for this account will end immediately.",
+    "th": "เปลี่ยนสิทธิ์ของ “%N1” เป็น “%N2” หรือไม่? บัญชีนี้จะออกจากระบบทุกอุปกรณ์ทันที",
+    "jp": "「%N1」の権限を「%N2」に変更しますか？このアカウントのすべてのログイン状態は直ちに無効になります。"
+  },
+  {
+    "key": "UI:site.admin.roleDone",
+    "zh_TW": "已將「%N1」權限更改為「%N2」。",
+    "en": "Permissions for “%N1” changed to “%N2”.",
+    "th": "เปลี่ยนสิทธิ์ของ “%N1” เป็น “%N2” แล้ว",
+    "jp": "「%N1」の権限を「%N2」に変更しました。"
+  },
+  {
+    "key": "UI:site.admin.resetConfirm",
+    "zh_TW": "確定要重置「%N1」的密碼？",
+    "en": "Reset the password for “%N1”?",
+    "th": "รีเซ็ตรหัสผ่านของ “%N1” หรือไม่?",
+    "jp": "「%N1」のパスワードをリセットしますか？"
+  },
+  {
+    "key": "UI:site.admin.resetFinal",
+    "zh_TW": "再次確認：為「%N1」產生新的臨時密碼？ 重置後該帳號目前所有登入狀態會立即失效。",
+    "en": "Confirm again: generate a new temporary password for “%N1”? All sessions for this account will end immediately.",
+    "th": "ยืนยันอีกครั้ง: สร้างรหัสผ่านชั่วคราวใหม่ให้ “%N1” หรือไม่? บัญชีนี้จะออกจากระบบทุกอุปกรณ์ทันที",
+    "jp": "再確認：「%N1」の新しい仮パスワードを生成しますか？このアカウントのすべてのログイン状態は直ちに無効になります。"
+  },
+  {
+    "key": "UI:site.admin.resetDone",
+    "zh_TW": "已為「%N1」產生臨時密碼：%N2。請以安全方式交給本人，首次登入須先更改密碼。",
+    "en": "Temporary password for “%N1”: %N2. Share it securely with the account owner. They must change it when signing in.",
+    "th": "รหัสผ่านชั่วคราวของ “%N1”: %N2 โปรดส่งให้เจ้าของบัญชีอย่างปลอดภัย และเปลี่ยนรหัสผ่านเมื่อเข้าสู่ระบบครั้งแรก",
+    "jp": "「%N1」の仮パスワード：%N2。本人に安全な方法で伝えてください。初回ログイン時に変更が必要です。"
+  },
+  {
+    "key": "UI:site.admin.deleteConfirm",
+    "zh_TW": "確定要刪除帳號「%N1」？",
+    "en": "Delete account “%N1”?",
+    "th": "ลบบัญชี “%N1” หรือไม่?",
+    "jp": "アカウント「%N1」を削除しますか？"
+  },
+  {
+    "key": "UI:site.admin.deleteFinal",
+    "zh_TW": "再次確認：永久刪除帳號「%N1」？ 此操作無法復原，該帳號所有登入狀態也會立即失效。",
+    "en": "Confirm again: permanently delete account “%N1”? This cannot be undone and all sessions will end immediately.",
+    "th": "ยืนยันอีกครั้ง: ลบบัญชี “%N1” ถาวรหรือไม่? กู้คืนไม่ได้และบัญชีนี้จะออกจากระบบทุกอุปกรณ์ทันที",
+    "jp": "再確認：アカウント「%N1」を完全に削除しますか？元に戻すことはできず、すべてのログイン状態が直ちに無効になります。"
+  },
+  {
+    "key": "UI:site.admin.deleteDone",
+    "zh_TW": "已刪除帳號「%N1」。",
+    "en": "Account “%N1” deleted.",
+    "th": "ลบบัญชี “%N1” แล้ว",
+    "jp": "アカウント「%N1」を削除しました。"
+  },
+  {
+    "key": "UI:site.admin.appliedAt",
+    "zh_TW": "申請時間：%N1",
+    "en": "Applied: %N1",
+    "th": "เวลาสมัคร: %N1",
+    "jp": "申請日時：%N1"
+  },
+  {
+    "key": "UI:site.common.readError",
+    "zh_TW": "無法讀取：%N1",
+    "en": "Unable to load: %N1",
+    "th": "โหลดไม่สำเร็จ: %N1",
+    "jp": "読み込めません：%N1"
+  },
+  {
+    "key": "UI:site.resources.readError",
+    "zh_TW": "無法讀取資源更新紀錄：%N1",
+    "en": "Unable to read resource update log: %N1",
+    "th": "อ่านบันทึกการอัปเดตทรัพยากรไม่สำเร็จ: %N1",
+    "jp": "リソース更新履歴を読み込めません：%N1"
+  },
+  {
+    "key": "UI:site.history.remove",
+    "zh_TW": "移除 %N1",
+    "en": "Remove %N1",
+    "th": "นำ %N1 ออก",
+    "jp": "%N1を削除"
+  },
+  {
+    "key": "UI:site.history.loadError",
+    "zh_TW": "無法載入歷史資料：%N1",
+    "en": "Unable to load history: %N1",
+    "th": "โหลดข้อมูลประวัติไม่สำเร็จ: %N1",
+    "jp": "履歴を読み込めません：%N1"
+  },
+  {
+    "key": "UI:site.ranger.missing",
+    "zh_TW": "找不到角色 ID：%N1",
+    "en": "Ranger ID not found: %N1",
+    "th": "ไม่พบ ID เรนเจอร์: %N1",
+    "jp": "レンジャーIDが見つかりません：%N1"
+  },
+  {
+    "key": "UI:site.ranger.missingData",
+    "zh_TW": "找不到角色資料：%N1",
+    "en": "Ranger data not found: %N1",
+    "th": "ไม่พบข้อมูลเรนเจอร์: %N1",
+    "jp": "レンジャーデータが見つかりません：%N1"
+  },
+  {
+    "key": "UI:site.gear.missing",
+    "zh_TW": "找不到裝備 ID：%N1",
+    "en": "Equipment ID not found: %N1",
+    "th": "ไม่พบ ID อุปกรณ์: %N1",
+    "jp": "装備IDが見つかりません：%N1"
+  },
+  {
+    "key": "UI:site.pvp.queryError",
+    "zh_TW": "玩家資料查詢失敗：%N1",
+    "en": "Unable to query player data: %N1",
+    "th": "ค้นหาข้อมูลผู้เล่นไม่สำเร็จ: %N1",
+    "jp": "プレイヤーデータの取得に失敗しました：%N1"
+  },
+  {
+    "key": "UI:site.pvp.viewTeam",
+    "zh_TW": "查看 %N1 的隊伍",
+    "en": "View %N1’s team",
+    "th": "ดูทีมของ %N1",
+    "jp": "%N1のチームを表示"
+  },
+  {
+    "key": "UI:site.pvp.viewBuild",
+    "zh_TW": "查看 %N1 的配裝、覺醒能力與才能解放狀態",
+    "en": "View %N1’s equipment, awakened abilities and talent status",
+    "th": "ดูอุปกรณ์ ความสามารถปลุกพลัง และสถานะพรสวรรค์ของ %N1",
+    "jp": "%N1の装備・覚醒アビリティ・才能解放状況を表示"
+  },
+  {
+    "key": "UI:site.pvp.gearPages",
+    "zh_TW": "%N1使用率分頁",
+    "en": "%N1 usage pages",
+    "th": "หน้าสถิติการใช้%N1",
+    "jp": "%N1使用率のページ切り替え"
+  },
+  {
+    "key": "UI:site.guild.noTier",
+    "zh_TW": "目前沒有%N1段位的公會資料。",
+    "en": "No guild data for the %N1 league.",
+    "th": "ไม่มีข้อมูลกิลด์ในลีก %N1",
+    "jp": "%N1リーグのギルドデータはありません。"
+  },
+  {
+    "key": "UI:site.guild.usageDescription",
+    "zh_TW": "%N1段位公會戰的進攻隊伍角色使用率",
+    "en": "Ranger usage in attacking teams for %N1 Guild Wars",
+    "th": "อัตราการใช้เรนเจอร์ในทีมบุกสงครามกิลด์ลีก %N1",
+    "jp": "%N1リーグのギルド戦攻撃チームにおけるレンジャー使用率"
+  },
+  {
+    "key": "UI:site.guild.usageError",
+    "zh_TW": "%N1公會戰角色使用率資料尚未產生或目前無法載入。",
+    "en": "%N1 Guild War usage data is not available yet or could not be loaded.",
+    "th": "ยังไม่มีข้อมูลอัตราการใช้เรนเจอร์สงครามกิลด์ %N1 หรือโหลดไม่ได้ในขณะนี้",
+    "jp": "%N1のギルド戦使用率データがまだないか、現在読み込めません。"
+  },
+  {
+    "key": "UI:site.stage.labyrinthMissing",
+    "zh_TW": "找不到迷宮關卡 %N1 的資料。",
+    "en": "No data found for Labyrinth Stage %N1.",
+    "th": "ไม่พบข้อมูลด่านเขาวงกต %N1",
+    "jp": "ラビリンスステージ%N1のデータが見つかりません。"
+  },
+  {
+    "key": "UI:site.ranking.title",
+    "zh_TW": "%N1排名",
+    "en": "%N1 ranking",
+    "th": "อันดับ%N1",
+    "jp": "%N1ランキング"
+  },
+  {
+    "key": "UI:site.ranger.allFilter",
+    "zh_TW": "全部%N1",
+    "en": "All %N1",
+    "th": "%N1ทั้งหมด",
+    "jp": "すべての%N1"
+  },
+  {
+    "key": "UI:site.gear.filterAll",
+    "zh_TW": "%N1: 全部",
+    "en": "%N1: All",
+    "th": "%N1: ทั้งหมด",
+    "jp": "%N1：すべて"
+  },
+  {
+    "key": "UI:site.equipment.pending",
+    "zh_TW": "裝備組合統計尚未產生，需等待下一次完整%N1資料更新。",
+    "en": "Equipment combination statistics are not available yet. Please wait for the next full %N1 update.",
+    "th": "ยังไม่มีสถิติชุดอุปกรณ์ โปรดรอการอัปเดตข้อมูล %N1 ทั้งหมดครั้งถัดไป",
+    "jp": "装備の組み合わせ統計はまだありません。次回の%N1データ全体更新をお待ちください。"
+  },
+  {
+    "key": "UI:site.history.samples",
+    "zh_TW": "有效樣本：%N1",
+    "en": "Valid samples: %N1",
+    "th": "จำนวนตัวอย่างที่ใช้ได้: %N1",
+    "jp": "有効サンプル数：%N1"
+  },
+  {
+    "key": "UI:site.gear.upgradeLabel",
+    "zh_TW": "%N1強化等級",
+    "en": "%N1 upgrade level",
+    "th": "ระดับอัปเกรด%N1",
+    "jp": "%N1の強化レベル"
+  },
+  {
+    "key": "UI:site.dynamic.secondRange",
+    "zh_TW": "%N1秒 ~ %N2秒",
+    "en": "%N1 ~ %N2 sec",
+    "th": "%N1 ~ %N2 วินาที",
+    "jp": "%N1 ~ %N2秒"
+  },
+  {
+    "key": "UI:site.dynamic.stageCoordinate",
+    "zh_TW": "關卡 %N1-%N2",
+    "en": "Stage %N1-%N2",
+    "th": "ด่าน %N1-%N2",
+    "jp": "ステージ%N1-%N2"
+  },
+  {
+    "key": "UI:site.evolution.title",
+    "zh_TW": "進化階段",
+    "en": "Evolution Stages",
+    "th": "ขั้นวิวัฒนาการ",
+    "jp": "進化段階"
+  },
+  {
+    "key": "UI:site.evolution.current",
+    "zh_TW": "目前角色",
+    "en": "Current Ranger",
+    "th": "เรนเจอร์ปัจจุบัน",
+    "jp": "現在のレンジャー"
+  },
+  {
+    "key": "UI:site.evolution.next",
+    "zh_TW": "可進化為",
+    "en": "Can evolve into",
+    "th": "สามารถวิวัฒนาการเป็น",
+    "jp": "進化先"
+  },
+  {
+    "key": "UI:site.evolution.none",
+    "zh_TW": "官方資料無其他進化階段。",
+    "en": "No other evolution stages in the official data.",
+    "th": "ข้อมูลทางการไม่มีขั้นวิวัฒนาการอื่น",
+    "jp": "公式データに他の進化段階はありません。"
+  },
+  {
+    "key": "UI:site.evolution.unavailable",
+    "zh_TW": "進化階段資料暫時無法載入。",
+    "en": "Evolution stages are temporarily unavailable.",
+    "th": "ไม่สามารถโหลดข้อมูลขั้นวิวัฒนาการได้ในขณะนี้",
+    "jp": "進化段階のデータを現在読み込めません。"
+  },
+  {
+    "key": "UI:site.ranger.partialFilters",
+    "zh_TW": "進階篩選資料載入失敗，請重新載入頁面。",
+    "en": "Advanced filters could not load. Please reload this page.",
+    "th": "ไม่สามารถโหลดตัวกรองขั้นสูงได้ โปรดโหลดหน้านี้ใหม่",
+    "jp": "詳細フィルターを読み込めませんでした。ページを再読み込みしてください。"
+  },
+  {
+    "key": "UI:site.ranger.selectedCount",
+    "zh_TW": "已選 %N1 項",
+    "en": "%N1 selected",
+    "th": "เลือกแล้ว %N1 รายการ",
+    "jp": "%N1件選択中"
+  },
+  {
+    "key": "UI:dynamic.ultra",
+    "zh_TW": "終極進化%N1星",
+    "en": "Ultra %N1 Stars",
+    "th": "อัลตร้า %N1 ดาว",
+    "jp": "ウルトラ進化・星%N1"
+  },
+  {
+    "key": "UI:site.auth.passwordChangeRequired",
+    "zh_TW": "請先更改重設後的臨時密碼。",
+    "en": "Please change your temporary password first.",
+    "th": "โปรดเปลี่ยนรหัสผ่านชั่วคราวก่อน",
+    "jp": "先に仮パスワードを変更してください。"
+  },
+  {
+    "key": "UI:site.auth.logoutFailed",
+    "zh_TW": "登出失敗，請確認網路後重試。",
+    "en": "Sign-out failed. Check your connection and try again.",
+    "th": "ออกจากระบบไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "jp": "ログアウトに失敗しました。接続を確認して再試行してください。"
+  },
+  {
+    "key": "UI:site.security.resourceUnavailable",
+    "zh_TW": "資源更新紀錄暫時無法讀取。",
+    "en": "Resource update records are temporarily unavailable.",
+    "th": "ไม่สามารถอ่านบันทึกการอัปเดตทรัพยากรได้ชั่วคราว",
+    "jp": "リソース更新履歴を一時的に読み取れません。"
+  },
+  {
+    "key": "UI:site.security.playerIndexUnavailable",
+    "zh_TW": "玩家索引暫時不可用。",
+    "en": "The player index is temporarily unavailable.",
+    "th": "ดัชนีผู้เล่นไม่พร้อมใช้งานชั่วคราว",
+    "jp": "プレイヤー索引を一時的に利用できません。"
+  },
+  {
+    "key": "UI:site.security.playerQueryUnavailable",
+    "zh_TW": "玩家資料查詢失敗，請稍後重試。",
+    "en": "Player lookup failed. Please try again later.",
+    "th": "ค้นหาข้อมูลผู้เล่นไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+    "jp": "プレイヤー情報を取得できませんでした。後ほど再試行してください。"
+  },
+  {
+    "key": "UI:site.security.serviceUnavailable",
+    "zh_TW": "服務暫時無法使用，請稍後重試。",
+    "en": "The service is temporarily unavailable. Please try again later.",
+    "th": "บริการไม่พร้อมใช้งานชั่วคราว โปรดลองอีกครั้งภายหลัง",
+    "jp": "サービスを一時的に利用できません。後ほど再試行してください。"
+  },
+  {
+    "key": "UI:site.security.invalidInput",
+    "zh_TW": "輸入格式不正確，請檢查後重試。",
+    "en": "Invalid input. Please check and try again.",
+    "th": "รูปแบบข้อมูลไม่ถูกต้อง โปรดตรวจสอบแล้วลองอีกครั้ง",
+    "jp": "入力形式が正しくありません。確認して再試行してください。"
+  },
+  {
+    "key": "UI:site.security.bodyTooLarge",
+    "zh_TW": "請求內容過大。",
+    "en": "The request is too large.",
+    "th": "ข้อมูลคำขอมีขนาดใหญ่เกินไป",
+    "jp": "リクエストが大きすぎます。"
+  },
+  {
+    "key": "UI:member.user",
+    "zh_TW": "個人頁面",
+    "en": "Personal Pages",
+    "jp": "個人ページ",
+    "th": "หน้าส่วนตัว"
+  },
+  {
+    "key": "UI:member.security",
+    "zh_TW": "隱私權與密碼",
+    "en": "Privacy and password",
+    "jp": "プライバシーとパスワード",
+    "th": "ความเป็นส่วนตัวและรหัสผ่าน"
+  },
+  {
+    "key": "UI:member.email",
+    "zh_TW": "Email",
+    "en": "Email",
+    "jp": "メールアドレス",
+    "th": "อีเมล"
+  },
+  {
+    "key": "UI:member.registerGuide",
+    "zh_TW": "完成 Email 驗證後啟用一般會員；管理員申請須另外提出。",
+    "en": "Verify your email to activate membership. Apply for administrator access separately.",
+    "jp": "メール認証で一般会員を有効にします。管理者申請は別途必要です。",
+    "th": "ยืนยันอีเมลเพื่อเปิดใช้บัญชีสมาชิก โดยต้องสมัครเป็นผู้ดูแลแยกต่างหาก"
+  },
+  {
+    "key": "UI:member.register",
+    "zh_TW": "註冊帳號",
+    "en": "Create account",
+    "jp": "アカウント登録",
+    "th": "สร้างบัญชี"
+  },
+  {
+    "key": "UI:member.forgot",
+    "zh_TW": "忘記密碼",
+    "en": "Forgot password",
+    "jp": "パスワードを忘れた場合",
+    "th": "ลืมรหัสผ่าน"
+  },
+  {
+    "key": "UI:member.continue2fa",
+    "zh_TW": "繼續兩步驟驗證",
+    "en": "Continue security verification",
+    "jp": "セキュリティ認証を続行",
+    "th": "ดำเนินการยืนยันความปลอดภัยต่อ"
+  },
+  {
+    "key": "UI:member.reauth",
+    "zh_TW": "驗證身分",
+    "en": "Verify Identity",
+    "jp": "本人確認",
+    "th": "ยืนยันตัวตน"
+  },
+  {
+    "key": "UI:member.currentPassword",
+    "zh_TW": "目前密碼",
+    "en": "Current password",
+    "jp": "現在のパスワード",
+    "th": "รหัสผ่านปัจจุบัน"
+  },
+  {
+    "key": "UI:member.code",
+    "zh_TW": "驗證碼或恢復碼",
+    "en": "Verification or recovery code",
+    "jp": "認証コードまたはリカバリーコード",
+    "th": "รหัสยืนยันหรือรหัสกู้คืน"
+  },
+  {
+    "key": "UI:member.confirm",
+    "zh_TW": "確認",
+    "en": "Confirm",
+    "jp": "確認",
+    "th": "ยืนยัน"
+  },
+  {
+    "key": "UI:member.login",
+    "zh_TW": "登入",
+    "en": "Sign in",
+    "jp": "ログイン",
+    "th": "เข้าสู่ระบบ"
+  },
+  {
+    "key": "UI:member.logout",
+    "zh_TW": "登出",
+    "en": "Sign out",
+    "jp": "ログアウト",
+    "th": "ออกจากระบบ"
+  },
+  {
+    "key": "UI:member.loginRequired",
+    "zh_TW": "請先登入並完成驗證。",
+    "en": "Sign in and complete verification.",
+    "jp": "ログインして認証を完了してください。",
+    "th": "กรุณาเข้าสู่ระบบและยืนยันให้เสร็จสิ้น"
+  },
+  {
+    "key": "UI:member.signedIn",
+    "zh_TW": "已登入。安全操作前請再次驗證身分。",
+    "en": "Signed in. Verify your identity before changing security settings.",
+    "jp": "ログイン済みです。設定変更の前に本人確認を行ってください。",
+    "th": "เข้าสู่ระบบแล้ว กรุณายืนยันตัวตนก่อนเปลี่ยนการตั้งค่าความปลอดภัย"
+  },
+  {
+    "key": "UI:member.twoFactor",
+    "zh_TW": "兩步驟驗證（2FA）",
+    "en": "Two-factor authentication (2FA)",
+    "jp": "二要素認証（2FA）",
+    "th": "การยืนยันตัวตนสองขั้นตอน (2FA)"
+  },
+  {
+    "key": "UI:member.enable",
+    "zh_TW": "啟用 2FA",
+    "en": "Enable 2FA",
+    "jp": "2FAを有効にする",
+    "th": "เปิดใช้ 2FA"
+  },
+  {
+    "key": "UI:member.disable",
+    "zh_TW": "解除兩步驟驗證（2FA）",
+    "en": "Disable Two-Factor Authentication",
+    "jp": "2段階認証（2FA）を解除",
+    "th": "ปิดการยืนยันตัวตนสองขั้นตอน (2FA)"
+  },
+  {
+    "key": "UI:member.regenerate",
+    "zh_TW": "重新產生恢復碼",
+    "en": "Generate new recovery codes",
+    "jp": "リカバリーコードを再生成",
+    "th": "สร้างรหัสกู้คืนใหม่"
+  },
+  {
+    "key": "UI:member.scan",
+    "zh_TW": "使用驗證器掃描，並輸入六位數驗證碼。",
+    "en": "Scan with an authenticator and enter the six-digit code.",
+    "jp": "認証アプリで読み取り、6桁のコードを入力してください。",
+    "th": "สแกนด้วยแอปยืนยันตัวตน แล้วป้อนรหัส 6 หลัก"
+  },
+  {
+    "key": "UI:member.verify",
+    "zh_TW": "驗證",
+    "en": "Verify",
+    "jp": "認証",
+    "th": "ยืนยัน"
+  },
+  {
+    "key": "UI:member.saveCodes",
+    "zh_TW": "恢復碼僅顯示一次，請離線妥善保存。重新整理後將無法再次查看。",
+    "en": "Recovery codes are shown once. Save them securely offline before leaving this page.",
+    "jp": "コードは一度だけ表示されます。ページを離れる前に安全な場所に保存してください。",
+    "th": "รหัสกู้คืนแสดงเพียงครั้งเดียว โปรดเก็บไว้ในที่ปลอดภัยก่อนออกจากหน้านี้"
+  },
+  {
+    "key": "UI:member.saved",
+    "zh_TW": "已保存並關閉",
+    "en": "Saved, close",
+    "jp": "保存して閉じる",
+    "th": "บันทึกแล้ว ปิด"
+  },
+  {
+    "key": "UI:member.google",
+    "zh_TW": "Google 帳號綁定",
+    "en": "Google account linking",
+    "jp": "Googleアカウント連携",
+    "th": "การเชื่อมโยงบัญชี Google"
+  },
+  {
+    "key": "UI:member.googleGuide",
+    "zh_TW": "綁定的 Google 信箱可用於密碼救援，不提供 Google 登入。",
+    "en": "Your linked Google email can receive password recovery emails. Login still uses your account and password.",
+    "jp": "連携したGoogleメールはパスワード復旧に使えます。ログインには従来のアカウント名とパスワードを使用します。",
+    "th": "อีเมล Google ที่เชื่อมโยงใช้รับอีเมลกู้รหัสผ่าน การเข้าสู่ระบบยังใช้ชื่อบัญชีและรหัสผ่าน"
+  },
+  {
+    "key": "UI:member.bind",
+    "zh_TW": "綁定／更換 Google 帳號",
+    "en": "Link or change Google account",
+    "jp": "Googleアカウントを連携・変更",
+    "th": "เชื่อมโยงหรือเปลี่ยนบัญชี Google"
+  },
+  {
+    "key": "UI:member.unbind",
+    "zh_TW": "解除綁定",
+    "en": "Unlink",
+    "jp": "連携解除",
+    "th": "ยกเลิกการเชื่อมโยง"
+  },
+  {
+    "key": "UI:member.apply",
+    "zh_TW": "提出管理員申請",
+    "en": "Apply for administrator access",
+    "jp": "管理者権限を申請",
+    "th": "สมัครเป็นผู้ดูแล"
+  },
+  {
+    "key": "UI:member.applied",
+    "zh_TW": "管理員申請已送出。",
+    "en": "Administrator application submitted.",
+    "jp": "管理者申請を送信しました。",
+    "th": "ส่งคำขอเป็นผู้ดูแลแล้ว"
+  },
+  {
+    "key": "UI:member.recovery",
+    "zh_TW": "帳號驗證與救援",
+    "en": "Account verification and recovery",
+    "jp": "アカウント認証と復旧",
+    "th": "การยืนยันและกู้คืนบัญชี"
+  },
+  {
+    "key": "UI:member.identifier",
+    "zh_TW": "帳號或已驗證的救援 Email",
+    "en": "Account or verified recovery email",
+    "jp": "アカウント名または確認済み復旧メール",
+    "th": "บัญชีหรืออีเมลกู้คืนที่ยืนยันแล้ว"
+  },
+  {
+    "key": "UI:member.sendLink",
+    "zh_TW": "寄送重設連結",
+    "en": "Send reset link",
+    "jp": "再設定リンクを送信",
+    "th": "ส่งลิงก์ตั้งรหัสผ่านใหม่"
+  },
+  {
+    "key": "UI:member.newPassword",
+    "zh_TW": "新密碼（10–128 字元）",
+    "en": "New password (10–128 characters)",
+    "jp": "新しいパスワード（10～128文字）",
+    "th": "รหัสผ่านใหม่ (10–128 ตัวอักษร)"
+  },
+  {
+    "key": "UI:member.confirmPassword",
+    "zh_TW": "確認新密碼",
+    "en": "Confirm new password",
+    "jp": "新しいパスワードを確認",
+    "th": "ยืนยันรหัสผ่านใหม่"
+  },
+  {
+    "key": "UI:member.reset",
+    "zh_TW": "重設密碼",
+    "en": "Reset password",
+    "jp": "パスワードを再設定",
+    "th": "ตั้งรหัสผ่านใหม่"
+  },
+  {
+    "key": "UI:member.verifyEmail",
+    "zh_TW": "驗證 Email",
+    "en": "Verify email",
+    "jp": "メールアドレスを確認",
+    "th": "ยืนยันอีเมล"
+  },
+  {
+    "key": "UI:member.resend",
+    "zh_TW": "重寄驗證信",
+    "en": "Resend verification email",
+    "jp": "確認メールを再送信",
+    "th": "ส่งอีเมลยืนยันอีกครั้ง"
+  },
+  {
+    "key": "UI:member.checkEmail",
+    "zh_TW": "若資料符合條件，將寄出限時驗證信，請查看信箱。",
+    "en": "If the details are eligible, a time-limited email will be sent. Check your inbox.",
+    "jp": "条件を満たす場合、有効期限付きメールを送信します。受信箱をご確認ください。",
+    "th": "หากข้อมูลตรงตามเงื่อนไข ระบบจะส่งอีเมลที่มีเวลาจำกัด โปรดตรวจสอบกล่องจดหมาย"
+  },
+  {
+    "key": "UI:member.resetDone",
+    "zh_TW": "密碼已重設，舊登入已撤銷；已啟用的 2FA 仍然有效。請重新登入。",
+    "en": "Password reset. Previous sessions were revoked; 2FA remains enabled. Sign in again.",
+    "jp": "パスワードを再設定し、既存のログインを無効にしました。2FAは維持されます。再度ログインしてください。",
+    "th": "ตั้งรหัสผ่านใหม่และยกเลิกเซสชันเดิมแล้ว โดยยังคงใช้ 2FA กรุณาเข้าสู่ระบบอีกครั้ง"
+  },
+  {
+    "key": "UI:member.verified",
+    "zh_TW": "Email 驗證完成，現在可以登入。",
+    "en": "Email verified. You can now sign in.",
+    "jp": "メール認証が完了しました。ログインできます。",
+    "th": "ยืนยันอีเมลแล้ว สามารถเข้าสู่ระบบได้"
+  },
+  {
+    "key": "UI:member.passwordMismatch",
+    "zh_TW": "兩次輸入的新密碼不一致。",
+    "en": "The passwords do not match.",
+    "jp": "パスワードが一致しません。",
+    "th": "รหัสผ่านไม่ตรงกัน"
+  },
+  {
+    "key": "UI:member.setupRequired",
+    "zh_TW": "最大管理員必須先設定 2FA。請再次驗證密碼，再啟用驗證器。",
+    "en": "Super administrators must set up 2FA. Verify your password again, then enroll an authenticator.",
+    "jp": "最高管理者は2FAの設定が必要です。パスワードを再確認して認証アプリを登録してください。",
+    "th": "ผู้ดูแลสูงสุดต้องตั้งค่า 2FA กรุณายืนยันรหัสผ่านอีกครั้งแล้วลงทะเบียนแอปยืนยันตัวตน"
+  },
+  {
+    "key": "UI:member.mfaRequired",
+    "zh_TW": "請輸入驗證碼完成登入。",
+    "en": "Enter your verification code to finish signing in.",
+    "jp": "認証コードを入力してログインを完了してください。",
+    "th": "ป้อนรหัสยืนยันเพื่อเข้าสู่ระบบให้เสร็จสิ้น"
+  },
+  {
+    "key": "UI:member.passwordRequired",
+    "zh_TW": "請先變更密碼以完成登入。",
+    "en": "Change your password to finish signing in.",
+    "jp": "ログインを完了するには、パスワードを変更してください。",
+    "th": "กรุณาเปลี่ยนรหัสผ่านเพื่อเข้าสู่ระบบให้เสร็จสิ้น"
+  },
+  {
+    "key": "UI:member.mandatory2fa",
+    "zh_TW": "最大管理員必須啟用 2FA，不能停用。",
+    "en": "Super administrators must use 2FA and cannot disable it.",
+    "jp": "最高管理者の2FAは必須で、無効にできません。",
+    "th": "ผู้ดูแลสูงสุดต้องใช้ 2FA และไม่สามารถปิดได้"
+  },
+  {
+    "key": "UI:member.enabled",
+    "zh_TW": "已啟用 2FA。",
+    "en": "2FA is enabled.",
+    "jp": "2FAは有効です。",
+    "th": "เปิดใช้ 2FA แล้ว"
+  },
+  {
+    "key": "UI:member.disabled",
+    "zh_TW": "尚未啟用 2FA。",
+    "en": "2FA is not enabled.",
+    "jp": "2FAは無効です。",
+    "th": "ยังไม่ได้เปิดใช้ 2FA"
+  },
+  {
+    "key": "UI:member.reauthDone",
+    "zh_TW": "身分驗證成功，請在 10 分鐘內完成安全操作。",
+    "en": "Identity verified. Complete security actions within 10 minutes.",
+    "jp": "本人確認が完了しました。10分以内に操作してください。",
+    "th": "ยืนยันตัวตนแล้ว โปรดดำเนินการด้านความปลอดภัยภายใน 10 นาที"
+  },
+  {
+    "key": "UI:member.reauthRequired",
+    "zh_TW": "身分驗證已失效，請重新確認目前密碼後再試。",
+    "en": "Verify your current password again before continuing.",
+    "jp": "現在のパスワードを再確認してください。",
+    "th": "โปรดยืนยันรหัสผ่านปัจจุบันอีกครั้งก่อนดำเนินการต่อ"
+  },
+  {
+    "key": "UI:member.badProof",
+    "zh_TW": "帳號、密碼或驗證碼不正確，請確認後重試。",
+    "en": "The account, password or verification code is incorrect.",
+    "jp": "アカウント名、パスワードまたは認証コードが正しくありません。",
+    "th": "บัญชี รหัสผ่าน หรือรหัสยืนยันไม่ถูกต้อง"
+  },
+  {
+    "key": "UI:member.alreadyEnabled",
+    "zh_TW": "此帳號已啟用 2FA。",
+    "en": "2FA is already enabled for this account.",
+    "jp": "このアカウントでは2FAが有効です。",
+    "th": "บัญชีนี้เปิดใช้ 2FA แล้ว"
+  },
+  {
+    "key": "UI:member.invalidEmail",
+    "zh_TW": "請輸入有效的 Email。",
+    "en": "Enter a valid email address.",
+    "jp": "有効なメールアドレスを入力してください。",
+    "th": "กรุณาป้อนอีเมลที่ถูกต้อง"
+  },
+  {
+    "key": "UI:member.invalidLink",
+    "zh_TW": "連結無效、已過期或已使用，請重新申請。",
+    "en": "The link is invalid, expired or already used. Request a new one.",
+    "jp": "リンクが無効、期限切れ、または使用済みです。再申請してください。",
+    "th": "ลิงก์ไม่ถูกต้อง หมดอายุ หรือใช้แล้ว กรุณาขอใหม่"
+  },
+  {
+    "key": "UI:member.unconfigured",
+    "zh_TW": "此功能尚未完成設定，目前安全停用。",
+    "en": "This feature is disabled until configuration is complete.",
+    "jp": "設定が完了するまで、この機能は無効です。",
+    "th": "ฟีเจอร์นี้ปิดอยู่จนกว่าจะตั้งค่าเสร็จ"
+  },
+  {
+    "key": "UI:member.unavailable",
+    "zh_TW": "服務暫時無法使用，請稍後重試。",
+    "en": "Service temporarily unavailable. Try again later.",
+    "jp": "一時的に利用できません。後でもう一度お試しください。",
+    "th": "บริการไม่พร้อมใช้งานชั่วคราว กรุณาลองอีกครั้งภายหลัง"
+  },
+  {
+    "key": "UI:member.rateLimited",
+    "zh_TW": "操作過於頻繁，請稍後再試。",
+    "en": "Too many requests. Try again later.",
+    "jp": "操作が多すぎます。後でもう一度お試しください。",
+    "th": "คำขอมากเกินไป กรุณาลองอีกครั้งภายหลัง"
+  },
+  {
+    "key": "UI:member.captchaFailed",
+    "zh_TW": "機器人驗證失敗，請重新驗證。",
+    "en": "CAPTCHA failed. Verify again.",
+    "jp": "ボット認証に失敗しました。再認証してください。",
+    "th": "การยืนยัน CAPTCHA ล้มเหลว กรุณายืนยันอีกครั้ง"
+  },
+  {
+    "key": "UI:member.adminRequired",
+    "zh_TW": "需要管理員權限。",
+    "en": "Administrator access required.",
+    "jp": "管理者権限が必要です。",
+    "th": "ต้องมีสิทธิ์ผู้ดูแล"
+  },
+  {
+    "key": "UI:member.playerQueryRequired",
+    "zh_TW": "你的帳號無法使用玩家隊伍查詢。",
+    "en": "Your account cannot use the player team search.",
+    "jp": "このアカウントではプレイヤーチーム検索を利用できません。",
+    "th": "บัญชีของคุณใช้การค้นหาทีมผู้เล่นไม่ได้"
+  },
+  {
+    "key": "UI:member.superRequired",
+    "zh_TW": "需要最大管理員權限。",
+    "en": "Super administrator access required.",
+    "jp": "最高管理者権限が必要です。",
+    "th": "ต้องมีสิทธิ์ผู้ดูแลสูงสุด"
+  },
+  {
+    "key": "UI:member.unbound",
+    "zh_TW": "尚未綁定 Google 帳號。",
+    "en": "No Google account is linked.",
+    "jp": "Googleアカウントは未連携です。",
+    "th": "ยังไม่ได้เชื่อมโยงบัญชี Google"
+  },
+  {
+    "key": "UI:member.bound",
+    "zh_TW": "Google 帳號已綁定，可使用此信箱進行密碼救援。",
+    "en": "Google account linked. This email can receive password recovery messages.",
+    "jp": "Googleアカウントを連携しました。このメールでパスワードを復旧できます。",
+    "th": "เชื่อมโยงบัญชี Google แล้ว ใช้อีเมลนี้กู้รหัสผ่านได้"
+  },
+  {
+    "key": "UI:member.googleFailed",
+    "zh_TW": "Google 綁定失敗或身分已被使用，請重新驗證後再試。",
+    "en": "Google linking failed or the identity is already in use. Verify again and retry.",
+    "jp": "連携に失敗したか、既に使用中のIDです。本人確認後、再試行してください。",
+    "th": "เชื่อมโยง Google ไม่สำเร็จหรือมีผู้ใช้ข้อมูลนี้แล้ว กรุณายืนยันตัวตนและลองใหม่"
+  },
+  {
+    "key": "UI:member.disableConfirm",
+    "zh_TW": "確定解除 2FA？所有裝置將登出。請輸入當次有效的驗證碼或未使用的恢復碼。",
+    "en": "Disable 2FA? All sessions will end. Enter a current authenticator code or unused recovery code.",
+    "jp": "2FAを解除しますか？すべての端末がログアウトされます。現在の認証コードか未使用のリカバリーコードを入力してください。",
+    "th": "ปิด 2FA? ทุกเซสชันจะสิ้นสุด โปรดกรอกรหัสปัจจุบันจากแอปหรือรหัสกู้คืนที่ยังไม่ใช้"
+  },
+  {
+    "key": "UI:member.unlinkConfirm",
+    "zh_TW": "確定解除 Google 綁定？你會失去這個密碼救援方式。請確認註冊信箱仍可收信。",
+    "en": "Unlink Google? You will lose this recovery method. Make sure you can access your verified registration email.",
+    "jp": "Google連携を解除しますか？この復旧方法が使えなくなります。登録メールが受信できることを確認してください。",
+    "th": "ยกเลิกการเชื่อมโยง Google? คุณจะเสียช่องทางกู้รหัสผ่านนี้ โปรดตรวจสอบว่ายังรับอีเมลที่ใช้สมัครได้"
+  },
+  {
+    "key": "UI:member.normalUser",
+    "zh_TW": "一般會員；可於隱私權與密碼頁面提出管理員申請。",
+    "en": "Member. Apply for administrator access on the Privacy and password page.",
+    "jp": "一般会員です。管理者申請はプライバシーとパスワードページから行えます。",
+    "th": "สมาชิกทั่วไป สามารถสมัครเป็นผู้ดูแลได้ที่หน้าความเป็นส่วนตัวและรหัสผ่าน"
+  },
+  {
+    "key": "UI:member.documentTitle",
+    "zh_TW": "帳號｜LINE Rangers Database",
+    "en": "Account | LINE Rangers Database",
+    "jp": "アカウント｜LINE Rangers Database",
+    "th": "บัญชี | LINE Rangers Database"
+  },
+  {
+    "key": "UI:member.actionTitle",
+    "zh_TW": "Rangerbook 帳號救援",
+    "en": "Rangerbook account recovery",
+    "jp": "Rangerbook アカウント復旧",
+    "th": "กู้คืนบัญชี Rangerbook"
+  },
+  {
+    "key": "UI:member.processing",
+    "zh_TW": "處理中，請稍候…",
+    "en": "Processing. Please wait…",
+    "jp": "処理中です。しばらくお待ちください…",
+    "th": "กำลังดำเนินการ กรุณารอสักครู่…"
+  },
+  {
+    "key": "UI:member.reauthValid",
+    "zh_TW": "身分已驗證，有效時間剩餘 %s。請直接繼續安全操作，無須重複確認。",
+    "en": "Identity verified for another %s. Continue with your security action; no need to verify again.",
+    "jp": "本人確認済みです。有効時間は残り %s です。再確認せずに次の操作へ進んでください。",
+    "th": "ยืนยันตัวตนแล้ว เหลือเวลา %s ดำเนินการด้านความปลอดภัยต่อได้โดยไม่ต้องยืนยันซ้ำ"
+  },
+  {
+    "key": "UI:member.retryCountdown",
+    "zh_TW": "請等待 %s 後再試。",
+    "en": "Try again in %s.",
+    "jp": "%s 後に再試行できます。",
+    "th": "ลองอีกครั้งใน %s"
+  },
+  {
+    "key": "UI:member.retryReady",
+    "zh_TW": "現在可以重試，請確認輸入內容後操作一次。",
+    "en": "You can try again now. Check your entries, then submit once.",
+    "jp": "再試行できます。入力を確認して一度だけ送信してください。",
+    "th": "ลองใหม่ได้แล้ว กรุณาตรวจสอบข้อมูลแล้วส่งเพียงครั้งเดียว"
+  },
+  {
+    "key": "UI:member.reauthNext",
+    "zh_TW": "輸入目前密碼並按確認，即可解鎖帳號安全設定 10 分鐘。",
+    "en": "Enter your current password to unlock security settings for 10 minutes.",
+    "jp": "現在のパスワードで本人確認すると、10分間セキュリティ設定を変更できます。",
+    "th": "กรอกรหัสผ่านปัจจุบันเพื่อปลดล็อกการตั้งค่าความปลอดภัยเป็นเวลา 10 นาที"
+  },
+  {
+    "key": "UI:member.loginComplete",
+    "zh_TW": "兩步驟驗證成功，已完成登入。",
+    "en": "Two-step verification passed. You are signed in.",
+    "jp": "2段階認証に成功し、ログインが完了しました。",
+    "th": "ยืนยันสองขั้นตอนสำเร็จ เข้าสู่ระบบแล้ว"
+  },
+  {
+    "key": "UI:member.factorEnabled",
+    "zh_TW": "2FA 已成功啟用。請保存下方只顯示一次的恢復碼。",
+    "en": "2FA is now enabled. Save the recovery codes below; they are shown only once.",
+    "jp": "2FAを有効にしました。下の復旧コードは一度だけ表示されるため、保存してください。",
+    "th": "เปิดใช้ 2FA แล้ว กรุณาบันทึกรหัสกู้คืนด้านล่างซึ่งจะแสดงเพียงครั้งเดียว"
+  },
+  {
+    "key": "UI:member.factorDisabled",
+    "zh_TW": "2FA 已停用，所有裝置已登出。請重新登入後繼續。",
+    "en": "2FA is disabled and all devices are signed out. Sign in again to continue.",
+    "jp": "2FAを無効にし、すべての端末をログアウトしました。再ログインしてください。",
+    "th": "ปิดใช้ 2FA และออกจากระบบทุกอุปกรณ์แล้ว กรุณาเข้าสู่ระบบอีกครั้ง"
+  },
+  {
+    "key": "UI:member.googleRedirect",
+    "zh_TW": "正在前往 Google 授權頁面。請選擇帳號並完成授權，返回本站後才會完成綁定。",
+    "en": "Opening Google authorization. Select an account and authorize; linking completes after you return here.",
+    "jp": "Googleの認証ページへ移動します。アカウントを選んで許可し、このサイトに戻ると連携が完了します。",
+    "th": "กำลังเปิดหน้าการอนุญาตของ Google เลือกบัญชีและอนุญาต การเชื่อมโยงจะเสร็จเมื่อกลับมายังเว็บไซต์นี้"
+  },
+  {
+    "key": "UI:member.googleUnlinked",
+    "zh_TW": "Google 帳號已解除綁定，此信箱不再用於密碼救援。",
+    "en": "Google account unlinked. This email is no longer a recovery destination.",
+    "jp": "Google連携を解除しました。このメールでの復旧はできなくなります。",
+    "th": "ยกเลิกการเชื่อมโยง Google แล้ว อีเมลนี้จะใช้กู้รหัสผ่านไม่ได้อีก"
+  },
+  {
+    "key": "UI:member.googleReady",
+    "zh_TW": "身分已驗證。下一步：點擊「綁定／更換 Google 帳號」，並在 Google 完成授權。",
+    "en": "Identity verified. Next, select “Link / change Google account” and complete authorization with Google.",
+    "jp": "本人確認済みです。次に「Googleアカウントを連携／変更」を選び、Googleで許可してください。",
+    "th": "ยืนยันตัวตนแล้ว ขั้นต่อไป กดเชื่อมโยงหรือเปลี่ยนบัญชี Google แล้วอนุญาตผ่าน Google"
+  },
+  {
+    "key": "UI:member.googleNext",
+    "zh_TW": "下一步：先在「再次驗證身分」確認目前密碼，再點擊下方按鈕前往 Google 授權。",
+    "en": "Next, confirm your current password under “Verify identity again”, then use the button below to authorize with Google.",
+    "jp": "まず「本人確認」で現在のパスワードを確認し、下のボタンからGoogleで許可してください。",
+    "th": "ขั้นต่อไป ยืนยันรหัสผ่านปัจจุบันในส่วนยืนยันตัวตนอีกครั้ง แล้วกดปุ่มด้านล่างเพื่ออนุญาตผ่าน Google"
+  },
+  {
+    "key": "UI:member.personalTeams",
+    "zh_TW": "個人遊戲隊伍",
+    "en": "My Game Teams",
+    "jp": "自分のゲームチーム",
+    "th": "ทีมเกมของฉัน"
+  },
+  {
+    "key": "UI:member.account",
+    "zh_TW": "帳號",
+    "en": "Account",
+    "jp": "アカウント名",
+    "th": "ชื่อบัญชี"
+  },
+  {
+    "key": "UI:member.password",
+    "zh_TW": "密碼",
+    "en": "Password",
+    "jp": "パスワード",
+    "th": "รหัสผ่าน"
+  },
+  {
+    "key": "UI:member.registerTitle",
+    "zh_TW": "註冊",
+    "en": "Register",
+    "jp": "新規登録",
+    "th": "สมัครสมาชิก"
+  },
+  {
+    "key": "UI:member.registerLink",
+    "zh_TW": "還沒有帳號？前往註冊",
+    "en": "No account? Register",
+    "jp": "アカウントをお持ちでない方はこちら",
+    "th": "ยังไม่มีบัญชี? สมัครสมาชิก"
+  },
+  {
+    "key": "UI:member.forgotTitle",
+    "zh_TW": "忘記密碼？",
+    "en": "Forgot Password?",
+    "jp": "パスワードをお忘れですか？",
+    "th": "ลืมรหัสผ่าน?"
+  },
+  {
+    "key": "UI:member.goLogin",
+    "zh_TW": "前往登入",
+    "en": "Go to Login",
+    "jp": "ログインへ",
+    "th": "ไปที่หน้าเข้าสู่ระบบ"
+  },
+  {
+    "key": "UI:member.home",
+    "zh_TW": "返回首頁",
+    "en": "Return Home",
+    "jp": "ホームへ",
+    "th": "กลับหน้าแรก"
+  },
+  {
+    "key": "UI:member.mailSent",
+    "zh_TW": "請檢查你的信箱",
+    "en": "Check Your Email",
+    "jp": "メールを確認してください",
+    "th": "โปรดตรวจสอบอีเมล"
+  },
+  {
+    "key": "UI:member.registrationSent",
+    "zh_TW": "若資料可用，驗證信已寄出。連結有效 15 分鐘，請檢查垃圾郵件，完成驗證後再登入。",
+    "en": "If the details are eligible, a verification email has been sent. The link lasts 15 minutes. Check spam, verify your email, then log in.",
+    "jp": "登録可能な情報の場合、確認メールを送信しました。リンクは15分間有効です。迷惑メールも確認し、認証後にログインしてください。",
+    "th": "หากข้อมูลใช้ได้ ระบบได้ส่งอีเมลยืนยันแล้ว ลิงก์มีอายุ 15 นาที โปรดตรวจสอบโฟลเดอร์สแปม ยืนยันอีเมลแล้วเข้าสู่ระบบ"
+  },
+  {
+    "key": "UI:member.passwordRules",
+    "zh_TW": "密碼長度須為 10–128 字元。",
+    "en": "Use a password of 10–128 characters.",
+    "jp": "パスワードは10～128文字で入力してください。",
+    "th": "ใช้รหัสผ่านความยาว 10–128 ตัวอักษร"
+  },
+  {
+    "key": "UI:member.totpCode",
+    "zh_TW": "六位數驗證碼",
+    "en": "Six-Digit Code",
+    "jp": "6桁の認証コード",
+    "th": "รหัสยืนยัน 6 หลัก"
+  },
+  {
+    "key": "UI:member.recoveryCode",
+    "zh_TW": "恢復碼",
+    "en": "Recovery Code",
+    "jp": "リカバリーコード",
+    "th": "รหัสกู้คืน"
+  },
+  {
+    "key": "UI:member.useRecovery",
+    "zh_TW": "使用恢復碼",
+    "en": "Use a Recovery Code",
+    "jp": "リカバリーコードを使う",
+    "th": "ใช้รหัสกู้คืน"
+  },
+  {
+    "key": "UI:member.useTotp",
+    "zh_TW": "使用驗證器驗證碼",
+    "en": "Use Authenticator Code",
+    "jp": "認証アプリのコードを使う",
+    "th": "ใช้รหัสจากแอปยืนยันตัวตน"
+  },
+  {
+    "key": "UI:member.securitySettings",
+    "zh_TW": "帳號安全設定",
+    "en": "Account Security Settings",
+    "jp": "アカウントのセキュリティ設定",
+    "th": "การตั้งค่าความปลอดภัยบัญชี"
+  },
+  {
+    "key": "UI:member.bindGoogle",
+    "zh_TW": "綁定 Google 帳號",
+    "en": "Link Google Account",
+    "jp": "Google アカウントを連携",
+    "th": "เชื่อมโยงบัญชี Google"
+  },
+  {
+    "key": "UI:member.replaceGoogle",
+    "zh_TW": "更換 Google 帳號",
+    "en": "Change Google Account",
+    "jp": "Google アカウントを変更",
+    "th": "เปลี่ยนบัญชี Google"
+  },
+  {
+    "key": "UI:member.unbindGoogle",
+    "zh_TW": "解除 Google 綁定",
+    "en": "Unlink Google Account",
+    "jp": "Google 連携を解除",
+    "th": "ยกเลิกการเชื่อมโยง Google"
+  },
+  {
+    "key": "UI:member.setupTitle",
+    "zh_TW": "設定兩步驟驗證（2FA）",
+    "en": "Set Up Two-Factor Authentication",
+    "jp": "2段階認証（2FA）の設定",
+    "th": "ตั้งค่าการยืนยันตัวตนสองขั้นตอน (2FA)"
+  },
+  {
+    "key": "UI:member.changePassword",
+    "zh_TW": "變更密碼",
+    "en": "Change Password",
+    "jp": "パスワードを変更",
+    "th": "เปลี่ยนรหัสผ่าน"
+  },
+  {
+    "key": "UI:member.passwordGuide",
+    "zh_TW": "仍須輸入目前密碼。變更後，其他裝置的登入狀態將失效，2FA 與 Google 綁定會保留。",
+    "en": "Enter your current password again. Other sessions will be revoked; 2FA and Google linking stay enabled.",
+    "jp": "現在のパスワードを再入力してください。変更後、他の端末はログアウトされます。2FAとGoogle連携は維持されます。",
+    "th": "กรอกรหัสผ่านปัจจุบันอีกครั้ง เซสชันอื่นจะถูกยกเลิก โดยยังคง 2FA และการเชื่อมโยง Google ไว้"
+  },
+  {
+    "key": "UI:member.passwordChanged",
+    "zh_TW": "密碼已更新。其他裝置已登出，本裝置保持登入；2FA 與 Google 綁定已保留。",
+    "en": "Password updated. Other sessions were revoked. This device remains signed in; 2FA and Google linking were preserved.",
+    "jp": "パスワードを変更しました。他の端末はログアウトされました。この端末のログイン、2FA、Google連携は維持されています。",
+    "th": "เปลี่ยนรหัสผ่านแล้ว เซสชันอื่นถูกยกเลิก อุปกรณ์นี้ยังเข้าสู่ระบบ และคง 2FA กับการเชื่อมโยง Google ไว้"
+  },
+  {
+    "key": "UI:member.recoveryCodes",
+    "zh_TW": "一次性恢復碼",
+    "en": "One-Time Recovery Codes",
+    "jp": "使い捨てリカバリーコード",
+    "th": "รหัสกู้คืนแบบใช้ครั้งเดียว"
+  },
+  {
+    "key": "UI:member.copyCodes",
+    "zh_TW": "複製恢復碼",
+    "en": "Copy Codes",
+    "jp": "コードをコピー",
+    "th": "คัดลอกรหัส"
+  },
+  {
+    "key": "UI:member.downloadCodes",
+    "zh_TW": "下載恢復碼",
+    "en": "Download Codes",
+    "jp": "コードをダウンロード",
+    "th": "ดาวน์โหลดรหัส"
+  },
+  {
+    "key": "UI:member.copied",
+    "zh_TW": "恢復碼已複製，請離線妥善保存。",
+    "en": "Codes copied. Store them safely offline.",
+    "jp": "コピーしました。オフラインで安全に保存してください。",
+    "th": "คัดลอกรหัสแล้ว โปรดเก็บไว้แบบออฟไลน์อย่างปลอดภัย"
+  },
+  {
+    "key": "UI:member.cancel",
+    "zh_TW": "取消",
+    "en": "Cancel",
+    "jp": "キャンセル",
+    "th": "ยกเลิก"
+  },
+  {
+    "key": "UI:member.setupStep1",
+    "zh_TW": "開啟 Google Authenticator 或相容的驗證器 App。",
+    "en": "Open Google Authenticator or a compatible authenticator app.",
+    "jp": "Google Authenticator または対応する認証アプリを開きます。",
+    "th": "เปิด Google Authenticator หรือแอปยืนยันตัวตนที่รองรับ"
+  },
+  {
+    "key": "UI:member.setupStep2",
+    "zh_TW": "新增帳號，選擇「掃描 QR Code」或手動輸入金鑰。",
+    "en": "Add an account and scan the QR code, or enter the key manually.",
+    "jp": "アカウントを追加し、QRコードを読み取るか、キーを手動で入力します。",
+    "th": "เพิ่มบัญชีแล้วสแกน QR Code หรือกรอกคีย์ด้วยตนเอง"
+  },
+  {
+    "key": "UI:member.setupStep3",
+    "zh_TW": "掃描下方圖碼，再輸入 App 顯示的六位數驗證碼。",
+    "en": "Scan the code below, then enter the six-digit code from your app.",
+    "jp": "下のQRコードを読み取り、アプリに表示された6桁のコードを入力します。",
+    "th": "สแกนโค้ดด้านล่าง แล้วกรอกรหัส 6 หลักที่แสดงในแอป"
+  },
+  {
+    "key": "UI:member.showSetup",
+    "zh_TW": "顯示設定圖碼",
+    "en": "Show Setup QR Code",
+    "jp": "設定用QRコードを表示",
+    "th": "แสดง QR Code สำหรับตั้งค่า"
+  },
+  {
+    "key": "UI:member.manualKey",
+    "zh_TW": "手動設定金鑰",
+    "en": "Manual Setup Key",
+    "jp": "手動設定キー",
+    "th": "คีย์สำหรับตั้งค่าด้วยตนเอง"
+  },
+  {
+    "key": "UI:member.backSecurity",
+    "zh_TW": "返回隱私權與密碼",
+    "en": "Back to Privacy & Security",
+    "jp": "セキュリティ設定へ戻る",
+    "th": "กลับไปที่ความเป็นส่วนตัวและความปลอดภัย"
+  },
+  {
+    "key": "UI:member.accountPrompt",
+    "zh_TW": "請輸入註冊時的帳號名稱",
+    "en": "Enter Your Registered Account Name",
+    "jp": "登録したアカウント名を入力",
+    "th": "กรอกชื่อบัญชีที่ใช้สมัคร"
+  },
+  {
+    "key": "UI:member.rescueSource",
+    "zh_TW": "收件來源",
+    "en": "Recovery Destination",
+    "jp": "送信先の種類",
+    "th": "ช่องทางรับอีเมลกู้คืน"
+  },
+  {
+    "key": "UI:member.registrationEmail",
+    "zh_TW": "註冊信箱",
+    "en": "Registration Email",
+    "jp": "登録メールアドレス",
+    "th": "อีเมลที่ใช้สมัคร"
+  },
+  {
+    "key": "UI:member.googleEmail",
+    "zh_TW": "已綁定的 Google 信箱",
+    "en": "Linked Google Email",
+    "jp": "連携済みGoogleメール",
+    "th": "อีเมล Google ที่เชื่อมโยงไว้"
+  },
+  {
+    "key": "UI:member.resetSent",
+    "zh_TW": "若帳號及所選救援方式有效，重設密碼信已寄出。連結有效 15 分鐘，請檢查垃圾郵件。寄件者：noreply@warmycat.com。",
+    "en": "If the account and selected recovery method are eligible, a reset email has been sent. The link lasts 15 minutes. Check spam. Sender: noreply@warmycat.com.",
+    "jp": "アカウントと選択した復旧方法が有効な場合、再設定メールを送信しました。リンクは15分間有効です。迷惑メールも確認してください。送信者：noreply@warmycat.com。",
+    "th": "หากบัญชีและวิธีกู้คืนที่เลือกใช้ได้ ระบบได้ส่งอีเมลรีเซ็ตรหัสผ่านแล้ว ลิงก์มีอายุ 15 นาที โปรดตรวจสอบสแปม ผู้ส่ง: noreply@warmycat.com"
+  },
+  {
+    "key": "UI:member.requestAgain",
+    "zh_TW": "重新申請",
+    "en": "Request a New Link",
+    "jp": "新しいリンクを申請",
+    "th": "ขอลิงก์ใหม่"
+  },
+  {
+    "key": "UI:member.resetSuccess",
+    "zh_TW": "密碼重設成功",
+    "en": "Password Reset Complete",
+    "jp": "パスワード再設定完了",
+    "th": "รีเซ็ตรหัสผ่านสำเร็จ"
+  },
+  {
+    "key": "UI:member.emailSuccess",
+    "zh_TW": "信箱驗證成功",
+    "en": "Email Verified",
+    "jp": "メール認証完了",
+    "th": "ยืนยันอีเมลสำเร็จ"
+  },
+  {
+    "key": "UI:member.proofExpired",
+    "zh_TW": "身分驗證已過期，請重新輸入目前密碼，再繼續安全操作。",
+    "en": "Identity verification expired. Enter your current password again to continue.",
+    "jp": "本人確認の有効期限が切れました。現在のパスワードを再入力してください。",
+    "th": "การยืนยันตัวตนหมดอายุ โปรดกรอกรหัสผ่านปัจจุบันอีกครั้งเพื่อดำเนินการต่อ"
+  },
+  {
+    "key": "UI:member.setupGuide",
+    "zh_TW": "請依照步驟完成驗證；只有驗證碼確認成功後，2FA 才會啟用。",
+    "en": "Follow the steps below. 2FA is enabled only after your code is confirmed.",
+    "jp": "手順に従ってください。コードの確認に成功するまで2FAは有効になりません。",
+    "th": "ทำตามขั้นตอนด้านล่าง 2FA จะเปิดใช้งานเมื่อยืนยันรหัสสำเร็จเท่านั้น"
+  },
+  {
+    "key": "UI:member.disabledLogin",
+    "zh_TW": "2FA 已解除，所有裝置已登出。請重新登入。",
+    "en": "2FA disabled and all sessions revoked. Please log in again.",
+    "jp": "2FAを解除し、すべての端末をログアウトしました。再度ログインしてください。",
+    "th": "ปิด 2FA และยกเลิกทุกเซสชันแล้ว โปรดเข้าสู่ระบบอีกครั้ง"
+  },
+  {
+    "key": "UI:member.googleConsent",
+    "zh_TW": "將前往 Google 官方授權頁選擇帳號。新綁定成功前會保留原綁定。",
+    "en": "Continue to Google to select an account. Any existing link stays until the new link succeeds.",
+    "jp": "Google公式画面でアカウントを選択します。新しい連携が成功するまで現在の連携を維持します。",
+    "th": "ไปที่หน้าอนุญาตของ Google เพื่อเลือกบัญชี การเชื่อมโยงเดิมจะคงอยู่จนกว่าการเชื่อมโยงใหม่จะสำเร็จ"
+  },
+  {
+    "key": "UI:member.codesConfirm",
+    "zh_TW": "重新產生後，舊恢復碼將全部失效。請輸入當次有效的驗證碼或未使用的恢復碼。",
+    "en": "All old recovery codes will be invalidated. Enter a current authenticator code or an unused recovery code.",
+    "jp": "古いリカバリーコードはすべて無効になります。現在の認証コードか未使用のリカバリーコードを入力してください。",
+    "th": "รหัสกู้คืนเดิมทั้งหมดจะใช้ไม่ได้ โปรดกรอกรหัสปัจจุบันจากแอปหรือรหัสกู้คืนที่ยังไม่ใช้"
+  },
+  {
+    "key": "UI:member.networkError",
+    "zh_TW": "無法連線，請檢查網路後重試。若剛才已送出，請先確認目前狀態。",
+    "en": "Connection failed. Check your network and try again. If you just submitted an action, check its status first.",
+    "jp": "接続できません。通信状況を確認して再試行してください。送信済みの場合は先に現在の状態を確認してください。",
+    "th": "เชื่อมต่อไม่สำเร็จ โปรดตรวจสอบเครือข่ายแล้วลองอีกครั้ง หากเพิ่งส่งคำขอ โปรดตรวจสอบสถานะก่อน"
+  },
+  {
+    "key": "UI:member.loggedOut",
+    "zh_TW": "已登出。",
+    "en": "Logged out.",
+    "jp": "ログアウトしました。",
+    "th": "ออกจากระบบแล้ว"
+  },
+  {
+    "key": "UI:member.logoutFailed",
+    "zh_TW": "登出失敗，請檢查網路後重試。",
+    "en": "Logout failed. Check your network and try again.",
+    "jp": "ログアウトに失敗しました。通信状況を確認して再試行してください。",
+    "th": "ออกจากระบบไม่สำเร็จ โปรดตรวจสอบเครือข่ายแล้วลองอีกครั้ง"
+  },
+  {
+    "key": "UI:member.invalidInput",
+    "zh_TW": "資料格式不正確，請檢查欄位後重試。",
+    "en": "Invalid input. Check the fields and try again.",
+    "jp": "入力形式が正しくありません。各項目を確認してください。",
+    "th": "รูปแบบข้อมูลไม่ถูกต้อง โปรดตรวจสอบช่องกรอกแล้วลองอีกครั้ง"
+  },
+  {
+    "key": "UI:member.resendReset",
+    "zh_TW": "重新寄送",
+    "en": "Resend",
+    "jp": "再送信",
+    "th": "ส่งอีกครั้ง"
+  },
+  {
+    "key": "UI:member.cancelSetup",
+    "zh_TW": "取消設定",
+    "en": "Cancel Setup",
+    "jp": "設定をキャンセル",
+    "th": "ยกเลิกการตั้งค่า"
+  },
+  {
+    "key": "UI:member.loginIntro",
+    "zh_TW": "登入帳號",
+    "en": "Sign in to your account.",
+    "jp": "アカウントにログイン",
+    "th": "เข้าสู่ระบบบัญชีของคุณ"
+  },
+  {
+    "key": "UI:member.registerIntro",
+    "zh_TW": "註冊帳號",
+    "en": "Create an account.",
+    "jp": "アカウントを登録",
+    "th": "สร้างบัญชี"
+  },
+  {
+    "key": "UI:member.securityIntro",
+    "zh_TW": "設定兩步驟驗證、帳號綁定及更改密碼",
+    "en": "Manage two-factor authentication, account linking and your password.",
+    "jp": "2段階認証・アカウント連携・パスワードを設定",
+    "th": "ตั้งค่าการยืนยันสองขั้นตอน การเชื่อมโยงบัญชี และรหัสผ่าน"
+  },
+  {
+    "key": "UI:member.forgotIntro",
+    "zh_TW": "請根據步驟重新設定您的密碼",
+    "en": "Follow the steps to reset your password.",
+    "jp": "手順に従ってパスワードを再設定してください。",
+    "th": "ทำตามขั้นตอนเพื่อตั้งรหัสผ่านใหม่"
+  },
+  {
+    "key": "UI:member.resetIntro",
+    "zh_TW": "請設定新的密碼並確認",
+    "en": "Set and confirm your new password.",
+    "jp": "新しいパスワードを入力して確認してください。",
+    "th": "ตั้งและยืนยันรหัสผ่านใหม่"
+  },
+  {
+    "key": "UI:member.resetSuccessIntro",
+    "zh_TW": "密碼已重設，請使用新密碼登入",
+    "en": "Your password has been reset. Sign in with your new password.",
+    "jp": "パスワードを再設定しました。新しいパスワードでログインしてください。",
+    "th": "ตั้งรหัสผ่านใหม่แล้ว โปรดเข้าสู่ระบบด้วยรหัสผ่านใหม่"
+  },
+  {
+    "key": "UI:member.emailSuccessIntro",
+    "zh_TW": "信箱驗證成功，請前往登入",
+    "en": "Email verified. You can now sign in.",
+    "jp": "メールアドレスを確認しました。ログインしてください。",
+    "th": "ยืนยันอีเมลแล้ว คุณสามารถเข้าสู่ระบบได้"
+  },
+  {
+    "key": "UI:member.verifyEmailIntro",
+    "zh_TW": "請驗證信箱以啟用帳號",
+    "en": "Verify your email to activate your account.",
+    "jp": "メールアドレスを確認してアカウントを有効にしてください。",
+    "th": "ยืนยันอีเมลเพื่อเปิดใช้งานบัญชี"
+  },
+  {
+    "key": "UI:member.noAccount",
+    "zh_TW": "還沒有帳號？",
+    "en": "No account yet?",
+    "jp": "アカウントをお持ちでない方",
+    "th": "ยังไม่มีบัญชี?"
+  },
+  {
+    "key": "UI:member.factorConfigured",
+    "zh_TW": "兩步驟驗證已設定",
+    "en": "Two-factor authentication is configured.",
+    "jp": "2段階認証を設定済みです。",
+    "th": "ตั้งค่าการยืนยันสองขั้นตอนแล้ว"
+  },
+  {
+    "key": "UI:member.personalTitle",
+    "zh_TW": "個人隊伍",
+    "en": "Personal Teams",
+    "jp": "マイチーム",
+    "th": "ทีมส่วนตัว"
+  },
+  {
+    "key": "UI:member.personalIntro",
+    "zh_TW": "檢視並分析你的遊戲隊伍",
+    "en": "View and analyze your game teams.",
+    "jp": "ゲームのチームを表示・分析",
+    "th": "ดูและวิเคราะห์ทีมในเกมของคุณ"
+  },
+  {
+    "key": "UI:member.teamSearchGuide",
+    "zh_TW": "尚未綁定，請以遊戲暱稱或遊戲 ID 搜尋你的帳號",
+    "en": "Not linked yet. Search for your account by nickname or game ID.",
+    "th": "ยังไม่ได้เชื่อมบัญชี ค้นหาบัญชีของคุณด้วยชื่อเล่นหรือ ID เกม",
+    "jp": "未連携です。プレイヤー名またはゲームIDで自分のアカウントを検索してください。"
+  },
+  {
+    "key": "UI:member.teamMedalGuide",
+    "zh_TW": "請輸入你目前持有的公會獎牌數量（步驟1/2）",
+    "en": "Enter your current guild medal count (step 1/2).",
+    "jp": "現在のギルドメダル数を入力してください（手順1/2）。",
+    "th": "กรอกจำนวนเหรียญกิลด์ที่มีอยู่ในปัจจุบัน (ขั้นตอน 1/2)"
+  },
+  {
+    "key": "UI:member.teamCandidates",
+    "zh_TW": "候選名單",
+    "en": "Matching Players",
+    "jp": "候補プレイヤー",
+    "th": "รายชื่อผู้เล่นที่พบ"
+  },
+  {
+    "key": "UI:member.teamChooseAgain",
+    "zh_TW": "重新選擇遊戲帳號",
+    "en": "Choose another game account",
+    "jp": "ゲームアカウントを選び直す",
+    "th": "เลือกบัญชีเกมอีกครั้ง"
+  },
+  {
+    "key": "UI:member.teamChallengeInstruction",
+    "zh_TW": "請將「第 %N1 隊／%N2 隊」的「第 %N3 隻 Ranger」跟「第 %N4 隻 Ranger」對調（步驟2/2）",
+    "en": "In team %N1, squad %N2, swap Rangers in positions %N3 and %N4 (step 2/2).",
+    "jp": "第%N1チームの%N2部隊で、%N3番目と%N4番目のRangerを入れ替えてください（手順2/2）。",
+    "th": "ในทีม %N1 ชุด %N2 ให้สลับ Ranger ตำแหน่ง %N3 กับ %N4 (ขั้นตอน 2/2)"
+  },
+  {
+    "key": "UI:member.search",
+    "zh_TW": "搜尋",
+    "en": "Search",
+    "jp": "検索",
+    "th": "ค้นหา"
+  },
+  {
+    "key": "UI:member.gameAccountSettings",
+    "zh_TW": "遊戲帳號資料設定",
+    "en": "Game account settings",
+    "jp": "ゲームアカウント設定",
+    "th": "การตั้งค่าบัญชีเกม"
+  },
+  {
+    "key": "UI:member.yourTeams",
+    "zh_TW": "你的隊伍",
+    "en": "Your teams",
+    "jp": "あなたのチーム",
+    "th": "ทีมของคุณ"
+  },
+  {
+    "key": "UI:member.cancelLogin",
+    "zh_TW": "取消並使用其他帳號",
+    "en": "Cancel and use another account",
+    "jp": "キャンセルして別のアカウントを使用",
+    "th": "ยกเลิกและใช้บัญชีอื่น"
+  },
+  {
+    "key": "UI:member.loginExpired",
+    "zh_TW": "登入驗證已逾時，請重新登入。",
+    "en": "The login verification expired. Please sign in again.",
+    "jp": "ログイン認証の有効期限が切れました。もう一度ログインしてください。",
+    "th": "การยืนยันเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง"
+  },
+  {
+    "key": "UI:member.mailPaused",
+    "zh_TW": "測試寄信目前暫停，請聯絡站長確認寄信期限與額度。",
+    "en": "Test email delivery is paused. Contact the site owner to check the approved time window and budget.",
+    "jp": "テストメールの送信は現在停止中です。送信期間と上限についてサイト管理者にご確認ください。",
+    "th": "การส่งอีเมลทดสอบหยุดชั่วคราว โปรดติดต่อผู้ดูแลเว็บไซต์เพื่อตรวจสอบระยะเวลาและโควตาที่อนุมัติ"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.1",
+    "zh_TW": "【重要】新增會員系統，現在可以註冊會員帳號，使用更多個人化功能（Beta）",
+    "en": "【Important】Added a membership system. You can now register an account to use more personalized features (Beta).",
+    "th": "【สำคัญ】เพิ่มระบบสมาชิก สามารถสมัครบัญชีสมาชิกเพื่อใช้ฟีเจอร์ส่วนบุคคลเพิ่มเติมได้แล้ว (Beta)",
+    "jp": "【重要】会員システムを追加しました。会員登録して、より多くの個人向け機能を利用できるようになりました（ベータ版）。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.2",
+    "zh_TW": "【重要】會員現在可以透過遊戲內驗證綁定自己的 LINE Rangers 帳號，查看個人隊伍、裝備及隊伍分析資訊（Beta）",
+    "en": "【Important】Members can now link their LINE Rangers accounts through in-game verification to view their teams, equipment, and team analysis (Beta).",
+    "th": "【สำคัญ】สมาชิกสามารถยืนยันตัวตนภายในเกมเพื่อเชื่อมบัญชี LINE Rangers และดูทีม อุปกรณ์ และผลการวิเคราะห์ทีมของตนเองได้แล้ว (Beta)",
+    "jp": "【重要】ゲーム内認証でLINE Rangersアカウントを連携し、自分のチーム・装備・チーム分析を確認できるようになりました（ベータ版）。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.3",
+    "zh_TW": "改善全站資料載入效率，大幅縮短 Ranger 列表及詳細資料頁面的等待時間",
+    "en": "Improved site-wide data loading performance, greatly reducing wait times for Ranger lists and detail pages.",
+    "th": "ปรับปรุงความเร็วในการโหลดข้อมูลทั่วทั้งเว็บไซต์ ลดเวลารอในหน้ารายการ Ranger และหน้ารายละเอียดลงอย่างมาก",
+    "jp": "サイト全体のデータ読み込みを高速化し、レンジャー一覧と詳細ページの待ち時間を大幅に短縮しました。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.4",
+    "zh_TW": "修復 Ranger 才能條件與效果篩選無法正常使用的問題",
+    "en": "Fixed an issue where Ranger talent condition and effect filters did not work correctly.",
+    "th": "แก้ไขปัญหาตัวกรองเงื่อนไขและเอฟเฟกต์ความสามารถพิเศษของ Ranger ที่ทำงานผิดปกติ",
+    "jp": "レンジャーの才能の条件・効果フィルターが正常に機能しない問題を修正しました。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.5",
+    "zh_TW": "更新 Ranger 進階篩選器，星級、類型及屬性現在可以同時勾選多個條件",
+    "en": "Updated advanced Ranger filters so you can select multiple star ratings, types, and elements at the same time.",
+    "th": "ปรับปรุงตัวกรองขั้นสูงของ Ranger ให้เลือกดาว ประเภท และธาตุได้หลายตัวเลือกพร้อมกัน",
+    "jp": "レンジャーの詳細フィルターを更新し、星数・タイプ・属性をそれぞれ複数選択できるようにしました。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.6",
+    "zh_TW": "Ranger 詳細資料頁面新增「進化階段」，現在可以查看角色的不同進化形態並切換至對應角色",
+    "en": "Added Evolution Stages to Ranger detail pages so you can view and switch between different evolution forms.",
+    "th": "เพิ่มส่วนขั้นวิวัฒนาการในหน้ารายละเอียด Ranger เพื่อดูร่างวิวัฒนาการต่าง ๆ และสลับไปยังร่างที่ต้องการ",
+    "jp": "レンジャー詳細ページに「進化段階」を追加し、各進化形態の確認と切り替えができるようにしました。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.7",
+    "zh_TW": "新增 PWA 支援，現在可以將資料站安裝至手機或電腦，像一般應用程式一樣使用",
+    "en": "Added PWA support. You can now install the site on a phone or computer and use it like an app.",
+    "th": "เพิ่มการรองรับ PWA สามารถติดตั้งเว็บไซต์บนมือถือหรือคอมพิวเตอร์เพื่อใช้งานเหมือนแอปได้แล้ว",
+    "jp": "PWAに対応し、スマートフォンやパソコンにサイトをインストールしてアプリのように使えるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.8",
+    "zh_TW": "首頁新增「大家都在找…」，可以查看最近 7 天最多人瀏覽的三個資料頁面",
+    "en": "Added “Popular Right Now…” to the home page, showing the three most-viewed data pages over the past seven days.",
+    "th": "เพิ่มส่วน “กำลังเป็นที่นิยม…” บนหน้าแรก แสดงหน้าข้อมูลที่มีผู้เข้าชมมากที่สุด 3 อันดับในช่วง 7 วันที่ผ่านมา",
+    "jp": "トップページに「みんなが探している…」を追加し、過去7日間で閲覧数が多いデータページ上位3件を表示します。"
+  },
+  {
+    "key": "UI:update.log.2026-10-24.9",
+    "zh_TW": "更新側邊欄操作方式，現在點擊分類可以直接展開或收合子選單",
+    "en": "Updated sidebar navigation. You can now click a category to expand or collapse its submenu.",
+    "th": "ปรับปรุงการใช้งานแถบเมนูด้านข้าง สามารถคลิกหมวดหมู่เพื่อขยายหรือยุบเมนูย่อยได้แล้ว",
+    "jp": "サイドバーの操作方法を更新し、カテゴリをクリックしてサブメニューを開閉できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-17.1",
+    "zh_TW": "更新迷宮關卡資訊",
+    "en": "Updated Labyrinth stage information.",
+    "th": "อัปเดตข้อมูลด่านเขาวงกต",
+    "jp": "ラビリンスのステージ情報を更新しました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-17.2",
+    "zh_TW": "新增及更新迷宮文物資訊",
+    "en": "Added and updated Labyrinth artifact information.",
+    "th": "เพิ่มและอัปเดตข้อมูลโบราณวัตถุเขาวงกต",
+    "jp": "ラビリンスの遺物情報を追加・更新しました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-30.1",
+    "zh_TW": "新增12月份「我的英雄學院」合作角色資訊",
+    "en": "Added December My Hero Academia collaboration Ranger information.",
+    "th": "เพิ่มข้อมูลตัวละครคอลแลบ My Hero Academia ประจำเดือนธันวาคม",
+    "jp": "12月の「僕のヒーローアカデミア」コラボレンジャー情報を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-30.2",
+    "zh_TW": "新增12月份「我的英雄學院」合作裝備資訊",
+    "en": "Added December My Hero Academia collaboration gear information.",
+    "th": "เพิ่มข้อมูลอุปกรณ์คอลแลบ My Hero Academia ประจำเดือนธันวาคม",
+    "jp": "12月の「僕のヒーローアカデミア」コラボ装備情報を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-11-30.3",
+    "zh_TW": "新增第二主要才能的欄位",
+    "en": "Added a field for the second main talent.",
+    "th": "เพิ่มช่องพรสวรรค์หลักที่สอง",
+    "jp": "2つ目の主な才能の項目を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.1",
+    "zh_TW": "PvP使用率頁面新增增幅/跌幅的文字（僅限傳奇段位，比較對象為前一次PvP結算時的使用率數據）",
+    "en": "Added increases and decreases to the PvP usage rate page (Legend tier only, compared with usage data at the previous PvP season settlement).",
+    "th": "เพิ่มการแสดงผลการเพิ่มขึ้น/ลดลงในหน้าอัตราการใช้งาน PvP (เฉพาะระดับ Legend โดยเปรียบเทียบกับข้อมูลอัตราการใช้งาน ณ สิ้นรอบ PvP ครั้งก่อน)",
+    "jp": "PvP使用率ページに増減表示を追加しました（レジェンドランクのみ、前回のPvP集計時の使用率データと比較）。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.2",
+    "zh_TW": "修正部分頁面的UI呈現",
+    "en": "Fixed UI display issues on some pages.",
+    "th": "แก้ไขการแสดงผล UI ในบางหน้า",
+    "jp": "一部ページのUI表示を修正しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.3",
+    "zh_TW": "修正裝備頁面Skill+效果係數顯示錯誤的問題",
+    "en": "Fixed incorrect display of Skill+ effect coefficients on the equipment page.",
+    "th": "แก้ไขการแสดงค่าตัวคูณเอฟเฟกต์ Skill+ ที่ไม่ถูกต้องในหน้าอุปกรณ์",
+    "jp": "装備ページでSkill+の効果係数が正しく表示されない問題を修正しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-05.4",
+    "zh_TW": "迷宮頁面新增地圖全圖，方便使用者直觀地找尋關卡",
+    "en": "Added full maps to the labyrinth page to make it easier to locate stages visually.",
+    "th": "เพิ่มแผนที่ฉบับเต็มในหน้าเขาวงกตเพื่อให้ค้นหาด่านได้ง่ายขึ้น",
+    "jp": "ラビリンスページにマップ全体図を追加し、ステージを直感的に探せるようにしました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-07.1",
+    "zh_TW": "PvP使用率頁面的「顯示差異」欄位新增提示按鈕，可以查看比較的時間基準",
+    "en": "Added a help button next to Show difference on the PvP usage rate page to display the comparison data date.",
+    "th": "เพิ่มปุ่มคำอธิบายข้างตัวเลือกแสดงความแตกต่างในหน้าอัตราการใช้งาน PvP เพื่อดูวันที่ของข้อมูลที่ใช้เปรียบเทียบ",
+    "jp": "PvP使用率ページの「差分表示」にヘルプボタンを追加し、比較データの日付を確認できるようにしました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-07.2",
+    "zh_TW": "現在綁定個人遊戲帳號時，可以透過遊戲 ID（8 碼 ID）查詢帳號",
+    "en": "When linking your personal game account, you can now search for it using your 8-character game ID.",
+    "th": "ตอนนี้สามารถค้นหาบัญชีเกมด้วย ID เกม (8 ตัวอักษร) เมื่อเชื่อมโยงบัญชีเกมส่วนตัว",
+    "jp": "個人のゲームアカウントを連携する際に、8文字のゲームIDでアカウントを検索できるようになりました。"
+  },
+  {
+    "key": "UI:site.admin.directory0",
+    "zh_TW": "搜尋帳號",
+    "en": "Search accounts",
+    "jp": "アカウントを検索",
+    "th": "ค้นหาบัญชี"
+  },
+  {
+    "key": "UI:site.admin.directory1",
+    "zh_TW": "輸入帳號名稱或暱稱",
+    "en": "Enter an account name or nickname",
+    "jp": "アカウント名またはニックネームを入力",
+    "th": "ป้อนชื่อบัญชีหรือชื่อเล่น"
+  },
+  {
+    "key": "UI:site.admin.youtuberAdd",
+    "zh_TW": "附加 YouTuber 身分",
+    "en": "Add YouTuber identity",
+    "jp": "YouTuberの身分を追加",
+    "th": "เพิ่มสถานะ YouTuber"
+  },
+  {
+    "key": "UI:site.admin.youtuberRemove",
+    "zh_TW": "移除 YouTuber 身分",
+    "en": "Remove YouTuber identity",
+    "jp": "YouTuberの身分を解除",
+    "th": "นำสถานะ YouTuber ออก"
+  },
+  {
+    "key": "UI:site.admin.youtuberAdded",
+    "zh_TW": "已為「%N1」附加 YouTuber 身分。",
+    "en": "“%N1” now has the YouTuber identity.",
+    "jp": "「%N1」にYouTuberの身分を追加しました。",
+    "th": "เพิ่มสถานะ YouTuber ให้ “%N1” แล้ว"
+  },
+  {
+    "key": "UI:site.admin.youtuberRemoved",
+    "zh_TW": "已移除「%N1」的 YouTuber 身分。",
+    "en": "“%N1” no longer has the YouTuber identity.",
+    "jp": "「%N1」のYouTuberの身分を解除しました。",
+    "th": "นำสถานะ YouTuber ของ “%N1” ออกแล้ว"
+  },
+  {
+    "key": "UI:site.admin.roleTester",
+    "zh_TW": "測試員",
+    "en": "Tester",
+    "jp": "テスター",
+    "th": "ผู้ทดสอบ"
+  },
+  {
+    "key": "UI:site.admin.directory2",
+    "zh_TW": "一般會員",
+    "en": "Member",
+    "jp": "一般会員",
+    "th": "สมาชิกทั่วไป"
+  },
+  {
+    "key": "UI:site.admin.directory3",
+    "zh_TW": "所有帳號",
+    "en": "All accounts",
+    "jp": "すべてのアカウント",
+    "th": "บัญชีทั้งหมด"
+  },
+  {
+    "key": "UI:site.admin.directory4",
+    "zh_TW": "所有權限",
+    "en": "All roles",
+    "jp": "すべての権限",
+    "th": "ทุกสิทธิ์"
+  },
+  {
+    "key": "UI:site.admin.directory5",
+    "zh_TW": "密碼狀態",
+    "en": "Password status",
+    "jp": "パスワードの状態",
+    "th": "สถานะรหัสผ่าน"
+  },
+  {
+    "key": "UI:site.admin.directory6",
+    "zh_TW": "所有狀態",
+    "en": "All statuses",
+    "jp": "すべての状態",
+    "th": "ทุกสถานะ"
+  },
+  {
+    "key": "UI:site.admin.directory7",
+    "zh_TW": "須更改密碼",
+    "en": "Password change required",
+    "jp": "パスワード変更が必要",
+    "th": "ต้องเปลี่ยนรหัสผ่าน"
+  },
+  {
+    "key": "UI:site.admin.directory8",
+    "zh_TW": "無須更改",
+    "en": "No change required",
+    "jp": "変更不要",
+    "th": "ไม่ต้องเปลี่ยน"
+  },
+  {
+    "key": "UI:site.admin.directory9",
+    "zh_TW": "排序方式",
+    "en": "Sort by",
+    "jp": "並べ替え",
+    "th": "เรียงตาม"
+  },
+  {
+    "key": "UI:site.admin.directory14",
+    "zh_TW": "帳號清單",
+    "en": "Accounts",
+    "jp": "アカウント一覧",
+    "th": "รายการบัญชี"
+  },
+  {
+    "key": "UI:site.admin.directory15",
+    "zh_TW": "清除篩選",
+    "en": "Clear filters",
+    "jp": "絞り込みを解除",
+    "th": "ล้างตัวกรอง"
+  },
+  {
+    "key": "UI:site.admin.directory16",
+    "zh_TW": "帳號清單分頁",
+    "en": "Account list pages",
+    "jp": "アカウント一覧のページ",
+    "th": "หน้ารายการบัญชี"
+  },
+  {
+    "key": "UI:site.admin.directory17",
+    "zh_TW": "上一頁",
+    "en": "Previous",
+    "jp": "前へ",
+    "th": "ก่อนหน้า"
+  },
+  {
+    "key": "UI:site.admin.directory18",
+    "zh_TW": "下一頁",
+    "en": "Next",
+    "jp": "次へ",
+    "th": "ถัดไป"
+  },
+  {
+    "key": "UI:site.admin.directory19",
+    "zh_TW": "建立時間",
+    "en": "Created at",
+    "jp": "作成日時",
+    "th": "วันที่สร้าง"
+  },
+  {
+    "key": "UI:site.admin.directory20",
+    "zh_TW": "沒有符合條件的帳號。",
+    "en": "No accounts match your filters.",
+    "jp": "条件に一致するアカウントはありません。",
+    "th": "ไม่พบบัญชีที่ตรงกับตัวกรอง"
+  },
+  {
+    "key": "UI:site.admin.directory21",
+    "zh_TW": "搜尋帳號、調整權限，以及管理密碼與暱稱。註冊完成電子郵件驗證即可啟用，不需人工審核。",
+    "en": "Search accounts, update roles, and manage passwords and nicknames. Registration is activated through email verification without manual review.",
+    "jp": "アカウントの検索、権限の変更、パスワードとニックネームの管理ができます。登録はメール認証で有効になり、手動承認は不要です。",
+    "th": "ค้นหาบัญชี ปรับสิทธิ์ และจัดการรหัสผ่านกับชื่อเล่น บัญชีจะเปิดใช้งานหลังยืนยันอีเมลโดยไม่ต้องรอการอนุมัติ"
+  },
+  {
+    "key": "UI:site.admin.accountResults",
+    "zh_TW": "符合 %N1 / 共 %N2 個帳號",
+    "en": "%N1 matching / %N2 accounts",
+    "jp": "該当 %N1 件 / 全 %N2 件",
+    "th": "ตรงเงื่อนไข %N1 / ทั้งหมด %N2 บัญชี"
+  },
+  {
+    "key": "UI:site.admin.accountPage",
+    "zh_TW": "第 %N1 / %N2 頁",
+    "en": "Page %N1 / %N2",
+    "jp": "%N1 / %N2 ページ",
+    "th": "หน้า %N1 / %N2"
+  },
+  {
+    "key": "UI:member.accountChecking",
+    "zh_TW": "正在檢查帳號名稱…",
+    "en": "Checking account name…",
+    "jp": "アカウント名を確認中…",
+    "th": "กำลังตรวจสอบชื่อบัญชี…"
+  },
+  {
+    "key": "UI:member.accountAvailable",
+    "zh_TW": "此帳號名稱可以使用。",
+    "en": "This account name is available.",
+    "jp": "このアカウント名は使用できます。",
+    "th": "สามารถใช้ชื่อบัญชีนี้ได้"
+  },
+  {
+    "key": "UI:member.accountTaken",
+    "zh_TW": "此帳號名稱已被使用，請換一個名稱。",
+    "en": "This account name is already in use. Please choose another.",
+    "jp": "このアカウント名は既に使用されています。別の名前を選んでください。",
+    "th": "ชื่อบัญชีนี้ถูกใช้แล้ว โปรดเลือกชื่ออื่น"
+  },
+  {
+    "key": "UI:member.accountCheckFailed",
+    "zh_TW": "無法檢查帳號名稱，請稍後重試。",
+    "en": "Unable to check the account name. Please try again.",
+    "jp": "アカウント名を確認できませんでした。もう一度お試しください。",
+    "th": "ไม่สามารถตรวจสอบชื่อบัญชีได้ โปรดลองอีกครั้ง"
+  },
+  {
+    "key": "UI:site.admin.table0",
+    "zh_TW": "名稱",
+    "en": "Name",
+    "jp": "名前",
+    "th": "ชื่อ"
+  },
+  {
+    "key": "UI:site.admin.table1",
+    "zh_TW": "上次登入時間",
+    "en": "Last login",
+    "jp": "前回のログイン",
+    "th": "เข้าสู่ระบบล่าสุด"
+  },
+  {
+    "key": "UI:site.admin.table2",
+    "zh_TW": "Google 綁定",
+    "en": "Google linking",
+    "jp": "Google 連携",
+    "th": "การเชื่อมโยง Google"
+  },
+  {
+    "key": "UI:site.admin.table3",
+    "zh_TW": "操作",
+    "en": "Actions",
+    "jp": "操作",
+    "th": "การดำเนินการ"
+  },
+  {
+    "key": "UI:site.admin.table4",
+    "zh_TW": "已綁定",
+    "en": "Linked",
+    "jp": "連携済み",
+    "th": "เชื่อมโยงแล้ว"
+  },
+  {
+    "key": "UI:site.admin.table5",
+    "zh_TW": "未綁定",
+    "en": "Not linked",
+    "jp": "未連携",
+    "th": "ยังไม่เชื่อมโยง"
+  },
+  {
+    "key": "UI:site.admin.table6",
+    "zh_TW": "無紀錄",
+    "en": "No record",
+    "jp": "記録なし",
+    "th": "ไม่มีข้อมูล"
+  },
+  {
+    "key": "UI:site.admin.table7",
+    "zh_TW": "帳號管理表格，可左右捲動",
+    "en": "Account management, scroll horizontally",
+    "jp": "アカウント管理、横にスクロールできます",
+    "th": "จัดการบัญชี เลื่อนในแนวนอนได้"
+  },
+  {
+    "key": "UI:site.admin.sort.role.desc",
+    "zh_TW": "權限：高到低",
+    "en": "Role: highest first",
+    "jp": "権限：高い順",
+    "th": "สิทธิ์: สูงไปต่ำ"
+  },
+  {
+    "key": "UI:site.admin.sort.role.asc",
+    "zh_TW": "權限：低到高",
+    "en": "Role: lowest first",
+    "jp": "権限：低い順",
+    "th": "สิทธิ์: ต่ำไปสูง"
+  },
+  {
+    "key": "UI:site.admin.sort.name.asc",
+    "zh_TW": "帳號名稱：A 到 Z",
+    "en": "Account name: A to Z",
+    "jp": "アカウント名：A～Z",
+    "th": "ชื่อบัญชี: A ถึง Z"
+  },
+  {
+    "key": "UI:site.admin.sort.name.desc",
+    "zh_TW": "帳號名稱：Z 到 A",
+    "en": "Account name: Z to A",
+    "jp": "アカウント名：Z～A",
+    "th": "ชื่อบัญชี: Z ถึง A"
+  },
+  {
+    "key": "UI:site.admin.sort.nickname.asc",
+    "zh_TW": "暱稱：A 到 Z",
+    "en": "Nickname: A to Z",
+    "jp": "ニックネーム：A～Z",
+    "th": "ชื่อเล่น: A ถึง Z"
+  },
+  {
+    "key": "UI:site.admin.sort.nickname.desc",
+    "zh_TW": "暱稱：Z 到 A",
+    "en": "Nickname: Z to A",
+    "jp": "ニックネーム：Z～A",
+    "th": "ชื่อเล่น: Z ถึง A"
+  },
+  {
+    "key": "UI:site.admin.sort.created.desc",
+    "zh_TW": "建立時間：新到舊",
+    "en": "Created: newest first",
+    "jp": "作成日時：新しい順",
+    "th": "วันที่สร้าง: ใหม่ไปเก่า"
+  },
+  {
+    "key": "UI:site.admin.sort.created.asc",
+    "zh_TW": "建立時間：舊到新",
+    "en": "Created: oldest first",
+    "jp": "作成日時：古い順",
+    "th": "วันที่สร้าง: เก่าไปใหม่"
+  },
+  {
+    "key": "UI:site.admin.sort.login.desc",
+    "zh_TW": "上次登入：新到舊",
+    "en": "Last login: newest first",
+    "jp": "前回のログイン：新しい順",
+    "th": "เข้าสู่ระบบล่าสุด: ใหม่ไปเก่า"
+  },
+  {
+    "key": "UI:site.admin.sort.login.asc",
+    "zh_TW": "上次登入：舊到新",
+    "en": "Last login: oldest first",
+    "jp": "前回のログイン：古い順",
+    "th": "เข้าสู่ระบบล่าสุด: เก่าไปใหม่"
+  },
+  {
+    "key": "UI:site.admin.sort.password.desc",
+    "zh_TW": "密碼狀態：須更改優先",
+    "en": "Password status: change required first",
+    "jp": "パスワードの状態：変更が必要な順",
+    "th": "สถานะรหัสผ่าน: ต้องเปลี่ยนก่อน"
+  },
+  {
+    "key": "UI:site.admin.sort.password.asc",
+    "zh_TW": "密碼狀態：無須更改優先",
+    "en": "Password status: no change required first",
+    "jp": "パスワードの状態：変更不要な順",
+    "th": "สถานะรหัสผ่าน: ไม่ต้องเปลี่ยนก่อน"
+  },
+  {
+    "key": "UI:site.admin.sort.google.desc",
+    "zh_TW": "Google 綁定：已綁定優先",
+    "en": "Google linking: linked first",
+    "jp": "Google 連携：連携済みから",
+    "th": "การเชื่อมโยง Google: เชื่อมโยงแล้วก่อน"
+  },
+  {
+    "key": "UI:site.admin.sort.google.asc",
+    "zh_TW": "Google 綁定：未綁定優先",
+    "en": "Google linking: not linked first",
+    "jp": "Google 連携：未連携から",
+    "th": "การเชื่อมโยง Google: ยังไม่เชื่อมโยงก่อน"
+  },
+  {
+    "key": "UI:site.admin.nicknameReset",
+    "zh_TW": "重設暱稱",
+    "en": "Reset nickname",
+    "jp": "ニックネームをリセット",
+    "th": "รีเซ็ตชื่อเล่น"
+  },
+  {
+    "key": "UI:site.admin.nicknameConfirm",
+    "zh_TW": "確定要重設「%N1」的暱稱「%N2」？ 暱稱會被清空，對方可以立即設定新的暱稱。",
+    "en": "Reset the nickname “%N2” of “%N1”? It will be cleared, and the member can set a new one right away.",
+    "jp": "「%N1」のニックネーム「%N2」をリセットしますか？ ニックネームは消去され、本人はすぐに新しいものを設定できます。",
+    "th": "รีเซ็ตชื่อเล่น “%N2” ของ “%N1” หรือไม่? ชื่อเล่นจะถูกล้าง และสมาชิกตั้งชื่อใหม่ได้ทันที"
+  },
+  {
+    "key": "UI:site.admin.nicknameDone",
+    "zh_TW": "已重設「%N1」的暱稱。",
+    "en": "The nickname of “%N1” was reset.",
+    "jp": "「%N1」のニックネームをリセットしました。",
+    "th": "รีเซ็ตชื่อเล่นของ “%N1” แล้ว"
+  },
+  {
+    "key": "UI:site.traffic.countries",
+    "zh_TW": "訪客國家／地區",
+    "en": "Visitor countries / regions",
+    "jp": "訪問者の国／地域",
+    "th": "ประเทศ / ภูมิภาคของผู้เข้าชม"
+  },
+  {
+    "key": "UI:site.traffic.country",
+    "zh_TW": "國家／地區",
+    "en": "Country / region",
+    "jp": "国／地域",
+    "th": "ประเทศ / ภูมิภาค"
+  },
+  {
+    "key": "UI:site.traffic.users",
+    "zh_TW": "使用者",
+    "en": "Users",
+    "jp": "ユーザー",
+    "th": "ผู้ใช้"
+  },
+  {
+    "key": "UI:site.traffic.views",
+    "zh_TW": "瀏覽次數",
+    "en": "Page views",
+    "jp": "ページビュー",
+    "th": "จำนวนการดูหน้า"
+  },
+  {
+    "key": "UI:site.traffic.viewShare",
+    "zh_TW": "瀏覽占比",
+    "en": "View share",
+    "jp": "表示回数の割合",
+    "th": "สัดส่วนยอดดู"
+  },
+  {
+    "key": "UI:site.traffic.countriesEmpty",
+    "zh_TW": "這個日期範圍尚無地區資料",
+    "en": "No country data for this date range.",
+    "jp": "この期間の地域データはありません。",
+    "th": "ไม่มีข้อมูลภูมิภาคในช่วงวันที่นี้"
+  },
+  {
+    "key": "UI:site.traffic.unknownCountry",
+    "zh_TW": "未識別地區",
+    "en": "Unknown region",
+    "jp": "地域不明",
+    "th": "ไม่ทราบภูมิภาค"
+  },
+  {
+    "key": "UI:site.backendLogs.title",
+    "zh_TW": "後端日誌",
+    "en": "Backend Logs",
+    "th": "บันทึกระบบเบื้องหลัง",
+    "jp": "バックエンドログ"
+  },
+  {
+    "key": "UI:site.backendLogs.notice",
+    "zh_TW": "僅限最高管理員查看。敏感紀錄會遮蔽；時間以台灣時間顯示，最新紀錄在上方。",
+    "en": "Super administrators only. Sensitive entries are redacted. Times use Taiwan time; newest first.",
+    "th": "เฉพาะผู้ดูแลระบบสูงสุด ข้อมูลที่ละเอียดอ่อนจะถูกปกปิด เวลาไต้หวัน เรียงจากใหม่ไปเก่า",
+    "jp": "最高管理者のみ閲覧可能です。機密情報は非表示になり、台湾時間で新しい順に表示します。"
+  },
+  {
+    "key": "UI:site.backendLogs.service",
+    "zh_TW": "服務",
+    "en": "Service",
+    "th": "บริการ",
+    "jp": "サービス"
+  },
+  {
+    "key": "UI:site.backendLogs.all",
+    "zh_TW": "全部服務",
+    "en": "All Services",
+    "th": "บริการทั้งหมด",
+    "jp": "すべてのサービス"
+  },
+  {
+    "key": "UI:site.backendLogs.auth",
+    "zh_TW": "帳號 API",
+    "en": "Account API",
+    "th": "API บัญชี",
+    "jp": "アカウント API"
+  },
+  {
+    "key": "UI:site.backendLogs.updates",
+    "zh_TW": "遊戲資料更新",
+    "en": "Game Data Updates",
+    "th": "อัปเดตข้อมูลเกม",
+    "jp": "ゲームデータ更新"
+  },
+  {
+    "key": "UI:site.backendLogs.pvp",
+    "zh_TW": "PvP 收集",
+    "en": "PvP Collection",
+    "th": "รวบรวม PvP",
+    "jp": "PvP 収集"
+  },
+  {
+    "key": "UI:site.backendLogs.guildwar",
+    "zh_TW": "公會戰收集",
+    "en": "Guild War Collection",
+    "th": "รวบรวมกิลด์วอร์",
+    "jp": "ギルド戦収集"
+  },
+  {
+    "key": "UI:site.backendLogs.players",
+    "zh_TW": "玩家名單收集",
+    "en": "Player Index Collection",
+    "th": "รวบรวมรายชื่อผู้เล่น",
+    "jp": "プレイヤー一覧収集"
+  },
+  {
+    "key": "UI:site.backendLogs.mail",
+    "zh_TW": "郵件與健康檢查",
+    "en": "Mail and Health Checks",
+    "th": "อีเมลและตรวจสอบสถานะ",
+    "jp": "メールと稼働確認"
+  },
+  {
+    "key": "UI:site.backendLogs.traffic",
+    "zh_TW": "流量統計",
+    "en": "Traffic Statistics",
+    "th": "สถิติการเข้าชม",
+    "jp": "アクセス統計"
+  },
+  {
+    "key": "UI:site.backendLogs.hour",
+    "zh_TW": "最近 1 小時",
+    "en": "Last Hour",
+    "th": "1 ชั่วโมงล่าสุด",
+    "jp": "過去1時間"
+  },
+  {
+    "key": "UI:site.backendLogs.six",
+    "zh_TW": "最近 6 小時",
+    "en": "Last 6 Hours",
+    "th": "6 ชั่วโมงล่าสุด",
+    "jp": "過去6時間"
+  },
+  {
+    "key": "UI:site.backendLogs.day",
+    "zh_TW": "最近 24 小時",
+    "en": "Last 24 Hours",
+    "th": "24 ชั่วโมงล่าสุด",
+    "jp": "過去24時間"
+  },
+  {
+    "key": "UI:site.backendLogs.level",
+    "zh_TW": "日誌等級",
+    "en": "Log Level",
+    "th": "ระดับบันทึก",
+    "jp": "ログレベル"
+  },
+  {
+    "key": "UI:site.backendLogs.levels",
+    "zh_TW": "所有等級",
+    "en": "All Levels",
+    "th": "ทุกระดับ",
+    "jp": "すべてのレベル"
+  },
+  {
+    "key": "UI:site.backendLogs.error",
+    "zh_TW": "錯誤以上",
+    "en": "Error or Higher",
+    "th": "ข้อผิดพลาดขึ้นไป",
+    "jp": "エラー以上"
+  },
+  {
+    "key": "UI:site.backendLogs.warning",
+    "zh_TW": "警告以上",
+    "en": "Warning or Higher",
+    "th": "คำเตือนขึ้นไป",
+    "jp": "警告以上"
+  },
+  {
+    "key": "UI:site.backendLogs.info",
+    "zh_TW": "資訊以上",
+    "en": "Info or Higher",
+    "th": "ข้อมูลขึ้นไป",
+    "jp": "情報以上"
+  },
+  {
+    "key": "UI:site.backendLogs.limit",
+    "zh_TW": "紀錄數量上限",
+    "en": "Entry Limit",
+    "th": "จำนวนรายการสูงสุด",
+    "jp": "最大表示件数"
+  },
+  {
+    "key": "UI:site.backendLogs.keyword",
+    "zh_TW": "關鍵字",
+    "en": "Keyword",
+    "th": "คำค้น",
+    "jp": "キーワード"
+  },
+  {
+    "key": "UI:site.backendLogs.search",
+    "zh_TW": "搜尋最近紀錄",
+    "en": "Search Recent Entries",
+    "th": "ค้นหาบันทึกล่าสุด",
+    "jp": "最近のログを検索"
+  },
+  {
+    "key": "UI:site.backendLogs.retention",
+    "zh_TW": "排程完整結束後，每次執行顯示為一筆紀錄，可展開查看該次輸出；執行中的排程會在結束後出現。帳號 API 日誌即時顯示。",
+    "en": "Each scheduled run appears as one entry after it finishes. Expand it to view its output. Running jobs appear after completion; account API logs appear immediately.",
+    "th": "งานตามกำหนดเวลาจะแสดงหนึ่งรายการเมื่อเสร็จสิ้น ขยายเพื่อดูผลลัพธ์ งานที่กำลังทำงานจะแสดงหลังเสร็จสิ้น ส่วนบันทึก API บัญชีแสดงทันที",
+    "jp": "定期処理は完了後に実行ごとに1件表示します。展開するとその実行の出力を確認できます。実行中の処理は終了後に表示され、アカウント API のログは即時表示されます。"
+  },
+  {
+    "key": "UI:site.backendLogs.loading",
+    "zh_TW": "正在讀取日誌…",
+    "en": "Loading logs…",
+    "th": "กำลังโหลดบันทึก…",
+    "jp": "ログを読み込み中…"
+  },
+  {
+    "key": "UI:site.backendLogs.newest",
+    "zh_TW": "最新紀錄在上方",
+    "en": "Newest First",
+    "th": "ใหม่สุดอยู่ด้านบน",
+    "jp": "新しい順"
+  },
+  {
+    "key": "UI:site.backendLogs.empty",
+    "zh_TW": "此範圍內沒有符合條件的日誌。",
+    "en": "No matching logs in this range.",
+    "th": "ไม่มีบันทึกที่ตรงกันในช่วงนี้",
+    "jp": "この範囲に該当するログはありません。"
+  },
+  {
+    "key": "UI:site.backendLogs.rate",
+    "zh_TW": "查詢過於頻繁，請稍後再試。",
+    "en": "Too many requests. Try again shortly.",
+    "th": "คำขอมากเกินไป กรุณาลองใหม่ภายหลัง",
+    "jp": "リクエストが多すぎます。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:site.backendLogs.forbidden",
+    "zh_TW": "無權查看日誌，請重新登入並確認權限。",
+    "en": "Log access denied. Sign in again and check your permissions.",
+    "th": "ไม่มีสิทธิ์ดูบันทึก กรุณาเข้าสู่ระบบใหม่และตรวจสอบสิทธิ์",
+    "jp": "ログを閲覧できません。再ログインして権限を確認してください。"
+  },
+  {
+    "key": "UI:site.backendLogs.failed",
+    "zh_TW": "無法讀取日誌，請稍後重試。",
+    "en": "Unable to load logs. Try again later.",
+    "th": "โหลดบันทึกไม่ได้ กรุณาลองใหม่ภายหลัง",
+    "jp": "ログを読み込めません。後で再試行してください。"
+  },
+  {
+    "key": "UI:site.backendLogs.lines",
+    "zh_TW": "%N1 行",
+    "en": "%N1 lines",
+    "th": "%N1 บรรทัด",
+    "jp": "%N1 行"
+  },
+  {
+    "key": "UI:site.backendLogs.expand",
+    "zh_TW": "展開內容（%N1 行）",
+    "en": "Expand (%N1 lines)",
+    "th": "ขยาย (%N1 บรรทัด)",
+    "jp": "内容を展開（%N1 行）"
+  },
+  {
+    "key": "UI:site.backendLogs.collapse",
+    "zh_TW": "收合內容",
+    "en": "Collapse",
+    "th": "ย่อเนื้อหา",
+    "jp": "内容を折りたたむ"
+  },
+  {
+    "key": "UI:site.backendLogs.counts",
+    "zh_TW": "%N1 筆紀錄 · %N2 行日誌",
+    "en": "%N1 entries · %N2 log lines",
+    "th": "%N1 รายการ · %N2 บรรทัด",
+    "jp": "%N1 件 · ログ %N2 行"
+  },
+  {
+    "key": "UI:site.backendLogs.partial",
+    "zh_TW": "此段內容可能不完整，可增加讀取行數或調整時間範圍。",
+    "en": "This entry may be incomplete. Increase the line limit or adjust the time range.",
+    "th": "รายการนี้อาจไม่ครบถ้วน เพิ่มจำนวนบรรทัดหรือปรับช่วงเวลา",
+    "jp": "内容が一部欠けている可能性があります。行数の上限や期間を調整してください。"
+  },
+  {
+    "key": "UI:site.backendLogs.truncated",
+    "zh_TW": "內容超過顯示上限，已截斷。",
+    "en": "This entry exceeds the display limit and has been truncated.",
+    "th": "เนื้อหาเกินขีดจำกัดการแสดงผลและถูกตัดทอน",
+    "jp": "表示上限を超えたため内容を一部省略しています。"
+  },
+  {
+    "key": "UI:site.backendLogs.runTiming",
+    "zh_TW": "開始：%N1 · 耗時：%N2 秒",
+    "en": "Started: %N1 · Duration: %N2 s",
+    "th": "เริ่ม: %N1 · ระยะเวลา: %N2 วินาที",
+    "jp": "開始：%N1 · 所要時間：%N2 秒"
+  },
+  {
+    "key": "UI:site.backendLogs.ended",
+    "zh_TW": "結束：",
+    "en": "Ended: ",
+    "th": "สิ้นสุด: ",
+    "jp": "終了："
+  },
+  {
+    "key": "UI:site.backendLogs.runSuccess",
+    "zh_TW": "執行成功",
+    "en": "Succeeded",
+    "th": "สำเร็จ",
+    "jp": "実行成功"
+  },
+  {
+    "key": "UI:site.backendLogs.runFailed",
+    "zh_TW": "執行失敗",
+    "en": "Failed",
+    "th": "ล้มเหลว",
+    "jp": "実行失敗"
+  },
+  {
+    "key": "UI:site.backendLogs.viewRun",
+    "zh_TW": "查看本次執行紀錄",
+    "en": "View Run Output",
+    "th": "ดูผลลัพธ์ของงานนี้",
+    "jp": "この実行のログを見る"
+  },
+  {
+    "key": "UI:site.backendLogs.collapseRun",
+    "zh_TW": "收合本次紀錄",
+    "en": "Collapse Run Output",
+    "th": "ย่อผลลัพธ์ของงานนี้",
+    "jp": "この実行のログを折りたたむ"
+  },
+  {
+    "key": "UI:site.backendLogs.expandRun",
+    "zh_TW": "展開本次紀錄（%N1 行）",
+    "en": "Expand Run Output (%N1 lines)",
+    "th": "ขยายผลลัพธ์ (%N1 บรรทัด)",
+    "jp": "この実行のログを展開（%N1 行）"
+  },
+  {
+    "key": "UI:site.backendLogs.entryCount",
+    "zh_TW": "%N1 筆紀錄",
+    "en": "%N1 entries",
+    "th": "%N1 รายการ",
+    "jp": "%N1 件"
+  },
+  {
+    "key": "UI:site.backendLogs.oldOutput",
+    "zh_TW": "部分輸出已超過伺服器保留期限，僅能顯示仍保留的內容。",
+    "en": "Some output is no longer retained by the server. Only the remaining output is available.",
+    "th": "ผลลัพธ์บางส่วนพ้นระยะเวลาเก็บของเซิร์ฟเวอร์แล้ว จะแสดงเฉพาะส่วนที่ยังมีอยู่",
+    "jp": "一部の出力はサーバーの保存期間を過ぎています。残っている内容のみ表示します。"
+  },
+  {
+    "key": "UI:site.backendLogs.searchLimited",
+    "zh_TW": "搜尋結果較多，請縮小時間範圍以查看更多紀錄。",
+    "en": "There are many search results. Narrow the time range to view more entries.",
+    "th": "มีผลการค้นหาจำนวนมาก กรุณาลดช่วงเวลาเพื่อดูรายการเพิ่มเติม",
+    "jp": "検索結果が多いため、期間を絞り込んでください。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.1",
+    "zh_TW": "帳號服務",
+    "en": "Account service",
+    "th": "บริการบัญชี",
+    "jp": "アカウントサービス"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.2",
+    "zh_TW": "遊戲資料更新（V1）",
+    "en": "Game data update (V1)",
+    "th": "อัปเดตข้อมูลเกม (V1)",
+    "jp": "ゲームデータ更新（V1）"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.3",
+    "zh_TW": "遊戲資料更新（V2）",
+    "en": "Game data update (V2)",
+    "th": "อัปเดตข้อมูลเกม (V2)",
+    "jp": "ゲームデータ更新（V2）"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.4",
+    "zh_TW": "遊戲圖片更新",
+    "en": "Game image update",
+    "th": "อัปเดตรูปภาพเกม",
+    "jp": "ゲーム画像更新"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.5",
+    "zh_TW": "PvP 排行榜",
+    "en": "PvP leaderboard",
+    "th": "อันดับ PvP",
+    "jp": "PvP ランキング"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.6",
+    "zh_TW": "PvP 角色使用率",
+    "en": "PvP Ranger usage",
+    "th": "อัตราการใช้เรนเจอร์ PvP",
+    "jp": "PvP レンジャー使用率"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.7",
+    "zh_TW": "PvP 歷史紀錄",
+    "en": "PvP history",
+    "th": "ประวัติ PvP",
+    "jp": "PvP 履歴"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.8",
+    "zh_TW": "公會戰詳細資料",
+    "en": "Guild War details",
+    "th": "ข้อมูลกิลด์วอร์",
+    "jp": "ギルド戦詳細"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.9",
+    "zh_TW": "公會戰排行榜",
+    "en": "Guild War rankings",
+    "th": "อันดับกิลด์วอร์",
+    "jp": "ギルド戦ランキング"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.10",
+    "zh_TW": "公會戰角色使用率",
+    "en": "Guild War Ranger usage",
+    "th": "อัตราการใช้เรนเจอร์กิลด์วอร์",
+    "jp": "ギルド戦レンジャー使用率"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.11",
+    "zh_TW": "玩家暱稱與 UID 名單",
+    "en": "Player names and UIDs",
+    "th": "รายชื่อผู้เล่นและ UID",
+    "jp": "プレイヤー名・UID 一覧"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.12",
+    "zh_TW": "會員郵件寄送",
+    "en": "Member email delivery",
+    "th": "การส่งอีเมลสมาชิก",
+    "jp": "会員メール送信"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.13",
+    "zh_TW": "會員服務健康檢查",
+    "en": "Member service health check",
+    "th": "ตรวจสอบบริการสมาชิก",
+    "jp": "会員サービス稼働確認"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.14",
+    "zh_TW": "網站流量統計",
+    "en": "Website traffic statistics",
+    "th": "สถิติผู้เข้าชมเว็บไซต์",
+    "jp": "サイトアクセス集計"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.15",
+    "zh_TW": "其他服務",
+    "en": "Other service",
+    "th": "บริการอื่น",
+    "jp": "その他のサービス"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.16",
+    "zh_TW": "遊戲維護中，本次執行未完成。",
+    "en": "Game maintenance prevented this run from completing.",
+    "th": "เกมกำลังปิดปรับปรุง จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "ゲームメンテナンスのため、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.17",
+    "zh_TW": "請求過於頻繁，本次執行未完成。",
+    "en": "Too many requests prevented this run from completing.",
+    "th": "คำขอถี่เกินไป จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "リクエスト制限により、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.18",
+    "zh_TW": "連線逾時，本次執行未完成。",
+    "en": "The connection timed out; this run did not complete.",
+    "th": "การเชื่อมต่อหมดเวลา จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "接続がタイムアウトし、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.19",
+    "zh_TW": "遊戲服務暫時無法使用，本次執行未完成。",
+    "en": "The game service is temporarily unavailable; this run did not complete.",
+    "th": "บริการเกมไม่พร้อมใช้งานชั่วคราว จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "ゲームサービスが一時的に利用できず、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.20",
+    "zh_TW": "部分遊戲資料無法取得。",
+    "en": "Some game data could not be retrieved.",
+    "th": "ไม่สามารถดึงข้อมูลเกมบางส่วนได้",
+    "jp": "一部のゲームデータを取得できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.21",
+    "zh_TW": "遊戲 API 拒絕請求，本次執行未完成。",
+    "en": "The game API rejected the request; this run did not complete.",
+    "th": "API เกมปฏิเสธคำขอ จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "ゲーム API がリクエストを拒否し、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.22",
+    "zh_TW": "主機空間不足，本次執行未完成。",
+    "en": "The server ran out of disk space; this run did not complete.",
+    "th": "พื้นที่เซิร์ฟเวอร์ไม่เพียงพอ จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "サーバーの空き容量不足により、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.23",
+    "zh_TW": "存取權限不足，本次執行未完成。",
+    "en": "Access was denied; this run did not complete.",
+    "th": "สิทธิ์เข้าถึงไม่เพียงพอ จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "アクセス権限不足により、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.24",
+    "zh_TW": "無法連線至服務，本次執行未完成。",
+    "en": "Could not connect to the service; this run did not complete.",
+    "th": "เชื่อมต่อบริการไม่ได้ จึงดำเนินการครั้งนี้ไม่สำเร็จ",
+    "jp": "サービスに接続できず、今回の処理は完了できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.25",
+    "zh_TW": "收到格式不正確的 HTTP 請求。",
+    "en": "Received a malformed HTTP request.",
+    "th": "ได้รับคำขอ HTTP ที่มีรูปแบบไม่ถูกต้อง",
+    "jp": "形式が不正な HTTP リクエストを受信しました。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.26",
+    "zh_TW": "執行失敗，原因請查看原始紀錄。",
+    "en": "The run failed. See the raw log for the cause.",
+    "th": "ดำเนินการไม่สำเร็จ ดูสาเหตุในบันทึกต้นฉบับ",
+    "jp": "処理に失敗しました。原因は元のログで確認できます。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.27",
+    "zh_TW": "執行完成。",
+    "en": "Run completed.",
+    "th": "ดำเนินการเสร็จแล้ว",
+    "jp": "処理が完了しました。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.28",
+    "zh_TW": "資料沒有變動，無需更新。",
+    "en": "Data is unchanged; no update was needed.",
+    "th": "ข้อมูลไม่เปลี่ยนแปลง ไม่จำเป็นต้องอัปเดต",
+    "jp": "データに変更がないため、更新は不要でした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.29",
+    "zh_TW": "執行完成，部分請求遇到遊戲維護。",
+    "en": "Run completed; some requests encountered game maintenance.",
+    "th": "ดำเนินการเสร็จแล้ว แต่บางคำขอพบการปิดปรับปรุงเกม",
+    "jp": "処理は完了しましたが、一部のリクエストでメンテナンス応答がありました。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.30",
+    "zh_TW": "執行完成，期間曾遇到請求頻率限制。",
+    "en": "Run completed; requests were rate limited during execution.",
+    "th": "ดำเนินการเสร็จแล้ว โดยมีการจำกัดความถี่คำขอระหว่างดำเนินการ",
+    "jp": "処理は完了しましたが、実行中にリクエスト制限がありました。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.31",
+    "zh_TW": "執行完成，部分遊戲資料無法取得。",
+    "en": "Run completed; some game data could not be retrieved.",
+    "th": "ดำเนินการเสร็จแล้ว แต่ดึงข้อมูลเกมบางส่วนไม่ได้",
+    "jp": "処理は完了しましたが、一部のゲームデータを取得できませんでした。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.32",
+    "zh_TW": "執行完成，期間曾發生異常，詳情請查看原始紀錄。",
+    "en": "Run completed with issues. See the raw log for details.",
+    "th": "ดำเนินการเสร็จแล้วแต่พบปัญหา ดูรายละเอียดในบันทึกต้นฉบับ",
+    "jp": "処理は完了しましたが、実行中に問題がありました。詳細は元のログで確認できます。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.33",
+    "zh_TW": "服務發生錯誤，詳情請查看原始紀錄。",
+    "en": "A service error occurred. See the raw log for details.",
+    "th": "บริการเกิดข้อผิดพลาด ดูรายละเอียดในบันทึกต้นฉบับ",
+    "jp": "サービスでエラーが発生しました。詳細は元のログで確認できます。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.34",
+    "zh_TW": "服務發出警告，詳情請查看原始紀錄。",
+    "en": "The service reported a warning. See the raw log for details.",
+    "th": "บริการแจ้งเตือน ดูรายละเอียดในบันทึกต้นฉบับ",
+    "jp": "サービスから警告がありました。詳細は元のログで確認できます。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.35",
+    "zh_TW": "已記錄服務事件。",
+    "en": "Service event recorded.",
+    "th": "บันทึกเหตุการณ์บริการแล้ว",
+    "jp": "サービスイベントを記録しました。"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.36",
+    "zh_TW": "收合原始紀錄",
+    "en": "Hide raw log",
+    "th": "ซ่อนบันทึกต้นฉบับ",
+    "jp": "元のログを閉じる"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.37",
+    "zh_TW": "查看原始紀錄",
+    "en": "View raw log",
+    "th": "ดูบันทึกต้นฉบับ",
+    "jp": "元のログを表示"
+  },
+  {
+    "key": "UI:site.backendLogs.plain.38",
+    "zh_TW": "完成（有警告）",
+    "en": "Completed with warnings",
+    "th": "เสร็จแล้ว (มีคำเตือน)",
+    "jp": "完了（警告あり）"
+  },
+  {
+    "key": "UI:site.backendLogs.apiCode",
+    "zh_TW": "錯誤碼 %N1",
+    "en": "Error code %N1",
+    "th": "รหัสข้อผิดพลาด %N1",
+    "jp": "エラーコード %N1"
+  },
+  {
+    "key": "UI:site.backendLogs.expandRaw",
+    "zh_TW": "查看原始紀錄（%N1 行）",
+    "en": "View raw log (%N1 lines)",
+    "th": "ดูบันทึกต้นฉบับ (%N1 บรรทัด)",
+    "jp": "元のログを表示（%N1 行）"
+  },
+  {
+    "key": "UI:update.log.2026-10-30.1",
+    "zh_TW": "新增11月份新Ranger資訊",
+    "en": "Added information on the new November Rangers.",
+    "th": "เพิ่มข้อมูลเรนเจอร์ใหม่ประจำเดือนพฤศจิกายน",
+    "jp": "11月の新規レンジャー情報を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-10-30.2",
+    "zh_TW": "新增1億下載紀念裝備資訊",
+    "en": "Added information on the 100 million downloads commemorative gear.",
+    "th": "เพิ่มข้อมูลอุปกรณ์ฉลองยอดดาวน์โหลดครบ 100 ล้านครั้ง",
+    "jp": "1億ダウンロード記念装備の情報を追加しました。"
+  },
+  {
+    "key": "UI:site.labyrinth.stageIntro",
+    "zh_TW": "先選擇地圖與關卡，再查看各難度的敵人生產線。",
+    "en": "Choose a map and stage to view enemy spawn timelines by difficulty.",
+    "th": "เลือกแผนที่และด่านเพื่อดูข้อมูลการเกิดของศัตรูในแต่ละระดับความยาก",
+    "jp": "マップとステージを選ぶと、難易度ごとの敵の出現情報を確認できます。"
+  },
+  {
+    "key": "UI:site.labyrinth.selectMap",
+    "zh_TW": "選擇地圖",
+    "en": "Select a map",
+    "th": "เลือกแผนที่",
+    "jp": "マップを選択"
+  },
+  {
+    "key": "UI:site.labyrinth.helpMap",
+    "zh_TW": "先選擇你在遊戲中進入的地圖，再選擇戰鬥格。不同地圖可能有相同的關卡編號。",
+    "en": "Choose the map you entered in the game, then select a battle tile. Different maps can share the same stage number.",
+    "th": "เลือกแผนที่ที่คุณเข้าในเกม จากนั้นเลือกช่องต่อสู้ แผนที่ต่างกันอาจมีหมายเลขด่านเดียวกัน",
+    "jp": "ゲーム内で入ったマップを選び、戦闘マスを選択してください。マップが異なっても同じステージ番号が使われることがあります。"
+  },
+  {
+    "key": "UI:site.labyrinth.helpTile",
+    "zh_TW": "關卡編號 N-M 代表第 N 段路線的第 M 格。打開關卡後，可切換難度並查看敵人的出場條件、間距和數值。",
+    "en": "Stage N-M is tile M in route segment N. Open the stage to switch difficulties and see enemy spawn conditions, intervals, and stats.",
+    "th": "ด่าน N-M คือช่องที่ M ของช่วงเส้นทางที่ N เมื่อเปิดด่านแล้ว คุณสามารถเปลี่ยนระดับความยากและดูเงื่อนไขการเกิด ระยะห่างระหว่างการเกิด และค่าสถานะของศัตรูได้",
+    "jp": "ステージ番号 N-M は、ルートの第 N 区間にある第 M マスを表します。ステージを開くと、難易度を切り替えて敵の出現条件・間隔・ステータスを確認できます。"
+  },
+  {
+    "key": "UI:site.labyrinth.invalidLink",
+    "zh_TW": "此關卡連結目前無法使用，請從下方選擇地圖和關卡。",
+    "en": "This stage link is unavailable. Choose a map and stage below.",
+    "th": "ไม่สามารถเปิดด่านจากลิงก์นี้ได้ โปรดเลือกแผนที่และด่านด้านล่าง",
+    "jp": "このステージリンクは利用できません。下からマップとステージを選択してください。"
+  },
+  {
+    "key": "UI:site.labyrinth.map",
+    "zh_TW": "地圖 %N1",
+    "en": "Map %N1",
+    "th": "แผนที่ %N1",
+    "jp": "マップ %N1"
+  },
+  {
+    "key": "UI:site.labyrinth.stage",
+    "zh_TW": "關卡 %N1",
+    "en": "Stage %N1",
+    "th": "ด่าน %N1",
+    "jp": "ステージ %N1"
+  },
+  {
+    "key": "UI:site.labyrinth.legacyStage",
+    "zh_TW": "迷宮關卡 %N1",
+    "en": "Labyrinth Stage %N1",
+    "th": "ด่านเขาวงกต %N1",
+    "jp": "ラビリンスステージ %N1"
+  },
+  {
+    "key": "UI:site.labyrinth.level",
+    "zh_TW": "等級%N1",
+    "en": "Level %N1",
+    "th": "เลเวล %N1",
+    "jp": "レベル %N1"
+  },
+  {
+    "key": "UI:site.labyrinth.stageType",
+    "zh_TW": "關卡類型",
+    "en": "Stage Type",
+    "th": "ประเภทด่าน",
+    "jp": "ステージの種類"
+  },
+  {
+    "key": "UI:site.labyrinth.difficulty",
+    "zh_TW": "難度",
+    "en": "Difficulty",
+    "th": "ระดับความยาก",
+    "jp": "難易度"
+  },
+  {
+    "key": "UI:site.labyrinth.unknownEnemy",
+    "zh_TW": "未知敵人",
+    "en": "Unknown Enemy",
+    "th": "ศัตรูที่ไม่รู้จัก",
+    "jp": "不明な敵"
+  },
+  {
+    "key": "UI:site.labyrinth.boss",
+    "zh_TW": "魔王",
+    "en": "Boss",
+    "th": "บอส",
+    "jp": "ボス"
+  },
+  {
+    "key": "UI:site.labyrinth.allTargets",
+    "zh_TW": "所有類型／屬性",
+    "en": "All Types and Elements",
+    "th": "ทุกประเภทและทุกธาตุ",
+    "jp": "すべてのタイプ／属性"
+  },
+  {
+    "key": "UI:site.labyrinth.seconds",
+    "zh_TW": "%N1秒",
+    "en": "%N1 s",
+    "th": "%N1 วินาที",
+    "jp": "%N1秒"
+  },
+  {
+    "key": "UI:site.labyrinth.secondsRange",
+    "zh_TW": "%N1秒 ~ %N2秒",
+    "en": "%N1–%N2 s",
+    "th": "%N1–%N2 วินาที",
+    "jp": "%N1～%N2秒"
+  },
+  {
+    "key": "UI:site.labyrinth.points",
+    "zh_TW": "%N1點",
+    "en": "%N1 pt",
+    "th": "%N1 จุด",
+    "jp": "%N1ポイント"
+  },
+  {
+    "key": "UI:site.labyrinth.count",
+    "zh_TW": "%N1隻",
+    "en": "%N1 units",
+    "th": "%N1 ตัว",
+    "jp": "%N1体"
+  },
+  {
+    "key": "UI:site.labyrinth.skill",
+    "zh_TW": "技能 %N1",
+    "en": "Skill %N1",
+    "th": "สกิล %N1",
+    "jp": "スキル %N1"
+  },
+  {
+    "key": "UI:playerSearch.method",
+    "zh_TW": "搜尋方式",
+    "en": "Search by",
+    "th": "ค้นหาด้วย",
+    "jp": "検索方法"
+  },
+  {
+    "key": "UI:playerSearch.nickname",
+    "zh_TW": "玩家暱稱",
+    "en": "Player nickname",
+    "th": "ชื่อเล่นผู้เล่น",
+    "jp": "プレイヤー名"
+  },
+  {
+    "key": "UI:playerSearch.gid",
+    "zh_TW": "遊戲 ID",
+    "en": "Game ID",
+    "th": "ID เกม",
+    "jp": "ゲームID"
+  },
+  {
+    "key": "UI:playerSearch.nicknamePlaceholder",
+    "zh_TW": "請輸入玩家暱稱",
+    "en": "Enter player nickname",
+    "th": "กรอกชื่อเล่นผู้เล่น",
+    "jp": "プレイヤー名を入力"
+  },
+  {
+    "key": "UI:playerSearch.gidPlaceholder",
+    "zh_TW": "請輸入 8 碼遊戲 ID",
+    "en": "Enter 8-character game ID",
+    "th": "กรอก ID เกม 8 ตัวอักษร",
+    "jp": "8桁のゲームIDを入力"
+  },
+  {
+    "key": "UI:playerSearch.intro",
+    "zh_TW": "以玩家暱稱或遊戲 ID 搜尋，選取玩家後即時讀取目前隊伍。",
+    "en": "Search by nickname or game ID, then select a player to view their current teams.",
+    "th": "ค้นหาด้วยชื่อเล่นหรือ ID เกม แล้วเลือกผู้เล่นเพื่อดูทีมปัจจุบัน",
+    "jp": "プレイヤー名またはゲームIDで検索し、選択して現在のチームを表示します。"
+  },
+  {
+    "key": "UI:playerSearch.invalid",
+    "zh_TW": "請輸入有效的 8 碼遊戲 ID。",
+    "en": "Enter a valid 8-character game ID.",
+    "th": "กรอก ID เกม 8 ตัวอักษรที่ถูกต้อง",
+    "jp": "有効な8桁のゲームIDを入力してください。"
+  },
+  {
+    "key": "UI:playerSearch.rate",
+    "zh_TW": "查詢過於頻繁，請稍後再試。",
+    "en": "Too many searches. Try again later.",
+    "th": "ค้นหาบ่อยเกินไป โปรดลองอีกครั้งภายหลัง",
+    "jp": "検索回数が多すぎます。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:playerSearch.unavailable",
+    "zh_TW": "遊戲 ID 查詢暫時不可用，請稍後再試。",
+    "en": "Game ID search is temporarily unavailable. Try again later.",
+    "th": "ไม่สามารถค้นหาด้วย ID เกมได้ชั่วคราว โปรดลองอีกครั้งภายหลัง",
+    "jp": "ゲームID検索は一時的に利用できません。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:playerSearch.empty",
+    "zh_TW": "找不到可公開查詢的玩家。",
+    "en": "No publicly searchable player found.",
+    "th": "ไม่พบผู้เล่นที่เปิดเผยข้อมูลให้ค้นหา",
+    "jp": "公開検索できるプレイヤーが見つかりません。"
+  },
+  {
+    "key": "UI:playerSearch.loading",
+    "zh_TW": "搜尋玩家中…",
+    "en": "Searching players…",
+    "th": "กำลังค้นหาผู้เล่น…",
+    "jp": "プレイヤーを検索中…"
+  },
+  {
+    "key": "UI:playerSearch.found",
+    "zh_TW": "找到玩家。",
+    "en": "Player found.",
+    "th": "พบผู้เล่นแล้ว",
+    "jp": "プレイヤーが見つかりました。"
+  },
+  {
+    "key": "UI:playerSearch.noPvp",
+    "zh_TW": "目前沒有相關的 PvP 紀錄。",
+    "en": "No PvP records are currently available.",
+    "th": "ยังไม่มีข้อมูล PvP",
+    "jp": "現在、該当するPvP記録はありません。"
+  },
+  {
+    "key": "UI:nav.moreQueries",
+    "zh_TW": "更多...",
+    "en": "More...",
+    "th": "เพิ่มเติม...",
+    "jp": "もっと見る..."
+  },
+  {
+    "key": "UI:nav.moreSection",
+    "zh_TW": "更多",
+    "en": "More",
+    "th": "เพิ่มเติม",
+    "jp": "その他"
+  },
+  {
+    "key": "UI:nav.teamAnalysis",
+    "zh_TW": "隊伍分析",
+    "en": "Team analysis",
+    "th": "วิเคราะห์ทีม",
+    "jp": "チーム分析"
+  },
+  {
+    "key": "UI:analysis.similarity.title",
+    "zh_TW": "傳奇隊伍相似度",
+    "en": "Legend team similarity",
+    "th": "ความคล้ายกับทีมระดับตำนาน",
+    "jp": "レジェンドチーム類似度"
+  },
+  {
+    "key": "UI:analysis.similarity.helpOpen",
+    "zh_TW": "查看傳奇隊伍相似度說明",
+    "en": "About Legend team similarity",
+    "th": "ดูคำอธิบายความคล้ายกับทีมระดับตำนาน",
+    "jp": "レジェンドチーム類似度の説明を見る"
+  },
+  {
+    "key": "UI:analysis.similarity.loading",
+    "zh_TW": "正在比對傳奇隊伍…",
+    "en": "Comparing with Legend teams…",
+    "th": "กำลังเปรียบเทียบกับทีมระดับตำนาน…",
+    "jp": "レジェンドチームと比較中…"
+  },
+  {
+    "key": "UI:analysis.similarity.error",
+    "zh_TW": "無法載入傳奇隊伍資料，其他分析不受影響。",
+    "en": "Legend team data could not be loaded. Other analysis is unaffected.",
+    "th": "โหลดข้อมูลทีมระดับตำนานไม่ได้ การวิเคราะห์อื่นไม่ได้รับผลกระทบ",
+    "jp": "レジェンドチームのデータを読み込めません。他の分析には影響ありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.empty",
+    "zh_TW": "這個隊伍沒有可比對的角色。",
+    "en": "This team has no Rangers to compare.",
+    "th": "ทีมนี้ไม่มี Ranger ให้เปรียบเทียบ",
+    "jp": "このチームには比較できるレンジャーがいません。"
+  },
+  {
+    "key": "UI:analysis.similarity.guildwar",
+    "zh_TW": "公會戰進攻隊伍的角色數量與常用角色不同，不適用這項比較。",
+    "en": "Guild War attack teams use a different team size and different popular Rangers, so this comparison does not apply.",
+    "th": "ทีมบุกสงครามกิลด์มีจำนวนและ Ranger ยอดนิยมต่างกัน จึงไม่ใช้การเปรียบเทียบนี้",
+    "jp": "ギルド戦の攻撃チームは人数もよく使われるレンジャーも異なるため、この比較の対象外です。"
+  },
+  {
+    "key": "UI:analysis.similarity.total",
+    "zh_TW": "總相似度",
+    "en": "Overall similarity",
+    "th": "ความคล้ายโดยรวม",
+    "jp": "総合類似度"
+  },
+  {
+    "key": "UI:analysis.similarity.reference",
+    "zh_TW": "傳奇前 50 名中位數 %N1",
+    "en": "Legend top 50 median %N1",
+    "th": "ค่ามัธยฐานตำนาน 50 อันดับแรก %N1",
+    "jp": "レジェンド上位50名の中央値 %N1"
+  },
+  {
+    "key": "UI:analysis.similarity.scope",
+    "zh_TW": "比對傳奇前 50 名的 %N1 支 PvP 防守隊伍",
+    "en": "Compared with %N1 PvP defense teams of the Legend top 50",
+    "th": "เทียบกับทีมป้องกัน PvP %N1 ทีมของระดับตำนาน 50 อันดับแรก",
+    "jp": "レジェンド上位50名のPvP防衛チーム%N1組と比較"
+  },
+  {
+    "key": "UI:analysis.similarity.scopeSelf",
+    "zh_TW": "比對傳奇前 50 名的 %N1 支 PvP 防守隊伍（已排除此玩家）",
+    "en": "Compared with %N1 PvP defense teams of the Legend top 50 (this player excluded)",
+    "th": "เทียบกับทีมป้องกัน PvP %N1 ทีมของระดับตำนาน 50 อันดับแรก (ไม่รวมผู้เล่นคนนี้)",
+    "jp": "レジェンド上位50名のPvP防衛チーム%N1組と比較（このプレイヤーを除く）"
+  },
+  {
+    "key": "UI:analysis.similarity.part.ranger",
+    "zh_TW": "角色培養",
+    "en": "Ranger growth",
+    "th": "การพัฒนา Ranger",
+    "jp": "レンジャー育成"
+  },
+  {
+    "key": "UI:analysis.similarity.part.gear",
+    "zh_TW": "裝備培養",
+    "en": "Equipment growth",
+    "th": "การพัฒนาอุปกรณ์",
+    "jp": "装備育成"
+  },
+  {
+    "key": "UI:analysis.similarity.activation",
+    "zh_TW": "高級效果啟用",
+    "en": "Active advanced effects",
+    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน",
+    "jp": "発動中の上級効果"
+  },
+  {
+    "key": "UI:analysis.similarity.activationReference",
+    "zh_TW": "傳奇前 50 名平均 %N1",
+    "en": "Legend top 50 average %N1",
+    "th": "ค่าเฉลี่ยตำนาน 50 อันดับแรก %N1",
+    "jp": "レジェンド上位50名の平均 %N1"
+  },
+  {
+    "key": "UI:analysis.similarity.inactive",
+    "zh_TW": "未啟用的裝備（%N1）",
+    "en": "Inactive equipment (%N1)",
+    "th": "อุปกรณ์ที่เอฟเฟกต์ไม่ทำงาน (%N1)",
+    "jp": "上級効果が未発動の装備（%N1）"
+  },
+  {
+    "key": "UI:analysis.similarity.allActive",
+    "zh_TW": "所有裝備都已啟用高級效果。",
+    "en": "Every item has an active advanced effect.",
+    "th": "อุปกรณ์ทุกชิ้นมีเอฟเฟกต์ขั้นสูงทำงาน",
+    "jp": "すべての装備で上級効果が発動しています。"
+  },
+  {
+    "key": "UI:analysis.similarity.nearest",
+    "zh_TW": "最像的傳奇隊伍",
+    "en": "Most similar Legend team",
+    "th": "ทีมระดับตำนานที่คล้ายที่สุด",
+    "jp": "最も近いレジェンドチーム"
+  },
+  {
+    "key": "UI:analysis.similarity.nearestRank",
+    "zh_TW": "第 %N1 名的防守隊伍，從 %N2 支隊伍中選出",
+    "en": "Defense team of rank %N1, chosen from %N2 teams",
+    "th": "ทีมป้องกันของอันดับ %N1 เลือกจาก %N2 ทีม",
+    "jp": "%N1位の防衛チーム（%N2組から選出）"
+  },
+  {
+    "key": "UI:analysis.similarity.range",
+    "zh_TW": "比較範圍",
+    "en": "Compare with",
+    "th": "ขอบเขตการเปรียบเทียบ",
+    "jp": "比較範囲"
+  },
+  {
+    "key": "UI:analysis.similarity.rangeAll",
+    "zh_TW": "所有傳奇玩家",
+    "en": "All Legend players",
+    "th": "ผู้เล่นระดับตำนานทั้งหมด",
+    "jp": "すべてのレジェンドプレイヤー"
+  },
+  {
+    "key": "UI:analysis.similarity.rangeTop",
+    "zh_TW": "前 %N1 名",
+    "en": "Top %N1",
+    "th": "%N1 อันดับแรก",
+    "jp": "上位%N1名"
+  },
+  {
+    "key": "UI:analysis.similarity.rangeEmpty",
+    "zh_TW": "這個範圍沒有可比較的隊伍。",
+    "en": "No teams to compare in this range.",
+    "th": "ไม่มีทีมให้เปรียบเทียบในขอบเขตนี้",
+    "jp": "この範囲には比較できるチームがありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.extra",
+    "zh_TW": "只有此玩家使用的角色",
+    "en": "Only used by this player",
+    "th": "Ranger ที่มีเฉพาะผู้เล่นคนนี้",
+    "jp": "このプレイヤーだけが使用"
+  },
+  {
+    "key": "UI:analysis.similarity.state.same",
+    "zh_TW": "相同",
+    "en": "Same",
+    "th": "เหมือนกัน",
+    "jp": "同じ"
+  },
+  {
+    "key": "UI:analysis.similarity.state.version",
+    "zh_TW": "進化版本不同",
+    "en": "Different evolution",
+    "th": "ร่างวิวัฒนาการต่างกัน",
+    "jp": "進化段階が異なる"
+  },
+  {
+    "key": "UI:analysis.similarity.state.missing",
+    "zh_TW": "缺少",
+    "en": "Missing",
+    "th": "ไม่มี",
+    "jp": "未編成"
+  },
+  {
+    "key": "UI:analysis.similarity.state.extra",
+    "zh_TW": "傳奇隊伍未使用",
+    "en": "Not in the Legend team",
+    "th": "ไม่มีในทีมระดับตำนาน",
+    "jp": "レジェンドチームに未編成"
+  },
+  {
+    "key": "UI:analysis.similarity.below",
+    "zh_TW": "低於傳奇標準的角色（%N1）",
+    "en": "Rangers below the Legend standard (%N1)",
+    "th": "Ranger ที่ต่ำกว่ามาตรฐานระดับตำนาน (%N1)",
+    "jp": "レジェンド基準に届かないレンジャー（%N1）"
+  },
+  {
+    "key": "UI:analysis.similarity.noneBelow",
+    "zh_TW": "才能與等級都達到傳奇標準。",
+    "en": "Talents and levels meet the Legend standard.",
+    "th": "พรสวรรค์และเลเวลถึงมาตรฐานระดับตำนาน",
+    "jp": "才能とレベルはレジェンド基準に達しています。"
+  },
+  {
+    "key": "UI:analysis.similarity.belowTalent",
+    "zh_TW": "才能階段 %N1（傳奇標準 %N2）",
+    "en": "Talent stage %N1 (Legend standard %N2)",
+    "th": "พรสวรรค์ขั้น %N1 (มาตรฐานระดับตำนาน %N2)",
+    "jp": "才能段階 %N1（レジェンド基準 %N2）"
+  },
+  {
+    "key": "UI:analysis.similarity.belowLevel",
+    "zh_TW": "等級 %N1（傳奇標準 %N2）",
+    "en": "Level %N1 (Legend standard %N2)",
+    "th": "เลเวล %N1 (มาตรฐานระดับตำนาน %N2)",
+    "jp": "レベル %N1（レジェンド基準 %N2）"
+  },
+  {
+    "key": "UI:analysis.similarity.help.total1",
+    "zh_TW": "總相似度滿分 100%，由詞條方向 30 分、角色培養 30 分、裝備培養 25 分與陣容 15 分組成。",
+    "en": "Overall similarity adds up to 100%: effect choice 30 points, Ranger growth 30, equipment growth 25 and line-up 15.",
+    "th": "ความคล้ายโดยรวมเต็ม 100% แบ่งเป็นแนวทางเอฟเฟกต์ 30 คะแนน การพัฒนา Ranger 30 การพัฒนาอุปกรณ์ 25 และการจัดทีม 15",
+    "jp": "総合類似度は100%満点で、効果の方向性30点、レンジャー育成30点、装備育成25点、編成15点の合計です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.total2",
+    "zh_TW": "比較對象是傳奇前 50 名玩家的 PvP 防守隊伍。",
+    "en": "Teams are compared with the PvP defense teams of the Legend top 50.",
+    "th": "เทียบกับทีมป้องกัน PvP ของผู้เล่นระดับตำนาน 50 อันดับแรก",
+    "jp": "比較対象はレジェンド上位50名のPvP防衛チームです。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.total3",
+    "zh_TW": "隊伍未滿 10 隻角色時，空位以 0 分計算。",
+    "en": "When a team has fewer than 10 Rangers, each empty place scores 0.",
+    "th": "หากทีมมี Ranger ไม่ครบ 10 ตัว ช่องว่างจะได้ 0 คะแนน",
+    "jp": "レンジャーが10体未満のチームでは、空き枠は0点です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.total4",
+    "zh_TW": "分數代表養成與配置有多接近傳奇玩家，不保證實際對戰結果。",
+    "en": "The score shows how close the growth and setup are to Legend players. It does not predict battle results.",
+    "th": "คะแนนบอกว่าการพัฒนาและการจัดทีมใกล้เคียงผู้เล่นระดับตำนานแค่ไหน ไม่ได้รับประกันผลการต่อสู้",
+    "jp": "育成と編成がレジェンドにどれだけ近いかを示すもので、実際の対戦結果を保証するものではありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger1",
+    "zh_TW": "等級 16 分、才能 8 分、覺醒能力 6 分，計算全隊平均。等級分再依階級調整：9 星可拿 100%、8 星超進化與終極進化 40%、一般 8 星 15%，7 星以下 0%。",
+    "en": "Level 16 points, talents 8 and awakened ability 6, averaged over the team. Level points are then scaled by class: 100% for 9★, 40% for 8★ Hyper and Ultra Evolution, 15% for regular 8★, and 0% for 7★ or lower.",
+    "th": "เลเวล 16 คะแนน พรสวรรค์ 8 และความสามารถปลุกพลัง 6 คิดเป็นค่าเฉลี่ยทั้งทีม จากนั้นปรับคะแนนเลเวลตามระดับดาว: 9★ 100% 8★ วิวัฒนาการไฮเปอร์และอัลตร้า 40% 8★ ทั่วไป 15% และ 7★ ลงไป 0%",
+    "jp": "レベル16点、才能8点、覚醒アビリティ6点で、チーム全体の平均です。レベルの点数にはランクの割合を掛けます。9★は100%、8★ハイパー進化とウルトラ進化は40%、通常の8★は15%、7★以下は0%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.gear1",
+    "zh_TW": "高級效果啟用 6 分、強化 6 分，Skill+ 啟用 3 分、強化 3 分，具備 Spec+ 3 分、強化 4 分，計算全隊裝備的平均。",
+    "en": "Active advanced effect 6 points and its enhancement 6; active Skill+ 3 and its enhancement 3; having Spec+ 3 and its enhancement 4. Averaged over all equipment.",
+    "th": "เอฟเฟกต์ขั้นสูงที่ทำงาน 6 คะแนน การเสริมพลัง 6, Skill+ ที่ทำงาน 3 การเสริมพลัง 3, มี Spec+ 3 การเสริมพลัง 4 คิดเป็นค่าเฉลี่ยของอุปกรณ์ทั้งทีม",
+    "jp": "上級効果の発動6点・強化6点、Skill+の発動3点・強化3点、Spec+あり3点・強化4点で、チームの全装備の平均です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.gear2",
+    "zh_TW": "高級效果或 Skill+ 未啟用時，啟用與強化都是 0 分。角色的技能沒有該效果時，Skill+ 不算啟用。沒有穿裝備的部位以 0 分計算。",
+    "en": "When an advanced effect or Skill+ is inactive, both its activation and enhancement score 0. Skill+ is inactive when the Ranger's skills do not have that effect. An empty slot scores 0.",
+    "th": "หากเอฟเฟกต์ขั้นสูงหรือ Skill+ ไม่ทำงาน ทั้งการทำงานและการเสริมพลังจะได้ 0 คะแนน Skill+ จะถือว่าไม่ทำงานเมื่อสกิลของ Ranger ไม่มีเอฟเฟกต์นั้น ช่องที่ไม่ได้ใส่อุปกรณ์ได้ 0 คะแนน",
+    "jp": "上級効果やSkill+が未発動の場合、発動と強化はどちらも0点です。レンジャーのスキルにその効果がない場合、Skill+は未発動とみなします。装備していない部位は0点です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.referenceTitle",
+    "zh_TW": "傳奇前 50 名中位數",
+    "en": "Legend top 50 median",
+    "th": "ค่ามัธยฐานตำนาน 50 อันดับแรก",
+    "jp": "レジェンド上位50名の中央値"
+  },
+  {
+    "key": "UI:analysis.similarity.help.reference1",
+    "zh_TW": "直線標示傳奇前 50 名玩家彼此比較的中位數。他們之間也不會完全相同，所以不需要達到 100%。",
+    "en": "The line marks the median when Legend top 50 players are compared with each other. Even they do not match fully, so 100% is not the goal.",
+    "th": "เส้นแสดงค่ามัธยฐานเมื่อเทียบผู้เล่นระดับตำนาน 50 อันดับแรกกันเอง แม้แต่ทีมเหล่านั้นก็ไม่เหมือนกันทั้งหมด จึงไม่จำเป็นต้องได้ 100%",
+    "jp": "線はレジェンド上位50名同士を比較したときの中央値です。上位同士でも完全には一致しないため、100%を目指す必要はありません。"
+  },
+  {
+    "key": "UI:analysis.similarity.league",
+    "zh_TW": "預估目前段位",
+    "en": "Estimated current league",
+    "th": "ลีกปัจจุบันโดยประมาณ",
+    "jp": "現在の推定リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.none",
+    "zh_TW": "暫無資料",
+    "en": "No data yet",
+    "th": "ยังไม่มีข้อมูล",
+    "jp": "データはまだありません"
+  },
+  {
+    "key": "UI:analysis.similarity.league.current",
+    "zh_TW": "當前段位",
+    "en": "Current league",
+    "th": "ลีกปัจจุบัน",
+    "jp": "現在のリーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.currentMissing",
+    "zh_TW": "重新匯入隊伍後顯示",
+    "en": "Shown after you import your teams again",
+    "th": "จะแสดงหลังนำเข้าทีมอีกครั้ง",
+    "jp": "チームを再度読み込むと表示されます"
+  },
+  {
+    "key": "UI:analysis.similarity.league.settled",
+    "zh_TW": "預估結算段位",
+    "en": "Estimated settlement league",
+    "th": "ลีกโดยประมาณตอนสรุปผล",
+    "jp": "週間集計時の推定リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.rating",
+    "zh_TW": "評級",
+    "en": "Rating",
+    "th": "การประเมิน",
+    "jp": "評価"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.legend.1",
+    "zh_TW": "你已達到遊戲的巔峰！",
+    "en": "You've reached the peak of the game!",
+    "th": "คุณมาถึงจุดสูงสุดของเกมแล้ว!",
+    "jp": "ゲームの頂点に到達しました！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.legend.2",
+    "zh_TW": "LINE Rangers官方感謝您！",
+    "en": "LINE Rangers thanks you for your service!",
+    "th": "ทีมงาน LINE Rangers ขอกราบขอบพระคุณ!",
+    "jp": "LINE レンジャー公式より感謝を込めて！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.legend.3",
+    "zh_TW": "謝謝課長爸爸讓我們有遊戲玩！",
+    "en": "Thank you, whales, for keeping the servers on!",
+    "th": "ขอบคุณป๋าสายเปย์ที่ทำให้พวกเรามีเกมเล่น!",
+    "jp": "廃課金様のおかげで今日も遊べます！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.legend.4",
+    "zh_TW": "你是光，你是電，你是唯一的神話",
+    "en": "You are the chosen one!",
+    "th": "ตัวตึงของจริง!",
+    "jp": "あなたが神か"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.legend.5",
+    "zh_TW": "我來，我見，我征服",
+    "en": "I came, I saw, I conquered",
+    "th": "ข้ามา ข้าเห็น ข้าพิชิต",
+    "jp": "来た、見た、勝った"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.master.1",
+    "zh_TW": "前往巔峰的潛力股！",
+    "en": "Stonks! Straight to the top!",
+    "th": "ดาวรุ่งพุ่งแรง!",
+    "jp": "伸びしろしかない！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.master.2",
+    "zh_TW": "應該不太喜歡101這個數字",
+    "en": "101? We don't talk about that number",
+    "th": "เลข 101 เหรอ? อย่าพูดถึงมันเลย",
+    "jp": "101という数字、見たくもないですよね"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.master.3",
+    "zh_TW": "結算前請記得顧一下PvP！",
+    "en": "The settlement is coming. Check your PvP!",
+    "th": "ใกล้สรุปผลแล้ว อย่าลืมดูแล PvP นะ!",
+    "jp": "集計前だよ！PvPやった？歯みがいた？"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.master.4",
+    "zh_TW": "你想成為光、電還是神話嗎？",
+    "en": "One does not simply walk into Legend",
+    "th": "พร้อมจะเป็นตำนานหรือยัง?",
+    "jp": "神になる準備はいいですか？"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.rangers.1",
+    "zh_TW": "你該考慮抽幾隻Rangers來換新了",
+    "en": "Your Rangers called. They want to retire",
+    "th": "Ranger ของคุณใกล้เกษียณแล้วนะ",
+    "jp": "そのレンジャー、そろそろ定年では？"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.rangers.2",
+    "zh_TW": "有沒有考慮找超級李奧納德好好聊聊？",
+    "en": "Have you tried talking to Super Leonard?",
+    "th": "ลองไปเปิดใจคุยกับซูเปอร์ลีโอนาร์ดดูไหม?",
+    "jp": "そうだ、スーパーレナードに相談しよう"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.rangers.3",
+    "zh_TW": "我阿公有看過你的Rangers欸！",
+    "en": "My grandpa used to have those Rangers!",
+    "th": "คุณปู่ของฉันก็เคยใช้ Ranger พวกนี้!",
+    "jp": "うちのおじいちゃんも、そのレンジャー使ってた！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.gear.1",
+    "zh_TW": "存個鑽石抽裝備？",
+    "en": "Shut up and take my diamonds! (For equipment)",
+    "th": "เก็บเพชรไว้สุ่มอุปกรณ์ดีไหม?",
+    "jp": "ダイヤを貯めて装備ガチャ、いっとく？"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.gear.2",
+    "zh_TW": "你的配裝還好嗎？",
+    "en": "This is fine. (Your equipment is not)",
+    "th": "อุปกรณ์ยังไหวอยู่ไหม? ไหวก็บอกไหว",
+    "jp": "そんな装備で大丈夫か？"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.gear.3",
+    "zh_TW": "我知道你對Ranger很有愛，對吧？",
+    "en": "Running on the power of friendship, huh?",
+    "th": "ใช้ใจสู้แทนอุปกรณ์เหรอ?",
+    "jp": "愛さえあれば装備なんて関係ないよね！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above2.1",
+    "zh_TW": "疑似外掛！",
+    "en": "Kinda sus... cheating?",
+    "th": "สงสัยว่าใช้โปร!",
+    "jp": "チート疑惑！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above2.2",
+    "zh_TW": "留友看有大佬",
+    "en": "Everyone, look! A pro is here",
+    "th": "เทพซ่ามาจากไหนเนี่ย",
+    "jp": "つよつよプレイヤー、現る"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above2.3",
+    "zh_TW": "聽說你很勇？",
+    "en": "Built different, huh?",
+    "th": "ใจมันได้!",
+    "jp": "お前のような初心者がいるか！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above2.4",
+    "zh_TW": "我是秦始皇",
+    "en": "It's over 9000!",
+    "th": "ไม่ธรรมดานะเนี่ย",
+    "jp": "私の戦闘力は53万です"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above1.1",
+    "zh_TW": "越級打怪～",
+    "en": "Punching above your weight~",
+    "th": "สู้ข้ามรุ่น~",
+    "jp": "格上に挑戦中～"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above1.2",
+    "zh_TW": "唉唷，不錯嘛",
+    "en": "Not bad, not bad",
+    "th": "ว้าว ไม่เบาเลยนะเนี่ย",
+    "jp": "おぬし、やるな"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.above1.3",
+    "zh_TW": "你打得很勤勞了",
+    "en": "The grind is real",
+    "th": "สายขยันตัวจริง",
+    "jp": "努力の鬼！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.match.1",
+    "zh_TW": "你走在正常的道路上～",
+    "en": "You are on the right track~",
+    "th": "คุณมาถูกทางแล้ว~",
+    "jp": "順調な道を歩んでいます～"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.match.2",
+    "zh_TW": "穩扎穩打！",
+    "en": "Slow and steady wins the race!",
+    "th": "ช้า ๆ ได้พร้าเล่มงาม!",
+    "jp": "継続は力なり！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.match.3",
+    "zh_TW": "請繼續保持～",
+    "en": "Keep calm and carry on~",
+    "th": "ทำดีแล้ว ทำต่อไป~",
+    "jp": "その調子でいきましょう～"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below1.1",
+    "zh_TW": "差一點而已！",
+    "en": "So close, yet so far!",
+    "th": "อีกนิดเดียวเอง!",
+    "jp": "惜しい！あとちょっと！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below1.2",
+    "zh_TW": "請記得開遊戲打一下PvP。",
+    "en": "PvP misses you. Open the game!",
+    "th": "PvP คิดถึงคุณนะ เปิดเกมหน่อย",
+    "jp": "PvP「最近来てくれないね…」"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below2.1",
+    "zh_TW": "前往退遊的路上？",
+    "en": "Press F to pay respects",
+    "th": "ได้กลิ่นคนจะเลิกเล่น...",
+    "jp": "引退の足音が聞こえる…"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below2.2",
+    "zh_TW": "感覺有人在混喔？",
+    "en": "You had one job: PvP",
+    "th": "ใครอู้อยู่ ยกมือขึ้น!",
+    "jp": "誰かさん、サボってない？"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below2.3",
+    "zh_TW": "你對得起你的錢錢嗎！！",
+    "en": "Your wallet is crying right now!!",
+    "th": "กระเป๋าตังค์ร้องไห้แล้ว!!",
+    "jp": "お財布が泣いているよ！！"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below3.1",
+    "zh_TW": "請輸入文本：",
+    "en": "Lorem ipsum",
+    "th": "ใส่ข้อความตรงนี้",
+    "jp": "ここにテキストを入力"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below3.2",
+    "zh_TW": "準退遊玩家",
+    "en": "Achievement unlocked: Almost quit",
+    "th": "นับถอยหลังเลิกเล่น",
+    "jp": "引退まで秒読み"
+  },
+  {
+    "key": "UI:analysis.similarity.rating.below3.3",
+    "zh_TW": "蛋雕",
+    "en": "Yeet",
+    "th": "ปลิวไปเลย",
+    "jp": "そっ閉じ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.settledBasis",
+    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，以各段位上次結算時排行榜上的隊伍為依據，所有段位都與傳奇前50名做比較。當前段位為傳奇的玩家，預估最低為傳奇（101～200 名）；不在傳奇的玩家，預估最高為大師 I。",
+    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This is based on the teams from the last settlement, and every league is compared with the Legend top 50. For players currently in Legend, the lowest estimate is Legend (ranks 101–200). For everyone else, the highest is Master I.",
+    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) โดยอ้างอิงทีมบนตารางอันดับของแต่ละลีกในการสรุปผลครั้งล่าสุด และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก สำหรับผู้เล่นที่อยู่ระดับตำนานในขณะนี้ ผลประมาณต่ำสุดคือตำนาน (อันดับ 101–200) ส่วนผู้เล่นอื่น ผลประมาณสูงสุดคือมาสเตอร์ Ⅰ",
+    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。前回の集計時のチームを基準に、すべてのリーグをレジェンド上位50名と比較します。現在レジェンドのプレイヤーの推定は、最低でもレジェンド（101～200位）です。それ以外のプレイヤーは、最高でもマスターⅠです。"
+  },
+  {
+    "key": "UI:analysis.similarity.league.currentBasis",
+    "zh_TW": "以各段位排行榜上現在的隊伍為依據，所有段位都與傳奇前50名做比較。當前段位為傳奇的玩家，預估最低為傳奇（101～200 名）。",
+    "en": "Based on the teams currently on each league's leaderboard. Every league is compared with the Legend top 50. For players currently in Legend, the lowest estimate is Legend (ranks 101–200).",
+    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้ และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก สำหรับผู้เล่นที่อยู่ระดับตำนานในขณะนี้ ผลประมาณต่ำสุดคือตำนาน (อันดับ 101–200)",
+    "jp": "各リーグのランキングに現在載っているチームを基準に、すべてのリーグをレジェンド上位50名と比較します。現在レジェンドのプレイヤーの推定は、最低でもレジェンド（101～200位）です。"
+  },
+  {
+    "key": "UI:analysis.similarity.league.open",
+    "zh_TW": "查看各段位的中位數",
+    "en": "View the median of each league",
+    "th": "ดูค่ามัธยฐานของแต่ละลีก",
+    "jp": "各リーグの中央値を見る"
+  },
+  {
+    "key": "UI:analysis.similarity.league.loading",
+    "zh_TW": "計算中…",
+    "en": "Calculating…",
+    "th": "กำลังคำนวณ…",
+    "jp": "計算中…"
+  },
+  {
+    "key": "UI:analysis.similarity.league.unavailable",
+    "zh_TW": "需滿 10 隻角色",
+    "en": "Needs 10 Rangers",
+    "th": "ต้องมี Ranger ครบ 10 ตัว",
+    "jp": "レンジャー10体が必要"
+  },
+  {
+    "key": "UI:analysis.similarity.league.error",
+    "zh_TW": "暫時無法取得段位資料",
+    "en": "League data is unavailable right now",
+    "th": "ยังโหลดข้อมูลลีกไม่ได้ในขณะนี้",
+    "jp": "リーグのデータを取得できません"
+  },
+  {
+    "key": "UI:analysis.similarity.league.below",
+    "zh_TW": "%N1 以下",
+    "en": "Below %N1",
+    "th": "ต่ำกว่า %N1",
+    "jp": "%N1 未満"
+  },
+  {
+    "key": "UI:analysis.similarity.league.legendRanks",
+    "zh_TW": "傳奇（%N1～%N2 名）",
+    "en": "Legend (ranks %N1–%N2)",
+    "th": "ตำนาน (อันดับ %N1–%N2)",
+    "jp": "レジェンド（%N1～%N2位）"
+  },
+  {
+    "key": "UI:analysis.similarity.league.legendTop",
+    "zh_TW": "傳奇（前 %N1 名）",
+    "en": "Legend (top %N1)",
+    "th": "ตำนาน (%N1 อันดับแรก)",
+    "jp": "レジェンド（上位%N1名）"
+  },
+  {
+    "key": "UI:analysis.similarity.league.title",
+    "zh_TW": "各段位的總相似度中位數",
+    "en": "Median overall similarity by league",
+    "th": "ค่ามัธยฐานความคล้ายโดยรวมของแต่ละลีก",
+    "jp": "リーグ別の総合類似度の中央値"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.name",
+    "zh_TW": "段位",
+    "en": "League",
+    "th": "ลีก",
+    "jp": "リーグ"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.median",
+    "zh_TW": "中位數",
+    "en": "Median",
+    "th": "ค่ามัธยฐาน",
+    "jp": "中央値"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.teams",
+    "zh_TW": "隊伍數",
+    "en": "Teams",
+    "th": "จำนวนทีม",
+    "jp": "チーム数"
+  },
+  {
+    "key": "UI:analysis.similarity.league.col.updated",
+    "zh_TW": "資料更新時間",
+    "en": "Data updated",
+    "th": "อัปเดตข้อมูล",
+    "jp": "データ更新"
+  },
+  {
+    "key": "UI:analysis.similarity.part.lineup",
+    "zh_TW": "陣容",
+    "en": "Line-up",
+    "th": "การจัดทีม",
+    "jp": "編成"
+  },
+  {
+    "key": "UI:analysis.similarity.part.fit",
+    "zh_TW": "詞條方向",
+    "en": "Effect choice",
+    "th": "แนวทางเอฟเฟกต์",
+    "jp": "効果の方向性"
+  },
+  {
+    "key": "UI:analysis.similarity.points",
+    "zh_TW": "%N1（%N2 分）",
+    "en": "%N1 (%N2 pts)",
+    "th": "%N1 (%N2 คะแนน)",
+    "jp": "%N1（%N2点）"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger2",
+    "zh_TW": "9 星等級：180 等 100%、175～179 等 85%、170～174 等 70%、165～169 等 55%、164 等以下 40%。",
+    "en": "9★ level: 180 gives 100%, 175–179 85%, 170–174 70%, 165–169 55%, and 164 or lower 40%.",
+    "th": "เลเวลของ 9★: 180 ได้ 100% 175–179 ได้ 85% 170–174 ได้ 70% 165–169 ได้ 55% และ 164 ลงไปได้ 40%",
+    "jp": "9★のレベル：180で100%、175～179で85%、170～174で70%、165～169で55%、164以下で40%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger3",
+    "zh_TW": "8 星等級：240 等 100%、221～239 等 60%、141～220 等 30%、140 等以下 10%。",
+    "en": "8★ level: 240 gives 100%, 221–239 60%, 141–220 30%, and 140 or lower 10%.",
+    "th": "เลเวลของ 8★: 240 ได้ 100% 221–239 ได้ 60% 141–220 ได้ 30% และ 140 ลงไปได้ 10%",
+    "jp": "8★のレベル：240で100%、221～239で60%、141～220で30%、140以下で10%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger4",
+    "zh_TW": "才能：解放到第 4 階 100%、第 3 階 60%、第 2 階 50%、第 1 階 40%，未解放 0%。",
+    "en": "Talents: stage 4 gives 100%, stage 3 60%, stage 2 50%, stage 1 40%, and none unlocked 0%.",
+    "th": "พรสวรรค์: ปลดล็อกถึงขั้น 4 ได้ 100% ขั้น 3 ได้ 60% ขั้น 2 ได้ 50% ขั้น 1 ได้ 40% และยังไม่ปลดล็อกได้ 0%",
+    "jp": "才能：第4段階まで解放で100%、第3段階で60%、第2段階で50%、第1段階で40%、未解放は0%です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.ranger5",
+    "zh_TW": "覺醒能力：和傳奇玩家在同角色上最常用的相同 6 分，不是最常用但使用率達 20% 得 2 分，其他能力或沒有覺醒能力 0 分。",
+    "en": "Awakened ability: 6 points for the one Legend players use most on the same Ranger, 2 points for another one with a usage rate of at least 20%, and 0 for any other or none.",
+    "th": "ความสามารถปลุกพลัง: ตรงกับที่ผู้เล่นระดับตำนานใช้มากที่สุดใน Ranger เดียวกันได้ 6 คะแนน หากไม่ใช่แต่มีอัตราการใช้ตั้งแต่ 20% ได้ 2 คะแนน แบบอื่นหรือไม่มีได้ 0 คะแนน",
+    "jp": "覚醒アビリティ：同じレンジャーでレジェンドの使用率が最も高いものは6点、それ以外で使用率20%以上なら2点、その他または覚醒アビリティなしは0点です。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.lineup1",
+    "zh_TW": "前 50 名中最像的 5 支隊伍，相同角色比例的平均。同角色但進化版本不同，算半隻。",
+    "en": "The average share of matching Rangers in the 5 most similar teams of the top 50. The same Ranger in a different evolution counts as half.",
+    "th": "ค่าเฉลี่ยสัดส่วน Ranger ที่ตรงกันใน 5 ทีมที่คล้ายที่สุดของ 50 อันดับแรก Ranger เดียวกันแต่คนละร่างวิวัฒนาการนับเป็นครึ่งตัว",
+    "jp": "上位50名のうち最も近い5組で、同じレンジャーが占める割合の平均です。進化段階だけが異なる場合は半分として数えます。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.fit1",
+    "zh_TW": "依效果比對，不看裝備名稱。基本效果與高級效果種類各佔一半，和傳奇玩家在同角色上最常見的 3 種組合比較。",
+    "en": "Compared by effect, not by item name. Basic effects and the kind of advanced effects count half each, and are compared with the 3 most common Legend setups for the same Ranger.",
+    "th": "เทียบจากเอฟเฟกต์ ไม่ใช่ชื่ออุปกรณ์ เอฟเฟกต์พื้นฐานและชนิดของเอฟเฟกต์ขั้นสูงคิดอย่างละครึ่ง โดยเทียบกับ 3 รูปแบบที่พบบ่อยที่สุดของผู้เล่นระดับตำนานสำหรับ Ranger เดียวกัน",
+    "jp": "装備名ではなく効果で比較します。基本効果と上級効果の種類が半分ずつで、同じレンジャーでレジェンドに多い3つの組み合わせと比べます。"
+  },
+  {
+    "key": "UI:analysis.similarity.help.fit2",
+    "zh_TW": "優先參考前 50 名，某隻角色少於 5 人使用時改看全部傳奇玩家。沒有傳奇玩家使用的角色，基本效果以 0 分計算。",
+    "en": "The top 50 come first. When fewer than 5 of them use a Ranger, all Legend players are used instead. Basic effects score 0 on a Ranger that no Legend player uses.",
+    "th": "ดูจาก 50 อันดับแรกก่อน หากมีผู้ใช้ Ranger ตัวใดน้อยกว่า 5 คน จะดูจากผู้เล่นระดับตำนานทั้งหมดแทน Ranger ที่ไม่มีผู้เล่นระดับตำนานใช้จะได้ 0 คะแนนในส่วนเอฟเฟกต์พื้นฐาน",
+    "jp": "上位50名を優先し、使用者が5人未満のレンジャーはレジェンド全体と比べます。レジェンドが誰も使わないレンジャーは、基本効果が0点です。"
+  },
+  {
+    "key": "UI:site.pvp.defenseTeam",
+    "zh_TW": "防守隊伍",
+    "en": "Defense Team",
+    "th": "ทีมป้องกัน",
+    "jp": "防衛チーム"
+  },
+  {
+    "key": "UI:site.pvp.showDefenseTeams",
+    "zh_TW": "顯示防守隊伍",
+    "en": "Show defense teams",
+    "th": "แสดงทีมป้องกัน",
+    "jp": "防衛チームを表示"
+  },
+  {
+    "key": "UI:site.gear.season",
+    "zh_TW": "快速分類",
+    "en": "Quick Categories",
+    "th": "หมวดหมู่ด่วน",
+    "jp": "クイック分類"
+  },
+  {
+    "key": "UI:site.gear.season.newYear",
+    "zh_TW": "新年",
+    "en": "New Year",
+    "th": "ปีใหม่",
+    "jp": "新年"
+  },
+  {
+    "key": "UI:site.gear.season.summer",
+    "zh_TW": "夏日玩水趣",
+    "en": "Summer Water Play",
+    "th": "เล่นน้ำฤดูร้อน",
+    "jp": "夏の水遊び"
+  },
+  {
+    "key": "UI:site.gear.season.moon",
+    "zh_TW": "賞月",
+    "en": "Moon Viewing",
+    "th": "ชมจันทร์",
+    "jp": "お月見"
+  },
+  {
+    "key": "UI:site.gear.season.christmas",
+    "zh_TW": "聖誕節",
+    "en": "Christmas",
+    "th": "คริสต์มาส",
+    "jp": "クリスマス"
+  },
+  {
+    "key": "UI:site.gear.season.anniversary",
+    "zh_TW": "週年限定",
+    "en": "Anniversary Limited",
+    "th": "ฉลองครบรอบ",
+    "jp": "周年限定"
+  },
+  {
+    "key": "UI:site.gear.season.leonard",
+    "zh_TW": "雷納德系列",
+    "en": "Leonard Series",
+    "th": "ซีรีส์ลีโอนาร์ด",
+    "jp": "レナードシリーズ"
+  },
+  {
+    "key": "UI:site.gear.season.eventStage",
+    "zh_TW": "活動關卡",
+    "en": "Event Stages",
+    "th": "สเตจอีเว้นท์",
+    "jp": "イベントステージ"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.1",
+    "zh_TW": "你現在可以在PvP角色使用率的個別Ranger資訊中直接查看裝備效果",
+    "en": "You can now view equipment effects directly in individual Ranger details on the PvP usage rate page.",
+    "th": "ตอนนี้สามารถดูเอฟเฟกต์อุปกรณ์ได้โดยตรงในข้อมูลของเรนเจอร์แต่ละตัวบนหน้าอัตราการใช้งาน PvP",
+    "jp": "PvP使用率ページの各レンジャーの詳細情報から、装備効果を直接確認できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.2",
+    "zh_TW": "PvP排行榜現在會呈現各個玩家的防守隊伍",
+    "en": "The PvP rankings now display each player's defense team.",
+    "th": "ตอนนี้อันดับ PvP จะแสดงทีมป้องกันของผู้เล่นแต่ละคน",
+    "jp": "PvPランキングに各プレイヤーの防衛チームが表示されるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.3",
+    "zh_TW": "隊伍檢視頁面現在會直接顯示角色與裝備的強化等級",
+    "en": "The team view now displays Ranger and equipment enhancement levels directly.",
+    "th": "หน้าดูทีมจะแสดงระดับการอัปเกรดของเรนเจอร์และอุปกรณ์โดยตรง",
+    "jp": "チーム閲覧ページにレンジャーと装備の強化レベルが直接表示されるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-22.4",
+    "zh_TW": "裝備篩選新增「季節性」篩選，你可以更快速地找到節慶裝備",
+    "en": "Added a Seasonal equipment filter to help you find holiday equipment more quickly.",
+    "th": "เพิ่มตัวกรองอุปกรณ์ตามฤดูกาล เพื่อให้ค้นหาอุปกรณ์เทศกาลได้รวดเร็วยิ่งขึ้น",
+    "jp": "装備の絞り込みに「季節限定」を追加し、イベント装備をより素早く探せるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.1",
+    "zh_TW": "隊伍分析功能更新，你現在可以看到當前段位、預估當前段位及預估結算段位",
+    "en": "Team analysis has been updated. You can now see your current league, estimated current league and estimated settlement league.",
+    "th": "อัปเดตฟังก์ชันวิเคราะห์ทีม ตอนนี้สามารถดูลีกปัจจุบัน ลีกปัจจุบันโดยประมาณ และลีกโดยประมาณตอนสรุปผลได้แล้ว",
+    "jp": "チーム分析を更新しました。現在のリーグ、現在の推定リーグ、週間集計時の推定リーグを確認できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.2",
+    "zh_TW": "新增「傳奇隊伍相似度」，你現在可以比對你與傳奇玩家們的隊伍差異",
+    "en": "Added Legend team similarity. You can now compare your team with those of Legend players.",
+    "th": "เพิ่ม \"ความคล้ายกับทีมระดับตำนาน\" ตอนนี้สามารถเปรียบเทียบความแตกต่างระหว่างทีมของคุณกับทีมของผู้เล่นระดับตำนานได้แล้ว",
+    "jp": "「レジェンドチーム類似度」を追加しました。自分のチームとレジェンドプレイヤーのチームの違いを比較できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.3",
+    "zh_TW": "為配合「傳奇隊伍相似度」更新，現在至少每6小時會自動更新隊伍資料",
+    "en": "To support Legend team similarity, team data is now updated automatically at least every 6 hours.",
+    "th": "เพื่อรองรับ \"ความคล้ายกับทีมระดับตำนาน\" ตอนนี้ข้อมูลทีมจะอัปเดตอัตโนมัติอย่างน้อยทุก 6 ชั่วโมง",
+    "jp": "「レジェンドチーム類似度」の追加に合わせ、チームデータが少なくとも6時間ごとに自動更新されるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.4",
+    "zh_TW": "隊伍分佈欄位新增「技能與能力分佈」",
+    "en": "Added skill and ability distribution to the Team distribution section.",
+    "th": "เพิ่ม \"การกระจายของสกิลและความสามารถ\" ในส่วนการกระจายของทีม",
+    "jp": "チーム分布の欄に「スキルとアビリティの分布」を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.5",
+    "zh_TW": "新增「歷史PvP結算」頁面，每週六會自動記錄你的結算段位（僅在連結遊戲帳號期間）",
+    "en": "Added a PvP history page that automatically records your settlement league every Saturday (only while your game account is linked).",
+    "th": "เพิ่มหน้า \"ประวัติ PvP\" ซึ่งจะบันทึกลีกตอนสรุปผลของคุณโดยอัตโนมัติทุกวันเสาร์ (เฉพาะช่วงที่เชื่อมโยงบัญชีเกมอยู่)",
+    "jp": "「PvP履歴」ページを追加しました。毎週土曜日に集計時のリーグが自動で記録されます（ゲームアカウントの連携中のみ）。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.6",
+    "zh_TW": "新增「隊伍模擬」頁面，你可以組建任何隊伍並了解隊伍的強度，也可以匯入自己的隊伍進行調整",
+    "en": "Added a Team simulator page. You can build any team and see how strong it is, or import your own team and adjust it.",
+    "th": "เพิ่มหน้า \"จำลองทีม\" สามารถจัดทีมใดก็ได้และดูความแข็งแกร่งของทีม รวมถึงนำเข้าทีมของตัวเองมาปรับแต่งได้",
+    "jp": "「チームシミュレーター」ページを追加しました。自由にチームを編成して強さを確認できるほか、自分のチームを読み込んで調整することもできます。"
+  },
+  {
+    "key": "UI:update.log.2026-12-31.1",
+    "zh_TW": "個人資料新增暱稱與頭貼功能",
+    "en": "Added nickname and avatar settings to your account profile.",
+    "th": "เพิ่มฟังก์ชันตั้งชื่อเล่นและรูปโปรไฟล์ในข้อมูลส่วนตัว",
+    "jp": "プロフィールにニックネームとアイコンの設定機能を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-31.2",
+    "zh_TW": "新增與Discord帳號連結的功能",
+    "en": "Added the ability to link your Discord account.",
+    "th": "เพิ่มฟังก์ชันเชื่อมต่อกับบัญชี Discord",
+    "jp": "Discordアカウントとの連携機能を追加しました。"
+  },
+  {
+    "key": "UI:nav.teamSimulator",
+    "zh_TW": "隊伍模擬",
+    "en": "Team simulator",
+    "th": "จำลองทีม",
+    "jp": "チームシミュレーター"
+  },
+  {
+    "key": "UI:simulator.intro",
+    "zh_TW": "自由搭配角色與裝備，查看加成後的數據。",
+    "en": "Combine Rangers and equipment and see the resulting stats.",
+    "th": "จัดเรนเจอร์และอุปกรณ์ได้อย่างอิสระ แล้วดูค่าสถานะหลังได้รับโบนัส",
+    "jp": "レンジャーと装備を自由に組み合わせ、強化後のデータを確認できます。"
+  },
+  {
+    "key": "UI:simulator.team",
+    "zh_TW": "模擬隊伍",
+    "en": "Simulated team",
+    "th": "ทีมจำลอง",
+    "jp": "シミュレーションチーム"
+  },
+  {
+    "key": "UI:simulator.import",
+    "zh_TW": "匯入我的隊伍",
+    "en": "Import my team",
+    "th": "นำเข้าทีมของฉัน",
+    "jp": "自分のチームを読み込む"
+  },
+  {
+    "key": "UI:simulator.clear",
+    "zh_TW": "清空隊伍",
+    "en": "Clear team",
+    "th": "ล้างทีม",
+    "jp": "チームを空にする"
+  },
+  {
+    "key": "UI:simulator.clearConfirm",
+    "zh_TW": "再按一次確認清空",
+    "en": "Press again to clear",
+    "th": "กดอีกครั้งเพื่อล้างทีม",
+    "jp": "もう一度押すと空になります"
+  },
+  {
+    "key": "UI:simulator.addRanger",
+    "zh_TW": "新增角色",
+    "en": "Add Ranger",
+    "th": "เพิ่มเรนเจอร์",
+    "jp": "レンジャーを追加"
+  },
+  {
+    "key": "UI:simulator.slot",
+    "zh_TW": "第 %N1 格",
+    "en": "Slot %N1",
+    "th": "ช่องที่ %N1",
+    "jp": "%N1番目の枠"
+  },
+  {
+    "key": "UI:simulator.hint",
+    "zh_TW": "點擊角色可調整條件並查看數據。",
+    "en": "Select a Ranger to adjust it and see its stats.",
+    "th": "เลือกเรนเจอร์เพื่อปรับเงื่อนไขและดูค่าสถานะ",
+    "jp": "レンジャーを選ぶと、条件の調整とデータの確認ができます。"
+  },
+  {
+    "key": "UI:simulator.chooseRanger",
+    "zh_TW": "選擇角色",
+    "en": "Choose a Ranger",
+    "th": "เลือกเรนเจอร์",
+    "jp": "レンジャーを選択"
+  },
+  {
+    "key": "UI:simulator.chooseGear",
+    "zh_TW": "選擇裝備",
+    "en": "Choose equipment",
+    "th": "เลือกอุปกรณ์",
+    "jp": "装備を選択"
+  },
+  {
+    "key": "UI:simulator.searchRanger",
+    "zh_TW": "輸入角色名稱",
+    "en": "Search Ranger name",
+    "th": "ค้นหาชื่อเรนเจอร์",
+    "jp": "レンジャー名を入力"
+  },
+  {
+    "key": "UI:simulator.searchGear",
+    "zh_TW": "輸入裝備名稱",
+    "en": "Search equipment name",
+    "th": "ค้นหาชื่ออุปกรณ์",
+    "jp": "装備名を入力"
+  },
+  {
+    "key": "UI:simulator.usableOnly",
+    "zh_TW": "只顯示能觸發高級效果的裝備",
+    "en": "Only equipment whose High-Level Option works",
+    "th": "เฉพาะอุปกรณ์ที่ตัวเลือกขั้นสูงทำงาน",
+    "jp": "上級オプションが発動する装備のみ表示"
+  },
+  {
+    "key": "UI:simulator.results",
+    "zh_TW": "顯示 %N1 / %N2 筆",
+    "en": "Showing %N1 of %N2",
+    "th": "แสดง %N1 จาก %N2 รายการ",
+    "jp": "%N2件中%N1件を表示"
+  },
+  {
+    "key": "UI:simulator.noResults",
+    "zh_TW": "沒有符合條件的結果。",
+    "en": "No matching results.",
+    "th": "ไม่พบผลลัพธ์ที่ตรงกับเงื่อนไข",
+    "jp": "条件に合う結果がありません。"
+  },
+  {
+    "key": "UI:simulator.more",
+    "zh_TW": "顯示更多",
+    "en": "Show more",
+    "th": "แสดงเพิ่มเติม",
+    "jp": "さらに表示"
+  },
+  {
+    "key": "UI:simulator.change",
+    "zh_TW": "更換",
+    "en": "Change",
+    "th": "เปลี่ยน",
+    "jp": "変更"
+  },
+  {
+    "key": "UI:simulator.remove",
+    "zh_TW": "移除",
+    "en": "Remove",
+    "th": "นำออก",
+    "jp": "外す"
+  },
+  {
+    "key": "UI:simulator.talentStage",
+    "zh_TW": "才能階段",
+    "en": "Talent stage",
+    "th": "ขั้นพรสวรรค์",
+    "jp": "才能の段階"
+  },
+  {
+    "key": "UI:simulator.noTalent",
+    "zh_TW": "此角色沒有才能",
+    "en": "This Ranger has no talents",
+    "th": "เรนเจอร์นี้ไม่มีพรสวรรค์",
+    "jp": "このレンジャーに才能はありません"
+  },
+  {
+    "key": "UI:simulator.enhance.basic",
+    "zh_TW": "基本強化",
+    "en": "Basic enhancement",
+    "th": "เสริมพลังพื้นฐาน",
+    "jp": "基本強化"
+  },
+  {
+    "key": "UI:simulator.enhance.advanced",
+    "zh_TW": "高級效果強化",
+    "en": "High-Level enhancement",
+    "th": "เสริมพลังตัวเลือกขั้นสูง",
+    "jp": "上級オプション強化"
+  },
+  {
+    "key": "UI:simulator.enhance.skill",
+    "zh_TW": "Skill+強化",
+    "en": "Skill+ enhancement",
+    "th": "เสริมพลัง Skill+",
+    "jp": "Skill+強化"
+  },
+  {
+    "key": "UI:simulator.enhance.spec",
+    "zh_TW": "Spec+強化",
+    "en": "Spec+ enhancement",
+    "th": "เสริมพลัง Spec+",
+    "jp": "Spec+強化"
+  },
+  {
+    "key": "UI:simulator.effectLevel",
+    "zh_TW": "效果等級",
+    "en": "Effect level",
+    "th": "ระดับเอฟเฟกต์",
+    "jp": "効果レベル"
+  },
+  {
+    "key": "UI:simulator.specBasicLevel",
+    "zh_TW": "基本效果等級",
+    "en": "Basic Option level",
+    "th": "ระดับตัวเลือกพื้นฐาน",
+    "jp": "基本オプションのレベル"
+  },
+  {
+    "key": "UI:simulator.specSpecialLevel",
+    "zh_TW": "特殊效果等級",
+    "en": "Special Option level",
+    "th": "ระดับตัวเลือกพิเศษ",
+    "jp": "特殊オプションのレベル"
+  },
+  {
+    "key": "UI:simulator.startValue",
+    "zh_TW": "%N1 初始值",
+    "en": "%N1 at +0",
+    "th": "%N1 ค่าเริ่มต้น (+0)",
+    "jp": "%N1 初期値"
+  },
+  {
+    "key": "UI:simulator.inactive",
+    "zh_TW": "未觸發",
+    "en": "Inactive",
+    "th": "ไม่ทำงาน",
+    "jp": "未発動"
+  },
+  {
+    "key": "UI:simulator.reasonCondition",
+    "zh_TW": "角色不符合條件",
+    "en": "this Ranger does not meet the condition",
+    "th": "เรนเจอร์ไม่ตรงตามเงื่อนไข",
+    "jp": "レンジャーが条件を満たしていません"
+  },
+  {
+    "key": "UI:simulator.reasonSkill",
+    "zh_TW": "角色技能沒有此效果",
+    "en": "this Ranger's skills lack this effect",
+    "th": "สกิลของเรนเจอร์ไม่มีเอฟเฟกต์นี้",
+    "jp": "レンジャーのスキルにこの効果がありません"
+  },
+  {
+    "key": "UI:simulator.duplicate",
+    "zh_TW": "效果重複，只取最高值",
+    "en": "Duplicate effect: only the highest value counts",
+    "th": "เอฟเฟกต์ซ้ำ ใช้เฉพาะค่าสูงสุด",
+    "jp": "効果が重複しているため、最も高い値のみ適用"
+  },
+  {
+    "key": "UI:simulator.reasonTalent",
+    "zh_TW": "才能階段不足",
+    "en": "talent stage too low",
+    "th": "ขั้นพรสวรรค์ไม่เพียงพอ",
+    "jp": "才能の段階が不足しています"
+  },
+  {
+    "key": "UI:simulator.data",
+    "zh_TW": "角色數據",
+    "en": "Ranger stats",
+    "th": "ค่าสถานะเรนเจอร์",
+    "jp": "レンジャーデータ"
+  },
+  {
+    "key": "UI:simulator.basicStats",
+    "zh_TW": "基本數據",
+    "en": "Basic stats",
+    "th": "ค่าสถานะพื้นฐาน",
+    "jp": "基本データ"
+  },
+  {
+    "key": "UI:simulator.otherStats",
+    "zh_TW": "其他加成",
+    "en": "Other bonuses",
+    "th": "โบนัสอื่น ๆ",
+    "jp": "その他の強化"
+  },
+  {
+    "key": "UI:simulator.seconds",
+    "zh_TW": "%N1秒",
+    "en": "%N1 sec",
+    "th": "%N1 วินาที",
+    "jp": "%N1秒"
+  },
+  {
+    "key": "UI:simulator.loading",
+    "zh_TW": "載入中…",
+    "en": "Loading…",
+    "th": "กำลังโหลด…",
+    "jp": "読み込み中…"
+  },
+  {
+    "key": "UI:simulator.loadFailed",
+    "zh_TW": "無法載入資料，請重新整理後再試。",
+    "en": "Could not load the data. Reload the page and try again.",
+    "th": "โหลดข้อมูลไม่สำเร็จ โปรดรีเฟรชแล้วลองอีกครั้ง",
+    "jp": "データを読み込めません。再読み込みしてお試しください。"
+  },
+  {
+    "key": "UI:simulator.importPlayer",
+    "zh_TW": "匯入指定玩家的隊伍",
+    "en": "Import a player's team",
+    "th": "นำเข้าทีมของผู้เล่นที่ระบุ",
+    "jp": "指定プレイヤーのチームを読み込む"
+  },
+  {
+    "key": "UI:simulator.importPlayerNote",
+    "zh_TW": "匯入會取代目前的模擬隊伍。隊伍內容為該玩家目前在遊戲中的資料，不含公會戰隊伍。",
+    "en": "Importing replaces the simulated team. The teams are the player's current in-game teams, without the guild war team.",
+    "th": "การนำเข้าจะแทนที่ทีมจำลองปัจจุบัน ข้อมูลทีมคือทีมปัจจุบันในเกมของผู้เล่น โดยไม่รวมทีมกิลด์วอร์",
+    "jp": "読み込むと現在のチームは置き換えられます。内容はそのプレイヤーのゲーム内の現在のチームで、ギルド戦チームは含みません。"
+  },
+  {
+    "key": "UI:simulator.importPlayerEmpty",
+    "zh_TW": "這位玩家目前沒有可匯入的隊伍。",
+    "en": "This player has no team to import.",
+    "th": "ผู้เล่นนี้ไม่มีทีมที่นำเข้าได้",
+    "jp": "このプレイヤーには読み込めるチームがありません。"
+  },
+  {
+    "key": "UI:simulator.importNote",
+    "zh_TW": "匯入會取代目前的模擬隊伍。隊伍內容為你上次在「隊伍分析」匯入的資料。",
+    "en": "Importing replaces the simulated team. The teams are the ones you last imported in Team analysis.",
+    "th": "การนำเข้าจะแทนที่ทีมจำลองปัจจุบัน ข้อมูลทีมคือข้อมูลที่คุณนำเข้าล่าสุดใน \"วิเคราะห์ทีม\"",
+    "jp": "読み込むと現在のチームは置き換えられます。内容は「チーム分析」で最後に読み込んだデータです。"
+  },
+  {
+    "key": "UI:simulator.importUnbound",
+    "zh_TW": "你尚未綁定遊戲帳號，請先到「隊伍分析」綁定並匯入隊伍。",
+    "en": "No game account is linked. Link one and import your teams in Team analysis first.",
+    "th": "ยังไม่ได้ผูกบัญชีเกม โปรดผูกบัญชีและนำเข้าทีมใน \"วิเคราะห์ทีม\" ก่อน",
+    "jp": "ゲームアカウントが未連携です。先に「チーム分析」で連携し、チームを読み込んでください。"
+  },
+  {
+    "key": "UI:simulator.importEmpty",
+    "zh_TW": "目前沒有可匯入的隊伍，請先到「隊伍分析」更新隊伍。",
+    "en": "There is no team to import. Update your teams in Team analysis first.",
+    "th": "ไม่มีทีมที่นำเข้าได้ โปรดอัปเดตทีมใน \"วิเคราะห์ทีม\" ก่อน",
+    "jp": "読み込めるチームがありません。先に「チーム分析」でチームを更新してください。"
+  },
+  {
+    "key": "UI:simulator.imported",
+    "zh_TW": "已匯入「%N1」。",
+    "en": "Imported \"%N1\".",
+    "th": "นำเข้า \"%N1\" แล้ว",
+    "jp": "「%N1」を読み込みました。"
+  },
+  {
+    "key": "UI:simulator.importGrades",
+    "zh_TW": "這份隊伍資料沒有 Skill+ 與 Spec+ 的效果等級，已先設為最高等級。重新匯入我的隊伍後，就會帶入實際等級。",
+    "en": "This team data has no Skill+ or Spec+ effect levels, so they are set to the highest level. Import your teams again to use the actual levels.",
+    "th": "ข้อมูลทีมนี้ไม่มีระดับเอฟเฟกต์ของ Skill+ และ Spec+ จึงตั้งเป็นระดับสูงสุดไว้ก่อน เมื่อนำเข้าทีมของฉันอีกครั้งจะใช้ระดับจริง",
+    "jp": "このチームデータにはSkill+とSpec+の効果レベルがないため、最高レベルに設定しています。チームを再度読み込むと、実際のレベルが反映されます。"
+  },
+  {
+    "key": "UI:simulator.importFailed",
+    "zh_TW": "有 %N1 名角色無法載入。",
+    "en": "%N1 Rangers could not be loaded.",
+    "th": "โหลดเรนเจอร์ไม่ได้ %N1 ตัว",
+    "jp": "%N1体のレンジャーを読み込めませんでした。"
+  },
+  {
+    "key": "UI:simulator.settings",
+    "zh_TW": "調整條件",
+    "en": "Adjust",
+    "th": "ปรับเงื่อนไข",
+    "jp": "条件を調整"
+  },
+  {
+    "key": "UI:simulator.pageTitle",
+    "zh_TW": "隊伍模擬｜LINE Rangers Database",
+    "en": "Team simulator | LINE Rangers Database",
+    "th": "จำลองทีม | LINE Rangers Database",
+    "jp": "チームシミュレーター｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:simulator.detail",
+    "zh_TW": "角色設定",
+    "en": "Ranger setup",
+    "th": "ตั้งค่าเรนเจอร์",
+    "jp": "レンジャー設定"
+  },
+  {
+    "key": "UI:site.filter.noMatch",
+    "zh_TW": "沒有符合的項目。",
+    "en": "No matching options.",
+    "jp": "一致する項目がありません。",
+    "th": "ไม่พบตัวเลือกที่ตรงกัน"
+  },
+  {
+    "key": "UI:site.detail.tab.skills",
+    "zh_TW": "技能",
+    "en": "Skills",
+    "jp": "スキル",
+    "th": "ทักษะ"
+  },
+  {
+    "key": "UI:site.detail.tab.abilities",
+    "zh_TW": "能力",
+    "en": "Abilities",
+    "jp": "アビリティ",
+    "th": "ความสามารถ"
+  },
+  {
+    "key": "UI:site.detail.tab.awakening",
+    "zh_TW": "覺醒",
+    "en": "Awakening",
+    "jp": "覚醒",
+    "th": "ปลุกพลัง"
+  },
+  {
+    "key": "UI:site.detail.tab.talents",
+    "zh_TW": "才能",
+    "en": "Talents",
+    "jp": "才能",
+    "th": "พรสวรรค์"
+  },
+  {
+    "key": "UI:site.detail.tab.animation",
+    "zh_TW": "動畫",
+    "en": "Animation",
+    "jp": "アニメーション",
+    "th": "แอนิเมชัน"
+  },
+  {
+    "key": "UI:site.detail.tab.effects",
+    "zh_TW": "效果",
+    "en": "Effects",
+    "jp": "効果",
+    "th": "เอฟเฟกต์"
+  },
+  {
+    "key": "UI:site.detail.tab.skillplus",
+    "zh_TW": "Skill+",
+    "en": "Skill+",
+    "jp": "Skill+",
+    "th": "Skill+"
+  },
+  {
+    "key": "UI:site.detail.tab.specplus",
+    "zh_TW": "Spec+",
+    "en": "Spec+",
+    "jp": "Spec+",
+    "th": "Spec+"
+  },
+  {
+    "key": "UI:site.detail.tab.similar",
+    "zh_TW": "相似裝備",
+    "en": "Similar",
+    "jp": "類似装備",
+    "th": "คล้ายกัน"
+  },
+  {
+    "key": "UI:site.skill.unaffectedTargets",
+    "zh_TW": "無法作用的對象",
+    "en": "Cannot Affect",
+    "jp": "適用対象外",
+    "th": "ใช้ไม่ได้กับ"
+  },
+  {
+    "key": "UI:site.skill.unaffectedEvents",
+    "zh_TW": "活動關卡(跑跑)",
+    "en": "Event Stages",
+    "jp": "イベントステージ",
+    "th": "สเตจอีเว้นท์"
+  },
+  {
+    "key": "UI:site.skill.unaffectedGuardian",
+    "zh_TW": "公會守護者",
+    "en": "Guild Guardian",
+    "jp": "ギルドガーディアン",
+    "th": "ผู้พิทักษ์กิลด์"
+  },
+  {
+    "key": "UI:site.skill.unaffectedColossus",
+    "zh_TW": "超重量級Ranger",
+    "en": "Super Giant Rangers",
+    "jp": "超ド級レンジャー",
+    "th": "เรนเจอร์ไซส์ยักษ์"
+  },
+  {
+    "key": "UI:site.ranger.skillTrigger",
+    "zh_TW": "技能觸發基準",
+    "en": "Skill Trigger Condition",
+    "jp": "スキル発動条件",
+    "th": "เงื่อนไขแสดงผลทักษะ"
+  },
+  {
+    "key": "UI:nav.pvpRecord",
+    "zh_TW": "歷史PvP結算",
+    "en": "PvP history",
+    "th": "ประวัติ PvP",
+    "jp": "PvP履歴"
+  },
+  {
+    "key": "UI:member.pvpRecord.intro",
+    "zh_TW": "查看每週結算時的 PvP 段位",
+    "en": "Your PvP league at each weekly settlement",
+    "th": "ดูลีก PvP ของคุณในการสรุปผลแต่ละสัปดาห์",
+    "jp": "毎週の集計時点のPvPリーグを確認できます"
+  },
+  {
+    "key": "UI:member.pvpRecord.rule",
+    "zh_TW": "每週六 23:00（台灣時間）結算時，自動記錄已匯入隊伍的遊戲帳號段位。解除綁定後會保留原有紀錄，但不再新增；改綁其他帳號後，會接著記錄新帳號。",
+    "en": "The league of your game account is recorded automatically at the settlement every Saturday at 23:00 (Taiwan time), once you have imported your teams. Unlinking keeps the existing records but adds no new ones. If you link another account, its leagues are recorded from then on.",
+    "th": "ระบบจะบันทึกลีกของบัญชีเกมที่นำเข้าทีมแล้วโดยอัตโนมัติเมื่อสรุปผลทุกวันเสาร์ เวลา 23:00 น. (เวลาไต้หวัน) หากยกเลิกการเชื่อม บันทึกเดิมจะยังอยู่แต่จะไม่มีการบันทึกเพิ่ม หากเชื่อมบัญชีอื่น ระบบจะบันทึกบัญชีใหม่ต่อไป",
+    "jp": "毎週土曜日23:00（台湾時間）の集計時に、チームを取り込んだゲームアカウントのリーグを自動で記録します。連携を解除しても記録は残りますが、新しい記録は追加されません。別のアカウントを連携すると、以降はそのアカウントを記録します。"
+  },
+  {
+    "key": "UI:member.pvpRecord.week",
+    "zh_TW": "結算日期",
+    "en": "Settlement date",
+    "th": "วันที่สรุปผล",
+    "jp": "集計日"
+  },
+  {
+    "key": "UI:member.pvpRecord.account",
+    "zh_TW": "遊戲帳號",
+    "en": "Game account",
+    "th": "บัญชีเกม",
+    "jp": "ゲームアカウント"
+  },
+  {
+    "key": "UI:member.pvpRecord.league",
+    "zh_TW": "段位",
+    "en": "League",
+    "th": "ลีก",
+    "jp": "リーグ"
+  },
+  {
+    "key": "UI:member.pvpRecord.empty",
+    "zh_TW": "目前還沒有紀錄，下次結算後會顯示在這裡。",
+    "en": "No records yet. They will appear here after the next settlement.",
+    "th": "ยังไม่มีบันทึก บันทึกจะแสดงที่นี่หลังการสรุปผลครั้งถัดไป",
+    "jp": "まだ記録がありません。次回の集計後にここに表示されます。"
+  },
+  {
+    "key": "UI:member.pvpRecord.needImport",
+    "zh_TW": "目前沒有已匯入隊伍的遊戲帳號，因此不會新增紀錄。",
+    "en": "No game account with imported teams, so no new records will be added.",
+    "th": "ยังไม่มีบัญชีเกมที่นำเข้าทีม จึงจะไม่มีการบันทึกเพิ่ม",
+    "jp": "チームを取り込んだゲームアカウントがないため、新しい記録は追加されません。"
+  },
+  {
+    "key": "UI:member.pvpRecord.goImport",
+    "zh_TW": "前往綁定並匯入",
+    "en": "Link and import",
+    "th": "ไปเชื่อมบัญชีและนำเข้า",
+    "jp": "連携して取り込む"
+  },
+  {
+    "key": "UI:member.pvpRecord.error",
+    "zh_TW": "無法載入歷史PvP結算，請稍後再試。",
+    "en": "PvP history could not be loaded. Try again later.",
+    "th": "โหลดประวัติ PvP ไม่ได้ โปรดลองอีกครั้งภายหลัง",
+    "jp": "PvP履歴を読み込めません。しばらくしてからもう一度お試しください。"
+  },
+  {
+    "key": "UI:league.LEGEND",
+    "zh_TW": "傳奇",
+    "en": "LEGEND",
+    "th": "ตำนาน",
+    "jp": "レジェンド"
+  },
+  {
+    "key": "UI:league.SILVER_1",
+    "zh_TW": "白銀 I",
+    "en": "SILVER Ⅰ",
+    "th": "เงินⅠ",
+    "jp": "シルバーⅠ"
+  },
+  {
+    "key": "UI:league.SILVER_2",
+    "zh_TW": "白銀 II",
+    "en": "SILVER Ⅱ",
+    "th": "เงินⅡ",
+    "jp": "シルバーⅡ"
+  },
+  {
+    "key": "UI:league.SILVER_3",
+    "zh_TW": "白銀 III",
+    "en": "SILVER Ⅲ",
+    "th": "เงินⅢ",
+    "jp": "シルバーⅢ"
+  },
+  {
+    "key": "UI:league.BRONZE",
+    "zh_TW": "青銅",
+    "en": "BRONZE",
+    "th": "ทองแดง",
+    "jp": "ブロンズ"
+  },
+  {
+    "key": "UI:member.pvpRecord.pageTitle",
+    "zh_TW": "歷史PvP結算｜LINE Rangers Database",
+    "en": "PvP history | LINE Rangers Database",
+    "th": "ประวัติ PvP | LINE Rangers Database",
+    "jp": "PvP履歴｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:analysis.radarTop",
+    "zh_TW": "前 50 名的平均",
+    "en": "Average of the top 50",
+    "th": "ค่าเฉลี่ยของ 50 อันดับแรก",
+    "jp": "上位50名の平均"
+  },
+  {
+    "key": "UI:analysis.radarTopError",
+    "zh_TW": "暫時無法載入，請稍後再試。",
+    "en": "Could not load. Please try again later.",
+    "th": "โหลดไม่ได้ชั่วคราว โปรดลองอีกครั้งภายหลัง",
+    "jp": "読み込めませんでした。しばらくしてからお試しください。"
+  },
+  {
+    "key": "UI:nav.dataQueries",
+    "zh_TW": "資料查詢",
+    "en": "Data queries",
+    "th": "ค้นหาข้อมูล",
+    "jp": "データ検索"
+  },
+  {
+    "key": "UI:site.admin.signedIn",
+    "zh_TW": "已登入",
+    "en": "Signed in",
+    "th": "เข้าสู่ระบบแล้ว",
+    "jp": "ログイン済み"
+  },
+  {
+    "key": "UI:site.compare.cooldown",
+    "zh_TW": "冷卻",
+    "en": "Cooldown",
+    "th": "คูลดาวน์",
+    "jp": "クールタイム"
+  },
+  {
+    "key": "UI:site.compare.ability1",
+    "zh_TW": "能力1",
+    "en": "Ability 1",
+    "th": "ความสามารถ 1",
+    "jp": "アビリティ1"
+  },
+  {
+    "key": "UI:site.compare.ability2",
+    "zh_TW": "能力2",
+    "en": "Ability 2",
+    "th": "ความสามารถ 2",
+    "jp": "アビリティ2"
+  },
+  {
+    "key": "UI:site.compare.conditionChance",
+    "zh_TW": "條件觸發機率",
+    "en": "Condition trigger chance",
+    "th": "โอกาสเกิดเงื่อนไข",
+    "jp": "条件の発動確率"
+  },
+  {
+    "key": "UI:site.compare.effectChance",
+    "zh_TW": "效果觸發機率",
+    "en": "Effect trigger chance",
+    "th": "โอกาสเกิดเอฟเฟกต์",
+    "jp": "効果の発動確率"
+  },
+  {
+    "key": "UI:member.discordTitle",
+    "zh_TW": "Discord 帳號連結",
+    "en": "Discord Account Link",
+    "jp": "Discord アカウント連携",
+    "th": "การเชื่อมต่อบัญชี Discord"
+  },
+  {
+    "key": "UI:member.discordIntroBefore",
+    "zh_TW": "連結Discord帳號後，可以在",
+    "en": "After linking your Discord account, you can show your teams in ",
+    "jp": "Discord アカウントを連携すると、",
+    "th": "เมื่อเชื่อมต่อบัญชี Discord แล้ว คุณสามารถแสดงทีมได้ใน"
+  },
+  {
+    "key": "UI:member.discordServer",
+    "zh_TW": "蚯蚓貓喵喵的天地",
+    "en": "WarmyCat's Discord server",
+    "jp": "WarmyCat の Discord サーバー",
+    "th": "เซิร์ฟเวอร์ Discord ของ WarmyCat"
+  },
+  {
+    "key": "UI:member.discordIntroAfter",
+    "zh_TW": "透過LINE Rangers 機器人的/team指令來展示隊伍。請到Discord伺服器內，使用/link並貼上連結碼來連結帳號",
+    "en": " using the LINE Rangers bot's /team command. To link your account, go to the Discord server, use /link, and paste your link code.",
+    "jp": "で LINE Rangers ボットの /team コマンドを使ってチームを表示できます。アカウントを連携するには、Discord サーバーで /link を使い、連携コードを貼り付けてください。",
+    "th": " ด้วยคำสั่ง /team ของบอท LINE Rangers หากต้องการเชื่อมต่อบัญชี โปรดไปที่เซิร์ฟเวอร์ Discord ใช้คำสั่ง /link แล้ววางรหัสเชื่อมต่อ"
+  },
+  {
+    "key": "UI:member.discordLinked",
+    "zh_TW": "已連結：%N1",
+    "en": "Linked: %N1",
+    "jp": "連携済み：%N1",
+    "th": "เชื่อมต่อแล้ว: %N1"
+  },
+  {
+    "key": "UI:member.discordNotLinked",
+    "zh_TW": "尚未連結",
+    "en": "Not linked",
+    "jp": "未連携",
+    "th": "ยังไม่ได้เชื่อมต่อ"
+  },
+  {
+    "key": "UI:member.discordCreate",
+    "zh_TW": "產生連結碼",
+    "en": "Get Link Code",
+    "jp": "連携コードを発行",
+    "th": "สร้างรหัสเชื่อมต่อ"
+  },
+  {
+    "key": "UI:member.discordRelink",
+    "zh_TW": "更換 Discord 帳號",
+    "en": "Change Discord Account",
+    "jp": "Discord アカウントを変更",
+    "th": "เปลี่ยนบัญชี Discord"
+  },
+  {
+    "key": "UI:member.discordUnlink",
+    "zh_TW": "解除 Discord 連結",
+    "en": "Unlink Discord",
+    "jp": "Discord 連携を解除",
+    "th": "ยกเลิกการเชื่อมต่อ Discord"
+  },
+  {
+    "key": "UI:member.discordStep",
+    "zh_TW": "連結碼只能使用一次，請勿提供給他人。",
+    "en": "The code works only once. Do not share it with anyone.",
+    "jp": "コードは一度だけ使用できます。他の人に教えないでください。",
+    "th": "รหัสใช้ได้เพียงครั้งเดียว โปรดอย่าให้ผู้อื่น"
+  },
+  {
+    "key": "UI:member.discordExpires",
+    "zh_TW": "連結碼剩餘時間：%N1",
+    "en": "Code expires in: %N1",
+    "jp": "コードの残り時間：%N1",
+    "th": "รหัสหมดอายุใน: %N1"
+  },
+  {
+    "key": "UI:member.discordExpired",
+    "zh_TW": "連結碼已過期，請重新產生。",
+    "en": "The code has expired. Get a new one.",
+    "jp": "コードの有効期限が切れました。もう一度発行してください。",
+    "th": "รหัสหมดอายุแล้ว โปรดสร้างใหม่"
+  },
+  {
+    "key": "UI:member.discordCopy",
+    "zh_TW": "複製連結碼",
+    "en": "Copy Code",
+    "jp": "コードをコピー",
+    "th": "คัดลอกรหัส"
+  },
+  {
+    "key": "UI:member.discordCopied",
+    "zh_TW": "連結碼已複製。",
+    "en": "Code copied.",
+    "jp": "コードをコピーしました。",
+    "th": "คัดลอกรหัสแล้ว"
+  },
+  {
+    "key": "UI:member.discordUnlinked",
+    "zh_TW": "已解除 Discord 連結。",
+    "en": "Discord has been unlinked.",
+    "jp": "Discord の連携を解除しました。",
+    "th": "ยกเลิกการเชื่อมต่อ Discord แล้ว"
+  },
+  {
+    "key": "UI:member.discordUnavailable",
+    "zh_TW": "這個帳號目前無法使用 Discord 連結。",
+    "en": "Discord linking is not available for this account yet.",
+    "jp": "このアカウントでは現在 Discord 連携を利用できません。",
+    "th": "บัญชีนี้ยังไม่สามารถเชื่อมต่อ Discord ได้"
+  },
+  {
+    "key": "UI:member.profileTitle",
+    "zh_TW": "交流設定",
+    "en": "Community Profile",
+    "jp": "コミュニティ設定",
+    "th": "โปรไฟล์ชุมชน"
+  },
+  {
+    "key": "UI:member.nickname",
+    "zh_TW": "暱稱",
+    "en": "Nickname",
+    "jp": "ニックネーム",
+    "th": "ชื่อเล่น"
+  },
+  {
+    "key": "UI:member.nicknameNone",
+    "zh_TW": "尚未設定暱稱",
+    "en": "No nickname yet",
+    "jp": "ニックネーム未設定",
+    "th": "ยังไม่ได้ตั้งชื่อเล่น"
+  },
+  {
+    "key": "UI:member.nicknameRule",
+    "zh_TW": "2 至 16 個字，不可與他人重複，30 天可更改一次。暱稱會公開顯示，建議不要使用登入帳號。",
+    "en": "2 to 16 characters, not used by anyone else. You can change it once every 30 days. It is shown publicly, so avoid using your login account name.",
+    "jp": "2～16文字で、他の人と同じ名前は使えません。変更は30日に1回です。公開されるため、ログイン用アカウント名は避けてください。",
+    "th": "ยาว 2 ถึง 16 ตัวอักษรและต้องไม่ซ้ำกับผู้อื่น เปลี่ยนได้หนึ่งครั้งทุก 30 วัน ชื่อนี้จะแสดงต่อสาธารณะ จึงไม่ควรใช้ชื่อบัญชีที่ใช้เข้าสู่ระบบ"
+  },
+  {
+    "key": "UI:member.nicknameNext",
+    "zh_TW": "暱稱 30 天可更改一次，下次可更改日期：%N1",
+    "en": "You can change your nickname once every 30 days. Next change: %N1",
+    "jp": "ニックネームの変更は30日に1回です。次に変更できる日：%N1",
+    "th": "เปลี่ยนชื่อเล่นได้หนึ่งครั้งทุก 30 วัน เปลี่ยนได้อีกครั้งวันที่ %N1"
+  },
+  {
+    "key": "UI:member.nicknameSave",
+    "zh_TW": "儲存暱稱",
+    "en": "Save Nickname",
+    "jp": "ニックネームを保存",
+    "th": "บันทึกชื่อเล่น"
+  },
+  {
+    "key": "UI:member.nicknameSaved",
+    "zh_TW": "暱稱已儲存。",
+    "en": "Nickname saved.",
+    "jp": "ニックネームを保存しました。",
+    "th": "บันทึกชื่อเล่นแล้ว"
+  },
+  {
+    "key": "UI:member.nicknameInvalid",
+    "zh_TW": "暱稱須為 2 至 16 個字，只能使用文字、數字、空格與 _ - . ・ ' 符號。",
+    "en": "Use 2 to 16 characters: letters, numbers, spaces and _ - . ・ ' only.",
+    "jp": "2～16文字で、文字、数字、スペース、_ - . ・ ' のみ使用できます。",
+    "th": "ใช้ได้ 2 ถึง 16 ตัวอักษร เฉพาะตัวอักษร ตัวเลข ช่องว่าง และ _ - . ・ '"
+  },
+  {
+    "key": "UI:member.nicknameReserved",
+    "zh_TW": "這個暱稱容易被誤認為網站人員，請換一個。",
+    "en": "This nickname could be mistaken for site staff. Please choose another.",
+    "jp": "サイト関係者と誤解されるおそれがあるため、別のニックネームにしてください。",
+    "th": "ชื่อเล่นนี้อาจทำให้เข้าใจผิดว่าเป็นทีมงานเว็บไซต์ โปรดเลือกชื่ออื่น"
+  },
+  {
+    "key": "UI:member.nicknameBlocked",
+    "zh_TW": "這個暱稱含有不當字詞，請換一個。",
+    "en": "This nickname contains inappropriate words. Please choose another.",
+    "jp": "不適切な言葉が含まれているため、別のニックネームにしてください。",
+    "th": "ชื่อเล่นนี้มีคำไม่เหมาะสม โปรดเลือกชื่ออื่น"
+  },
+  {
+    "key": "UI:member.nicknameTaken",
+    "zh_TW": "這個暱稱已有人使用。",
+    "en": "This nickname is already taken.",
+    "jp": "このニックネームはすでに使われています。",
+    "th": "ชื่อเล่นนี้มีผู้ใช้แล้ว"
+  },
+  {
+    "key": "UI:member.nicknameLocked",
+    "zh_TW": "距離上次更改暱稱未滿 30 天。",
+    "en": "It has been less than 30 days since your last nickname change.",
+    "jp": "前回の変更から30日経過していません。",
+    "th": "ยังไม่ครบ 30 วันนับจากการเปลี่ยนชื่อเล่นครั้งล่าสุด"
+  },
+  {
+    "key": "UI:member.avatarChange",
+    "zh_TW": "更換頭像",
+    "en": "Change Avatar",
+    "jp": "アイコンを変更",
+    "th": "เปลี่ยนรูปโปรไฟล์"
+  },
+  {
+    "key": "UI:member.avatarChoose",
+    "zh_TW": "選擇頭像",
+    "en": "Choose an Avatar",
+    "jp": "アイコンを選択",
+    "th": "เลือกรูปโปรไฟล์"
+  },
+  {
+    "key": "UI:member.avatarRangers",
+    "zh_TW": "角色",
+    "en": "Rangers",
+    "jp": "レンジャー",
+    "th": "เรนเจอร์"
+  },
+  {
+    "key": "UI:member.avatarEnemies",
+    "zh_TW": "敵人",
+    "en": "Enemies",
+    "jp": "敵",
+    "th": "ศัตรู"
+  },
+  {
+    "key": "UI:member.avatarSearch",
+    "zh_TW": "輸入名稱搜尋",
+    "en": "Search by name",
+    "jp": "名前で検索",
+    "th": "ค้นหาด้วยชื่อ"
+  },
+  {
+    "key": "UI:member.avatarResults",
+    "zh_TW": "共 %N1 個",
+    "en": "%N1 results",
+    "jp": "%N1件",
+    "th": "ทั้งหมด %N1 รายการ"
+  },
+  {
+    "key": "UI:member.avatarNoResults",
+    "zh_TW": "沒有符合的結果",
+    "en": "No matching results",
+    "jp": "該当する結果がありません",
+    "th": "ไม่พบผลลัพธ์ที่ตรงกัน"
+  },
+  {
+    "key": "UI:member.avatarMore",
+    "zh_TW": "顯示更多",
+    "en": "Show More",
+    "jp": "もっと見る",
+    "th": "แสดงเพิ่มเติม"
+  },
+  {
+    "key": "UI:member.avatarSaved",
+    "zh_TW": "頭像已更換。",
+    "en": "Avatar changed.",
+    "jp": "アイコンを変更しました。",
+    "th": "เปลี่ยนรูปโปรไฟล์แล้ว"
+  },
+  {
+    "key": "UI:member.avatarInvalid",
+    "zh_TW": "無法使用這個頭像，請選擇其他圖片。",
+    "en": "This avatar is not available. Please choose another picture.",
+    "jp": "このアイコンは使用できません。別の画像を選んでください。",
+    "th": "ใช้รูปนี้ไม่ได้ โปรดเลือกรูปอื่น"
+  },
+  {
+    "key": "UI:member.communityUnavailable",
+    "zh_TW": "此帳號目前尚未開放交流設定。",
+    "en": "The community profile is not available for this account yet.",
+    "jp": "このアカウントでは現在コミュニティ設定を利用できません。",
+    "th": "บัญชีนี้ยังไม่สามารถใช้โปรไฟล์ชุมชนได้"
+  },
+  {
+    "key": "UI:nav.gearUsage",
+    "zh_TW": "裝備使用率",
+    "en": "Equipment Usage",
+    "th": "การใช้อุปกรณ์",
+    "jp": "装備使用率"
+  },
+  {
+    "key": "UI:site.pvpGear.popular",
+    "zh_TW": "PvP 裝備使用率",
+    "en": "PvP equipment usage",
+    "th": "อัตราการใช้อุปกรณ์ PvP",
+    "jp": "PvP 装備使用率"
+  },
+  {
+    "key": "UI:site.pvpGear.document",
+    "zh_TW": "PvP 裝備使用率｜LINE Rangers Database",
+    "en": "PvP Equipment Usage｜LINE Rangers Database",
+    "th": "อัตราการใช้อุปกรณ์ PvP｜LINE Rangers Database",
+    "jp": "PvP装備使用率｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:site.pvpGear.intro",
+    "zh_TW": "統計排行榜玩家 PvP 防守隊伍中的裝備使用比例。點擊裝備可查看使用角色與強化狀態的排名。",
+    "en": "Equipment usage in the PvP defense teams of ranked players. Select an item to see which Rangers use it and how far it is enhanced.",
+    "th": "อัตราการใช้อุปกรณ์ในทีมป้องกัน PvP ของผู้เล่นในตารางอันดับ เลือกอุปกรณ์เพื่อดูอันดับเรนเจอร์ที่ใช้และสถานะการเสริมพลัง",
+    "jp": "ランキング上位プレイヤーのPvP防衛チームにおける装備の使用率です。装備を選択すると、使用レンジャーと強化状況の順位を確認できます。"
+  },
+  {
+    "key": "UI:site.pvpGear.hub",
+    "zh_TW": "查看 PvP 防守隊伍的裝備使用率、使用角色與強化狀態。",
+    "en": "View equipment usage in PvP defense teams, with the Rangers and enhancement stages.",
+    "th": "ดูอัตราการใช้อุปกรณ์ในทีมป้องกัน PvP พร้อมเรนเจอร์ที่ใช้และสถานะการเสริมพลัง",
+    "jp": "PvP防衛チームの装備使用率、使用レンジャー、強化状況を確認できます。"
+  },
+  {
+    "key": "UI:site.pvpGear.summary",
+    "zh_TW": "裝備使用率資料摘要",
+    "en": "Equipment usage summary",
+    "th": "สรุปข้อมูลการใช้อุปกรณ์",
+    "jp": "装備使用率の概要"
+  },
+  {
+    "key": "UI:site.pvpGear.filters",
+    "zh_TW": "裝備使用率篩選",
+    "en": "Equipment usage filters",
+    "th": "ตัวกรองการใช้อุปกรณ์",
+    "jp": "装備使用率フィルター"
+  },
+  {
+    "key": "UI:site.pvpGear.searchHint",
+    "zh_TW": "裝備名稱或 ID",
+    "en": "Equipment name or ID",
+    "th": "ชื่ออุปกรณ์หรือ ID",
+    "jp": "装備名またはID"
+  },
+  {
+    "key": "UI:site.pvpGear.loading",
+    "zh_TW": "裝備使用率資料載入中…",
+    "en": "Loading equipment usage…",
+    "th": "กำลังโหลดข้อมูลการใช้อุปกรณ์…",
+    "jp": "装備使用率を読み込み中…"
+  },
+  {
+    "key": "UI:site.pvpGear.unavailable",
+    "zh_TW": "裝備使用率資料尚未產生或目前無法載入。",
+    "en": "Equipment usage data is not available yet or could not be loaded.",
+    "th": "ยังไม่มีข้อมูลการใช้อุปกรณ์ หรือโหลดไม่ได้ในขณะนี้",
+    "jp": "装備使用率データがまだないか、現在読み込めません。"
+  },
+  {
+    "key": "UI:site.pvpGear.useCount",
+    "zh_TW": "使用次數",
+    "en": "Uses",
+    "th": "จำนวนครั้งที่ใช้",
+    "jp": "使用回数"
+  },
+  {
+    "key": "UI:site.pvpGear.rangers",
+    "zh_TW": "角色使用排名",
+    "en": "Rangers Using It",
+    "th": "อันดับเรนเจอร์ที่ใช้",
+    "jp": "使用レンジャー順位"
+  },
+  {
+    "key": "UI:site.pvpGear.upgrades",
+    "zh_TW": "強化排名",
+    "en": "Enhancement Ranking",
+    "th": "อันดับการเสริมพลัง",
+    "jp": "強化順位"
+  },
+  {
+    "key": "UI:site.pvpGear.details",
+    "zh_TW": "查看裝備詳細資料",
+    "en": "View equipment details",
+    "th": "ดูรายละเอียดอุปกรณ์",
+    "jp": "装備の詳細を見る"
+  },
+  {
+    "key": "UI:site.pvpGear.effects",
+    "zh_TW": "已觸發的高級效果",
+    "en": "Triggered High-Level Options",
+    "th": "ตัวเลือกขั้นสูงที่ทำงาน",
+    "jp": "発動中の上級オプション"
+  },
+  {
+    "key": "UI:member.comments",
+    "zh_TW": "留言板",
+    "en": "Comments",
+    "jp": "コメント",
+    "th": "ความคิดเห็น"
+  },
+  {
+    "key": "UI:member.commentPlaceholder",
+    "zh_TW": "分享使用心得或搭配建議…",
+    "en": "Share your experience or setup tips…",
+    "jp": "使用感やおすすめの組み合わせを共有…",
+    "th": "แบ่งปันประสบการณ์หรือคำแนะนำการจัดทีม…"
+  },
+  {
+    "key": "UI:member.commentReplyPlaceholder",
+    "zh_TW": "輸入回覆…",
+    "en": "Write a reply…",
+    "jp": "返信を入力…",
+    "th": "เขียนคำตอบ…"
+  },
+  {
+    "key": "UI:member.commentMention",
+    "zh_TW": "提及在此留言的人",
+    "en": "Mention someone who commented here",
+    "jp": "ここでコメントした人をメンション",
+    "th": "กล่าวถึงผู้ที่แสดงความคิดเห็นที่นี่"
+  },
+  {
+    "key": "UI:member.commentRules",
+    "zh_TW": "最多 500 字。請勿張貼廣告、人身攻擊或個人資料。含有網址或可疑字詞的留言會先送審。輸入 @ 可提及在此留言的人，每則最多 10 人。",
+    "en": "Up to 500 characters. No ads, personal attacks or personal information. Comments with links or suspicious words are reviewed first. Type @ to mention people who commented here, up to 10 per comment.",
+    "jp": "500文字まで。広告、誹謗中傷、個人情報の投稿は禁止です。URLや不適切な語句を含むコメントは確認後に公開されます。@を入力すると、ここでコメントした人を1件につき10人までメンションできます。",
+    "th": "ไม่เกิน 500 ตัวอักษร ห้ามโฆษณา โจมตีผู้อื่น หรือเปิดเผยข้อมูลส่วนตัว ความคิดเห็นที่มีลิงก์หรือคำต้องสงสัยจะถูกตรวจสอบก่อน พิมพ์ @ เพื่อกล่าวถึงผู้ที่แสดงความคิดเห็นที่นี่ ได้สูงสุด 10 คนต่อความคิดเห็น"
+  },
+  {
+    "key": "UI:member.commentPost",
+    "zh_TW": "發布",
+    "en": "Post",
+    "jp": "投稿",
+    "th": "โพสต์"
+  },
+  {
+    "key": "UI:member.commentReply",
+    "zh_TW": "回覆",
+    "en": "Reply",
+    "jp": "返信",
+    "th": "ตอบกลับ"
+  },
+  {
+    "key": "UI:member.commentEdit",
+    "zh_TW": "編輯",
+    "en": "Edit",
+    "jp": "編集",
+    "th": "แก้ไข"
+  },
+  {
+    "key": "UI:member.commentSave",
+    "zh_TW": "儲存",
+    "en": "Save",
+    "jp": "保存",
+    "th": "บันทึก"
+  },
+  {
+    "key": "UI:member.commentCancel",
+    "zh_TW": "取消",
+    "en": "Cancel",
+    "jp": "キャンセル",
+    "th": "ยกเลิก"
+  },
+  {
+    "key": "UI:member.commentDelete",
+    "zh_TW": "刪除",
+    "en": "Delete",
+    "jp": "削除",
+    "th": "ลบ"
+  },
+  {
+    "key": "UI:member.commentReport",
+    "zh_TW": "檢舉",
+    "en": "Report",
+    "jp": "通報",
+    "th": "รายงาน"
+  },
+  {
+    "key": "UI:member.commentDeleteConfirm",
+    "zh_TW": "確定要刪除這則留言？刪除後無法復原。",
+    "en": "Delete this comment? This cannot be undone.",
+    "jp": "このコメントを削除しますか？元に戻せません。",
+    "th": "ลบความคิดเห็นนี้หรือไม่? ไม่สามารถย้อนกลับได้"
+  },
+  {
+    "key": "UI:member.commentReportConfirm",
+    "zh_TW": "確定要檢舉這則留言？管理員會查看內容。",
+    "en": "Report this comment? An administrator will look at it.",
+    "jp": "このコメントを通報しますか？管理者が内容を確認します。",
+    "th": "รายงานความคิดเห็นนี้หรือไม่? ผู้ดูแลจะตรวจสอบเนื้อหา"
+  },
+  {
+    "key": "UI:member.commentReported",
+    "zh_TW": "已送出檢舉。",
+    "en": "Report sent.",
+    "jp": "通報しました。",
+    "th": "ส่งรายงานแล้ว"
+  },
+  {
+    "key": "UI:member.commentPosted",
+    "zh_TW": "留言已發布。",
+    "en": "Comment posted.",
+    "jp": "コメントを投稿しました。",
+    "th": "โพสต์ความคิดเห็นแล้ว"
+  },
+  {
+    "key": "UI:member.commentHeld",
+    "zh_TW": "留言已送審，管理員確認後才會公開。",
+    "en": "Your comment is waiting for review and will appear once an administrator approves it.",
+    "jp": "コメントは確認待ちです。管理者の承認後に公開されます。",
+    "th": "ความคิดเห็นรอการตรวจสอบ จะแสดงเมื่อผู้ดูแลอนุมัติ"
+  },
+  {
+    "key": "UI:member.commentSaved",
+    "zh_TW": "留言已更新。",
+    "en": "Comment updated.",
+    "jp": "コメントを更新しました。",
+    "th": "อัปเดตความคิดเห็นแล้ว"
+  },
+  {
+    "key": "UI:member.commentDeleted",
+    "zh_TW": "留言已刪除。",
+    "en": "Comment deleted.",
+    "jp": "コメントを削除しました。",
+    "th": "ลบความคิดเห็นแล้ว"
+  },
+  {
+    "key": "UI:member.commentEdited",
+    "zh_TW": "已編輯",
+    "en": "Edited",
+    "jp": "編集済み",
+    "th": "แก้ไขแล้ว"
+  },
+  {
+    "key": "UI:member.commentPending",
+    "zh_TW": "審核中，只有你看得到",
+    "en": "Under review, visible only to you",
+    "jp": "確認中（自分にのみ表示）",
+    "th": "กำลังตรวจสอบ มีเพียงคุณที่เห็น"
+  },
+  {
+    "key": "UI:member.commentHidden",
+    "zh_TW": "已被隱藏，只有你看得到",
+    "en": "Hidden, visible only to you",
+    "jp": "非表示（自分にのみ表示）",
+    "th": "ถูกซ่อน มีเพียงคุณที่เห็น"
+  },
+  {
+    "key": "UI:member.commentRemoved",
+    "zh_TW": "這則留言已移除",
+    "en": "This comment was removed",
+    "jp": "このコメントは削除されました",
+    "th": "ความคิดเห็นนี้ถูกนำออกแล้ว"
+  },
+  {
+    "key": "UI:member.commentNone",
+    "zh_TW": "還沒有留言。",
+    "en": "No comments yet.",
+    "jp": "まだコメントはありません。",
+    "th": "ยังไม่มีความคิดเห็น"
+  },
+  {
+    "key": "UI:member.commentMore",
+    "zh_TW": "顯示更多留言",
+    "en": "Show more comments",
+    "jp": "コメントをもっと見る",
+    "th": "แสดงความคิดเห็นเพิ่มเติม"
+  },
+  {
+    "key": "UI:member.commentLoadError",
+    "zh_TW": "留言暫時無法載入。",
+    "en": "Comments cannot be loaded right now.",
+    "jp": "コメントを読み込めません。",
+    "th": "ไม่สามารถโหลดความคิดเห็นได้ในขณะนี้"
+  },
+  {
+    "key": "UI:member.commentRetry",
+    "zh_TW": "重新載入",
+    "en": "Reload",
+    "jp": "再読み込み",
+    "th": "โหลดใหม่"
+  },
+  {
+    "key": "UI:member.voteTitle",
+    "zh_TW": "玩家評價",
+    "en": "Player rating",
+    "jp": "プレイヤー評価",
+    "th": "คะแนนจากผู้เล่น"
+  },
+  {
+    "key": "UI:member.voteLike",
+    "zh_TW": "讚",
+    "en": "Like",
+    "jp": "高評価",
+    "th": "ถูกใจ"
+  },
+  {
+    "key": "UI:member.voteDislike",
+    "zh_TW": "倒讚",
+    "en": "Dislike",
+    "jp": "低評価",
+    "th": "ไม่ถูกใจ"
+  },
+  {
+    "key": "UI:member.voteNeedLogin",
+    "zh_TW": "登入後才能評價。目前僅開放測試成員。",
+    "en": "Log in to rate. Only test members can rate for now.",
+    "jp": "評価するにはログインが必要です。現在はテストメンバーのみ評価できます。",
+    "th": "เข้าสู่ระบบเพื่อให้คะแนน ขณะนี้เปิดให้เฉพาะสมาชิกทดสอบ"
+  },
+  {
+    "key": "UI:member.voteDenied.trial",
+    "zh_TW": "評價功能測試中，目前僅開放測試成員使用。",
+    "en": "Ratings are being tested. Only test members can rate for now.",
+    "jp": "評価機能はテスト中です。現在はテストメンバーのみ評価できます。",
+    "th": "ระบบให้คะแนนอยู่ระหว่างทดสอบ ขณะนี้เปิดให้เฉพาะสมาชิกทดสอบ"
+  },
+  {
+    "key": "UI:member.voteDenied.unbound",
+    "zh_TW": "綁定遊戲帳號後才能評價。",
+    "en": "Link your game account to rate.",
+    "jp": "評価するにはゲームアカウントの連携が必要です。",
+    "th": "ผูกบัญชีเกมก่อนจึงจะให้คะแนนได้"
+  },
+  {
+    "key": "UI:member.voteDenied.suspended",
+    "zh_TW": "你的評價權限已被停用。",
+    "en": "You are not allowed to rate at the moment.",
+    "jp": "現在、評価は停止されています。",
+    "th": "สิทธิ์ให้คะแนนของคุณถูกระงับ"
+  },
+  {
+    "key": "UI:member.commentNeedLogin",
+    "zh_TW": "登入後才能留言。目前僅開放測試成員。",
+    "en": "Log in to comment. Only test members can post for now.",
+    "jp": "コメントするにはログインが必要です。現在はテストメンバーのみ投稿できます。",
+    "th": "เข้าสู่ระบบเพื่อแสดงความคิดเห็น ขณะนี้เปิดให้เฉพาะสมาชิกทดสอบ"
+  },
+  {
+    "key": "UI:member.commentDenied.trial",
+    "zh_TW": "留言功能測試中，目前僅開放測試成員留言。",
+    "en": "Comments are being tested. Only test members can post for now.",
+    "jp": "コメント機能はテスト中です。現在はテストメンバーのみ投稿できます。",
+    "th": "ระบบความคิดเห็นอยู่ระหว่างทดสอบ ขณะนี้เปิดให้เฉพาะสมาชิกทดสอบ"
+  },
+  {
+    "key": "UI:member.commentDenied.unbound",
+    "zh_TW": "綁定遊戲帳號後才能留言。",
+    "en": "Link your game account to comment.",
+    "jp": "コメントするにはゲームアカウントの連携が必要です。",
+    "th": "ผูกบัญชีเกมก่อนจึงจะแสดงความคิดเห็นได้"
+  },
+  {
+    "key": "UI:member.commentDenied.nickname",
+    "zh_TW": "設定暱稱後才能留言。",
+    "en": "Set a nickname to comment.",
+    "jp": "コメントするにはニックネームを設定してください。",
+    "th": "ตั้งชื่อเล่นก่อนจึงจะแสดงความคิดเห็นได้"
+  },
+  {
+    "key": "UI:member.commentDenied.suspended",
+    "zh_TW": "你的留言權限已被停用。",
+    "en": "You are not allowed to comment at the moment.",
+    "jp": "現在、コメントの投稿は停止されています。",
+    "th": "สิทธิ์แสดงความคิดเห็นของคุณถูกระงับ"
+  },
+  {
+    "key": "UI:member.commentSuspendedUntil",
+    "zh_TW": "你的留言權限已停用至 %N1。",
+    "en": "You cannot comment until %N1.",
+    "jp": "%N1までコメントの投稿は停止されています。",
+    "th": "สิทธิ์แสดงความคิดเห็นของคุณถูกระงับถึง %N1"
+  },
+  {
+    "key": "UI:member.commentGoBind",
+    "zh_TW": "前往綁定",
+    "en": "Link account",
+    "jp": "連携する",
+    "th": "ไปผูกบัญชี"
+  },
+  {
+    "key": "UI:member.commentGoNickname",
+    "zh_TW": "前往設定",
+    "en": "Set nickname",
+    "jp": "設定する",
+    "th": "ไปตั้งชื่อ"
+  },
+  {
+    "key": "UI:member.commentEmpty",
+    "zh_TW": "請輸入留言內容。",
+    "en": "Enter a comment.",
+    "jp": "コメントを入力してください。",
+    "th": "กรุณาพิมพ์ความคิดเห็น"
+  },
+  {
+    "key": "UI:member.commentTooLong",
+    "zh_TW": "留言最多 500 字。",
+    "en": "A comment can have up to 500 characters.",
+    "jp": "コメントは500文字までです。",
+    "th": "ความคิดเห็นยาวได้ไม่เกิน 500 ตัวอักษร"
+  },
+  {
+    "key": "UI:member.commentGone",
+    "zh_TW": "這則留言已不存在或無法操作，請重新整理頁面。",
+    "en": "This comment is no longer available. Reload the page.",
+    "jp": "このコメントは利用できません。ページを再読み込みしてください。",
+    "th": "ความคิดเห็นนี้ไม่มีอยู่แล้ว กรุณาโหลดหน้าใหม่"
+  },
+  {
+    "key": "UI:member.commentNoBoard",
+    "zh_TW": "找不到這個頁面的留言板。",
+    "en": "No comments exist for this page.",
+    "jp": "このページのコメントが見つかりません。",
+    "th": "ไม่พบความคิดเห็นของหน้านี้"
+  },
+  {
+    "key": "UI:member.commentEditClosed",
+    "zh_TW": "發布超過 15 分鐘，無法再編輯。",
+    "en": "Comments can only be edited within 15 minutes.",
+    "jp": "投稿から15分を過ぎたため編集できません。",
+    "th": "แก้ไขได้ภายใน 15 นาทีหลังโพสต์เท่านั้น"
+  },
+  {
+    "key": "UI:member.commentAdmin",
+    "zh_TW": "留言管理",
+    "en": "Comments",
+    "jp": "コメント管理",
+    "th": "จัดการความคิดเห็น"
+  },
+  {
+    "key": "UI:member.commentAdminIntro",
+    "zh_TW": "審核可疑留言、處理檢舉與停權。這裡不會顯示登入帳號。",
+    "en": "Review suspicious comments, handle reports and suspend members. Login accounts are not shown here.",
+    "jp": "不審なコメントの確認、通報の対応、投稿停止を行います。ログインアカウントは表示されません。",
+    "th": "ตรวจสอบความคิดเห็นต้องสงสัย จัดการรายงาน และระงับสมาชิก หน้านี้ไม่แสดงบัญชีเข้าสู่ระบบ"
+  },
+  {
+    "key": "UI:member.commentViewWaiting",
+    "zh_TW": "待處理",
+    "en": "Waiting",
+    "jp": "対応待ち",
+    "th": "รอดำเนินการ"
+  },
+  {
+    "key": "UI:member.commentViewPublished",
+    "zh_TW": "已發布",
+    "en": "Published",
+    "jp": "公開中",
+    "th": "เผยแพร่แล้ว"
+  },
+  {
+    "key": "UI:member.commentViewHidden",
+    "zh_TW": "已隱藏",
+    "en": "Hidden",
+    "jp": "非表示",
+    "th": "ซ่อนแล้ว"
+  },
+  {
+    "key": "UI:member.commentViewSuspended",
+    "zh_TW": "停權名單",
+    "en": "Suspended",
+    "jp": "停止中の会員",
+    "th": "สมาชิกที่ถูกระงับ"
+  },
+  {
+    "key": "UI:member.commentViewWords",
+    "zh_TW": "可疑字詞",
+    "en": "Suspicious words",
+    "jp": "不審な語句",
+    "th": "คำต้องสงสัย"
+  },
+  {
+    "key": "UI:member.commentNothing",
+    "zh_TW": "目前沒有項目。",
+    "en": "Nothing here.",
+    "jp": "項目はありません。",
+    "th": "ไม่มีรายการ"
+  },
+  {
+    "key": "UI:member.commentPublish",
+    "zh_TW": "發布",
+    "en": "Publish",
+    "jp": "公開",
+    "th": "เผยแพร่"
+  },
+  {
+    "key": "UI:member.commentRestore",
+    "zh_TW": "恢復",
+    "en": "Restore",
+    "jp": "再公開",
+    "th": "กู้คืน"
+  },
+  {
+    "key": "UI:member.commentKeep",
+    "zh_TW": "保留留言",
+    "en": "Keep",
+    "jp": "公開を続ける",
+    "th": "คงไว้"
+  },
+  {
+    "key": "UI:member.commentHide",
+    "zh_TW": "隱藏",
+    "en": "Hide",
+    "jp": "非表示にする",
+    "th": "ซ่อน"
+  },
+  {
+    "key": "UI:member.commentSuspend",
+    "zh_TW": "停權",
+    "en": "Suspend",
+    "jp": "投稿停止",
+    "th": "ระงับ"
+  },
+  {
+    "key": "UI:member.commentSuspendDays",
+    "zh_TW": "停權期限",
+    "en": "Suspension length",
+    "jp": "停止期間",
+    "th": "ระยะเวลาระงับ"
+  },
+  {
+    "key": "UI:member.commentDays",
+    "zh_TW": "%N1 天",
+    "en": "%N1 days",
+    "jp": "%N1日間",
+    "th": "%N1 วัน"
+  },
+  {
+    "key": "UI:member.commentForever",
+    "zh_TW": "永久",
+    "en": "Permanent",
+    "jp": "無期限",
+    "th": "ถาวร"
+  },
+  {
+    "key": "UI:member.commentLift",
+    "zh_TW": "解除停權",
+    "en": "Lift suspension",
+    "jp": "停止を解除",
+    "th": "ยกเลิกการระงับ"
+  },
+  {
+    "key": "UI:member.commentSuspended",
+    "zh_TW": "已停權",
+    "en": "Suspended",
+    "jp": "停止中",
+    "th": "ถูกระงับ"
+  },
+  {
+    "key": "UI:member.commentUntil",
+    "zh_TW": "至 %N1",
+    "en": "Until %N1",
+    "jp": "%N1まで",
+    "th": "ถึง %N1"
+  },
+  {
+    "key": "UI:member.commentSuspendDenied",
+    "zh_TW": "不能停權這位成員。",
+    "en": "You cannot suspend this member.",
+    "jp": "この会員は停止できません。",
+    "th": "ไม่สามารถระงับสมาชิกคนนี้ได้"
+  },
+  {
+    "key": "UI:member.commentReasonLink",
+    "zh_TW": "含有網址",
+    "en": "Contains a link",
+    "jp": "URLを含む",
+    "th": "มีลิงก์"
+  },
+  {
+    "key": "UI:member.commentReasonAbuse",
+    "zh_TW": "命中內建不當字詞",
+    "en": "Matches the built-in word list",
+    "jp": "標準の不適切語句に一致",
+    "th": "ตรงกับรายการคำไม่เหมาะสม"
+  },
+  {
+    "key": "UI:member.commentReasonWord",
+    "zh_TW": "命中字詞：%N1",
+    "en": "Matches: %N1",
+    "jp": "一致した語句：%N1",
+    "th": "ตรงกับคำ: %N1"
+  },
+  {
+    "key": "UI:member.commentReports",
+    "zh_TW": "%N1 人檢舉",
+    "en": "%N1 reports",
+    "jp": "通報 %N1件",
+    "th": "รายงาน %N1 ครั้ง"
+  },
+  {
+    "key": "UI:member.commentAutoHidden",
+    "zh_TW": "檢舉達 3 人，已自動隱藏",
+    "en": "Hidden automatically after 3 reports",
+    "jp": "通報3件により自動で非表示",
+    "th": "ซ่อนอัตโนมัติหลังถูกรายงาน 3 ครั้ง"
+  },
+  {
+    "key": "UI:member.commentWordsIntro",
+    "zh_TW": "命中這些字詞的留言會先送審。內建的不當字詞不會列在這裡。",
+    "en": "Comments with these words are reviewed first. The built-in list is not shown here.",
+    "jp": "これらの語句を含むコメントは確認後に公開されます。標準の語句は表示されません。",
+    "th": "ความคิดเห็นที่มีคำเหล่านี้จะถูกตรวจสอบก่อน รายการคำในระบบไม่แสดงที่นี่"
+  },
+  {
+    "key": "UI:member.commentWordAdd",
+    "zh_TW": "新增字詞",
+    "en": "Add word",
+    "jp": "語句を追加",
+    "th": "เพิ่มคำ"
+  },
+  {
+    "key": "UI:member.commentWordRemove",
+    "zh_TW": "移除「%N1」",
+    "en": "Remove “%N1”",
+    "jp": "「%N1」を削除",
+    "th": "ลบ “%N1”"
+  },
+  {
+    "key": "UI:member.commentWordInvalid",
+    "zh_TW": "字詞至少要有一個文字或數字。",
+    "en": "A word needs at least one letter or number.",
+    "jp": "文字または数字を1つ以上入力してください。",
+    "th": "ต้องมีตัวอักษรหรือตัวเลขอย่างน้อยหนึ่งตัว"
+  },
+  {
+    "key": "UI:member.commentWordLimit",
+    "zh_TW": "最多 500 個字詞。",
+    "en": "Up to 500 words are allowed.",
+    "jp": "語句は500件までです。",
+    "th": "เพิ่มได้ไม่เกิน 500 คำ"
+  },
+  {
+    "key": "UI:member.commentView",
+    "zh_TW": "查看頁面",
+    "en": "View page",
+    "jp": "ページを見る",
+    "th": "ดูหน้า"
+  },
+  {
+    "key": "UI:member.apiKeyAdmin",
+    "zh_TW": "API Key 管理",
+    "en": "API keys",
+    "th": "จัดการ API Key",
+    "jp": "APIキー管理"
+  },
+  {
+    "key": "UI:member.apiKeyIntro",
+    "zh_TW": "發給外部網站或程式，讓對方讀取受保護的 PvP 資料。建議每個對象各發一組，停用或刪除會立即生效。公會戰使用率無法用 API Key 讀取。",
+    "en": "Give a key to an outside website or program so it can read protected PvP data. Use one key per recipient. Disabling or deleting takes effect immediately. Guild War usage cannot be read with a key.",
+    "th": "ออก Key ให้เว็บไซต์หรือโปรแกรมภายนอกเพื่ออ่านข้อมูล PvP ที่มีการป้องกัน แนะนำให้ออกแยกกันสำหรับผู้รับแต่ละราย การปิดใช้งานหรือลบมีผลทันที ไม่สามารถใช้ Key อ่านอัตราการใช้งาน Guild War ได้",
+    "jp": "外部サイトやプログラムが保護されたPvPデータを読み取るためのキーです。相手ごとに1つずつ発行してください。停止と削除はすぐに反映されます。ギルド戦の使用率はAPIキーでは読み取れません。"
+  },
+  {
+    "key": "UI:member.apiKeyNew",
+    "zh_TW": "新增 API Key",
+    "en": "New API key",
+    "th": "เพิ่ม API Key",
+    "jp": "APIキーを追加"
+  },
+  {
+    "key": "UI:member.apiKeyName",
+    "zh_TW": "對象名稱",
+    "en": "Recipient",
+    "th": "ชื่อผู้รับ",
+    "jp": "発行先の名前"
+  },
+  {
+    "key": "UI:member.apiKeyNameHint",
+    "zh_TW": "例如：網站名稱",
+    "en": "For example, the website name",
+    "th": "เช่น ชื่อเว็บไซต์",
+    "jp": "例：サイト名"
+  },
+  {
+    "key": "UI:member.apiKeyScopes",
+    "zh_TW": "可讀取的資料",
+    "en": "Data it can read",
+    "th": "ข้อมูลที่อ่านได้",
+    "jp": "読み取れるデータ"
+  },
+  {
+    "key": "UI:member.apiKeyScopeUsage",
+    "zh_TW": "PvP 與裝備使用率",
+    "en": "PvP and equipment usage",
+    "th": "อัตราการใช้งาน PvP และอุปกรณ์",
+    "jp": "PvP・装備の使用率"
+  },
+  {
+    "key": "UI:member.apiKeyScopeHistory",
+    "zh_TW": "歷史使用率",
+    "en": "Usage history",
+    "th": "ประวัติอัตราการใช้งาน",
+    "jp": "使用率の履歴"
+  },
+  {
+    "key": "UI:member.apiKeyScopeTeams",
+    "zh_TW": "玩家隊伍",
+    "en": "Player teams",
+    "th": "ทีมของผู้เล่น",
+    "jp": "プレイヤーのチーム"
+  },
+  {
+    "key": "UI:member.apiKeyLimit",
+    "zh_TW": "每分鐘讀取上限",
+    "en": "Reads per minute",
+    "th": "จำนวนครั้งสูงสุดต่อนาที",
+    "jp": "1分あたりの上限回数"
+  },
+  {
+    "key": "UI:member.apiKeyAdd",
+    "zh_TW": "產生 API Key",
+    "en": "Create key",
+    "th": "สร้าง API Key",
+    "jp": "APIキーを発行"
+  },
+  {
+    "key": "UI:member.apiKeyAdded",
+    "zh_TW": "已產生 API Key。",
+    "en": "Key created.",
+    "th": "สร้าง API Key แล้ว",
+    "jp": "APIキーを発行しました。"
+  },
+  {
+    "key": "UI:member.apiKeyOnce",
+    "zh_TW": "請立即複製，關閉後無法再次查看完整的 Key。",
+    "en": "Copy it now. The full key cannot be shown again.",
+    "th": "คัดลอกทันที หลังปิดแล้วจะดู Key ฉบับเต็มไม่ได้อีก",
+    "jp": "今すぐコピーしてください。閉じるとキー全体は再表示できません。"
+  },
+  {
+    "key": "UI:member.apiKeyCopy",
+    "zh_TW": "複製 Key",
+    "en": "Copy key",
+    "th": "คัดลอก Key",
+    "jp": "キーをコピー"
+  },
+  {
+    "key": "UI:member.apiKeyCopyGuide",
+    "zh_TW": "複製 Key 與使用說明",
+    "en": "Copy key with instructions",
+    "th": "คัดลอก Key พร้อมวิธีใช้",
+    "jp": "キーと使い方をコピー"
+  },
+  {
+    "key": "UI:member.apiKeyCopyFailed",
+    "zh_TW": "無法自動複製，請手動複製已選取的 Key。",
+    "en": "Could not copy. Copy the selected key manually.",
+    "th": "คัดลอกอัตโนมัติไม่ได้ โปรดคัดลอก Key ที่เลือกไว้ด้วยตนเอง",
+    "jp": "自動でコピーできませんでした。選択されたキーを手動でコピーしてください。"
+  },
+  {
+    "key": "UI:member.apiKeySaved",
+    "zh_TW": "我已保存，關閉",
+    "en": "Saved, close",
+    "th": "บันทึกแล้ว ปิด",
+    "jp": "保存したので閉じる"
+  },
+  {
+    "key": "UI:member.apiKeyGuideHeader",
+    "zh_TW": "RangerBook API Key。讀取時請在請求標頭加上：",
+    "en": "RangerBook API key. Send this request header:",
+    "th": "RangerBook API Key โปรดเพิ่ม header นี้ในคำขอ:",
+    "jp": "RangerBook APIキー。リクエストヘッダーに次を追加してください："
+  },
+  {
+    "key": "UI:member.apiKeyGuideUrls",
+    "zh_TW": "可讀取的網址範例：",
+    "en": "Example addresses:",
+    "th": "ตัวอย่าง URL ที่อ่านได้:",
+    "jp": "読み取れるURLの例："
+  },
+  {
+    "key": "UI:member.apiKeyGuideLimit",
+    "zh_TW": "每分鐘最多讀取 %N1 次。",
+    "en": "Limit: %N1 reads per minute.",
+    "th": "อ่านได้สูงสุด %N1 ครั้งต่อนาที",
+    "jp": "1分あたり最大%N1回まで読み取れます。"
+  },
+  {
+    "key": "UI:member.apiKeyGuideSafe",
+    "zh_TW": "請只在伺服器端使用，不要寫在網頁程式或公開的 GitHub，也不要轉給他人。",
+    "en": "Use it only on your server. Do not put it in web page code or a public repository, and do not share it.",
+    "th": "ใช้เฉพาะฝั่งเซิร์ฟเวอร์ ห้ามใส่ในโค้ดหน้าเว็บหรือ GitHub สาธารณะ และห้ามส่งต่อให้ผู้อื่น",
+    "jp": "サーバー側でのみ使用し、ウェブページのコードや公開GitHubに書いたり、他の人に渡したりしないでください。"
+  },
+  {
+    "key": "UI:member.apiKeyList",
+    "zh_TW": "已發出的 API Key",
+    "en": "Issued keys",
+    "th": "API Key ที่ออกแล้ว",
+    "jp": "発行済みのAPIキー"
+  },
+  {
+    "key": "UI:member.apiKeyNone",
+    "zh_TW": "尚未發出任何 API Key。",
+    "en": "No keys issued yet.",
+    "th": "ยังไม่มี API Key ที่ออก",
+    "jp": "発行済みのAPIキーはありません。"
+  },
+  {
+    "key": "UI:member.apiKeyOn",
+    "zh_TW": "使用中",
+    "en": "Active",
+    "th": "ใช้งานอยู่",
+    "jp": "有効"
+  },
+  {
+    "key": "UI:member.apiKeyOff",
+    "zh_TW": "已停用",
+    "en": "Disabled",
+    "th": "ปิดใช้งานแล้ว",
+    "jp": "停止中"
+  },
+  {
+    "key": "UI:member.apiKeyUse",
+    "zh_TW": "讀取次數",
+    "en": "Reads",
+    "th": "จำนวนครั้งที่อ่าน",
+    "jp": "読み取り回数"
+  },
+  {
+    "key": "UI:member.apiKeyUseCount",
+    "zh_TW": "今天 %N1，累計 %N2",
+    "en": "%N1 today, %N2 in total",
+    "th": "วันนี้ %N1 รวม %N2",
+    "jp": "本日 %N1、累計 %N2"
+  },
+  {
+    "key": "UI:member.apiKeyLastUsed",
+    "zh_TW": "最後使用",
+    "en": "Last used",
+    "th": "ใช้ล่าสุด",
+    "jp": "最終使用"
+  },
+  {
+    "key": "UI:member.apiKeyNever",
+    "zh_TW": "尚未使用",
+    "en": "Not used yet",
+    "th": "ยังไม่เคยใช้",
+    "jp": "未使用"
+  },
+  {
+    "key": "UI:member.apiKeyCreated",
+    "zh_TW": "建立時間",
+    "en": "Created",
+    "th": "สร้างเมื่อ",
+    "jp": "作成日時"
+  },
+  {
+    "key": "UI:member.apiKeyEdit",
+    "zh_TW": "修改範圍",
+    "en": "Edit access",
+    "th": "แก้ไขสิทธิ์",
+    "jp": "範囲を変更"
+  },
+  {
+    "key": "UI:member.apiKeySave",
+    "zh_TW": "儲存",
+    "en": "Save",
+    "th": "บันทึก",
+    "jp": "保存"
+  },
+  {
+    "key": "UI:member.apiKeyCancel",
+    "zh_TW": "取消",
+    "en": "Cancel",
+    "th": "ยกเลิก",
+    "jp": "キャンセル"
+  },
+  {
+    "key": "UI:member.apiKeyChanged",
+    "zh_TW": "已更新可讀取的資料與上限。",
+    "en": "Access updated.",
+    "th": "อัปเดตสิทธิ์แล้ว",
+    "jp": "範囲と上限を更新しました。"
+  },
+  {
+    "key": "UI:member.apiKeyDisable",
+    "zh_TW": "停用",
+    "en": "Disable",
+    "th": "ปิดใช้งาน",
+    "jp": "停止"
+  },
+  {
+    "key": "UI:member.apiKeyEnable",
+    "zh_TW": "恢復使用",
+    "en": "Enable",
+    "th": "เปิดใช้งาน",
+    "jp": "再開"
+  },
+  {
+    "key": "UI:member.apiKeyDisabled",
+    "zh_TW": "已停用，對方現在無法讀取。",
+    "en": "Disabled. The recipient can no longer read data.",
+    "th": "ปิดใช้งานแล้ว ผู้รับอ่านข้อมูลไม่ได้แล้ว",
+    "jp": "停止しました。相手は読み取れなくなりました。"
+  },
+  {
+    "key": "UI:member.apiKeyEnabled",
+    "zh_TW": "已恢復使用。",
+    "en": "Enabled.",
+    "th": "เปิดใช้งานแล้ว",
+    "jp": "再開しました。"
+  },
+  {
+    "key": "UI:member.apiKeyDelete",
+    "zh_TW": "刪除",
+    "en": "Delete",
+    "th": "ลบ",
+    "jp": "削除"
+  },
+  {
+    "key": "UI:member.apiKeyDeleteConfirm",
+    "zh_TW": "確定要刪除「%N1」的 API Key？刪除後無法復原，對方會立即無法讀取。",
+    "en": "Delete the key for “%N1”? This cannot be undone, and the recipient loses access immediately.",
+    "th": "ต้องการลบ API Key ของ “%N1” หรือไม่? ไม่สามารถกู้คืนได้ และผู้รับจะอ่านข้อมูลไม่ได้ทันที",
+    "jp": "「%N1」のAPIキーを削除しますか？元に戻せず、相手はすぐに読み取れなくなります。"
+  },
+  {
+    "key": "UI:member.apiKeyDeleted",
+    "zh_TW": "已刪除。",
+    "en": "Deleted.",
+    "th": "ลบแล้ว",
+    "jp": "削除しました。"
+  },
+  {
+    "key": "UI:member.apiKeyNameInvalid",
+    "zh_TW": "請輸入 1 到 40 個字的對象名稱。",
+    "en": "Enter a recipient name of 1 to 40 characters.",
+    "th": "กรอกชื่อผู้รับ 1 ถึง 40 ตัวอักษร",
+    "jp": "発行先の名前を1〜40文字で入力してください。"
+  },
+  {
+    "key": "UI:member.apiKeyNameTaken",
+    "zh_TW": "已有相同名稱的 API Key。",
+    "en": "A key with this name already exists.",
+    "th": "มี API Key ชื่อนี้อยู่แล้ว",
+    "jp": "同じ名前のAPIキーがすでにあります。"
+  },
+  {
+    "key": "UI:member.apiKeyScopesInvalid",
+    "zh_TW": "請至少選擇一項可讀取的資料。",
+    "en": "Choose at least one kind of data.",
+    "th": "เลือกข้อมูลที่อ่านได้อย่างน้อยหนึ่งรายการ",
+    "jp": "読み取れるデータを1つ以上選んでください。"
+  },
+  {
+    "key": "UI:member.apiKeyLimitInvalid",
+    "zh_TW": "每分鐘讀取上限必須是 1 到 600。",
+    "en": "Reads per minute must be from 1 to 600.",
+    "th": "จำนวนครั้งต่อนาทีต้องอยู่ระหว่าง 1 ถึง 600",
+    "jp": "1分あたりの上限は1〜600で入力してください。"
+  },
+  {
+    "key": "UI:member.apiKeyFull",
+    "zh_TW": "API Key 數量已達上限，請先刪除不用的 Key。",
+    "en": "The key limit is reached. Delete unused keys first.",
+    "th": "จำนวน API Key ถึงขีดจำกัดแล้ว โปรดลบ Key ที่ไม่ใช้ก่อน",
+    "jp": "APIキーの数が上限に達しました。不要なキーを先に削除してください。"
+  },
+  {
+    "key": "UI:member.apiKeyMissing",
+    "zh_TW": "找不到這組 API Key，請重新整理。",
+    "en": "This key no longer exists. Refresh the list.",
+    "th": "ไม่พบ API Key นี้ โปรดรีเฟรช",
+    "jp": "このAPIキーが見つかりません。再読み込みしてください。"
+  },
+  {
+    "key": "UI:member.apiKeyCopied",
+    "zh_TW": "已複製，請私下傳給對方。",
+    "en": "Copied. Send it privately.",
+    "th": "คัดลอกแล้ว โปรดส่งให้ผู้รับเป็นการส่วนตัว",
+    "jp": "コピーしました。相手に非公開で送ってください。"
+  },
+  {
+    "key": "UI:member.inbox",
+    "zh_TW": "收件夾",
+    "en": "Inbox",
+    "th": "กล่องข้อความ",
+    "jp": "受信箱"
+  },
+  {
+    "key": "UI:member.inboxIntro",
+    "zh_TW": "站方公告，以及提到你或回覆你的留言會顯示在這裡",
+    "en": "Site announcements, mentions and replies to your comments appear here",
+    "th": "ประกาศจากเว็บไซต์ การกล่าวถึง และการตอบกลับความคิดเห็นของคุณจะแสดงที่นี่",
+    "jp": "サイトからのお知らせ、あなたへのメンションと返信がここに表示されます"
+  },
+  {
+    "key": "UI:member.inboxRule",
+    "zh_TW": "通知保留 60 天。",
+    "en": "Notifications are kept for 60 days.",
+    "th": "การแจ้งเตือนจะถูกเก็บไว้ 60 วัน",
+    "jp": "通知は60日間保存されます。"
+  },
+  {
+    "key": "UI:member.inboxEmpty",
+    "zh_TW": "目前沒有通知。",
+    "en": "No notifications yet.",
+    "th": "ยังไม่มีการแจ้งเตือน",
+    "jp": "通知はまだありません。"
+  },
+  {
+    "key": "UI:member.inboxError",
+    "zh_TW": "無法載入收件夾，請稍後再試。",
+    "en": "Unable to load your inbox. Please try again later.",
+    "th": "โหลดกล่องข้อความไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+    "jp": "受信箱を読み込めませんでした。しばらくしてから再試行してください。"
+  },
+  {
+    "key": "UI:member.inboxNew",
+    "zh_TW": "未讀",
+    "en": "New",
+    "th": "ใหม่",
+    "jp": "未読"
+  },
+  {
+    "key": "UI:member.inboxAnnouncement",
+    "zh_TW": "站方公告",
+    "en": "Announcement",
+    "th": "ประกาศ",
+    "jp": "お知らせ"
+  },
+  {
+    "key": "UI:member.inboxMention",
+    "zh_TW": "%N1 在留言中提到你",
+    "en": "%N1 mentioned you in a comment",
+    "th": "%N1 กล่าวถึงคุณในความคิดเห็น",
+    "jp": "%N1さんがコメントであなたをメンションしました"
+  },
+  {
+    "key": "UI:member.inboxReply",
+    "zh_TW": "%N1 回覆了你的留言",
+    "en": "%N1 replied to your comment",
+    "jp": "%N1さんがあなたのコメントに返信しました",
+    "th": "%N1 ตอบกลับความคิดเห็นของคุณ"
+  },
+  {
+    "key": "UI:member.announcementAdmin",
+    "zh_TW": "公告管理",
+    "en": "Announcements",
+    "th": "จัดการประกาศ",
+    "jp": "お知らせ管理"
+  },
+  {
+    "key": "UI:member.announcementIntro",
+    "zh_TW": "公告會送到所有會員的收件夾，會員看得到 60 天。",
+    "en": "Announcements go to every member's inbox and stay visible for 60 days.",
+    "th": "ประกาศจะส่งถึงกล่องข้อความของสมาชิกทุกคนและแสดงเป็นเวลา 60 วัน",
+    "jp": "お知らせは全会員の受信箱に届き、60日間表示されます。"
+  },
+  {
+    "key": "UI:member.announcementNew",
+    "zh_TW": "發送公告",
+    "en": "Send an announcement",
+    "th": "ส่งประกาศ",
+    "jp": "お知らせを送信"
+  },
+  {
+    "key": "UI:member.announcementTitle",
+    "zh_TW": "標題",
+    "en": "Title",
+    "th": "หัวข้อ",
+    "jp": "タイトル"
+  },
+  {
+    "key": "UI:member.announcementBody",
+    "zh_TW": "內容",
+    "en": "Message",
+    "th": "เนื้อหา",
+    "jp": "本文"
+  },
+  {
+    "key": "UI:member.announcementOther",
+    "zh_TW": "其他語言（選填）",
+    "en": "Other languages (optional)",
+    "th": "ภาษาอื่น (ไม่บังคับ)",
+    "jp": "他の言語（任意）"
+  },
+  {
+    "key": "UI:member.announcementOtherNote",
+    "zh_TW": "沒有填寫的語言會顯示英文，沒有英文時顯示中文。",
+    "en": "Languages left empty show the English text, or the Chinese text if there is no English.",
+    "th": "ภาษาที่ไม่ได้กรอกจะแสดงเป็นภาษาอังกฤษ หากไม่มีจะแสดงเป็นภาษาจีน",
+    "jp": "未入力の言語には英語、英語もない場合は中国語が表示されます。"
+  },
+  {
+    "key": "UI:member.announcementSend",
+    "zh_TW": "發送",
+    "en": "Send",
+    "th": "ส่ง",
+    "jp": "送信"
+  },
+  {
+    "key": "UI:member.announcementConfirm",
+    "zh_TW": "確定要發送給所有會員嗎？",
+    "en": "Send this to every member?",
+    "th": "ต้องการส่งถึงสมาชิกทุกคนหรือไม่?",
+    "jp": "全会員に送信しますか？"
+  },
+  {
+    "key": "UI:member.announcementSent",
+    "zh_TW": "公告已發送。",
+    "en": "Announcement sent.",
+    "th": "ส่งประกาศแล้ว",
+    "jp": "お知らせを送信しました。"
+  },
+  {
+    "key": "UI:member.announcementList",
+    "zh_TW": "已發送的公告",
+    "en": "Sent announcements",
+    "th": "ประกาศที่ส่งแล้ว",
+    "jp": "送信済みのお知らせ"
+  },
+  {
+    "key": "UI:member.announcementNone",
+    "zh_TW": "還沒有發送過公告。",
+    "en": "No announcements yet.",
+    "th": "ยังไม่มีประกาศ",
+    "jp": "送信したお知らせはまだありません。"
+  },
+  {
+    "key": "UI:member.announcementDelete",
+    "zh_TW": "刪除",
+    "en": "Delete",
+    "th": "ลบ",
+    "jp": "削除"
+  },
+  {
+    "key": "UI:member.announcementDeleteConfirm",
+    "zh_TW": "確定要刪除這則公告嗎？會員的收件夾也會移除。",
+    "en": "Delete this announcement? It also disappears from every inbox.",
+    "th": "ต้องการลบประกาศนี้หรือไม่? ประกาศจะหายจากกล่องข้อความของสมาชิกด้วย",
+    "jp": "このお知らせを削除しますか？会員の受信箱からも消えます。"
+  },
+  {
+    "key": "UI:member.announcementDeleted",
+    "zh_TW": "公告已刪除。",
+    "en": "Announcement deleted.",
+    "th": "ลบประกาศแล้ว",
+    "jp": "お知らせを削除しました。"
+  },
+  {
+    "key": "UI:member.announcementGone",
+    "zh_TW": "找不到這則公告，請重新整理。",
+    "en": "This announcement no longer exists. Refresh the page.",
+    "th": "ไม่พบประกาศนี้ โปรดรีเฟรช",
+    "jp": "このお知らせは見つかりません。再読み込みしてください。"
+  },
+  {
+    "key": "UI:member.announcementIncomplete",
+    "zh_TW": "中文的標題與內容都要填寫，其他語言若要使用也須兩欄都填。",
+    "en": "Fill in the Chinese title and message. Any other language needs both fields too.",
+    "th": "ต้องกรอกหัวข้อและเนื้อหาภาษาจีน ภาษาอื่นต้องกรอกทั้งสองช่องเช่นกัน",
+    "jp": "中国語のタイトルと本文は必須です。他の言語も両方入力してください。"
+  },
+  {
+    "key": "UI:member.announcementTooLong",
+    "zh_TW": "標題最多 80 字，內容最多 1000 字。",
+    "en": "Titles can have up to 80 characters and messages up to 1,000.",
+    "th": "หัวข้อไม่เกิน 80 ตัวอักษร และเนื้อหาไม่เกิน 1,000 ตัวอักษร",
+    "jp": "タイトルは80文字、本文は1000文字までです。"
+  },
+  {
+    "key": "UI:member.inboxPageTitle",
+    "zh_TW": "收件夾｜LINE Rangers Database",
+    "en": "Inbox｜LINE Rangers Database",
+    "th": "กล่องข้อความ｜LINE Rangers Database",
+    "jp": "受信箱｜LINE Rangers Database"
+  }
+]

@@ -1,0 +1,545 @@
+/* Ranger and equipment detail pages: tabs at every width, then the phone layout.
+   The popups opened from the lists keep their own layout. */
+
+/* Tabs, in the style of the admin page (.admin-workspace-tabs in admin.css). */
+.detail-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: .3rem;
+  margin: 1.4rem 0 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.detail-tabs > button[role="tab"] {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 46px;
+  margin: 0 0 -1px;
+  padding: .72rem 1.1rem;
+  border: 1px solid transparent !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--muted) !important;
+  font-size: .91rem;
+  font-weight: 760;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.detail-tabs > button[role="tab"][aria-selected="true"] {
+  /* These tabs stand on the page itself, not on a card. */
+  border-color: var(--line) var(--line) var(--bg) !important;
+  background: var(--bg) !important;
+  color: var(--primary-dark) !important;
+  font-weight: 850;
+}
+@media (hover: hover) and (pointer: fine) {
+  .detail-tabs > button[role="tab"]:hover:not([aria-selected="true"]) {
+    background: var(--gt-control-hover, var(--soft)) !important;
+    color: var(--text) !important;
+  }
+}
+.detail-tabs > button[role="tab"]:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: -3px;
+}
+
+/* Only the panel named by data-detail-tab on the container is shown. */
+#rangerModalContent[data-detail-tab]:not([data-detail-tab="skills"]) > [data-detail-panel="skills"],
+#rangerModalContent[data-detail-tab]:not([data-detail-tab="abilities"]) > [data-detail-panel="abilities"],
+#rangerModalContent[data-detail-tab]:not([data-detail-tab="awakening"]) > [data-detail-panel="awakening"],
+#rangerModalContent[data-detail-tab]:not([data-detail-tab="talents"]) > [data-detail-panel="talents"],
+#rangerModalContent[data-detail-tab]:not([data-detail-tab="animation"]) > .ranger-animation-section,
+#gearModalContent[data-detail-tab]:not([data-detail-tab="effects"]) > :is([data-gear-section="基本效果"],[data-gear-section="高級效果"]),
+#gearModalContent[data-detail-tab]:not([data-detail-tab="skillplus"]) > [data-gear-section="Skill+"],
+#gearModalContent[data-detail-tab]:not([data-detail-tab="specplus"]) > [data-gear-section="Spec+"],
+#gearModalContent[data-detail-tab]:not([data-detail-tab="similar"]) > [data-gear-section="相似的裝備"] {
+  display: none;
+}
+#rangerModalContent[data-detail-tab] > :is([data-detail-panel],.ranger-animation-section),
+#gearModalContent[data-detail-tab] > [data-gear-section]:not([data-gear-section="高級效果"]) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+/* The tab already names these sections. Equipment headings that hold a level menu stay. */
+#rangerModalContent[data-detail-tab] > :is([data-detail-panel],.ranger-animation-section) > h3,
+#gearModalContent[data-detail-tab] > [data-gear-section="相似的裝備"] > h3 {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  body:is(.ranger-detail-page,.gear-detail-page) main.page {
+    padding-top: 10px;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) .ranger-detail-content,
+  body:is(.ranger-detail-page,.gear-detail-page) .gear-detail-content {
+    margin-top: 0;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .detail-section {
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .detail-section > h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .preline-gap {
+    display: none;
+  }
+
+  /* Header: portrait, name and back link share one row. */
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-detail-head {
+    display: grid;
+    grid-template-columns: 64px minmax(0,1fr) auto;
+    gap: 2px 12px;
+    align-items: center;
+    margin: 0;
+    padding-bottom: 10px;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-detail-image-wrap {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 64px;
+    height: 64px;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-detail-head h2 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-detail-head h2 img {
+    width: 22px;
+    height: 22px;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-detail-back-link,
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .gear-detail-back-link {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-detail-image {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-detail-head .detail-tags {
+    display: none;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-detail-head .ranger-date {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 0;
+    font-size: 13px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-detail-head .ranger-description {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  body.gear-detail-page #gearModalContent .gear-detail-head > div:not(.gear-detail-image-wrap) {
+    display: contents;
+  }
+  body.gear-detail-page #gearModalContent .gear-detail-head h2 {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  /* Level and base stats. */
+  body.ranger-detail-page #rangerModalContent .ranger-level-control {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 6px;
+    padding: 8px 12px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-level-label {
+    min-width: 88px;
+    font-size: 13px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-level-range-wrap {
+    margin: 0;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-stat-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 5px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-stat {
+    min-width: 0;
+    min-height: 0;
+    padding: 5px 8px;
+    border-radius: 8px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-stat span {
+    display: block;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-stat strong {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-stat :is([data-raw-stat="移動速度"],[data-raw-stat="攻擊速度"]) {
+    font-size: 12px;
+    letter-spacing: -.04em;
+  }
+
+  /* Evolution stages. */
+  body.ranger-detail-page #rangerModalContent .ranger-evolution-list {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-evolution-character {
+    gap: 0;
+    min-height: 0;
+    padding: 4px 4px 5px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-evolution-character img {
+    width: 44px;
+    height: 44px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-evolution-character span {
+    font-size: 10.5px;
+  }
+
+  /* Tabs share the width of the screen. */
+  .detail-tabs {
+    gap: 0;
+    margin: 12px 0 10px;
+  }
+  .detail-tabs > button[role="tab"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 2px;
+    font-size: 14px;
+  }
+  html:not([lang^="zh"]) .detail-tabs > button[role="tab"] {
+    font-size: 12px !important;
+    letter-spacing: -.02em;
+  }
+
+  /* Cards and tables: every column fits, so nothing scrolls sideways. */
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .detail-section article {
+    padding: 10px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-icon-title {
+    display: grid;
+    grid-template-columns: 32px minmax(0,1fr);
+    gap: 10px;
+    align-items: start;
+    margin: 0;
+  }
+  /* An icon that fails to load is removed, so the text takes the whole row. */
+  body.ranger-detail-page #rangerModalContent .ranger-icon-title > :only-child {
+    grid-column: 1 / -1;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-icon-title .small-icon {
+    width: 32px;
+    height: 32px;
+  }
+  body.ranger-detail-page #rangerModalContent .ranger-icon-title h4 {
+    margin: 0 0 2px;
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-icon-title p,
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .ranger-talent-description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .table-scroll {
+    margin: 6px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) :is(th,td) {
+    height: auto;
+    padding: 5px 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  body:is(.ranger-detail-page,.gear-detail-page) :is(#rangerModalContent,#gearModalContent) .talent-title-with-icon {
+    margin: 0 0 4px;
+    font-size: 14.5px;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-meta-table :is(th,td) {
+    width: 25%;
+    text-align: center;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-meta-table th {
+    padding: 4px 1px !important;
+    font-size: 11px !important;
+  }
+
+  /* Skill effects: four columns, with the targets they cannot affect on a second line. */
+  body.ranger-detail-page #rangerModalContent .skill-effect-table,
+  body.ranger-detail-page #rangerModalContent .skill-effect-table :is(thead,tbody) {
+    display: block;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-effect-table tr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 88px 46px 54px;
+    border-bottom: 1px solid var(--line);
+  }
+  body.ranger-detail-page #rangerModalContent .skill-effect-table tr > * {
+    width: auto;
+    border-bottom: 0 !important;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-effect-table :is(thead tr,tr:last-child) {
+    border-bottom: 0 !important;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-effect-table :is(thead th:last-child,td.is-empty) {
+    display: none;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-effect-table td:last-child {
+    grid-column: 1 / -1;
+    padding-top: 0 !important;
+    color: var(--muted) !important;
+    font-size: 11.5px !important;
+  }
+  body.ranger-detail-page #rangerModalContent .skill-effect-table td:last-child::before {
+    content: attr(data-label) "：";
+  }
+
+  /* Abilities. */
+  body.ranger-detail-page #rangerModalContent .ability-effect-list {
+    margin: 0;
+    padding: 0;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td) {
+    padding: 5px 4px !important;
+    font-size: 12px !important;
+    overflow-wrap: anywhere;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table th {
+    font-size: 11.5px !important;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(1) {
+    width: 13%;
+    padding-left: 6px !important;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(2) {
+    width: 18%;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(3) {
+    width: 17%;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(4) {
+    width: 22%;
+  }
+  body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(5) {
+    width: 30%;
+  }
+  html[lang^="en"] body.ranger-detail-page #rangerModalContent .ability-effect-table th {
+    font-size: 10px !important;
+    letter-spacing: -.03em;
+  }
+  html[lang^="en"] body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(1) {
+    width: 20% !important;
+  }
+  html[lang^="en"] body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(2) {
+    width: 18%;
+  }
+  html[lang^="en"] body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(3) {
+    width: 16% !important;
+  }
+  html[lang^="en"] body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(5) {
+    width: 24% !important;
+  }
+  html[lang^="th"] body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(1) {
+    width: 16% !important;
+  }
+  html[lang^="th"] body.ranger-detail-page #rangerModalContent .ability-effect-table :is(th,td):nth-child(5) {
+    width: 27% !important;
+  }
+
+  /* Talents. */
+  body.ranger-detail-page #rangerModalContent .talent-title-with-icon .talent-icon {
+    width: 26px;
+    height: 26px;
+  }
+  body.ranger-detail-page #rangerModalContent .talent-boost-table .talent-icon {
+    width: 24px;
+    height: 24px;
+  }
+  body.ranger-detail-page #rangerModalContent .talent-boost-table td {
+    text-align: center;
+  }
+
+  /* Equipment sections. */
+  body.gear-detail-page #gearModalContent .gear-level-control .sr-only,
+  body.gear-detail-page #gearModalContent .gear-skillplus-effect-title,
+  body.gear-detail-page #gearModalContent .gear-advanced-divider {
+    display: none;
+  }
+  body.gear-detail-page #gearModalContent .gear-level-select {
+    width: 84px;
+    min-width: 0;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+  body.gear-detail-page #gearModalContent .gear-condition {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  body.gear-detail-page #gearModalContent article :is(h4,h5) {
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 13.5px;
+  }
+  body.gear-detail-page #gearModalContent article > h4:first-child {
+    margin-top: 0 !important;
+  }
+  body.gear-detail-page #gearModalContent .talent-section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body.gear-detail-page #gearModalContent details {
+    margin-top: 8px;
+    padding: 8px 0 0;
+  }
+  body.gear-detail-page #gearModalContent summary {
+    min-height: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent .empty-state {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent :is(.gear-effect-table:not(.gear-skillplus-table),.gear-specplus-basic-table) :is(th,td):nth-child(1) {
+    width: 54%;
+  }
+  body.gear-detail-page #gearModalContent :is(.gear-effect-table:not(.gear-skillplus-table),.gear-specplus-basic-table) :is(th,td):nth-child(2) {
+    width: 46%;
+    white-space: nowrap;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-table :is(th,td) {
+    font-size: 12px;
+    letter-spacing: -.02em;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-table :is(th,td):nth-child(1) {
+    width: 38%;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-table :is(th,td):nth-child(2) {
+    width: 41%;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-table :is(th,td):nth-child(3) {
+    width: 21%;
+  }
+  body.gear-detail-page #gearModalContent .gear-specplus-condition-table :is(th,td):nth-child(1) {
+    width: 18%;
+  }
+  body.gear-detail-page #gearModalContent .gear-specplus-condition-table :is(th,td):nth-child(2) {
+    width: 82%;
+  }
+  body.gear-detail-page #gearModalContent .gear-specplus-effect-table :is(th,td):nth-child(1) {
+    width: 18%;
+  }
+  body.gear-detail-page #gearModalContent .gear-specplus-effect-table :is(th,td):nth-child(2) {
+    width: 38%;
+  }
+  body.gear-detail-page #gearModalContent .gear-specplus-effect-table :is(th,td):nth-child(3) {
+    width: 24%;
+  }
+  body.gear-detail-page #gearModalContent .gear-specplus-effect-table :is(th,td):nth-child(4) {
+    width: 20%;
+  }
+
+  /* Values that wrap keep the other cells of their row centred. */
+  body.gear-detail-page #gearModalContent :is(th,td) {
+    vertical-align: middle;
+  }
+
+  /* Rangers sharing the Skill+ effect: compact filters and five cards per row. */
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters {
+    grid-template-columns: max-content minmax(0,1fr);
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters label {
+    display: contents;
+    font-size: 13px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters .filter-select-button {
+    min-height: 34px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+  }
+  html[data-theme="dark"] body.gear-detail-page #gearModalContent .gear-skillplus-ranger-filters .filter-select-button {
+    background-color: var(--gt-inset); /* Same as the level menus on this page. */
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-grid {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-card {
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-card img {
+    width: 44px;
+    height: 44px;
+  }
+  body.gear-detail-page #gearModalContent .gear-skillplus-ranger-card span {
+    font-size: 11px;
+  }
+
+  /* Similar equipment is one row that swipes sideways. */
+  body.gear-detail-page #gearModalContent .gear-similar-list {
+    display: flex;
+    gap: 6px;
+    margin: 0 -10px;
+    padding: 0 10px 2px;
+    overflow-x: auto;
+  }
+  body.gear-detail-page #gearModalContent .gear-similar-card {
+    flex: 0 0 66px;
+    width: 66px;
+    padding: 5px;
+  }
+  body.gear-detail-page #gearModalContent .gear-similar-thumb {
+    height: 46px;
+  }
+  body.gear-detail-page #gearModalContent .gear-similar-thumb img:not(.ranger-star-icon) {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+}

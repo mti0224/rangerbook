@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    (function () {
+      var prefix = window.location.pathname.includes('/rangerbook/') ? '/rangerbook/ranger/stats/marks/' : '/ranger/stats/marks/';
+      document.write('<base href="' + prefix + '">');
+    })();
+  </script>
+  <title>什麼是五標？｜LINE Rangers Database</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/ranger-stats.css">
+  <link rel="stylesheet" href="../../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page ranger-stats-page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>什麼是五標？</h1>
+    </section>
+
+    <div class="stats-tutorial-head">
+      <h1 class="stats-tutorial-title">什麼是五標？</h1>
+      <a class="stats-back-link" href="../">返回 Rangers統計資料</a>
+    </div>
+
+    <section class="stats-tutorial-card">
+      <div class="stats-tutorial-text">
+        <p>五標是把一組數值整理成幾個代表位置，用來快速判斷資料的大致分布。</p>
+        <p>在 Rangers 統計資料中，本站使用的五標為：</p>
+        <p>底標：第12百分位，約代表偏低但不是最低端的數值。</p>
+        <p>後標：第25百分位，也就是第一四分位數。</p>
+        <p>均標：第50百分位，也就是中位數。</p>
+        <p>前標：第75百分位，也就是第三四分位數。</p>
+        <p>頂標：第88百分位，約代表偏高但不是最高端的數值。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../../assets/js/filter-select.js?v=20261226-select1" defer></script>
+  <script src="../../../assets/js/site.js?v=20270101-inbox2"></script>
+</body>
+</html>

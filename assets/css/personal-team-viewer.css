@@ -1,0 +1,83 @@
+/*
+ * Private team viewer only.  The team cards and the detail panel keep the
+ * layout of the normal /pvp/search/ page.
+ * :root receives rb-personal-embed before any styles paint.
+ */
+html.rb-personal-embed {
+  scrollbar-gutter: auto;
+}
+html.rb-personal-embed body.gt-app {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  background: transparent;
+  box-sizing: border-box;
+}
+html.rb-personal-embed body.gt-app :is(#site-header, #gt-site-drawer, .gt-sidebar, .gt-drawer-backdrop),
+html.rb-personal-embed body.gt-app .site-header {
+  display: none !important;
+}
+html.rb-personal-embed body.gt-app #pvpPlayerSearchPage {
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 12px !important;
+}
+html.rb-personal-embed body.gt-app :is(.page-title, .pvp-search-card) {
+  display: none !important;
+}
+html.rb-personal-embed body.gt-app #pvpPlayerSearchResult {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+html.rb-personal-embed body.gt-app .pvp-search-selection { display:none!important; }
+html.rb-personal-embed body.gt-app .personal-team-toolbar {
+  display:grid; grid-template-columns:auto minmax(0,330px); align-items:center;
+  gap:12px; margin:0 0 20px; min-width:0;
+}
+html.rb-personal-embed body.gt-app #personalTeamHeading { margin:0; }
+html.rb-personal-embed body.gt-app .personal-team-picker { margin:0; min-width:0; }
+html.rb-personal-embed body.gt-app .personal-team-picker select { width:100%; min-width:0; }
+html.rb-personal-embed body.gt-app #pvpPlayerSearchTeamTitle { display:none; }
+html.rb-personal-embed body.gt-app #pvpPlayerSearchStatus:empty {
+  display: none !important;
+}
+html.rb-personal-embed body.gt-app .pvp-player-team-layout {
+  padding: 0 !important;
+  gap: 14px;
+  min-width: 0;
+}
+html.rb-personal-embed body.gt-app :is(.pvp-player-team-pane, .pvp-player-unit-detail) {
+  min-width: 0;
+  padding: clamp(12px, 1.6vw, 20px);
+}
+html.rb-personal-embed body.gt-app .pvp-player-unit-button {
+  min-width: 0;
+  max-width: 100%;
+}
+html.rb-personal-embed body.gt-app .team-analysis {
+  min-width: 0;
+  margin-top: 18px;
+}
+/* The frame is narrower than the window, so the detail panel stays beside the
+   cards for longer than on the standalone page. */
+@media (min-width: 741px) and (max-width: 900px) {
+  html.rb-personal-embed body.gt-app .pvp-player-team-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(290px, .75fr);
+  }
+}
+@media (max-width: 740px) {
+  html.rb-personal-embed body.gt-app .personal-team-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

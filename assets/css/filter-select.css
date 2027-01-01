@@ -1,0 +1,146 @@
+/* The site's dropdown (filter-select.js): the closed field, then the open list. */
+body.gt-app .filter-select-button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .4rem 2rem .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--gt-inset, var(--panel)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23809499' stroke-width='2'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat right .7rem center / .75rem;
+  box-shadow: none;
+  font-weight: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* The field stays one line like a native select; the open list shows full names. */
+.filter-select-text { min-width: 0; }
+.filter-select-button > .filter-select-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme="dark"] body.gt-app .filter-select-button { background-color: #111827; } /* Same as the native selects. */
+/* A native select under a field that matches the searchable dropdowns. */
+.select-face { position: relative; min-width: 0; }
+body.gt-app .select-face > select { opacity: 0; cursor: pointer; }
+body.gt-app .select-face:not(.select-sized) > select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.select-face > select:focus-visible + .filter-select-button { outline: 2px solid var(--primary); outline-offset: 2px; }
+.select-face > select:disabled + .filter-select-button { opacity: .54; }
+@media (hover: hover) and (pointer: fine) {
+  html body.gt-app .select-face > select:hover:not(:disabled) + .filter-select-button { background-color: var(--gt-control-hover, var(--soft)); }
+}
+
+/* Searchable dropdown (filter-select.js). */
+.filter-select-field {
+  position: relative;
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 750;
+}
+html[data-theme="light"] .filter-select-field { --muted: #50636c; } /* Same as field labels. */
+@media (hover: hover) and (pointer: fine) {
+  html body.gt-app .filter-select-field .filter-select-button:hover { background-color: var(--gt-control-hover, var(--soft)); color: var(--text); }
+  body.gt-app .filter-select-option:hover { background: var(--gt-control-hover, var(--soft)); }
+}
+.filter-select-panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + .3rem);
+  left: 0;
+  width: max(100%, 17rem);
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+}
+.filter-select-panel.align-end { left: auto; right: 0; }
+.filter-select-list {
+  position: relative;
+  max-height: min(19rem, 45vh);
+  margin: .4rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.filter-select-option {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding: .3rem .5rem;
+  border-radius: 6px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.filter-select-option.active { background: var(--gt-control-hover, var(--soft)); }
+.filter-select-option[aria-selected="true"] { background: var(--gt-control-selected, var(--soft)); }
+.filter-select-option.active[aria-selected="true"] { outline: 1px solid var(--primary); outline-offset: -1px; }
+.filter-select-icon { flex: 0 0 1.75rem; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.filter-select-empty { margin: .4rem 0 0; padding: .5rem; color: var(--muted); }
+.filter-select-field [hidden] { display: none !important; }
+
+/* iOS zooms the page when a focused field is smaller than 16px. */
+@supports (-webkit-touch-callout: none) {
+  .filter-select-search { font-size: 16px; }
+  .filter-select-search::placeholder { font-size: .8rem; }
+}
+
+/* Every other select: the invisible select keeps the size its page gives it. */
+.select-face:has(> select[hidden]) { display: none; }
+.select-menu > select { pointer-events: none; }
+body.gt-app .select-sized {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: middle;
+}
+body.gt-app .select-sized > select { margin: 0; }
+body.gt-app .select-sized > .filter-select-button {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: .2rem 1.8rem .2rem .7rem;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.select-menu > .filter-select-button { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.select-menu > .filter-select-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.select-menu > .filter-select-button[aria-disabled="true"] { opacity: .54; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  html body.gt-app .select-menu > .filter-select-button:hover:not([aria-disabled="true"]) { background-color: var(--gt-control-hover, var(--soft)); }
+}
+.select-menu-panel {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  height: auto; /* Safari stretches a popover to its maximum height otherwise. */
+  margin: 0;
+  padding: .35rem;
+  overflow: hidden;
+  color: var(--text);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: normal;
+}
+.select-menu-panel:not(:popover-open) { display: none; }
+.select-menu-panel .filter-select-list { max-height: 20rem; margin: 0; }
+.select-menu-panel .filter-select-option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+@media (max-width: 720px) {
+  body.gt-app .select-sized > .filter-select-button, .select-menu-panel { font-size: .8125rem; }
+}

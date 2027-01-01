@@ -1,0 +1,472 @@
+.ranger-hub-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.ranger-hub-card {
+  min-height: 7rem;
+  display: flex;
+  align-items: center;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ranger-hub-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
+}
+
+.ranger-hub-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.ranger-hub-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.compare-controls {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.compare-picker {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.compare-picker input {
+  width: 100%;
+}
+
+.compare-suggestions {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 16rem;
+  overflow: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #fbfdff;
+  min-width: 0;
+}
+
+.compare-suggestion {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.compare-suggestion-text {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+}
+
+.compare-suggestion-text > div {
+  width: 100%;
+  min-width: 0;
+}
+
+.compare-suggestion.active {
+  background: var(--soft);
+  color: var(--primary-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .compare-suggestion:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
+}
+
+.compare-suggestion-thumb {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.compare-suggestion-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.compare-suggestion-name {
+  font-weight: 850;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compare-suggestion-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compare-board {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.compare-selected-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.compare-selected-card {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 7rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.compare-selected-image {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 1.1rem;
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.compare-selected-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.compare-selected-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.compare-section {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.compare-section h3 {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #eef2ff;
+  color: #3730a3;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare-highlight-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.compare-highlight-control input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.72rem 0.8rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.compare-table th {
+  width: 9rem;
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.compare-table td {
+  width: calc((100% - 9rem) / 2);
+}
+
+.compare-table tr:last-child th,
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-table th:last-child,
+.compare-table td:last-child {
+  border-right: 0;
+}
+
+.compare-better {
+  color: #b45309 !important;
+  background: #fffbeb !important;
+  font-weight: 950;
+  box-shadow: inset 4px 0 0 #f59e0b;
+}
+
+.compare-skill-table {
+  min-width: 820px;
+}
+
+.compare-skill-table th {
+  width: 8rem;
+}
+
+.compare-skill-table td {
+  width: auto;
+}
+
+.compare-skill-subhead th,
+.compare-skill-subhead td {
+  background: #eef2ff;
+  color: #3730a3;
+  font-weight: 900;
+}
+
+.compare-ability-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.compare-ability-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  line-height: 1.25;
+  font-weight: 850;
+}
+
+.compare-ability-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0.45rem;
+}
+
+.compare-talent-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.compare-empty {
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+}
+
+#compareResult .compare-section:nth-of-type(1) .compare-table,
+#compareResult .compare-basic-stat-section .compare-table,
+#compareResult .compare-section:nth-of-type(6) .compare-table,
+#compareResult .compare-section:nth-of-type(7) .compare-table {
+  min-width: 460px;
+}
+
+#compareResult .compare-section:nth-of-type(1) .compare-table th,
+#compareResult .compare-basic-stat-section .compare-table th,
+#compareResult .compare-section:nth-of-type(6) .compare-table th,
+#compareResult .compare-section:nth-of-type(7) .compare-table th {
+  width: 7.2rem;
+}
+
+#compareResult .compare-section:nth-of-type(1) .compare-table td,
+#compareResult .compare-basic-stat-section .compare-table td,
+#compareResult .compare-section:nth-of-type(6) .compare-table td,
+#compareResult .compare-section:nth-of-type(7) .compare-table td {
+  width: calc((100% - 7.2rem) / 2);
+}
+
+html[data-theme="dark"] .ranger-hub-card,
+html[data-theme="dark"] .compare-controls,
+html[data-theme="dark"] .compare-suggestions,
+html[data-theme="dark"] .compare-selected-card,
+html[data-theme="dark"] .compare-selected-image,
+html[data-theme="dark"] .compare-suggestion-thumb,
+html[data-theme="dark"] .compare-section,
+html[data-theme="dark"] .compare-empty {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .compare-suggestion.active {
+  background: var(--hover-panel, #1f2a3d) !important;
+  color: var(--text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .ranger-hub-card:hover,
+  html[data-theme="dark"] .compare-suggestion:hover {
+    background: var(--hover-panel, #1f2a3d) !important;
+    color: var(--text) !important;
+  }
+}
+
+html[data-theme="dark"] .compare-section h3,
+html[data-theme="dark"] .compare-skill-subhead th,
+html[data-theme="dark"] .compare-skill-subhead td {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .compare-table th,
+html[data-theme="dark"] .compare-table td {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .compare-table th {
+  color: var(--muted) !important;
+}
+
+html[data-theme="dark"] .compare-highlight-control {
+  color: #bfdbfe !important;
+}
+
+html[data-theme="dark"] .compare-table td.compare-better,
+html[data-theme="dark"] .compare-table th.compare-better,
+html[data-theme="dark"] .compare-better {
+  color: #fde68a !important;
+  background: #422006 !important;
+  background-color: #422006 !important;
+  box-shadow: inset 4px 0 0 #f59e0b;
+}
+
+@media (max-width: 720px) {
+  .compare-controls,
+  .compare-selected-row {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-selected-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .compare-selected-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .compare-highlight-control {
+    display: flex;
+    margin-left: 0;
+    margin-top: 0.35rem;
+  }
+
+  .compare-table {
+    min-width: 520px;
+  }
+
+  .compare-skill-table {
+    min-width: 680px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.58rem 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .compare-table th {
+    width: 6.8rem;
+  }
+
+  .compare-table td {
+    width: calc((100% - 6.8rem) / 2);
+  }
+
+  .compare-skill-table th {
+    width: 6.5rem;
+  }
+
+  #compareResult .compare-section:nth-of-type(1) .compare-table,
+  #compareResult .compare-basic-stat-section .compare-table,
+  #compareResult .compare-section:nth-of-type(6) .compare-table,
+  #compareResult .compare-section:nth-of-type(7) .compare-table {
+    min-width: 390px;
+  }
+
+  #compareResult .compare-section:nth-of-type(1) .compare-table th,
+  #compareResult .compare-basic-stat-section .compare-table th,
+  #compareResult .compare-section:nth-of-type(6) .compare-table th,
+  #compareResult .compare-section:nth-of-type(7) .compare-table th {
+    width: 5.6rem;
+  }
+
+  #compareResult .compare-section:nth-of-type(1) .compare-table td,
+  #compareResult .compare-basic-stat-section .compare-table td,
+  #compareResult .compare-section:nth-of-type(6) .compare-table td,
+  #compareResult .compare-section:nth-of-type(7) .compare-table td {
+    width: calc((100% - 5.6rem) / 2);
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../assets/js/pwa-head.js"></script>
+  <script src="../../assets/js/filter-state.js?v=20261231-gear1"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PvP 角色使用率變化｜LINE Rangers Database</title>
+  <link rel="icon" type="image/png" href="../../assets/main_icon/icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/ranger-pagination.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/ranger-advanced-filters.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/pvp-usage-history.css?v=20261225-icons1">
+  <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+  <main class="page pvp-history-page">
+    <section class="page-title">
+      <p class="eyebrow">PvP · LEGEND</p>
+      <h1>角色使用率變化</h1>
+      <p>比較傳奇段位 PvP 防守隊伍角色每日「使用次數」的變化。</p>
+    </section>
+
+    <section class="pvp-history-controls" aria-label="圖表設定">
+      <label>統計範圍
+        <select id="pvpHistoryScope">
+          <option value="all" selected>全部傳奇玩家</option>
+          <option value="10">前 10 名</option>
+          <option value="30">前 30 名</option>
+          <option value="50">前 50 名</option>
+          <option value="100">前 100 名</option>
+        </select>
+      </label>
+      <label>時間範圍
+        <select id="pvpHistoryRange">
+          <option value="7">近 7 天</option>
+          <option value="30" selected>近 30 天</option>
+          <option value="90">近 90 天</option>
+          <option value="all">全部</option>
+        </select>
+      </label>
+      <div class="pvp-history-search">
+        <span id="pvpHistoryRangerCaption">新增角色</span>
+        <input id="pvpHistorySearch" type="search" placeholder="輸入角色名稱或 ID" autocomplete="off" aria-labelledby="pvpHistoryRangerCaption">
+        <select id="pvpHistoryRanger" data-searchable aria-label="選擇角色"></select>
+      </div>
+      <button id="pvpHistoryAdd" type="button">加入比較</button>
+    </section>
+
+    <div id="pvpHistorySelected" class="pvp-history-selected" aria-live="polite"></div>
+    <p id="pvpHistoryStatus" class="pvp-history-status">正在載入每日歷史資料……</p>
+
+    <section class="pvp-history-chart-panel">
+      <div class="pvp-history-chart-head">
+        <div>
+          <h2>每日使用次數</h2>
+          <p>未出現在當日資料中的角色會以斷線表示，不自動視為 0。</p>
+        </div>
+        <span id="pvpHistoryUpdated">-</span>
+      </div>
+      <div class="pvp-history-canvas-wrap">
+        <canvas id="pvpHistoryChart" role="img" aria-label="PvP 角色每日使用次數折線圖"></canvas>
+        <div id="pvpHistoryTooltip" class="pvp-history-tooltip" hidden></div>
+      </div>
+    </section>
+  </main>
+  <script src="../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../assets/js/pvp-data-access.js?v=20270101-seal1"></script>
+  <script src="../../assets/js/i18n.js?v=20261226-select1"></script>
+  <script src="../../assets/js/site.js?v=20270101-inbox2"></script>
+  <script src="../../assets/js/filter-select.js?v=20261226-select1"></script>
+  <script src="../../assets/js/pvp-usage-history.js?v=20261225-icons1"></script>
+  <script>
+    (() => {
+      let previousTheme = document.documentElement.dataset.theme || "light";
+      new MutationObserver(() => {
+        const currentTheme = document.documentElement.dataset.theme || "light";
+        if (currentTheme === previousTheme) return;
+        previousTheme = currentTheme;
+        window.dispatchEvent(new Event("resize"));
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    })();
+  </script>
+</body>
+</html>

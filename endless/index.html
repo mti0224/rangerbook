@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>無限之塔｜LINE Rangers Database</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/endless.css">
+  <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page home-page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>無限之塔</h1>
+      <p>選擇要查詢的無限之塔資料類型。</p>
+    </section>
+
+    <section class="endless-entry-grid" aria-label="無限之塔資料入口">
+      <a class="endless-entry-card" href="./enemy/">
+        <div>
+          <h2>敵人資訊</h2>
+          <p>查詢無限之塔敵人的詳細數據。</p>
+        </div>
+      </a>
+
+      <a class="endless-entry-card" href="./stage/">
+        <div>
+          <h2>關卡資訊</h2>
+          <p>查看各樓層的敵人生產線資訊。</p>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <script src="../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../assets/js/filter-select.js?v=20261226-select1" defer></script>
+  <script src="../assets/js/site.js?v=20270101-inbox2"></script>
+</body>
+</html>

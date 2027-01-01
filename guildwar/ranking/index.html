@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../assets/js/pwa-head.js"></script>
+  <script src="../../assets/js/filter-state.js?v=20261231-gear1"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>公會排名｜LINE Rangers Database</title>
+  <link rel="icon" type="image/png" href="../../assets/main_icon/icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/pvp-data.css">
+  <link rel="stylesheet" href="../../assets/css/pvp-table-status.css?v=20260720-2">
+  <link rel="stylesheet" href="../../assets/css/pvp-player-teams.css?v=20261226-detail2">
+  <link rel="stylesheet" href="../../assets/css/pvp-player-detail-layout.css?v=20261222-icons2">
+  <link rel="stylesheet" href="../../assets/css/guildwar-ranking-fixes.css?v=20260720-1">
+  <link rel="stylesheet" href="../../assets/css/guildwar-members.css?v=20261226-detail2">
+  <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/ranger-unit-icons.css?v=20261108-3">
+  <link rel="stylesheet" href="../../assets/css/modal-frame.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+  <main class="page pvp-data-page">
+    <section class="page-title"><p class="eyebrow">Guild War</p><h1>公會排名</h1><p>查看傳奇、大師與鑽石段位的公會戰排名。點擊公會可查看成員名稱與等級。</p></section>
+    <section class="pvp-data-meta pvp-data-meta--three" aria-label="公會排名資料摘要">
+      <div class="pvp-meta-item"><span>資料更新時間</span><strong id="guildRankingUpdated">-</strong></div>
+      <div class="pvp-meta-item"><span>段位</span><strong id="guildRankingTierLabel">傳奇</strong></div>
+      <div class="pvp-meta-item"><span>公會數</span><strong><span id="guildRankingCount">-</span></strong></div>
+    </section>
+    <section class="pvp-data-controls guildwar-ranking-controls">
+      <label><span>段位</span><select id="guildRankingTier"><option value="LEGEND" selected>傳奇</option><option value="MASTER">大師</option><option value="DIAMOND">鑽石</option></select></label>
+      <label><span>搜尋公會</span><input id="guildRankingSearch" type="search" placeholder="公會名稱"></label>
+    </section>
+    <section class="pvp-data-panel">
+      <div id="guildRankingStatus" class="pvp-status">公會排名資料載入中…</div>
+      <div class="pvp-table-scroll guildwar-ranking-scroll"><table class="pvp-table guildwar-ranking-table"><thead><tr><th>排名</th><th>公會</th><th>分數</th><th>成員數</th><th>國家／地區</th></tr></thead><tbody id="guildRankingBody"></tbody></table></div>
+    </section>
+  </main>
+  <div id="guildMemberModal" class="pvp-usage-modal" hidden>
+    <div class="pvp-usage-modal-backdrop" data-guild-member-modal-close></div>
+    <section class="pvp-usage-modal-panel guildwar-member-modal-panel pvp-player-team-modal-panel" role="dialog" aria-modal="true" aria-labelledby="guildMemberModalTitle">
+      <button id="guildMemberModalClose" class="pvp-usage-modal-close" type="button" aria-label="關閉">×</button>
+      <div id="guildMemberModalContent"></div>
+    </section>
+  </div>
+  <script src="../../assets/js/player-equipment-effects.js?v=20261222-gear-badges2"></script>
+  <script src="../../assets/js/modal-frame.js?v=20261225-modal1"></script>
+  <script src="../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../assets/js/pvp-data-access.js?v=20270101-seal1"></script>
+  <script src="../../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
+  <script src="../../assets/js/filter-select.js?v=20261226-select1" defer></script>
+  <script src="../../assets/js/site.js?v=20270101-inbox2"></script>
+  <script src="../../assets/js/admin-auth.js"></script>
+  <script src="../../assets/js/admin-auth-compat.js"></script>
+  <script>
+    RangerbookAdminCompat.loadScripts([
+      "../../assets/js/guildwar-ranking.js?v=20261226-detail2",
+      "../../assets/js/pvp-player-detail-layout.js?v=20261226-detail2"
+    ]).catch(console.error);
+  </script>
+</body>
+</html>

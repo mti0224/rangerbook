@@ -1,0 +1,138 @@
+/* Shared list-filter layout and checkbox states for Rangers and Gear. */
+.ranger-controls {
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.ranger-basic-filters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.ranger-filter-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: .35rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--gt-inset, var(--panel));
+}
+#starFilter { grid-column: 1 / -1; }
+.ranger-filter-options > legend {
+  padding: 0 .35rem;
+  color: var(--text);
+  font-size: .85rem;
+  font-weight: 750;
+}
+body.gt-app .ranger-controls .ranger-filter-option {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .4rem .5rem;
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+body.gt-app .ranger-controls .ranger-filter-option span {
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ranger-filter-option:hover { background: var(--gt-control-hover, var(--soft)); }
+}
+.ranger-filter-option:has(input:checked) { background: var(--gt-control-selected, var(--soft)); }
+.ranger-filter-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.ranger-controls .advanced-toggle-btn {
+  min-height: 42px;
+  border: 0;
+  border-radius: 0.9rem;
+  padding: 0.72rem 1rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ranger-controls .advanced-toggle-btn:hover {
+    background: var(--primary-dark);
+  }
+}
+
+.ranger-controls .advanced-filters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+  padding: 1rem;
+  margin-top: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fbfdff;
+}
+
+.ranger-controls .advanced-filters[hidden] {
+  display: none;
+}
+
+.ranger-controls .advanced-filters label {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .ranger-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ranger-controls .search-box { grid-column: 1 / -1; }
+  .ranger-controls .advanced-toggle-btn,
+  .ranger-controls #rangerResetBtn,
+  .ranger-controls #gearResetBtn { width: 100%; }
+  .ranger-basic-filters { grid-template-columns: minmax(0, 1fr); }
+  .ranger-controls .advanced-filters { grid-template-columns: minmax(0, 1fr); }
+  .ranger-filter-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The choices are icons, so at least three always share a row. */
+:is(#starFilter, #typeFilter, #elementFilter).ranger-filter-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, calc((100% - .7rem) / 3)), 1fr));
+}
+
+/* Fields in a row line up even when one caption wraps. */
+#rangerAdvancedFilters > :is(label, .filter-select-field) { align-content: space-between; }
+
+/* Compact Ranger and Gear filters on phones. */
+@media (max-width: 720px) {
+  .ranger-list-controls :is(label, legend, .filter-select-field) { font-size: .78rem; }
+  body.gt-app .ranger-list-controls > button { min-height: 42px; font-size: .8rem; }
+  .ranger-list-controls .advanced-filters { padding: .65rem; }
+  .ranger-list-controls :is(.ranger-filter-options, .gear-checkbox-grid) { gap: .25rem; }
+  .ranger-list-controls .ranger-filter-options { padding: .4rem; }
+  body.gt-app .ranger-list-controls .ranger-filter-option { gap: .35rem; padding: .3rem .2rem; }
+  .ranger-list-controls .ranger-filter-option input[type="checkbox"] { width: 16px; height: 16px; min-height: 16px; flex-basis: 16px; }
+  .ranger-list-controls .ranger-icon-filter-option .ranger-star-icon { height: 1.1rem; }
+  /* The installed app keeps typed text at 16px; only the hint can match the other fields. */
+  .ranger-list-controls input[type="search"]::placeholder { font-size: .78rem; }
+}
+/* On wider screens the buttons match the search field beside them. */
+@media (min-width: 721px) {
+  body.gt-app .ranger-list-controls > button { min-height: 44px; padding: .5rem 1rem; font-size: .85rem; }
+  body.gt-app .ranger-list-controls .gear-mode-switch button { font-size: .8rem; }
+}

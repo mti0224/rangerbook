@@ -1,0 +1,548 @@
+.pvp-data-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pvp-data-meta,
+.pvp-data-panel,
+.pvp-data-controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.pvp-data-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.pvp-meta-item {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: var(--soft);
+}
+
+.pvp-meta-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pvp-meta-item strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.pvp-data-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  padding: 1rem;
+}
+
+.pvp-data-controls label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 10rem;
+  flex: 1 1 12rem;
+}
+
+.pvp-data-controls label span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pvp-data-controls input,
+.pvp-data-controls select {
+  width: 100%;
+}
+
+.pvp-data-panel {
+  overflow: hidden;
+}
+
+.pvp-table-scroll {
+  overflow-x: auto;
+}
+
+.pvp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.pvp-table th,
+.pvp-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.pvp-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.pvp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-table tbody tr:hover {
+    background: var(--soft);
+  }
+}
+
+.pvp-rank-cell {
+  width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+}
+
+.pvp-rank-medal {
+  display: inline-grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: var(--soft);
+}
+
+.pvp-player-main,
+.pvp-ranger-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 15rem;
+}
+
+.pvp-ranger-trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pvp-ranger-trigger:focus-visible .pvp-ranger-name {
+  color: var(--primary-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-ranger-trigger:hover .pvp-ranger-name {
+    color: var(--primary-dark);
+  }
+}
+
+.pvp-ranger-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 0.6rem;
+}
+
+.pvp-ranger-trigger > span {
+  display: block;
+}
+
+.pvp-player-name,
+.pvp-ranger-name {
+  display: block;
+  font-weight: 800;
+}
+
+.pvp-player-sub,
+.pvp-ranger-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pvp-score {
+  font-size: 1.05rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-rank-delta {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pvp-rank-delta.up {
+  color: #059669;
+}
+
+.pvp-rank-delta.down {
+  color: #dc2626;
+}
+
+.pvp-ranger-thumb {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: var(--soft);
+}
+
+.pvp-usage-cell {
+  min-width: 13rem;
+}
+
+.pvp-usage-number {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-usage-number strong {
+  font-size: 1rem;
+}
+
+.pvp-usage-bar {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.pvp-usage-bar > span {
+  display: block;
+  width: var(--usage-rate, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.pvp-status {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pvp-status.error {
+  color: #b91c1c;
+}
+
+.pvp-empty-row td {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pvp-modal-ranger-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.25rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pvp-modal-ranger-image {
+  width: clamp(5rem, 10vw, 7rem);
+  height: clamp(5rem, 10vw, 7rem);
+  object-fit: contain;
+  border-radius: 1rem;
+  background: var(--soft);
+}
+
+.pvp-modal-ranger-copy h2 {
+  margin: 0.1rem 0 0.2rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.pvp-modal-ranger-copy > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pvp-modal-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.pvp-modal-summary span {
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pvp-modal-summary strong {
+  color: var(--text);
+}
+
+.pvp-modal-detail-link {
+  align-self: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.8rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-modal-detail-link:hover {
+    background: var(--primary-dark);
+  }
+}
+
+.pvp-modal-section {
+  padding-top: 1.35rem;
+}
+
+.pvp-modal-section + .pvp-modal-section {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.pvp-modal-section + .pvp-modal-section.pvp-modal-section--no-divider {
+  border-top: 0;
+}
+
+.pvp-modal-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.pvp-modal-section-heading h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.pvp-modal-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pvp-equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.pvp-equipment-card {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+}
+
+.pvp-equipment-card h4 {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+}
+
+.pvp-option-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pvp-option-row {
+  display: grid;
+  grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.pvp-option-icon {
+  width: 2.65rem;
+  height: 2.65rem;
+  object-fit: contain;
+  border-radius: 0.6rem;
+  background: var(--panel);
+}
+
+.pvp-option-icon-empty {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.pvp-option-icon-talent {
+  border-style: solid;
+  color: var(--text);
+  font-weight: 850;
+}
+
+.pvp-option-main {
+  min-width: 0;
+}
+
+.pvp-option-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.pvp-option-bar {
+  height: 0.35rem;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.pvp-option-bar > span {
+  display: block;
+  width: var(--option-rate, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.pvp-option-stats {
+  display: grid;
+  justify-items: end;
+  min-width: 3.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-option-stats strong {
+  font-size: 0.86rem;
+}
+
+.pvp-option-stats span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.pvp-option-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.pvp-option-pagination button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-option-pagination button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+}
+
+.pvp-option-pagination button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pvp-option-pagination span {
+  min-width: 3.3rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pvp-modal-empty {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .pvp-equipment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pvp-modal-ranger-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .pvp-modal-detail-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .pvp-data-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 480px) {
+  .pvp-data-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .pvp-data-controls {
+    display: grid;
+  }
+
+  .pvp-modal-ranger-header {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .pvp-modal-ranger-image {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .pvp-option-row {
+    grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  }
+
+  .pvp-option-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}

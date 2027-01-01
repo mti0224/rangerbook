@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>關於本站｜LINE Rangers Database</title>
+  <link rel="icon" type="image/png" href="../assets/main_icon/icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <style>
+    .about-article {
+      margin-top: 1.2rem;
+      padding: clamp(1.35rem, 3vw, 2.2rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      line-height: 1.9;
+      font-size: clamp(1rem, 1.8vw, 1.08rem);
+    }
+
+    .about-article h2 {
+      margin: 1.8rem 0 0.65rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    .about-article h2:first-child {
+      margin-top: 0;
+    }
+
+    .about-article p {
+      margin: 0 0 1rem;
+    }
+
+    .about-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-article ul { margin: 0 0 1rem; padding-left: 1.5rem; }
+    .about-article li { margin: .25rem 0; }
+    .about-link-space { white-space: pre; }
+    html[lang="zh-Hant"] .about-link-space { display: none; }
+    .about-article a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+  <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page home-page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>關於本站</h1>
+      
+    </section>
+
+    <article class="about-article" aria-label="關於本站文章">
+      <h2>LINE Rangers 資料站是什麼？</h2>
+      <p>LINE Rangers 資料站是整合及分析遊戲資料的網站，這個網站的特色大致如下：</p>
+      <ul>
+        <li>Ranger、裝備、能力的完整數據</li>
+        <li>各式關卡敵人生產線及機關數據</li>
+        <li>當前PvP環境的角色使用率及其細項分析</li>
+      </ul>
+      <p>這個網站並不是官方網站，資料內容會依照遊戲版本與資料更新狀況持續調整。</p>
+
+      <h2>關於作者：蚯蚓貓</h2>
+      <p>蚯蚓貓是來自台灣的 LINE Rangers 玩家與YouTuber，已經營YouTube頻道長達4年，具有一定的遊戲經驗與知識。</p>
+      <p>高中及大學都選擇資訊工程相關的科系，對於研究資料庫有一點興趣。</p>
+      <p>若有發現問題或想提供建議，歡迎利用以下管道聯絡蚯蚓貓：</p>
+      <p>
+        Discord: warmycat<br>
+        Gmail: warmycat123@gmail.com<br>
+        LINE: tykjh6706<br>
+        Instagram: warmycatyt
+      </p>
+
+      <h2>鳴謝</h2>
+      <p><a href="https://rangers.lerico.net/" target="_blank" rel="noopener noreferrer">LINE Ranger手冊</a><span class="about-link-space" data-i18n-ignore aria-hidden="true"> </span>作者 - FAILdows</p>
+      <p><a href="https://ranger-kiwi.com/" target="_blank" rel="noopener noreferrer">LINE Rangers Kiwi</a><span class="about-link-space" data-i18n-ignore aria-hidden="true"> </span>作者 - NAViK3069</p>
+      <p>一個來自運氣拼輸贏協助的玩家 - nekotan</p>
+      <p>封測期間的測試成員：Kirai, 無尾熊, 培根蛋餅, 余東東, 貓神, 小惡魔, 昕冰樂, 艾茵, 喬</p>
+
+      <h2>資料站的架構：</h2>
+      <p>前端使用Github Page，UI由ChatGPT生成</p>
+      <p>後端使用Amazon Web Service，初期資料庫建立由蚯蚓貓本人建立，現階段的維護及修復則由ChatGPT進行</p>
+    </article>
+  </main>
+
+  <script src="../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../assets/js/filter-select.js?v=20261226-select1" defer></script>
+  <script src="../assets/js/site.js?v=20270101-inbox2"></script>
+</body>
+</html>

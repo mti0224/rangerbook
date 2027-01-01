@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rangers比對｜LINE Rangers Database</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/ranger.css">
+  <link rel="stylesheet" href="../../assets/css/card-tag-colors.css">
+  <link rel="stylesheet" href="../../assets/css/ranger-compare.css">
+  <link rel="stylesheet" href="../../assets/css/ranger-compare-responsive-fix.css">
+  <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page ranger-page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>Rangers比對</h1>
+      <p>搜尋並選擇兩隻角色，左右對齊比較各項數據。</p>
+    </section>
+
+    <section class="compare-controls" aria-label="選擇比對角色">
+      <label class="compare-picker">
+        <span>角色 A</span>
+        <input id="compareLeftInput" type="search" placeholder="搜尋第一隻角色...">
+        <div id="compareLeftSuggestions" class="compare-suggestions" hidden></div>
+      </label>
+
+      <label class="compare-picker">
+        <span>角色 B</span>
+        <input id="compareRightInput" type="search" placeholder="搜尋第二隻角色...">
+        <div id="compareRightSuggestions" class="compare-suggestions" hidden></div>
+      </label>
+    </section>
+
+    <section id="compareSelected" class="compare-board"></section>
+    <section id="compareResult" class="compare-board"></section>
+  </main>
+
+  <script src="../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../assets/js/i18n.js?v=20261226-select1"></script>
+  <script src="../../assets/js/filter-select.js?v=20261226-select1" defer></script>
+  <script src="../../assets/js/site.js?v=20270101-inbox2"></script>
+  <script src="../../assets/js/ranger-compare-sort.js"></script>
+  <script src="../../assets/js/ranger-compare.js?v=20261225-close1"></script>
+  <script src="../../assets/js/ranger-compare-fix.js"></script>
+  <script src="../../assets/js/card-tag-colors.js"></script>
+</body>
+</html>

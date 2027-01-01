@@ -1,0 +1,175 @@
+/*
+ * One frame for every popup of the site: backdrop, panel, title bar, close button, spacing
+ * and scrolling. It covers three kinds of markup:
+ *   .modal-backdrop > .modal-panel          information pages (title bar added by modal-frame.js)
+ *   .pvp-usage-modal > .pvp-usage-modal-panel   PvP and guild war pages (same)
+ *   <dialog>                                team analysis, simulator and account
+ * Popups only set their own width; everything else belongs here.
+ */
+html:has(body.modal-open),
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.modal-open {
+  position: relative;
+  touch-action: none;
+}
+
+body.modal-open .site-header,
+body.modal-open :is(.modal-panel, .pvp-usage-modal-panel) {
+  touch-action: auto;
+}
+
+/* Backdrop */
+.modal-backdrop,
+.pvp-usage-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  /* iOS resizes the visual viewport when its toolbars expand. */
+  height: 100vh;
+  height: 100dvh;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.pvp-usage-modal { z-index: 1700; }
+#gearModal.modal-backdrop { z-index: 1750; } /* Opens above the PvP popups. */
+
+.modal-backdrop[hidden],
+.pvp-usage-modal[hidden] {
+  display: none;
+}
+
+.pvp-usage-modal-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.modal-backdrop,
+.pvp-usage-modal-backdrop {
+  background: rgba(5, 14, 22, 0.78);
+  -webkit-backdrop-filter: blur(3px); /* Older iOS versions only know the prefixed property. */
+  backdrop-filter: blur(3px);
+}
+
+dialog::backdrop {
+  background: rgba(5, 14, 22, 0.78);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* Panel */
+body.gt-app :is(.modal-panel, .pvp-usage-modal-panel, dialog) {
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+body.gt-app :is(.modal-panel, .pvp-usage-modal-panel, dialog[open]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-panel,
+.pvp-usage-modal-panel {
+  position: relative;
+  width: 920px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.pvp-usage-modal-panel { width: 1080px; }
+.guildwar-member-modal-panel { width: 980px; }
+.pvp-player-team-modal-panel { width: 1180px; }
+
+body.gt-app dialog {
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1rem, env(safe-area-inset-bottom)));
+  margin: auto;
+}
+
+/* Title bar */
+.modal-frame-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-frame-head :is(h2, .modal-frame-title) {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The bar already shows this title. Full pages reuse the content without the bar. */
+:is(.modal-panel, .pvp-usage-modal-panel) > .modal-frame-body h2[id$="ModalTitle"] {
+  display: none;
+}
+
+/* Close button */
+body.gt-app .modal-frame-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line) !important;
+  border-radius: 50% !important;
+  background: var(--soft) !important;
+  color: var(--text) !important;
+  font: 400 1.4rem/1 system-ui, sans-serif;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+body.gt-app .modal-frame-close:active {
+  background: var(--gt-control-selected, var(--soft)) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.gt-app .modal-frame-close:hover {
+    background: var(--gt-control-selected, var(--soft)) !important;
+  }
+}
+
+.modal-frame-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Only the content scrolls, so the title and the close button stay in view. */
+:is(.modal-panel, .pvp-usage-modal-panel, dialog) > .modal-frame-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1rem 1.15rem 1.15rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}

@@ -1,0 +1,710 @@
+.pvp-player-row[data-player-rank] {
+  cursor: pointer;
+}
+
+.pvp-player-row[data-player-rank]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.pvp-player-row .pvp-player-name::after {
+  content: "  查看隊伍";
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pvp-player-row:focus-visible .pvp-player-name::after {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-player-row:hover .pvp-player-name::after {
+    opacity: 1;
+  }
+}
+
+.pvp-player-team-header {
+  padding: 0.2rem 0 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pvp-player-team-header h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.pvp-player-team-header p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.pvp-player-team-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.pvp-player-team-toolbar label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 13rem;
+}
+
+.pvp-player-team-toolbar label span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.pvp-player-team-toolbar select {
+  width: 100%;
+}
+
+.pvp-player-team-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.75fr);
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.pvp-player-team-pane,
+.pvp-player-unit-detail {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+}
+
+.pvp-player-team-pane h3,
+.pvp-player-unit-detail h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+}
+
+.pvp-player-team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 11.9rem;
+  align-items: stretch;
+  align-content: start;
+  gap: 0.7rem;
+}
+
+.pvp-player-unit-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 6rem 2.7rem 1.1rem;
+  align-content: start;
+  gap: 0.35rem;
+  justify-items: center;
+  width: 100%;
+  height: 11.9rem;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.7rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pvp-player-unit-button.is-selected {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-player-unit-button:hover {
+    border-color: var(--primary);
+    background: var(--soft);
+  }
+}
+
+html[data-theme="dark"] .pvp-player-unit-button.is-selected {
+  border-color: #5f7fa5;
+  background: #253a55;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .pvp-player-unit-button:hover {
+    border-color: #5f7fa5;
+    background: #253a55;
+  }
+}
+
+.pvp-player-unit-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.pvp-player-unit-image-wrap {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: min(100%, 6rem);
+  height: min(100%, 6rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 0.8rem;
+}
+
+.pvp-player-unit-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  background: var(--soft);
+}
+
+/* Fallback for cards created before the layout enhancer wraps the ranger image. */
+.pvp-player-unit-button > .pvp-player-unit-image {
+  grid-column: 1;
+  grid-row: 1;
+  width: min(100%, 6rem);
+  height: min(100%, 6rem);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.pvp-player-unit-talent-corner {
+  position: absolute;
+  top: 0.18rem;
+  right: 0.18rem;
+  bottom: auto;
+  width: 1.55rem;
+  height: 1.55rem;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
+.pvp-player-unit-star,
+.pvp-player-unit-star-space {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0.12rem;
+  display: block;
+  width: 68%;
+  height: 0.78rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pvp-player-unit-star {
+  object-fit: contain;
+}
+
+.pvp-player-unit-equipment-row {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.32rem;
+  padding-top: 0.22rem;
+  width: min(100%, 6.8rem);
+  min-width: 0;
+}
+
+.pvp-player-unit-equipment-slot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  overflow: visible;
+  border-radius: 0.32rem;
+  background: var(--soft);
+}
+
+.pvp-player-unit-equipment-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.pvp-player-unit-equipment-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 850;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.pvp-player-unit-equipment-star,
+.pvp-player-unit-equipment-star-space {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08rem;
+  display: block;
+  width: 100%;
+  height: 0.58rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pvp-player-unit-equipment-star {
+  object-fit: contain;
+}
+
+.pvp-player-unit-name,
+.guildwar-unit-name-line {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: center;
+}
+
+.guildwar-unit-name-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 1.1rem;
+  overflow: hidden;
+}
+
+.pvp-player-unit-name {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Cards with a level line below the Ranger name. */
+.pvp-player-team-grid:has(> .pvp-player-unit-button--level) {
+  grid-auto-rows: 13.2rem;
+}
+
+.pvp-player-unit-button--level {
+  grid-template-rows: 6rem 2.7rem 1.1rem 0.95rem;
+  height: 13.2rem;
+}
+
+.pvp-player-unit-level {
+  grid-column: 1;
+  grid-row: 4;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-player-unit-detail-empty,
+.pvp-player-team-empty {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pvp-player-unit-detail-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.pvp-player-unit-detail-head {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.pvp-player-unit-detail-head img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  border-radius: 0.9rem;
+  background: var(--panel);
+}
+
+.pvp-player-unit-detail-head strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.pvp-player-unit-detail-head span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.pvp-player-extra-list,
+.pvp-player-equipment-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pvp-player-extra-item,
+.pvp-player-equipment-item {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+}
+
+.pvp-player-extra-icon,
+.pvp-player-equipment-item img,
+.pvp-player-equipment-empty-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: contain;
+  border-radius: 0.65rem;
+  background: var(--soft);
+}
+
+.pvp-player-extra-icon-empty,
+.pvp-player-equipment-empty-icon {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.pvp-player-extra-item span,
+.pvp-player-equipment-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.pvp-player-extra-item strong,
+.pvp-player-equipment-item strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+
+.pvp-player-equipment-effect {
+  overflow-wrap: anywhere;
+}
+
+/* Wide screens show this value beside the name; phones show it as a field. */
+.pvp-player-extra-item.is-in-head {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .pvp-player-team-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pvp-player-team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  /* Five Rangers per line, so a ten-Ranger team fits on one phone screen. */
+  .pvp-player-team-grid,
+  .pvp-player-team-grid:has(> .pvp-player-unit-button--level) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.3rem;
+  }
+
+  /* The empty message uses the whole line, not one narrow column. */
+  .pvp-player-team-grid > :not(.pvp-player-unit-button) {
+    grid-column: 1 / -1;
+  }
+
+  .pvp-player-team-grid > .pvp-player-unit-button {
+    position: relative;
+    grid-template-rows: auto auto 0.95rem;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0.3rem 0.15rem;
+    border-radius: 0.6rem;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-image-wrap {
+    width: 100%;
+    height: auto;
+    --element-icon-size: 0.95rem;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-image-wrap > .ranger-element-icon {
+    transform: translate(-12%, 22%);
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-talent-corner {
+    top: 0;
+    right: 0;
+    width: 38%;
+    height: auto;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-equipment-row {
+    width: 100%;
+    gap: 0.08rem;
+    padding-top: 0.15rem;
+  }
+
+  /* Names stay available to screen readers and in the detail panel. */
+  .pvp-player-team-grid .pvp-player-unit-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pvp-player-team-grid .guildwar-unit-name-line {
+    display: contents;
+  }
+
+  .pvp-player-team-grid .pvp-player-unit-level {
+    grid-row: 3;
+    font-size: 0.68rem;
+  }
+
+  .pvp-player-team-toolbar {
+    margin-top: 0.6rem;
+  }
+
+  .pvp-player-team-toolbar,
+  .pvp-player-team-toolbar label {
+    width: 100%;
+  }
+
+  .pvp-player-team-toolbar label {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .pvp-player-team-header {
+    padding: 0 0 0.7rem;
+  }
+
+  .pvp-player-team-header p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .pvp-player-team-layout {
+    gap: 0.6rem;
+    padding-top: 0.7rem;
+  }
+
+  /* The team and the picked Ranger share one screen, so their headings are only
+     for screen readers and the details use two dense columns. */
+  .pvp-player-team-pane,
+  .pvp-player-unit-detail {
+    position: relative;
+  }
+
+  .pvp-player-team-pane > h3,
+  .pvp-player-unit-detail > h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pvp-player-team-pane,
+  .pvp-player-unit-detail,
+  html.rb-personal-embed body.gt-app .pvp-player-unit-detail {
+    padding: 0.5rem;
+  }
+
+  .pvp-player-unit-detail-empty {
+    min-height: 4rem;
+    padding: 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .pvp-player-unit-detail-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pvp-player-unit-detail-head {
+    grid-column: 1 / -1;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0 0.25rem 0.15rem;
+  }
+
+  .pvp-player-unit-detail-head .pvp-player-detail-portrait,
+  .pvp-player-unit-detail-head .pvp-player-detail-portrait > img:first-child {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .pvp-player-unit-detail-head .pvp-player-detail-portrait {
+    --element-icon-size: 0.95rem;
+  }
+
+  .pvp-player-unit-detail-head > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.8rem;
+  }
+
+  .pvp-player-unit-detail-head > div > :is(strong, .pvp-player-name-with-talent) {
+    flex: 0 0 100%;
+  }
+
+  .pvp-player-unit-detail-head strong {
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .pvp-player-unit-detail .pvp-player-unit-detail-head > div > span {
+    margin-top: 0 !important;
+    font-size: 0.74rem;
+  }
+
+  .pvp-player-unit-detail .pvp-player-unit-detail-head :is(.pvp-player-leonard-line, .pvp-player-talent-badge) {
+    display: none;
+  }
+
+  .pvp-player-extra-list,
+  .pvp-player-equipment-list {
+    display: contents;
+  }
+
+  .pvp-player-extra-item,
+  .pvp-player-extra-item.is-in-head,
+  .pvp-player-equipment-item {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    gap: 0.45rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 0.6rem;
+  }
+
+  /* Left: Leonard points, talent, awakened ability. Right: weapon, armour, accessory. */
+  .pvp-player-extra-item {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .pvp-player-extra-item:nth-child(2) {
+    grid-row: 4;
+  }
+
+  .pvp-player-extra-item:nth-child(3) {
+    grid-row: 3;
+  }
+
+  .pvp-player-equipment-item {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .pvp-player-equipment-item:nth-child(2) {
+    grid-row: 3;
+  }
+
+  .pvp-player-equipment-item:nth-child(3) {
+    grid-row: 4;
+  }
+
+  .pvp-player-extra-icon,
+  .pvp-player-equipment-empty-icon,
+  .pvp-player-unit-detail .pvp-player-equipment-item > .pvp-player-equipment-detail-slot {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .pvp-player-extra-item span,
+  .pvp-player-equipment-item span {
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+
+  .pvp-player-extra-item strong,
+  .pvp-player-equipment-item strong {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+}
+
+/* Original equipment enhancement sprites overlap the top-right of each tile. */
+.pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-upgrade {
+  position: absolute;
+  top: -12%;
+  right: -5%;
+  width: auto;
+  max-width: 80%;
+  height: 45%;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.pvp-player-equipment-item > .pvp-player-equipment-detail-slot {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.pvp-player-equipment-item .pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-image {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: transparent;
+}
+.pvp-player-equipment-item .pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-star {
+  width: 100%;
+  height: 0.58rem;
+  border-radius: 0;
+  background: transparent;
+}
+.pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-star {
+  bottom: 0;
+  height: 24%;
+}
+.pvp-player-equipment-item .pvp-player-unit-equipment-slot > .pvp-player-unit-equipment-upgrade {
+  width: auto;
+  height: 45%;
+  max-width: 80%;
+  border-radius: 0;
+  background: transparent;
+}

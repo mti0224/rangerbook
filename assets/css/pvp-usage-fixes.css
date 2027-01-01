@@ -1,0 +1,437 @@
+.pvp-ranger-trigger,
+.pvp-ranger-trigger:active,
+.pvp-ranger-trigger:focus {
+  background: transparent !important;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-ranger-trigger:hover {
+    background: transparent !important;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: none !important;
+  }
+}
+
+/* The clickable ranger button should never look like a separate pill/button. */
+.pvp-usage-stable-table .pvp-ranger-trigger,
+.pvp-usage-stable-table .pvp-ranger-trigger:active,
+.pvp-usage-stable-table .pvp-ranger-trigger:focus {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-stable-table .pvp-ranger-trigger:hover {
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+  }
+}
+
+.pvp-usage-stable-table .pvp-ranger-trigger:focus-visible .pvp-ranger-name {
+  color: inherit !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-stable-table .pvp-ranger-trigger:hover .pvp-ranger-name {
+    color: inherit !important;
+  }
+}
+
+/* Hover the whole row instead of only the ranger-name control. */
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-stable-table tbody tr:hover > td {
+    background: var(--soft);
+  }
+  html[data-theme="dark"] .pvp-usage-stable-table tbody tr:hover > td {
+    background: rgba(255, 255, 255, 0.035) !important;
+  }
+}
+
+.pvp-table tbody tr:has(.pvp-ranger-trigger:active),
+.pvp-table tbody tr:has(.pvp-ranger-trigger:focus) {
+  background: transparent;
+}
+
+/* Keep loading/error status visually below the table column headers. */
+.pvp-data-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.pvp-data-panel > .pvp-table-scroll {
+  order: 1;
+}
+
+.pvp-data-panel > .pvp-status {
+  order: 2;
+}
+
+/* Keep usage table columns stable before and after async rows are rendered. */
+.pvp-usage-stable-table {
+  table-layout: fixed;
+}
+
+.pvp-usage-stable-table th:nth-child(1),
+.pvp-usage-stable-table td:nth-child(1) {
+  width: 11%;
+}
+
+.pvp-usage-stable-table th:nth-child(2),
+.pvp-usage-stable-table td:nth-child(2) {
+  width: 34%;
+}
+
+.pvp-usage-stable-table th:nth-child(3),
+.pvp-usage-stable-table td:nth-child(3) {
+  width: 17%;
+}
+
+.pvp-usage-stable-table th:nth-child(4),
+.pvp-usage-stable-table td:nth-child(4) {
+  width: 22%;
+}
+
+.pvp-usage-stable-table th:nth-child(5),
+.pvp-usage-stable-table td:nth-child(5) {
+  width: 16%;
+}
+
+.pvp-usage-stable-table .pvp-rank-cell {
+  width: auto;
+}
+
+/* Respond to the panel's available space, including desktop sidebar layouts. */
+.pvp-usage-panel {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.pvp-usage-stable-table {
+  min-width: 0;
+}
+
+.pvp-usage-stable-table .pvp-ranger-main,
+.pvp-usage-stable-table .pvp-ranger-trigger > span,
+.pvp-usage-stable-table .pvp-usage-cell {
+  min-width: 0;
+}
+
+.pvp-usage-stable-table :is(th, td, .pvp-ranger-name, .pvp-ranger-sub) {
+  overflow-wrap: anywhere;
+}
+
+.pvp-usage-stable-table th {
+  white-space: normal;
+}
+
+.pvp-usage-stable-table .pvp-usage-number {
+  flex-wrap: wrap;
+}
+
+.pvp-usage-stat-label {
+  display: none;
+}
+
+@container (max-width: 52rem) {
+  .pvp-usage-stable-table,
+  .pvp-usage-stable-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  /* Keep column headers available to assistive technology. */
+  .pvp-usage-stable-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pvp-usage-stable-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem .65rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pvp-usage-stable-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  body.gt-app .pvp-usage-stable-table tr > td {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pvp-usage-stable-table .pvp-rank-cell {
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: start;
+    z-index: 1;
+  }
+
+  body.gt-app .pvp-usage-stable-table td:nth-child(2) {
+    grid-area: 1 / 1 / 2 / -1;
+    padding-inline-start: 2.9rem;
+  }
+
+  .pvp-usage-stable-table .pvp-ranger-main {
+    gap: .6rem;
+  }
+
+  .pvp-usage-stat-label {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .pvp-usage-stable-table .pvp-usage-number {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .15rem;
+    margin-bottom: 0;
+  }
+
+  .pvp-usage-stable-table .pvp-usage-number > span,
+  .pvp-usage-stable-table .pvp-usage-bar {
+    display: none;
+  }
+
+  .pvp-usage-stable-table .pvp-rank-delta {
+    display: block;
+    margin-left: 0;
+  }
+
+  .pvp-usage-stable-table .pvp-empty-row td {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+.pvp-modal-ranger-copy .eyebrow {
+  display: none;
+}
+
+.pvp-modal-detail-link {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvp-modal-detail-link:hover {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+}
+
+.pvp-modal-detail-link {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-modal-detail-link:hover {
+    color: var(--primary-dark);
+  }
+}
+
+.pvp-modal-section--no-divider,
+.pvp-modal-section--no-divider + .pvp-modal-section {
+  margin-top: 1rem !important;
+  padding: 0;
+  border: 0 !important;
+  background: transparent;
+}
+
+.pvp-modal-section--no-divider + .pvp-modal-section {
+  border-top: 0 !important;
+}
+
+.pvp-modal-section--plain > .pvp-option-list,
+.pvp-modal-section--no-divider > .pvp-option-list,
+.pvp-modal-section--no-divider + .pvp-modal-section > .pvp-option-list,
+.pvp-modal-section--no-divider > .pvp-modal-empty,
+.pvp-modal-section--no-divider + .pvp-modal-section > .pvp-modal-empty {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+}
+
+.pvp-admin-export-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: -0.2rem 0 1rem;
+}
+
+.pvp-admin-export-actions[hidden] {
+  display: none !important;
+}
+
+.pvp-admin-export-button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-admin-export-button:hover:not(:disabled) {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
+}
+
+.pvp-admin-export-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* PvP has two metrics; guild-war retains its original five-column layout. */
+body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table :is(th, td):nth-child(1) { width: 11%; }
+body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table :is(th, td):nth-child(2) { width: 42%; }
+body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table :is(th, td):nth-child(3) { width: 31%; }
+body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table :is(th, td):nth-child(4) { width: 16%; }
+@container (max-width: 52rem) {
+  body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.gt-app:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table tbody tr > td { width: auto; }
+  html:is(:lang(en), :lang(th)) body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table tbody tr { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  /* Player count follows the rate in brackets, wrapping as one piece when a language needs more room. */
+  body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table .pvp-usage-number { flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: .1rem .35rem; }
+  body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table .pvp-usage-number > span { display: inline; white-space: nowrap; }
+  body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table .pvp-usage-number > span:lang(zh) { word-spacing: -.28em; }
+  body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table .pvp-usage-number > span::before { content: "("; }
+  body:is([data-pvp-page="usage"], [data-pvp-page="gear-usage"]) .pvp-usage-stable-table .pvp-usage-number > span::after { content: ")"; }
+}
+
+/* Equipment in the Ranger popup opens the gear popup on top of it. */
+.pvp-usage-modal [data-gear-code] {
+  cursor: pointer;
+}
+
+.pvp-usage-modal [data-gear-code]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.6rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pvp-usage-modal [data-gear-code]:hover :is(.pvp-option-title, strong[title]) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+
+/* Equipment images carry their star badge, like the equipment page. */
+.pvp-gear-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+}
+
+/* Phones: the usage figures and the detail link share the column beside the picture. */
+@media (max-width: 620px) {
+  .pvp-modal-ranger-header > .pvp-gear-icon {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Must win over the "Ranger popup" label rules that hide or restyle every span. */
+.pvp-combo-gear > .pvp-gear-icon {
+  display: inline-block !important;
+  margin: 0;
+}
+
+.pvp-gear-star {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  width: auto;
+  height: 24%;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pvp-gear-condition img {
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.2em;
+}
+
+.pvp-gear-thumb,
+.pvp-modal-gear-image {
+  object-fit: contain;
+}
+
+.pvp-modal-section.pvp-modal-section--plain {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.pvp-option-row--text {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Equipment popup: Rangers on the left, enhancement stages on the right. */
+.pvp-gear-rankings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.pvp-option-row--ranked {
+  grid-template-columns: 1.6rem 2.65rem minmax(0, 1fr) auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pvp-option-rank {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The rank number is next to the portrait, so the element badge stays inside it. */
+.pvp-option-portrait.ranger-icon-portrait > .ranger-element-icon {
+  inset: auto auto 0 0;
+  width: 1rem;
+  height: 1rem;
+  transform: none;
+}
+
+.pvp-upgrade-icon {
+  width: auto;
+  height: 28px;
+}
+
+@media (max-width: 900px) {
+  .pvp-gear-rankings {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pvp-option-row[hidden] {
+  display: none;
+}

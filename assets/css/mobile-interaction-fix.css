@@ -1,0 +1,16 @@
+/*
+ * Touch browsers keep :hover on the last tapped element. Every :hover rule on the site
+ * therefore lives in @media (hover: hover) and (pointer: fine), so nothing has to be undone here.
+ */
+@media (hover: none) and (pointer: coarse) {
+  .ranger-card,
+  .gear-card,
+  .ability-card {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ranger-tags span,
+  .tag {
+    color: var(--muted) !important;
+  }
+}

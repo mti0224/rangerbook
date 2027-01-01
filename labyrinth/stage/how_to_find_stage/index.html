@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>如何查詢迷宮關卡｜LINE Rangers Database</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/endless.css">
+  <link rel="stylesheet" href="../../../assets/css/labyrinth.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>如何查詢迷宮關卡</h1>
+    </section>
+
+    <div class="endless-stage-head labyrinth-stage-head labyrinth-tutorial-head">
+      <h1 class="endless-stage-title">如何查詢迷宮關卡</h1>
+      <a class="endless-back-link" href="../">返回關卡選擇</a>
+    </div>
+
+    <section class="labyrinth-tutorial-card">
+      <div class="labyrinth-tutorial-text">
+        <p>先選擇你在遊戲中進入的地圖，再選擇戰鬥格。不同地圖可能有相同的關卡編號。</p>
+        <p>關卡編號 N-M 代表第 N 段路線的第 M 格。打開關卡後，可切換難度並查看敵人的出場條件、間距和數值。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../../assets/js/filter-select.js?v=20261226-select1" defer></script>
+  <script src="../../../assets/js/site.js?v=20270101-inbox2"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+name: Audit Game-Tech visuals
+
+on:
+  pull_request:
+    paths:
+      - "assets/css/**"
+      - "assets/js/site.js"
+      - "assets/js/i18n.js"
+      - "assets/js/pvp-league-switcher.js"
+      - "assets/locales/**"
+      - "assets/data/popular-pages.json"
+      - "tests/home-popular-ui.cjs"
+      - "tests/ui-i18n-page-audit.cjs"
+      - "assets/js/admin-page.js"
+      - "assets/js/admin-traffic-charts.js"
+      - "tests/admin-traffic-ui.cjs"
+      - "tests/site-sidebar-ui.cjs"
+      - "tests/settings-ui.cjs"
+      - "tests/sidebar-drawer-ui.cjs"
+      - "**/*.html"
+      - "tests/game-tech-contract.test.js"
+      - "tests/first-paint.cjs"
+      - "tests/v2-oct13-interface.cjs"
+      - "deploy/aws/v2/locales/**"
+      - "tests/pvp-history-chip-colors.cjs"
+      - "tests/sitewide-visual-audit.cjs"
+      - ".github/workflows/audit-game-tech-visuals.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  visual-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the game data
+        run: node scripts/fetch-game-data.mjs
+      - name: Preview authored V2 UI catalog in the isolated checkout
+        run: cp deploy/aws/v2/locales/ui.json res/v2/locales/ui.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Package the authored-catalog preview release
+        run: node scripts/build-pwa.mjs
+      - name: Install audit browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start local preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/rangerbook-preview.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/rangerbook-preview.log
+          exit 1
+      - name: Check homepage popular pages in four languages and both themes
+        run: node tests/home-popular-ui.cjs
+        env:
+          AUDIT_BASE_URL: http://127.0.0.1:4173
+      - name: Verify October 13 controls and layout in all four languages
+        run: node tests/v2-oct13-interface.cjs
+        env:
+          AUDIT_BASE_URL: http://127.0.0.1:4173
+      - name: Render public pages in dark/light desktop/mobile
+        run: node tests/sitewide-visual-audit.cjs
+        env:
+          AUDIT_BASE_URL: http://127.0.0.1:4173
+      - name: Check PvP chip series colors in light and dark modes
+        run: node tests/pvp-history-chip-colors.cjs
+      - name: Confirm no legacy first paint while site.js is delayed
+        run: node tests/first-paint.cjs
+      - name: Check admin tab layout with mocked permissions
+        run: node tests/admin-workspace-ui.cjs
+      - name: Check traffic dashboard charts (dark/light, mobile/desktop, 7/30/90)
+        run: node tests/admin-traffic-ui.cjs
+      - name: Verify Sponsor navigation and admin sidebar visibility by role
+        run: node tests/site-sidebar-ui.cjs
+      - name: Test left-sliding sidebar on phone, tablet and desktop
+        run: node tests/sidebar-drawer-ui.cjs
+      - name: Verify settings page light/dark and Traditional Chinese/English controls
+        run: node tests/settings-ui.cjs
+      - name: Validate English UI across major pages and dynamic elements
+        run: node tests/ui-i18n-page-audit.cjs
+      - name: Save screenshots and issue report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rangerbook-sitewide-visual-audit
+          path: |
+            artifacts/visual-audit/
+            artifacts/home-popular/
+          retention-days: 10

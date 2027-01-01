@@ -1,0 +1,485 @@
+.site-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.site-settings {
+  position: relative;
+  display: inline-flex;
+}
+
+.site-inbox[hidden] { display: none !important; }
+/* Unread number on the inbox links. */
+.site-actions .site-inbox[data-unread]::after, .gt-sidebar-nav a[data-unread]::after {
+  content: attr(data-unread);
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 .3rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #c9273a;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.site-actions .site-inbox[data-unread]::after { position: absolute; top: -.35rem; right: -.35rem; }
+.gt-sidebar-nav a[data-unread]::after { margin-left: auto; }
+
+.site-settings-toggle {
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: var(--primary-dark);
+  font-size: 1.05rem;
+}
+
+.site-settings-icon {
+  width: 1.38rem;
+  height: 1.38rem;
+  display: block;
+  color: var(--primary-dark);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-settings-toggle:hover {
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
+}
+
+.site-settings-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  z-index: 30;
+  min-width: 210px;
+  display: none;
+  padding: 0.55rem;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+}
+
+.site-settings.open .site-settings-menu {
+  display: block;
+}
+
+.theme-toggle-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle-row:hover {
+    background: var(--soft);
+    color: var(--primary-dark);
+  }
+}
+
+.theme-toggle-label {
+  display: grid;
+  gap: 0.1rem;
+  font-weight: 850;
+}
+
+.theme-toggle-label small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.theme-toggle-pill {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.7rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.theme-toggle-pill::after {
+  content: "";
+  position: absolute;
+  top: 0.18rem;
+  left: 0.18rem;
+  width: 1.09rem;
+  height: 1.09rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+  transition: transform 0.18s ease;
+}
+
+html[data-theme="dark"] .theme-toggle-pill {
+  background: var(--primary);
+}
+
+html[data-theme="dark"] .theme-toggle-pill::after {
+  transform: translateX(1.25rem);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  --bg: #0f172a;
+  --panel: #172033;
+  --text: #e5e7eb;
+  --muted: #a8b3c7;
+  --line: #334155;
+  --primary: #60a5fa;
+  --primary-dark: #93c5fd;
+  --soft: #1e3a5f;
+  --hover-panel: #1f2a3d;
+  --shadow: 0 14px 42px rgba(0, 0, 0, 0.34);
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .site-header {
+  background: #0f172a !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .header-inner,
+html[data-theme="dark"] .site-actions {
+  background: transparent !important;
+}
+
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .page-title {
+  background: linear-gradient(135deg, #172033 0%, #0f2a47 100%);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .controls,
+html[data-theme="dark"] .summary-bar,
+html[data-theme="dark"] .detail-panel,
+html[data-theme="dark"] .tool-card,
+html[data-theme="dark"] .home-tool-card,
+html[data-theme="dark"] .ranger-card,
+html[data-theme="dark"] .ability-card,
+html[data-theme="dark"] .gear-card,
+html[data-theme="dark"] .gear-filter-panel,
+html[data-theme="dark"] .gear-effect-table,
+html[data-theme="dark"] .ability-detail-effect-table,
+html[data-theme="dark"] .skill-effect-table,
+html[data-theme="dark"] .skill-meta-table,
+html[data-theme="dark"] .talent-main-table,
+html[data-theme="dark"] .talent-main-effect-table,
+html[data-theme="dark"] .talent-boost-table,
+html[data-theme="dark"] .ability-effect-table,
+html[data-theme="dark"] .ability-effect,
+html[data-theme="dark"] .ranger-skill-card,
+html[data-theme="dark"] .ranger-ability-card,
+html[data-theme="dark"] .ranger-talent-card,
+html[data-theme="dark"] .ranger-stat,
+html[data-theme="dark"] .effect-card,
+html[data-theme="dark"] .pagination-bar,
+html[data-theme="dark"] .home-tool-image-wrap,
+html[data-theme="dark"] .tool-icon,
+html[data-theme="dark"] .ability-icon-wrap,
+html[data-theme="dark"] .ranger-thumb-wrap,
+html[data-theme="dark"] .gear-thumb-wrap,
+html[data-theme="dark"] .ranger-detail-image-wrap,
+html[data-theme="dark"] .gear-detail-image-wrap {
+  background-color: var(--panel) !important;
+  color: var(--text);
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .summary-bar {
+  background: #111827 !important;
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] .advanced-filters,
+html[data-theme="dark"] #rangerAdvancedFilters,
+html[data-theme="dark"] .gear-advanced-filters,
+html[data-theme="dark"] #gearAdvancedFilters {
+  background: #172033 !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .advanced-filters label,
+html[data-theme="dark"] .advanced-filters span,
+html[data-theme="dark"] #rangerAdvancedFilters label,
+html[data-theme="dark"] #rangerAdvancedFilters span,
+html[data-theme="dark"] .gear-advanced-filters label,
+html[data-theme="dark"] .gear-advanced-filters span,
+html[data-theme="dark"] #gearAdvancedFilters label,
+html[data-theme="dark"] #gearAdvancedFilters span {
+  color: var(--muted) !important;
+}
+
+html[data-theme="dark"] .advanced-filters select,
+html[data-theme="dark"] #rangerAdvancedFilters select,
+html[data-theme="dark"] .gear-advanced-filters select,
+html[data-theme="dark"] #gearAdvancedFilters select {
+  background-color: #111827 !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .home-tool-card:hover,
+  html[data-theme="dark"] .tool-card:hover,
+  html[data-theme="dark"] .ranger-card:hover,
+  html[data-theme="dark"] .ability-card:hover,
+  html[data-theme="dark"] .gear-card:hover {
+    background: var(--hover-panel) !important;
+    border-color: #475569 !important;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  }
+}
+
+html[data-theme="dark"] .home-tool-card h2,
+html[data-theme="dark"] .home-tool-card p,
+html[data-theme="dark"] .home-tool-content,
+html[data-theme="dark"] .tool-card h2,
+html[data-theme="dark"] .tool-card p,
+html[data-theme="dark"] .ranger-title-row h2,
+html[data-theme="dark"] .ability-title-row h2,
+html[data-theme="dark"] .gear-card h2,
+html[data-theme="dark"] .detail-section h3,
+html[data-theme="dark"] .ranger-stat strong,
+html[data-theme="dark"] .ranger-stat span,
+html[data-theme="dark"] .gear-checkbox,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .summary-bar span,
+html[data-theme="dark"] .summary-bar strong {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] .hero-text,
+html[data-theme="dark"] .page-title p,
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] .ranger-date,
+html[data-theme="dark"] .ranger-description,
+html[data-theme="dark"] .ranger-skill-description,
+html[data-theme="dark"] .ranger-talent-description,
+html[data-theme="dark"] .preline,
+html[data-theme="dark"] .gear-condition,
+html[data-theme="dark"] .theme-toggle-label small {
+  color: var(--muted) !important;
+}
+
+html[data-theme="dark"] input::placeholder {
+  color: #7f8da3;
+}
+
+html[data-theme="dark"] .site-header.nav-collapsed .site-nav,
+html[data-theme="dark"] .site-settings-menu,
+html[data-theme="dark"] .site-header .site-nav {
+  background: #0f172a !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .site-nav a,
+html[data-theme="dark"] .site-home-link,
+html[data-theme="dark"] .site-header.nav-collapsed .site-nav a {
+  color: var(--text);
+  background: transparent !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .site-nav a:hover,
+  html[data-theme="dark"] .site-home-link:hover,
+  html[data-theme="dark"] .theme-toggle-row:hover {
+    background: var(--soft) !important;
+    color: var(--primary-dark) !important;
+  }
+}
+
+html[data-theme="dark"] .site-settings-toggle,
+html[data-theme="dark"] .site-menu-toggle,
+html[data-theme="dark"] .pagination-actions button,
+html[data-theme="dark"] .pagination-page,
+html[data-theme="dark"] #paginationPrev,
+html[data-theme="dark"] #paginationNext,
+html[data-theme="dark"] #bottomPaginationPrev,
+html[data-theme="dark"] #bottomPaginationNext,
+html[data-theme="dark"] .advanced-toggle-btn,
+html[data-theme="dark"] .gear-advanced-toggle-btn,
+html[data-theme="dark"] #rangerResetBtn,
+html[data-theme="dark"] #enemyResetBtn,
+html[data-theme="dark"] #gearResetBtn,
+html[data-theme="dark"] #resetBtn {
+  background: #1e3a5f !important;
+  color: #dbeafe !important;
+  border-color: #315a88 !important;
+}
+
+/* Only navigation and pagination controls receive this hover treatment.
+   Never apply a bright fill to arbitrary buttons or ranger rows. */
+html[data-theme="dark"] .pagination-page.active {
+  background: #294852 !important;
+  color: #e3f0f0 !important;
+  border-color: #3a6269 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .pagination-actions button:hover:not(:disabled),
+  html[data-theme="dark"] .pagination-page:hover:not(:disabled),
+  html[data-theme="dark"] .site-menu-toggle:hover,
+  html[data-theme="dark"] .site-settings-toggle:hover {
+    background: #294852 !important;
+    color: #e3f0f0 !important;
+    border-color: #3a6269 !important;
+  }
+}
+
+html[data-theme="dark"] button:disabled,
+html[data-theme="dark"] .pagination-actions button:disabled {
+  background: #273244 !important;
+  color: #718096 !important;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .ranger-tags span,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .gear-mode-switch,
+html[data-theme="dark"] .gear-mode-switch button,
+html[data-theme="dark"] .tag-inf-boss,
+html[data-theme="dark"] .tag-inf-normal {
+  background: #263247 !important;
+  color: #dbeafe !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-type-power,
+html[data-theme="dark"] .ranger-tags span.tag-type-power,
+html[data-theme="dark"] .tag-type-power {
+  background: #4a2716 !important;
+  color: #fdba74 !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-type-agility,
+html[data-theme="dark"] .ranger-tags span.tag-type-agility,
+html[data-theme="dark"] .tag-type-agility {
+  background: #113449 !important;
+  color: #7dd3fc !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-type-intelligence,
+html[data-theme="dark"] .ranger-tags span.tag-type-intelligence,
+html[data-theme="dark"] .tag-type-intelligence {
+  background: #2c3442 !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-element-fire,
+html[data-theme="dark"] .ranger-tags span.tag-element-fire,
+html[data-theme="dark"] .tag-element-fire {
+  background: #4a1d1d !important;
+  color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-element-water,
+html[data-theme="dark"] .ranger-tags span.tag-element-water,
+html[data-theme="dark"] .tag-element-water {
+  background: #172f5f !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-element-wood,
+html[data-theme="dark"] .ranger-tags span.tag-element-wood,
+html[data-theme="dark"] .tag-element-wood {
+  background: #163b28 !important;
+  color: #86efac !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-element-light,
+html[data-theme="dark"] .ranger-tags span.tag-element-light,
+html[data-theme="dark"] .tag-element-light {
+  background: #4a3d16 !important;
+  color: #fde68a !important;
+}
+
+html[data-theme="dark"] .ranger-card .ranger-tags span.tag-element-dark,
+html[data-theme="dark"] .ranger-tags span.tag-element-dark,
+html[data-theme="dark"] .tag-element-dark {
+  background: #312052 !important;
+  color: #c4b5fd !important;
+}
+
+html[data-theme="dark"] .ranger-mini-stats span,
+html[data-theme="dark"] .gear-mini-stats span,
+html[data-theme="dark"] .mini-meta span,
+html[data-theme="dark"] code {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+}
+
+html[data-theme="dark"] .skill-effect-table thead th,
+html[data-theme="dark"] .skill-meta-table thead th,
+html[data-theme="dark"] .talent-main-table th,
+html[data-theme="dark"] .talent-main-effect-table th,
+html[data-theme="dark"] .ability-detail-effect-table thead th,
+html[data-theme="dark"] .ability-effect-table thead th,
+html[data-theme="dark"] .gear-effect-table thead th,
+html[data-theme="dark"] .talent-boost-icon-row td {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .skill-effect-table tbody th,
+html[data-theme="dark"] .talent-main-table tbody th,
+html[data-theme="dark"] .talent-main-effect-table tbody th,
+html[data-theme="dark"] .ability-detail-effect-table tbody th,
+html[data-theme="dark"] .ability-effect-table tbody th,
+html[data-theme="dark"] .gear-effect-table tbody th,
+html[data-theme="dark"] .talent-boost-text-row td,
+html[data-theme="dark"] table td,
+html[data-theme="dark"] table th {
+  background-color: var(--panel) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .ranger-card.active,
+html[data-theme="dark"] .ability-card.active,
+html[data-theme="dark"] .gear-card.active {
+  background: #1f3658 !important;
+  border-color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .empty-state {
+  background: var(--panel);
+  border-color: #475569;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .site-actions {
+    margin-left: auto;
+  }
+
+  .site-settings-menu {
+    right: -3rem;
+    width: min(230px, calc(100vw - 2rem));
+  }
+}

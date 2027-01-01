@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../assets/js/pwa-head.js"></script>
+  <script src="../../assets/js/filter-state.js?v=20261231-gear1"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    (function () {
+      var prefix = window.location.pathname.includes('/rangerbook/') ? '/rangerbook/ranger/ranking/' : '/ranger/ranking/';
+      document.write('<base href="' + prefix + '">');
+    })();
+  </script>
+  <title>Rangers數據排名｜LINE Rangers Database</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/ranger.css">
+  <link rel="stylesheet" href="../../assets/css/gear-skillplus-ranger-filters.css?v=20260731-2">
+  <link rel="stylesheet" href="../../assets/css/ranger-detail.css?v=20261225-unaffected1">
+  <link rel="stylesheet" href="../../assets/css/ranger-pagination.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/card-tag-colors.css">
+  <link rel="stylesheet" href="../../assets/css/ranger-animation-viewer.css">
+  <link rel="stylesheet" href="../../assets/css/pvp-data.css">
+  <link rel="stylesheet" href="../../assets/css/ranger-ranking.css">
+  <link rel="stylesheet" href="../../assets/css/ranger-ranking-table.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../../assets/css/ranger-unit-icons.css?v=20261108-3">
+  <link rel="stylesheet" href="../../assets/css/modal-frame.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app">
+  <div id="site-header"></div>
+
+  <main class="page ranger-ranking-page">
+    <section class="page-title">
+      <p class="eyebrow">LINE Rangers Database</p>
+      <h1>Rangers數據排名</h1>
+      <p>依指定條件篩選角色，查看總攻擊力、體力、攻擊範圍與移動速度排名。</p>
+    </section>
+
+    <section class="ranking-metric-tabs" aria-label="排名數據切換">
+      <button class="ranking-metric-button active" type="button" data-metric="totalAttack">總攻擊力</button>
+      <button class="ranking-metric-button" type="button" data-metric="hp">體力</button>
+      <button class="ranking-metric-button" type="button" data-metric="range">攻擊範圍</button>
+      <button class="ranking-metric-button" type="button" data-metric="speed">移動速度</button>
+    </section>
+
+    <section class="ranking-controls" aria-label="排名篩選器">
+      <label>
+        <span>星數</span>
+        <select id="rankingStarFilter">
+          <option value="">全部</option>
+          <option value="star9">9星</option>
+          <option value="super8">超進化8星</option>
+          <option value="ultimate8">終極進化8星</option>
+          <option value="star8">8星</option>
+        </select>
+      </label>
+      <label>
+        <span>類型</span>
+        <select id="rankingTypeFilter">
+          <option value="" selected>全部</option>
+          <option value="力量">力量</option>
+          <option value="敏捷">敏捷</option>
+          <option value="智慧">智慧</option>
+        </select>
+      </label>
+      <label>
+        <span>屬性</span>
+        <select id="rankingElementFilter">
+          <option value="">全部</option>
+          <option value="木">木</option>
+          <option value="水">水</option>
+          <option value="火">火</option>
+          <option value="光">光</option>
+          <option value="暗">暗</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="ranking-section">
+      <section class="pagination-bar" id="rankingPaginationBar">
+        <div class="pagination-info" id="paginationInfo"></div>
+        <div class="pagination-actions">
+          <label class="pagination-size">
+            <span>每頁顯示</span>
+            <select id="paginationSize">
+              <option value="30">30</option>
+              <option value="60" selected>60</option>
+              <option value="120">120</option>
+            </select>
+          </label>
+          <button id="paginationPrev" type="button">上一頁</button>
+          <div id="paginationPages" class="pagination-pages"></div>
+          <button id="paginationNext" type="button">下一頁</button>
+        </div>
+      </section>
+
+      <section class="pvp-data-panel ranger-ranking-table-panel" aria-label="Rangers 數據排行榜">
+        <div class="ranger-ranking-table-scroll">
+          <div class="ranger-ranking-table-inner">
+            <div class="ranger-ranking-table-head" aria-hidden="true">
+              <span>排名</span>
+              <span>角色</span>
+              <span>數值</span>
+            </div>
+            <div id="rankingList" class="ranking-list ability-list"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="rankingModal" class="modal-backdrop" hidden>
+    <div class="modal-panel ranger-modal-panel ranking-modal-panel" role="dialog" aria-modal="true" aria-labelledby="rangerModalTitle">
+      <button id="rankingModalCloseBtn" class="modal-close" type="button" aria-label="關閉角色詳細資料">×</button>
+      <div id="rankingModalContent"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/modal-frame.js?v=20261225-modal1"></script>
+  <script src="../../assets/js/v2-data.js?v=20270101-reflect1"></script>
+  <script src="../../assets/js/i18n.js?v=20261226-select1"></script>
+  <script src="../../assets/js/ranger-unit-icons.js?v=20261108-3"></script>
+  <script src="../../assets/js/site.js?v=20270101-inbox2"></script>
+  <script src="../../assets/js/ranger-evolution.js?v=20270101-data1"></script>
+  <script src="../../assets/js/ranger-ranking.js?v=20261225-unaffected1"></script>
+  <script src="../../assets/js/ranger-animation-projectile-data.js?v=20261213-perf1"></script>
+  <script src="../../assets/js/ranger-animation-projectile-engine.js"></script>
+  <script src="../../assets/js/ranger-animation-projectile-engine-adapter.js"></script>
+  <script src="../../assets/js/ranger-animation-projectile-shadow.js"></script>
+  <script src="../../assets/js/ranger-animation-projectile-double-shadow.js"></script>
+  <script src="../../assets/js/ranger-animation-projectile-authority.js"></script>
+  <script src="../../assets/js/ranger-animation-projectile-double-authority.js"></script>
+  <script src="../../assets/js/ranger-animation-simulation-bridge.js"></script>
+  <script src="../../assets/js/ranger-animation-hit-effect-timing.js"></script>
+  <script src="../../assets/js/ranger-animation-debug-overlay.js"></script>
+  <script src="../../assets/js/ranger-animation-viewer.js" defer></script>
+  <script src="../../assets/js/ranger-animation-target.js" defer></script>
+  <script src="../../assets/js/ranger-animation-hit-effect.js" defer></script>
+  <script src="../../assets/js/card-tag-colors.js" defer></script>
+  <script src="../../assets/js/filter-select.js?v=20261226-select1"></script>
+  <script src="../../assets/js/bottom-pagination.js?v=20261226-select1"></script>
+</body>
+</html>
+

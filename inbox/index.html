@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script>window.RB_PRIVATE_PAGE=true;</script>
+  <script src="../assets/js/pwa-head.js"></script>
+
+  <script>
+    (() => {
+      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
+      document.write('<script src="' + root + 'assets/js/visitor-region.js?v=20261013-region1"><\/script>');
+    })();
+  </script>
+  <style>html[data-rb-localizing] body{visibility:hidden}html[data-rb-localizing]::after{content:"Loading…";position:fixed;inset:45% 0;text-align:center;font:16px sans-serif}</style>
+
+  <script>
+    // Apply the saved theme before any stylesheet can paint the page.
+    try {
+      const theme = localStorage.getItem("rangerbook-theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer"><title>收件夾｜LINE Rangers Database</title>
+  <link rel="icon" type="image/png" href="../assets/main_icon/icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=20261225-button1">
+  <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/member.css?v=20270101-inbox1">
+  <link rel="stylesheet" href="../assets/css/filter-select.css?v=20261226-select1">
+  <link rel="stylesheet" href="../assets/css/page-mobile.css?v=20261231-roles1">
+</head>
+<body class="gt-app"><div id="site-header"></div>
+<main class="page member-page"><div class="admin-shell">
+  <section class="page-title member-banner"><p class="eyebrow member-banner-brand" lang="en">LINE Rangers Database</p><h1 data-i18n="member.inbox">收件夾</h1><p data-i18n="member.inboxIntro">站方公告，以及提到你或回覆你的留言會顯示在這裡</p></section>
+  <section class="admin-card inbox">
+    <p id="inboxStatus" class="admin-message" role="status" aria-live="polite" data-i18n="simulator.loading">載入中…</p>
+    <p id="inboxLogin" hidden><a href="../login/" data-i18n="member.goLogin">前往登入</a></p>
+    <div id="inboxList" data-i18n-ignore></div>
+    <p class="inbox-note" data-i18n="member.inboxRule">通知保留 60 天。</p>
+  </section>
+</div></main>
+<script src="../assets/js/v2-data.js"></script>
+<script src="../assets/js/filter-select.js?v=20261226-select1" defer></script>
+<script src="../assets/js/site.js?v=20270101-inbox2"></script>
+<script src="../assets/js/admin-auth.js"></script>
+<script src="../assets/js/member-badge.js?v=20261231-comments1"></script>
+<script src="../assets/js/inbox.js?v=20270101-mention1"></script>
+</body></html>

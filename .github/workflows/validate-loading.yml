@@ -1,0 +1,81 @@
+name: Validate loading performance
+on:
+  pull_request:
+    paths:
+      - 'assets/js/v2-data.js'
+      - 'assets/js/pwa-data.js'
+      - 'assets/js/ranger*.js'
+      - 'assets/pwa/service-worker.js'
+      - 'scripts/build-*.mjs'
+      - 'tests/fast-data.cjs'
+      - 'tests/v2-unknown-data.cjs'
+      - 'tests/loading-performance.cjs'
+      - 'tests/talent-adapter.cjs'
+      - 'tests/ranger-multiselect.cjs'
+      - 'tests/ranger-filter-select.cjs'
+      - 'tests/ranger-skill-targets.cjs'
+      - 'tests/charm-target-count.cjs'
+      - 'tests/reflect-coefficient.cjs'
+      - 'assets/js/filter-select.js'
+      - 'tests/ranger-level-slider.cjs'
+      - 'assets/css/ranger-level-slider.css'
+      - 'tests/filter-style-consistency.cjs'
+      - 'tests/pagination-consistency.cjs'
+      - 'assets/js/bottom-pagination.js'
+      - 'assets/css/ranger-pagination.css'
+      - 'assets/js/gear.js'
+      - 'assets/js/gear-detail.js'
+      - 'assets/js/detail-tabs.js'
+      - 'assets/js/gear-page-mode.js'
+      - 'assets/css/detail-page-mobile.css'
+      - 'tests/detail-page-mobile.cjs'
+      - 'tests/gear-detail-loading.cjs'
+      - 'tests/gear-spec-upgrades.cjs'
+      - 'assets/css/gear.css'
+      - 'gear/index.html'
+      - 'assets/css/ranger-advanced-filters.css'
+      - 'assets/css/page-mobile.css'
+      - 'assets/css/list-page-mobile.css'
+      - 'tests/page-mobile.cjs'
+      - 'assets/css/filter-select.css'
+      - 'assets/js/filter-select.js'
+      - 'tests/select-menu.cjs'
+      - 'ranger/ranger/index.html'
+      - '.github/workflows/validate-loading.yml'
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  loading:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the game data
+        run: node scripts/fetch-game-data.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-pwa.mjs
+      - run: node tests/gear-detail-loading.cjs && node tests/gear-spec-upgrades.cjs
+      - run: node tests/fast-data.cjs && node tests/v2-unknown-data.cjs && node tests/talent-adapter.cjs && node tests/pwa-contract.cjs && node tests/pwa-worker.cjs
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tests/loading-performance.cjs
+      - run: node tests/ranger-multiselect.cjs
+      - run: node tests/ranger-filter-select.cjs
+      - run: node tests/ranger-skill-targets.cjs
+      - run: node tests/charm-target-count.cjs
+      - run: node tests/reflect-coefficient.cjs
+      - run: node tests/detail-page-mobile.cjs
+      - run: node tests/page-mobile.cjs
+      - run: node tests/select-menu.cjs
+      - run: node tests/ranger-level-slider.cjs
+      - run: node tests/filter-style-consistency.cjs
+      - run: node tests/pagination-consistency.cjs
+      - name: Save icon filter screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: filter-icons
+          path: artifacts/filter-icons/
+          retention-days: 7

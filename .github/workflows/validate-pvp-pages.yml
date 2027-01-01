@@ -1,0 +1,112 @@
+name: Validate PvP and Guild War pages
+
+on:
+  pull_request:
+    paths:
+      - "pvp/leaderboard/**"
+      - "pvp/search/**"
+      - "pvp/usage/**"
+      - "pvp/usage-history/**"
+      - "pvp/gear-usage/**"
+      - "tests/pvp-gear-stats.cjs"
+      - "tests/pvp-data-access.cjs"
+      - "assets/js/filter-select.js"
+      - "assets/css/pvp-usage-history.css"
+      - "tests/pvp-history-search.cjs"
+      - "guildwar/**"
+      - "assets/js/pvp-*.js"
+      - "assets/js/ranger-unit-icons.js"
+      - "assets/css/ranger-unit-icons.css"
+      - "assets/element/**"
+      - "assets/type/**"
+      - "tests/ranger-unit-icons.cjs"
+      - "assets/js/player-equipment-effects.js"
+      - "assets/js/team-analysis*.js"
+      - "assets/css/team-analysis.css"
+      - "tests/team-analysis*.cjs"
+      - "team-simulator/**"
+      - "assets/js/team-simulator*.js"
+      - "assets/css/team-simulator.css"
+      - "tests/team-simulator*.cjs"
+      - "assets/js/guildwar-*.js"
+      - "assets/css/pvp-player-teams.css"
+      - "tests/player-equipment-values.cjs"
+      - "assets/css/pvp-data.css"
+      - "assets/css/pvp-usage-fixes.css"
+      - ".github/workflows/validate-pvp-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the game data
+        run: node scripts/fetch-game-data.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript syntax
+        run: |
+          node --check assets/js/pvp-leaderboard.js
+          node --check assets/js/pvp-usage.js
+          node --check assets/js/pvp-gear-usage.js
+          node tests/pvp-gear-stats.cjs
+          node --check assets/js/pvp-data-access.js
+          node tests/pvp-data-access.cjs
+          node --check assets/js/guildwar-ranking.js
+          node --check assets/js/guildwar-usage.js
+          node --check assets/js/player-equipment-effects.js
+          node --check assets/js/pvp-player-search.js
+          node --check assets/js/team-analysis-model.js
+          node --check assets/js/team-analysis-overview-model.js
+          node --check assets/js/team-analysis.js
+          node tests/team-analysis-model.cjs
+          node tests/team-analysis-overview-model.cjs
+          node tests/team-analysis-similarity-model.cjs
+          node --check assets/js/team-simulator-model.js
+          node --check assets/js/team-simulator.js
+          node tests/team-simulator-model.cjs
+      - name: Build release data for browser checks
+        run: node scripts/build-pwa.mjs
+      - name: Verify four languages, player search, leagues and guild teams
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/ranger-unit-icons.cjs
+          node tests/pvp-history-search.cjs
+          node tests/player-equipment-values.cjs
+          node tests/team-analysis-browser.cjs
+          QA_TOUCH=1 QA_LOCALE=en node tests/team-analysis-browser.cjs
+          node tests/team-simulator-browser.cjs
+      - name: Validate page references
+        run: |
+          grep -q 'assets/js/pvp-leaderboard.js' pvp/leaderboard/index.html
+          grep -q 'assets/js/pvp-usage.js' pvp/usage/index.html
+          grep -q 'assets/js/guildwar-ranking.js' guildwar/ranking/index.html
+          grep -q 'assets/js/guildwar-usage.js' guildwar/usage/index.html
+          grep -q 'assets/css/pvp-data.css' pvp/leaderboard/index.html
+          grep -q 'assets/css/pvp-data.css' pvp/usage/index.html
+          grep -q 'assets/css/pvp-data.css' guildwar/ranking/index.html
+          grep -q 'assets/css/pvp-data.css' guildwar/usage/index.html
+      - name: Save unit icon screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ranger-unit-icons
+          path: artifacts/unit-icons/
+          retention-days: 7
+      - name: Save analysis icon screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analysis-category-icons
+          path: artifacts/filter-icons/
+          retention-days: 7
