@@ -44,7 +44,7 @@
     catch(error){
       notify(output,error.message||t('networkError'),'error');
       if(error.status===429&&button)cooldown(button,error.retryAfter||900,output);
-      if(error.status===401&&error.payload?.detail==='member.loginRequired'&&location.pathname.includes('/account/')){
+      if(error.status===401&&error.payload?.detail==='member.loginRequired'&&location.pathname.includes('/settings/')){
         $('memberLoginGate').hidden=false;
       }
       if(error.payload?.detail==='member.reauthRequired')window.dispatchEvent(new Event('member:proof-expired'));

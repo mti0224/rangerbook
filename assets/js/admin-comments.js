@@ -79,7 +79,7 @@
     const card = element('article', 'admin-comment'), head = element('header');
     card.dataset.commentId = item.id;
     const link = element('a', '', `${t('commentView')}：${item.target}`);
-    link.href = root + (item.kind === 'ranger' ? 'ranger/ranger/?detail=' : 'gear/?detail=') + encodeURIComponent(item.target);
+    link.href = root + ({ranger: 'ranger/ranger/?detail=', home: 'profile/?id='}[item.kind] || 'gear/?detail=') + encodeURIComponent(item.target);
     link.target = '_blank';
     link.rel = 'noopener';
     head.append(element('strong', '', item.nickname || t('nicknameNone')), element('time', 'admin-muted', when(item.createdAt)), link);

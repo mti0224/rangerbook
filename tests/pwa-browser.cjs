@@ -118,7 +118,8 @@ const waitControlled=p=>p.waitForFunction(()=>!!navigator.serviceWorker.controll
   await page.goto(base+'/settings/');await waitControlled(page);await page.evaluate(()=>window.RangerbookI18n.ready);
   const keys=await page.evaluate(()=>caches.keys());assert.ok(keys.some(x=>x.includes('upgrade-browser-fixture')));assert.ok(!keys.some(x=>x.includes(release.appVersion)));
   const urls=await page.evaluate(async()=>{const out=[];for(const n of await caches.keys())for(const r of await (await caches.open(n)).keys())out.push(r.url);return out;});
-  assert.ok(!urls.some(x=>/auth|admin|session|payment/.test(x)));assert.ok(urls.every(x=>x.startsWith(base+'/')));
+  // The settings page uses the shared sign-in script and form styles, which are public files; no answers or private pages are kept.
+  assert.deepEqual(urls.filter(x=>/auth|admin|session|payment/.test(x)&&!/\/assets\/(js\/admin-auth\.js|css\/admin\.css)$/.test(new URL(x).pathname)),[]);assert.ok(urls.every(x=>x.startsWith(base+'/')));
   assert.equal(await page.evaluate(()=>localStorage.getItem('rangerbook-theme')),'dark');
   // During a data-only release, the old page keeps its compatible snapshot.
   generation='data';await page.evaluate(()=>window.RangerbookPwa.checkUpdate());

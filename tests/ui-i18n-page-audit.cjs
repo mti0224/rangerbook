@@ -104,7 +104,7 @@ const paths = [
         }
         if(path==="/settings/"){
           assert.equal(await page.locator('input[name="language"]:checked').inputValue(),"en");
-          assert.equal(await page.locator('[data-i18n="settings.title"]').textContent(),"Settings");
+          assert.equal(await page.locator('main h1[data-i18n="settings.title"]').textContent(),"Settings");
         }
         if(path==="/"){
           const fixture = await page.evaluate(() => {

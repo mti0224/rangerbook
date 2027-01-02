@@ -54,7 +54,7 @@ const text=(page,id)=>page.locator(id).innerText();
       for(const id of ['#pvpRecordStatus','#pvpRecordEmpty','#pvpRecordImport','#pvpRecordLogin'])assert.equal(await page.locator(id).isVisible(),false,id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No sideways scrolling');
       const links=await page.locator('.gt-user-navigation').first().locator('a').evaluateAll(list=>list.filter(a=>!a.hidden).map(a=>a.dataset.i18n));
-      assert.deepEqual(links,['nav.teamAnalysis','nav.teamSimulator','nav.pvpRecord','member.inbox','member.security'],'Members see the simulator and the record');
+      assert.deepEqual(links,['nav.profile','nav.teamAnalysis','nav.teamSimulator','nav.pvpRecord','member.inbox','settings.title'],'Members see the simulator and the record');
       assert.equal(await page.locator('.gt-sidebar a[href="/personal-pvp-history/"]').getAttribute('aria-current'),'page');
       if(shots)await page.screenshot({path:path.join(shots,`${locale}-${width}.png`)});
       assert.deepEqual(errors,[]);await context.close();
@@ -77,7 +77,7 @@ const text=(page,id)=>page.locator(id).innerText();
     assert.equal(view.calls.includes('/member/game-pvp-history'),false);
     const links=view.page.locator('.gt-user-navigation').first().locator('a:not([hidden])');
     assert.deepEqual(await links.evaluateAll(list=>list.map(a=>[a.dataset.i18n,a.getAttribute('href')])),
-      [['nav.teamAnalysis','/login/'],['nav.teamSimulator','/login/'],['nav.pvpRecord','/login/'],['member.login','/login/']],'Visitors see the member pages, which lead to the login page');
+      [['nav.profile','/login/'],['nav.teamAnalysis','/login/'],['nav.teamSimulator','/login/'],['nav.pvpRecord','/login/'],['settings.title','/settings/'],['member.login','/login/']],'Visitors see the member pages, which lead to the login page');
     await links.last().click();await view.page.waitForURL(base+'/login/');await view.context.close();
     // Signing out leaves the page and removes the rows.
     view=await open(browser);

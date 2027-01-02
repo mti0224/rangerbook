@@ -108,7 +108,7 @@ function fakeApi() {
   assert.equal(await plain.locator('.comment-notice').textContent(),copy('commentDenied.trial',locale));
   assert.equal(await plain.locator('.comment-board form').count(),0);await plain.context().close();
   const nameless=await open('nameless','nickname');await visit(nameless,gearUrl);
-  assert.equal(await nameless.locator('.comment-notice a').getAttribute('href'),'/account/');await nameless.context().close();
+  assert.equal(await nameless.locator('.comment-notice a').getAttribute('href'),'/settings/#community');await nameless.context().close();
 
   // A tester writes, edits, answers and deletes. Markup stays text.
   const page=await open('tester','tester');await visit(page,rangerUrl);

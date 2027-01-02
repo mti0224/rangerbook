@@ -3,6 +3,10 @@
   if (!auth) return;
   // Authenticated members can load only their own imported data in this mode.
   const personalMode = new URLSearchParams(window.location.search).get("personal") === "1";
+  // A homepage shows the same viewer: "me" for the member's own, otherwise a public profile ID.
+  const homeId = personalMode ? new URLSearchParams(window.location.search).get("home") || "" : "";
+  const maySeeTeams = () => Boolean(homeId && homeId !== "me") || auth.getUser().logged_in && !auth.getUser().must_change_password;
+  const teamsPath = homeId === "me" ? "/member/community/home/teams" : homeId ? `/public/community/homes/${encodeURIComponent(homeId)}/teams` : "/member/personal-teams";
   const pt = (key, fallback) => window.RangerbookI18n?.t("admin.personal.viewer." + key, fallback) || fallback;
   const pf = (key, args, fallback) => window.RangerbookI18n?.format("admin.personal.viewer." + key, args, fallback) || fallback;
   const localized = value => window.RangerbookI18n?.uiText(String(value)) || String(value);
@@ -628,13 +632,13 @@
     window.RangerbookTeamAnalysis?.clear();
     try {
       const [payload] = await Promise.all([
-        auth.api("/member/personal-teams"),
+        auth.api(teamsPath),
         loadSupportData(),
         window.RangerbookI18n?.ready,
         window.RangerbookI18n?.readyGame?.()
       ]);
-      if (sequence !== playerQuerySequence || !(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) return;
-      playerPayload = payload?.bound ? { teams: payload.teams || {}, pvpLeaguePhase: payload.pvpLeaguePhase } : null;
+      if (sequence !== playerQuerySequence || !(personalMode ? maySeeTeams() : auth.isAdmin())) return;
+      playerPayload = payload?.bound || homeId ? { teams: payload.teams || {}, pvpLeaguePhase: payload.pvpLeaguePhase } : null;
       if (!playerPayload) {
         result.hidden = true;
         return;
@@ -674,15 +678,16 @@
       picker.querySelector("span").remove();
       const heading = document.createElement("h3");
       heading.id = "personalTeamHeading";
-      heading.dataset.i18n = "member.yourTeams";
-      heading.textContent = window.RangerbookI18n?.t("member.yourTeams", "你的隊伍") || "你的隊伍";
+      heading.dataset.i18n = homeId ? "member.homeTeams" : "member.yourTeams";
+      heading.textContent = window.RangerbookI18n?.t(heading.dataset.i18n, homeId ? "隊伍" : "你的隊伍") || "你的隊伍";
+      if (homeId) teamSelect.querySelector('[value="guildwar"]').remove();
       teamSelect.setAttribute("aria-labelledby", heading.id);
       const toolbar = document.createElement("div");
       toolbar.className = "personal-team-toolbar";
       toolbar.append(heading, picker);
       page.querySelector(".pvp-player-team-pane").prepend(toolbar);
       teamTitle.hidden = true;
-      if (!(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) { page.hidden = true; return; }
+      if (!(personalMode ? maySeeTeams() : auth.isAdmin())) { page.hidden = true; return; }
       page.hidden = false;
       teamSelect.value = "team1";
       selection.hidden = true;
@@ -704,7 +709,7 @@
 
   window.addEventListener("message", (event) => {
     if (!personalMode || event.origin !== window.location.origin || event.source !== window.parent) return;
-    if (event.data?.type === "rangerbook-personal-refresh" && auth.getUser().logged_in && !auth.getUser().must_change_password) loadPersonalTeams();
+    if (event.data?.type === "rangerbook-personal-refresh" && maySeeTeams()) loadPersonalTeams();
     if (event.data?.type === "rangerbook-personal-clear") {
       playerQuerySequence++;
       playerPayload = null;
@@ -716,7 +721,7 @@
 
   window.addEventListener("rangerbook:auth-changed", () => {
     if (personalMode) {
-      if (!(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) {
+      if (!(personalMode ? maySeeTeams() : auth.isAdmin())) {
         playerQuerySequence++;
         playerPayload = null;
         result.hidden = true;

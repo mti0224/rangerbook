@@ -17,7 +17,7 @@
   const routeUser=user=>{
     if(user.setup_required){location.assign(root+'two-factor/');return;}
     if(user.mfa_required){$('memberLoginCard').hidden=true;$('memberLoginFactor').hidden=false;notify($('memberState'),'');$('memberLoginFactorForm').elements.code.focus();return;}
-    if(user.must_change_password){location.assign(root+'account/');return;}
+    if(user.must_change_password){location.assign(root+'settings/#privacy');return;}
     if(user.logged_in){location.assign(root);return;}
     showPasswordLogin();
   };

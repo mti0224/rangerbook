@@ -1,4 +1,4 @@
-/* Nickname and avatar on the account page. Avatars are pictures the site already has. */
+/* Nickname and avatar on the settings page. Avatars are pictures the site already has. */
 (() => {
   'use strict';
   const {$,auth,t,format,notify,message,post,run}=window.RangerbookMemberUI;
@@ -24,7 +24,7 @@
   }
   async function refresh(){
     const user=await auth.ready();
-    if(!user.logged_in){card.hidden=true;return;}
+    if(!user.logged_in){render();return;} // greyed out by member-page.js
     profile=await auth.api('/member/community/profile');
     card.hidden=!profile.available;
     if(profile.available)render();

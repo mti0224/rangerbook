@@ -108,7 +108,7 @@ test("admin workspace displays a single role-gated tab panel",()=>{
   assert.match(html,/id="adminWorkspaceTabs"/);
   for(const id of ["adminResourcesTab","adminAccountsTab"])assert.match(html,new RegExp('id="'+id+'"'));
   assert.doesNotMatch(html,/id="admin(?:Password|Personal)Tab"/);
-  assert.match(read("account/index.html"),/id="memberPasswordForm"/);
+  assert.match(read("settings/index.html"),/id="memberPasswordForm"/);
   assert.match(read("personal-teams/index.html"),/id="adminPersonalPanel"/);
   assert.match(html,/id="adminAccountsTab"[^>]*hidden/);
   assert.match(html,/id="adminCurrentAccount"/);
@@ -258,9 +258,11 @@ test("shared navigation groups personal pages and admin behind a complete AWS se
   assert.match(shell,/gtNav\.append\(gtUserGroup, moreSection\)/);
   assert.match(shell,/gtAdminLink\.hidden = !admin/);
   // Visitors reach the login page through every member page entry.
-  assert.match(shell,/gtMemberLinks = \[\[teamLink, "personal-teams\/"\], \[simulatorLink, "team-simulator\/"\], \[pvpRecordLink, "personal-pvp-history\/"\]\]/);
+  assert.match(shell,/gtMemberLinks = \[\[profileLink, "profile\/"\], \[teamLink, "personal-teams\/"\], \[simulatorLink, "team-simulator\/"\], \[pvpRecordLink, "personal-pvp-history\/"\]\]/);
   assert.match(shell,/link\.href = rootPrefix \+ \(complete \? page : "login\/"\)/);
-  assert.match(shell,/accountLink\.hidden = !complete/);
+  // Settings are for everyone; the page itself greys out what needs an account.
+  assert.match(shell,/accountLink\.href = rootPrefix \+ "settings\/"/);
+  assert.doesNotMatch(shell,/accountLink\.hidden/);
   assert.doesNotMatch(shell,/gtFoot\.append\(gtFootCaption, gtAdminLink\)/);
 });
 

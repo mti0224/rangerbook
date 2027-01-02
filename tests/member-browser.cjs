@@ -102,11 +102,15 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   const queryBanner=await bannerMetrics();
   const assertPage=async()=>{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'No horizontal overflow');
-    assert.equal(await page.locator('.member-banner').count(),1);
-    assert.ok((await page.locator('.member-banner h1').innerText()).trim());
-    assert.equal(await page.locator('.member-banner-brand').innerText(),'LINE RANGERS DATABASE');
-    assert.deepEqual(await bannerMetrics(),queryBanner,'Uses the actual data-query page width and banner styles');
-    const banner=await page.locator('.member-banner').boundingBox();
+    // The settings page keeps its own header; its cards line up with that.
+    const settings=new URL(page.url()).pathname==='/settings/';
+    if(!settings){
+      assert.equal(await page.locator('.member-banner').count(),1);
+      assert.ok((await page.locator('.member-banner h1').innerText()).trim());
+      assert.equal(await page.locator('.member-banner-brand').innerText(),'LINE RANGERS DATABASE');
+      assert.deepEqual(await bannerMetrics(),queryBanner,'Uses the actual data-query page width and banner styles');
+    }
+    const banner=await page.locator(settings?'.rb-settings-header':'.member-banner').boundingBox();
     for(const card of await page.locator('.admin-card:visible').all()){
       const box=await card.boundingBox();
       assert.ok(Math.abs(box.x-banner.x)<=1&&Math.abs(box.width-banner.width)<=1,'Card edges match banner');
@@ -120,8 +124,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
     assert.ok(contrast>=4.5,'Submit text contrast '+contrast);
 
   };
-  await go('/account/');await page.locator('#memberSecurityArea').waitFor();
-  assert.equal(await page.locator('.member-banner h1').innerText(),copy('security',locale));
+  await go('/account/');await page.waitForURL(base+'/settings/#privacy');await page.locator('#memberSecurityArea:not([inert])').waitFor();
   assert.equal(await page.locator('#memberSettings').evaluate(el=>el.disabled),true);
   await menu();assert.equal(await page.locator('.gt-user-navigation a[href$="/personal-teams/"]').isVisible(),true);
   assert.equal(await page.locator('.gt-sidebar-admin-entry').isVisible(),false);
@@ -143,14 +146,14 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   proof=1;await page.reload();await page.waitForFunction(()=>document.querySelector('#memberSettings').disabled);
   await page.waitForFunction(()=>document.querySelector('#memberState').textContent.length>0);
   assert.match(await page.locator('#memberState').innerText(),new RegExp(copy('proofExpired',locale).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
-  proof=0;reauthRate=true;await page.reload();await page.locator('#memberReauthForm input').fill('fixture-password');await page.locator('#memberReauthForm button').click();
+  proof=0;reauthRate=true;await page.reload();await page.locator('#memberSecurityArea:not([inert])').waitFor();await page.locator('#memberReauthForm input').fill('fixture-password');await page.locator('#memberReauthForm button').click();
   await page.waitForFunction(()=>document.querySelector('#memberReauthForm button').disabled);
   await page.waitForFunction(()=>!document.querySelector('#memberReauthForm button').disabled);reauthRate=false;
   await page.locator('#memberReauthForm input').fill('fixture-password');await page.locator('#memberReauthForm button').click();await page.waitForFunction(()=>document.querySelector('#memberSettings').disabled===false);
   await page.locator('#memberSetup').click();await page.waitForURL('**/two-factor/');await page.locator('#memberSetup:not(:disabled)').waitFor();
   await page.locator('#memberSetup').click();await page.locator('#memberSetupPanel').waitFor();
   assert.equal(await page.locator('#memberManualKey').innerText(),'FIXTUREONLY');await assertPage();
-  await page.locator('#memberCancelSetup').click();await page.waitForURL('**/account/');
+  await page.locator('#memberCancelSetup').click();await page.waitForURL('**/settings/#privacy');
   assert.ok(calls.some(x=>x.path==='/auth/2fa/cancel'));
   await go('/two-factor/');await page.locator('#memberSetup:not(:disabled)').waitFor();await page.locator('#memberSetup').click();
   await page.locator('#memberEnableForm input').fill('123456');await page.locator('#memberEnableForm button').click();await page.locator('#memberRecoveryPanel').waitFor();
@@ -239,11 +242,11 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
     const verifies=calls.filter(x=>x.path==='/auth/2fa/verify').length;
     await page.locator('#memberLoginFactorForm input').fill('123456');await page.locator('#memberLoginFactorForm button[type=submit]').click();
     if(required){
-      await page.waitForURL(base+'/account/');await page.locator('#memberPasswordForm').waitFor();
+      await page.waitForURL(base+'/settings/#privacy');await page.locator('#memberSecurityArea:not([inert])').waitFor();
       assert.equal(await page.locator('#memberState').innerText(),copy('passwordRequired',locale));
       assert.equal(await page.locator('#memberProof').isVisible(),false);
       assert.equal(await page.locator('#memberGoogle').isVisible(),false);
-      await page.reload();await page.locator('#memberPasswordForm').waitFor();
+      await page.reload();await page.locator('#memberSecurityArea:not([inert])').waitFor();
       assert.equal(await page.locator('#memberProof').isVisible(),false);
       await page.locator('#memberPasswordForm input[name=current_password]').fill('fixture-password');
       await page.locator('#memberPasswordForm input[name=new_password]').fill('fixture-new-password');
@@ -323,7 +326,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
     assert.equal(await page.locator('.gt-user-navigation a[href$="/personal-teams/"]').isVisible(),true);
   }
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('rangerbook:auth-changed',{detail:{logged_in:false,role:'user'}})));
-  assert.deepEqual(await page.locator('.gt-user-navigation a[href$="/login/"]').evaluateAll(list=>list.map(a=>a.checkVisibility())),[true,true,true,true]);
+  assert.deepEqual(await page.locator('.gt-user-navigation a[href$="/login/"]').evaluateAll(list=>list.map(a=>a.checkVisibility())),[true,true,true,true,true]);
   if(width<1000)await page.keyboard.press('Escape');
   offline=true;await page.locator('#memberForgotForm input').fill('fixture-user');await page.locator('#memberForgotConfirm').click();await page.locator('#memberState.error').waitFor();assert.equal(await page.locator('#memberState').innerText(),copy('networkError',locale));offline=false;
   // Unbound ownership verification uses one focused step at a time, with server state on reload.

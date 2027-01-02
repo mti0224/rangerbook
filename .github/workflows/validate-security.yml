@@ -11,6 +11,10 @@ on:
       - 'assets/css/member.css'
       - 'assets/js/site.js'
       - 'account/**'
+      - 'settings/**'
+      - 'profile/**'
+      - 'assets/js/settings.js'
+      - 'assets/css/settings-page.css'
       - 'account-action/**'
       - 'personal-teams/**'
       - 'personal-pvp-history/**'
@@ -74,6 +78,7 @@ jobs:
           node tests/personal-pvp-history.cjs
           node tests/member-discord.cjs
           node tests/member-profile.cjs
+          node tests/member-home.cjs
           node tests/comment-board.cjs
           node tests/admin-api-keys.cjs
           node tests/inbox.cjs

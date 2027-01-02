@@ -59,7 +59,7 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
       assert.equal(await personal.locator('a[href$="/admin/"]').getAttribute("href"),"/admin/");
       assert.equal(await page.locator(".gt-sidebar-bottom a").count(),0);
       assert.deepEqual(await personal.locator("a").evaluateAll(links=>links.map(link=>link.dataset.i18n)),
-        ["nav.teamAnalysis","nav.teamSimulator","nav.pvpRecord","nav.tierList","member.inbox","member.security","nav.admin","member.login"]);
+        ["nav.profile","nav.teamAnalysis","nav.teamSimulator","nav.pvpRecord","nav.tierList","member.inbox","settings.title","nav.admin","member.login"]);
       // Sign in and sign out share one place: exactly one of them shows.
       const signIn=personal.locator('a[data-i18n="member.login"]');
       const signOut=personal.locator('button[data-i18n="member.logout"]');

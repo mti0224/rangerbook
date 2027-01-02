@@ -687,6 +687,13 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   gtUserLabel.dataset.i18n = "member.user";
   gtUserLabel.textContent = "個人頁面";
   gtUserGroup.append(gtUserLabel);
+  const profileLink = document.createElement("a");
+  profileLink.href = rootPrefix + "login/";
+  profileLink.dataset.i18n = "nav.profile";
+  profileLink.textContent = "主頁";
+  // Another player's homepage is not this member's own page.
+  if (gtPath.startsWith(rootPrefix + "profile/") && !new URLSearchParams(window.location.search).get("id")) profileLink.setAttribute("aria-current", "page");
+  gtUserGroup.append(profileLink);
   const teamLink = document.createElement("a");
   teamLink.href = rootPrefix + "login/";
   teamLink.dataset.i18n = "nav.teamAnalysis";
@@ -714,13 +721,12 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   gtUserGroup.append(tierListLink);
   gtProtectedLinks.push({ link: tierListLink, roles: ["admin", "super_admin"] });
   // Always listed, so that visitors learn what an account is for; they lead to the login page until then.
-  const gtMemberLinks = [[teamLink, "personal-teams/"], [simulatorLink, "team-simulator/"], [pvpRecordLink, "personal-pvp-history/"]];
+  const gtMemberLinks = [[profileLink, "profile/"], [teamLink, "personal-teams/"], [simulatorLink, "team-simulator/"], [pvpRecordLink, "personal-pvp-history/"]];
   const accountLink = document.createElement("a");
-  accountLink.href = rootPrefix + "account/";
-  accountLink.dataset.i18n = "member.security";
-  accountLink.textContent = "隱私權與密碼";
-  accountLink.hidden = true;
-  if (gtPath.startsWith(rootPrefix + "account/")) accountLink.setAttribute("aria-current", "page");
+  accountLink.href = rootPrefix + "settings/";
+  accountLink.dataset.i18n = "settings.title";
+  accountLink.textContent = "設定";
+  if (gtPath.startsWith(rootPrefix + "settings/")) accountLink.setAttribute("aria-current", "page");
   const inboxLink = document.createElement("a");
   inboxLink.href = rootPrefix + "inbox/";
   inboxLink.hidden = true;
@@ -750,7 +756,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
         window.dispatchEvent(new CustomEvent("rangerbook:auth-changed",{detail:{logged_in:false,role:"user"}}));
       }
       gtLogoutStatus.textContent="";gtLogoutStatus.hidden=true;
-      if(/\/(?:account|personal-teams|team-simulator|personal-pvp-history|tier-list|inbox|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
+      if(/\/(?:settings|personal-teams|team-simulator|personal-pvp-history|tier-list|inbox|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
     }catch {gtLogoutStatus.textContent=window.RangerbookI18n?.t("member.logoutFailed","登出失敗，請檢查網路後重試。");}
     finally{gtLogout.disabled=false;}
   });
@@ -773,7 +779,6 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     const admin = complete && ["admin","super_admin"].includes(user.role);
     gtUserGroup.hidden = false;
     gtMemberLinks.forEach(([link, page]) => { link.href = rootPrefix + (complete ? page : "login/"); });
-    accountLink.hidden = !complete;
     inboxLink.hidden = inboxButton.hidden = !complete;
     setInboxUnread(complete ? Number(user.inbox_unread) : 0);
 
