@@ -5230,10 +5230,10 @@
   },
   {
     "key": "UI:member.profileTitle",
-    "zh_TW": "交流設定",
-    "en": "Community Profile",
-    "jp": "コミュニティ設定",
-    "th": "โปรไฟล์ชุมชน"
+    "zh_TW": "暱稱與頭像",
+    "en": "Nickname and Avatar",
+    "jp": "ニックネームとアイコン",
+    "th": "ชื่อเล่นและรูปโปรไฟล์"
   },
   {
     "key": "UI:member.nickname",
@@ -6573,6 +6573,13 @@
     "jp": "受信箱｜LINE Rangers Database"
   },
   {
+    "key": "UI:member.homePageTitle",
+    "zh_TW": "主頁｜LINE Rangers Database",
+    "en": "Profile｜LINE Rangers Database",
+    "th": "โปรไฟล์｜LINE Rangers Database",
+    "jp": "マイページ｜LINE Rangers Database"
+  },
+  {
     "key": "UI:nav.tierList",
     "zh_TW": "強度表製作",
     "en": "Tier list maker",
@@ -6900,5 +6907,327 @@
     "en": "There are too many Rangers to save. Remove some of them.",
     "th": "มีเรนเจอร์มากเกินไปจึงบันทึกไม่ได้ โปรดลบบางตัวออก",
     "jp": "レンジャーが多すぎて保存できません。一部を削除してください。"
+  },
+  {
+    "key": "UI:nav.profile",
+    "zh_TW": "主頁",
+    "en": "Profile",
+    "jp": "マイページ",
+    "th": "โปรไฟล์"
+  },
+  {
+    "key": "UI:settings.groups",
+    "zh_TW": "設定分類",
+    "en": "Settings groups",
+    "jp": "設定の分類",
+    "th": "หมวดการตั้งค่า"
+  },
+  {
+    "key": "UI:settings.general",
+    "zh_TW": "一般設定",
+    "en": "General",
+    "jp": "一般設定",
+    "th": "ทั่วไป"
+  },
+  {
+    "key": "UI:settings.community",
+    "zh_TW": "主頁與交流",
+    "en": "Profile and community",
+    "jp": "マイページと交流",
+    "th": "โปรไฟล์และชุมชน"
+  },
+  {
+    "key": "UI:member.settingsLogin",
+    "zh_TW": "請先登入，登入後才能更改以下設定。",
+    "en": "Log in first to change the settings below.",
+    "jp": "以下の設定を変更するには、先にログインしてください。",
+    "th": "กรุณาเข้าสู่ระบบก่อนจึงจะเปลี่ยนการตั้งค่าด้านล่างได้"
+  },
+  {
+    "key": "UI:member.homeIntro",
+    "zh_TW": "玩家的個人資料、隊伍與留言板",
+    "en": "Player details, teams and comments",
+    "jp": "プレイヤーの情報、チーム、コメント",
+    "th": "ข้อมูลผู้เล่น ทีม และความคิดเห็น"
+  },
+  {
+    "key": "UI:member.homeSettings",
+    "zh_TW": "主頁設定",
+    "en": "Profile page",
+    "jp": "マイページ設定",
+    "th": "การตั้งค่าหน้าโปรไฟล์"
+  },
+  {
+    "key": "UI:member.homeSettingsNote",
+    "zh_TW": "所有項目預設不公開。勾選後，任何人都能在你的主頁看到。",
+    "en": "Everything is private by default. Anyone can see the items you tick on your profile.",
+    "jp": "すべての項目は初期設定で非公開です。チェックした項目は、誰でもあなたのマイページで見られます。",
+    "th": "ทุกรายการไม่เปิดเผยตามค่าเริ่มต้น รายการที่เลือกจะแสดงให้ทุกคนเห็นในหน้าโปรไฟล์ของคุณ"
+  },
+  {
+    "key": "UI:member.homeDiscord",
+    "zh_TW": "Discord ID",
+    "en": "Discord ID",
+    "jp": "Discord ID",
+    "th": "Discord ID"
+  },
+  {
+    "key": "UI:member.homeLine",
+    "zh_TW": "LINE ID",
+    "en": "LINE ID",
+    "jp": "LINE ID",
+    "th": "LINE ID"
+  },
+  {
+    "key": "UI:member.homeGameId",
+    "zh_TW": "遊戲 ID（8 碼）",
+    "en": "Game ID (8 characters)",
+    "jp": "ゲームID（8桁）",
+    "th": "ไอดีเกม (8 หลัก)"
+  },
+  {
+    "key": "UI:member.homeShow",
+    "zh_TW": "公開",
+    "en": "Public",
+    "jp": "公開",
+    "th": "เปิดเผย"
+  },
+  {
+    "key": "UI:member.homeGameData",
+    "zh_TW": "遊戲資料",
+    "en": "Game data",
+    "jp": "ゲームデータ",
+    "th": "ข้อมูลเกม"
+  },
+  {
+    "key": "UI:member.homeNeedImport",
+    "zh_TW": "綁定遊戲帳號並匯入隊伍後才會顯示。",
+    "en": "Shown after you link your game account and import your teams.",
+    "jp": "ゲームアカウントを連携し、チームを読み込むと表示されます。",
+    "th": "จะแสดงหลังจากผูกบัญชีเกมและนำเข้าทีมแล้ว"
+  },
+  {
+    "key": "UI:member.homeShowGameName",
+    "zh_TW": "公開遊戲暱稱",
+    "en": "Show my in-game name",
+    "jp": "ゲーム内の名前を公開",
+    "th": "เปิดเผยชื่อในเกม"
+  },
+  {
+    "key": "UI:member.homeShowLeague",
+    "zh_TW": "公開目前段位",
+    "en": "Show my current league",
+    "jp": "現在のリーグを公開",
+    "th": "เปิดเผยลีกปัจจุบัน"
+  },
+  {
+    "key": "UI:member.homeShowTeams",
+    "zh_TW": "公開隊伍 1～5 與 PvP 防守隊伍（不含公會戰進攻隊伍）",
+    "en": "Show teams 1–5 and my PvP defense team (never the Guild War team)",
+    "jp": "チーム1～5とPvP防衛チームを公開（ギルド戦の攻撃チームは表示されません）",
+    "th": "เปิดเผยทีม 1–5 และทีมป้องกัน PvP (ไม่รวมทีมบุกกิลด์วอร์)"
+  },
+  {
+    "key": "UI:member.homeShowBoard",
+    "zh_TW": "開放其他人在我的主頁留言",
+    "en": "Let others comment on my profile",
+    "jp": "自分のマイページへのコメントを許可",
+    "th": "อนุญาตให้ผู้อื่นแสดงความคิดเห็นในหน้าโปรไฟล์ของฉัน"
+  },
+  {
+    "key": "UI:member.homeSave",
+    "zh_TW": "儲存主頁設定",
+    "en": "Save profile page",
+    "jp": "マイページ設定を保存",
+    "th": "บันทึกการตั้งค่าโปรไฟล์"
+  },
+  {
+    "key": "UI:member.homeSaved",
+    "zh_TW": "主頁設定已儲存。",
+    "en": "Profile page saved.",
+    "jp": "マイページ設定を保存しました。",
+    "th": "บันทึกการตั้งค่าโปรไฟล์แล้ว"
+  },
+  {
+    "key": "UI:member.homeView",
+    "zh_TW": "查看我的主頁",
+    "en": "View my profile",
+    "jp": "自分のマイページを見る",
+    "th": "ดูโปรไฟล์ของฉัน"
+  },
+  {
+    "key": "UI:member.homeEdit",
+    "zh_TW": "編輯主頁設定",
+    "en": "Edit profile page",
+    "jp": "マイページを編集",
+    "th": "แก้ไขหน้าโปรไฟล์"
+  },
+  {
+    "key": "UI:member.homeCopy",
+    "zh_TW": "複製主頁連結",
+    "en": "Copy profile link",
+    "jp": "マイページのリンクをコピー",
+    "th": "คัดลอกลิงก์โปรไฟล์"
+  },
+  {
+    "key": "UI:member.homeCopied",
+    "zh_TW": "已複製連結。",
+    "en": "Link copied.",
+    "jp": "リンクをコピーしました。",
+    "th": "คัดลอกลิงก์แล้ว"
+  },
+  {
+    "key": "UI:member.homePrivate",
+    "zh_TW": "未公開",
+    "en": "Private",
+    "jp": "非公開",
+    "th": "ไม่เปิดเผย"
+  },
+  {
+    "key": "UI:member.homeEmpty",
+    "zh_TW": "未填寫",
+    "en": "Not set",
+    "jp": "未入力",
+    "th": "ยังไม่ได้กรอก"
+  },
+  {
+    "key": "UI:member.homeGameName",
+    "zh_TW": "遊戲暱稱",
+    "en": "In-game name",
+    "jp": "ゲーム内の名前",
+    "th": "ชื่อในเกม"
+  },
+  {
+    "key": "UI:member.homeLeague",
+    "zh_TW": "目前段位",
+    "en": "Current league",
+    "jp": "現在のリーグ",
+    "th": "ลีกปัจจุบัน"
+  },
+  {
+    "key": "UI:member.homeImported",
+    "zh_TW": "%N1 匯入時的資料",
+    "en": "As of the import on %N1",
+    "jp": "%N1 の読み込み時点",
+    "th": "ข้อมูล ณ เวลานำเข้า %N1"
+  },
+  {
+    "key": "UI:member.homeTeams",
+    "zh_TW": "隊伍",
+    "en": "Teams",
+    "jp": "チーム",
+    "th": "ทีม"
+  },
+  {
+    "key": "UI:member.homeTeamsPrivate",
+    "zh_TW": "隊伍目前未公開，只有你看得到。",
+    "en": "Your teams are private. Only you can see them.",
+    "jp": "チームは非公開です。自分だけに表示されています。",
+    "th": "ทีมยังไม่เปิดเผย มีเพียงคุณที่เห็น"
+  },
+  {
+    "key": "UI:member.homeNoNickname",
+    "zh_TW": "設定暱稱後，其他人才能造訪你的主頁。",
+    "en": "Set a nickname so that others can visit your profile.",
+    "jp": "ニックネームを設定すると、他の人があなたのマイページを見られるようになります。",
+    "th": "ตั้งชื่อเล่นก่อน ผู้อื่นจึงจะเข้าชมโปรไฟล์ของคุณได้"
+  },
+  {
+    "key": "UI:member.homeBoardClosed",
+    "zh_TW": "主頁留言板目前未開放。",
+    "en": "Comments on your profile are turned off.",
+    "jp": "マイページのコメントは現在オフです。",
+    "th": "ความคิดเห็นในหน้าโปรไฟล์ปิดอยู่"
+  },
+  {
+    "key": "UI:member.homeNothing",
+    "zh_TW": "這位玩家沒有公開其他資料。",
+    "en": "This player has not shared anything else.",
+    "jp": "このプレイヤーは他の情報を公開していません。",
+    "th": "ผู้เล่นคนนี้ไม่ได้เปิดเผยข้อมูลอื่น"
+  },
+  {
+    "key": "UI:member.homeNotFound",
+    "zh_TW": "找不到這位玩家的主頁。",
+    "en": "This profile was not found.",
+    "jp": "このプレイヤーのページが見つかりません。",
+    "th": "ไม่พบโปรไฟล์ของผู้เล่นคนนี้"
+  },
+  {
+    "key": "UI:member.homeError",
+    "zh_TW": "暫時無法載入主頁，請稍後再試。",
+    "en": "Unable to load this profile. Please try again later.",
+    "jp": "ページを読み込めませんでした。しばらくしてから再試行してください。",
+    "th": "โหลดโปรไฟล์ไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
+  },
+  {
+    "key": "UI:member.homeInvalid.discord",
+    "zh_TW": "Discord ID 格式不正確，請輸入使用者名稱，例如 player.name。",
+    "en": "Enter a valid Discord username, such as player.name.",
+    "jp": "Discord のユーザー名を正しく入力してください（例：player.name）。",
+    "th": "กรุณากรอกชื่อผู้ใช้ Discord ให้ถูกต้อง เช่น player.name"
+  },
+  {
+    "key": "UI:member.homeInvalid.line",
+    "zh_TW": "LINE ID 格式不正確，只能使用英文、數字與 . - _ 符號。",
+    "en": "Enter a valid LINE ID: letters, numbers and . - _ only.",
+    "jp": "LINE ID は英数字と . - _ のみ使用できます。",
+    "th": "LINE ID ใช้ได้เฉพาะตัวอักษรอังกฤษ ตัวเลข และ . - _"
+  },
+  {
+    "key": "UI:member.homeInvalid.gameId",
+    "zh_TW": "遊戲 ID 須為 8 碼，只包含數字與英文字母 A 至 F。",
+    "en": "A game ID has 8 characters: numbers and the letters A to F.",
+    "jp": "ゲームIDは数字とA～Fの8桁です。",
+    "th": "ไอดีเกมต้องมี 8 หลัก ประกอบด้วยตัวเลขและตัวอักษร A ถึง F"
+  },
+  {
+    "key": "UI:member.homeBlocked",
+    "zh_TW": "填寫的 ID 含有不當字詞，請確認後重試。",
+    "en": "One of the IDs contains inappropriate words. Check it and try again.",
+    "jp": "入力したIDに不適切な言葉が含まれています。",
+    "th": "ไอดีที่กรอกมีคำไม่เหมาะสม โปรดตรวจสอบอีกครั้ง"
+  },
+  {
+    "key": "UI:member.homePlaceholder",
+    "zh_TW": "留言給這位玩家…",
+    "en": "Write to this player…",
+    "jp": "このプレイヤーにコメントを書く…",
+    "th": "เขียนถึงผู้เล่นคนนี้…"
+  },
+  {
+    "key": "UI:member.homeRemove",
+    "zh_TW": "移除",
+    "en": "Remove",
+    "jp": "削除",
+    "th": "นำออก"
+  },
+  {
+    "key": "UI:member.homeRemoveConfirm",
+    "zh_TW": "確定要從你的主頁移除這則留言？",
+    "en": "Remove this comment from your profile?",
+    "jp": "このコメントを自分のマイページから削除しますか？",
+    "th": "นำความคิดเห็นนี้ออกจากโปรไฟล์ของคุณหรือไม่?"
+  },
+  {
+    "key": "UI:member.inboxHome",
+    "zh_TW": "%N1 在你的主頁留言",
+    "en": "%N1 commented on your profile",
+    "jp": "%N1さんがあなたのマイページにコメントしました",
+    "th": "%N1 แสดงความคิดเห็นในหน้าโปรไฟล์ของคุณ"
+  },
+  {
+    "key": "UI:member.homeGameIdLabel",
+    "zh_TW": "遊戲 ID",
+    "en": "Game ID",
+    "jp": "ゲームID",
+    "th": "ไอดีเกม"
+  },
+  {
+    "key": "UI:settings.intro",
+    "zh_TW": "自訂本站的顯示模式、語言、主頁與帳號安全。",
+    "en": "Manage your display mode, language, profile and account security.",
+    "jp": "表示モード、言語、マイページ、アカウントのセキュリティを設定できます。",
+    "th": "ตั้งค่าโหมดการแสดงผล ภาษา โปรไฟล์ และความปลอดภัยของบัญชี"
   }
 ]

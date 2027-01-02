@@ -34,7 +34,7 @@ test('unit detail sits beside the cards like in standard query mode', () => {
   assert.doesNotMatch(viewer, /\.pvp-player-team-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(viewer, /min-width:\s*741px[^{]*\{[^}]*\.pvp-player-team-layout\s*\{[^}]*minmax\(290px/);
   assert.match(personalJs, /if \(personalMode\)/);
-  assert.match(personalJs, /RangerbookTeamAnalysis\?\.setUnits\(units,/);
+  assert.match(personalJs, /analysis\?\.setUnits\(units,/);
 });
 
 

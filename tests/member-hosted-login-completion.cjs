@@ -44,11 +44,11 @@ async function main(){
    await page.locator('#memberLoginForm button').click();await page.locator('#memberLoginFactor').waitFor();
    await page.locator('#memberLoginFactorForm input').fill('123456');await page.locator('#memberLoginFactorForm button[type=submit]').click();
    if(required){
-    await page.waitForURL(origin+'/account/');await page.locator('#memberPasswordForm').waitFor();
+    await page.waitForURL(origin+'/settings/#privacy');await page.locator('#memberSecurityArea:not([inert])').waitFor();
     assert.equal(await page.locator('#memberProof').isVisible(),false);assert.equal(await page.locator('#memberGoogle').isVisible(),false);
     await page.waitForFunction(()=>window.RangerbookI18n?.ready);await page.evaluate(()=>window.RangerbookI18n.ready);
     assert.equal(await page.locator('#memberState').innerText(),await page.evaluate(()=>window.RangerbookI18n.t('member.passwordRequired')));
-    await page.reload();await page.locator('#memberPasswordForm').waitFor();
+    await page.reload();await page.locator('#memberSecurityArea:not([inert])').waitFor();
     await page.locator('#memberPasswordForm input[name=current_password]').fill('fixture-password');
     await page.locator('#memberPasswordForm input[name=new_password]').fill('fixture-new-password');
     await page.locator('#memberPasswordForm input[name=confirm]').fill('fixture-new-password');
@@ -57,7 +57,7 @@ async function main(){
    await page.waitForURL(origin+'/');assert.equal(verified,1);assert.equal(user.logged_in,true);assert.equal(user.mfa_required,false);
    if(width<1000)await page.locator('.site-menu-toggle').click();
    await page.locator('.gt-user-navigation a[href="/personal-teams/"]').waitFor();
-   await page.locator('.gt-user-navigation a[href="/account/"]').waitFor();
+   await page.locator('.gt-user-navigation a[href="/settings/"]').waitFor();
    await page.locator('.gt-user-navigation button[data-i18n="member.logout"]').waitFor();
    assert.equal(await page.locator('.gt-user-navigation a[href="/login/"]').isVisible(),false);
    await context.close();cases++;

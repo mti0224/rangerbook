@@ -1,4 +1,4 @@
-/* Discord link on the account page. The one-time code is kept in memory only. */
+/* Discord link on the settings page. The one-time code is kept in memory only. */
 (() => {
   'use strict';
   const {$,auth,t,format,clock,left,notify,message,post,run}=window.RangerbookMemberUI;

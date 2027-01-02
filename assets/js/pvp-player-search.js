@@ -3,6 +3,12 @@
   if (!auth) return;
   // Authenticated members can load only their own imported data in this mode.
   const personalMode = new URLSearchParams(window.location.search).get("personal") === "1";
+  // A homepage shows the same viewer: "me" for the member's own, otherwise a public profile ID.
+  const homeId = personalMode ? new URLSearchParams(window.location.search).get("home") || "" : "";
+  // A homepage shows the teams alone; the comments follow them.
+  const analysis = homeId ? null : window.RangerbookTeamAnalysis;
+  const maySeeTeams = () => Boolean(homeId && homeId !== "me") || auth.getUser().logged_in && !auth.getUser().must_change_password;
+  const teamsPath = homeId === "me" ? "/member/community/home/teams" : homeId ? `/public/community/homes/${encodeURIComponent(homeId)}/teams` : "/member/personal-teams";
   const pt = (key, fallback) => window.RangerbookI18n?.t("admin.personal.viewer." + key, fallback) || fallback;
   const pf = (key, args, fallback) => window.RangerbookI18n?.format("admin.personal.viewer." + key, args, fallback) || fallback;
   const localized = value => window.RangerbookI18n?.uiText(String(value)) || String(value);
@@ -330,7 +336,7 @@
   function renderTeam() {
     const key = teamSelect.value || "pvpteam";
     const units = currentUnits();
-    window.RangerbookTeamAnalysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams,
+    analysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams,
       league:personalMode ? playerPayload?.pvpLeaguePhase : playerPayload?.pvpLeaguePhase ?? null});
     teamTitle.textContent = localized(TEAM_LABELS[key] || key);
     selectedUnitIndex = -1;
@@ -474,7 +480,7 @@
 
     selectedPlayer = item;
     playerPayload = null;
-    window.RangerbookTeamAnalysis?.clear();
+    analysis?.clear();
     if (!gidMode()) input.value = item.name || "";
     // A search still waiting or running must not open the list again.
     window.clearTimeout(searchTimer);
@@ -527,7 +533,7 @@
       selectedPlayer = null;
       playerQuerySequence++;
       playerPayload = null;
-      window.RangerbookTeamAnalysis?.clear();
+      analysis?.clear();
       selection.hidden = true;
       result.hidden = true;
     }
@@ -549,7 +555,7 @@
     input.placeholder = st(key, gidMode() ? "請輸入 8 碼遊戲 ID" : "請輸入玩家暱稱");
     searchItems = []; selectedPlayer = null; playerPayload = null;
     closeSuggestions(); selection.hidden = true; result.hidden = true;
-    window.RangerbookTeamAnalysis?.clear(); setStatus(); input.focus();
+    analysis?.clear(); setStatus(); input.focus();
   });
 
   input.addEventListener("focus", () => {
@@ -625,16 +631,16 @@
     playerPayload = null;
     result.hidden = false;
     teamGrid.innerHTML = '<div class="pvp-search-loading">' + escapeHtml(pt("loading","正在載入已匯入的隊伍…")) + '</div>';
-    window.RangerbookTeamAnalysis?.clear();
+    analysis?.clear();
     try {
       const [payload] = await Promise.all([
-        auth.api("/member/personal-teams"),
+        auth.api(teamsPath),
         loadSupportData(),
         window.RangerbookI18n?.ready,
         window.RangerbookI18n?.readyGame?.()
       ]);
-      if (sequence !== playerQuerySequence || !(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) return;
-      playerPayload = payload?.bound ? { teams: payload.teams || {}, pvpLeaguePhase: payload.pvpLeaguePhase } : null;
+      if (sequence !== playerQuerySequence || !(personalMode ? maySeeTeams() : auth.isAdmin())) return;
+      playerPayload = payload?.bound || homeId ? { teams: payload.teams || {}, pvpLeaguePhase: payload.pvpLeaguePhase } : null;
       if (!playerPayload) {
         result.hidden = true;
         return;
@@ -647,7 +653,7 @@
     } catch (error) {
       if (sequence !== playerQuerySequence) return;
       playerPayload = null;
-      window.RangerbookTeamAnalysis?.clear();
+      analysis?.clear();
       teamGrid.innerHTML = '<div class="pvp-player-team-empty">' + escapeHtml(pt("failed","無法讀取個人隊伍。")) + '</div>';
       setStatus(error.message, "error");
     }
@@ -674,15 +680,16 @@
       picker.querySelector("span").remove();
       const heading = document.createElement("h3");
       heading.id = "personalTeamHeading";
-      heading.dataset.i18n = "member.yourTeams";
-      heading.textContent = window.RangerbookI18n?.t("member.yourTeams", "你的隊伍") || "你的隊伍";
+      heading.dataset.i18n = homeId ? "member.homeTeams" : "member.yourTeams";
+      heading.textContent = window.RangerbookI18n?.t(heading.dataset.i18n, homeId ? "隊伍" : "你的隊伍") || "你的隊伍";
+      if (homeId) teamSelect.querySelector('[value="guildwar"]').remove();
       teamSelect.setAttribute("aria-labelledby", heading.id);
       const toolbar = document.createElement("div");
       toolbar.className = "personal-team-toolbar";
       toolbar.append(heading, picker);
       page.querySelector(".pvp-player-team-pane").prepend(toolbar);
       teamTitle.hidden = true;
-      if (!(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) { page.hidden = true; return; }
+      if (!(personalMode ? maySeeTeams() : auth.isAdmin())) { page.hidden = true; return; }
       page.hidden = false;
       teamSelect.value = "team1";
       selection.hidden = true;
@@ -704,11 +711,11 @@
 
   window.addEventListener("message", (event) => {
     if (!personalMode || event.origin !== window.location.origin || event.source !== window.parent) return;
-    if (event.data?.type === "rangerbook-personal-refresh" && auth.getUser().logged_in && !auth.getUser().must_change_password) loadPersonalTeams();
+    if (event.data?.type === "rangerbook-personal-refresh" && maySeeTeams()) loadPersonalTeams();
     if (event.data?.type === "rangerbook-personal-clear") {
       playerQuerySequence++;
       playerPayload = null;
-      window.RangerbookTeamAnalysis?.clear();
+      analysis?.clear();
       teamGrid.replaceChildren();
       result.hidden = true;
     }
@@ -716,11 +723,11 @@
 
   window.addEventListener("rangerbook:auth-changed", () => {
     if (personalMode) {
-      if (!(personalMode ? auth.getUser().logged_in && !auth.getUser().must_change_password : auth.isAdmin())) {
+      if (!(personalMode ? maySeeTeams() : auth.isAdmin())) {
         playerQuerySequence++;
         playerPayload = null;
         result.hidden = true;
-        window.RangerbookTeamAnalysis?.clear();
+        analysis?.clear();
       }
       return;
     }

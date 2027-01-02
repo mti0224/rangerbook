@@ -65,12 +65,12 @@
       title.textContent = text.title;
       withLinks(body, text.body);
     } else {
-      const name = element('span'), [before, after] = t(item.type === 'reply' ? 'inboxReply' : 'inboxMention').split('%N1');
+      const name = element('span'), [before, after] = t({reply: 'inboxReply', home: 'inboxHome'}[item.type] || 'inboxMention').split('%N1');
       window.RangerbookMemberBadge.show(name, item.author.nickname || t('nicknameNone'), item.author);
       title.append(before, name, after ?? '');
       body.textContent = item.excerpt;
       const view = element('p', 'inbox-view'), link = element('a', '', t('commentView'));
-      link.href = root + (item.kind === 'ranger' ? 'ranger/ranger/?detail=' : 'gear/?detail=') + encodeURIComponent(item.target) + (item.comment ? '#comment-' + item.comment : '');
+      link.href = root + ({ranger: 'ranger/ranger/?detail=', home: 'profile/?id='}[item.kind] || 'gear/?detail=') + encodeURIComponent(item.target) + (item.comment ? '#comment-' + item.comment : '');
       view.append(link);
       main.append(view);
     }

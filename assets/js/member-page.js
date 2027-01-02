@@ -10,7 +10,11 @@
   const {t,format,clock,left,notify,message,post,run,factorMode}=window.RangerbookMemberUI;
   const root=location.pathname.startsWith('/rangerbook/')?'/rangerbook/':'/';
   const setupPage=document.body.dataset.memberPage==='two-factor';
-  let status={},features={},user={},proofUntil=0,retryUntil=0,wasValid=false,needsProofRefresh=false;
+  // The settings page greys out what needs an account instead of hiding it.
+  function lock(id,locked){
+    const group=$(id),area=group.querySelector('.rb-settings-lock');area.inert=locked;area.hidden=locked&&opened;group.querySelector('.rb-settings-login').hidden=!locked;
+  }
+  let status={},features={},user={},proofUntil=0,retryUntil=0,wasValid=false,needsProofRefresh=false,opened;
   const say=(key,error=false)=>notify($('memberState'),t(key),error?'error':'');
   function renderProof(){
     const valid=left(proofUntil)>0, wait=left(retryUntil);
@@ -36,10 +40,15 @@
   }
   async function refresh(){
     user=await auth.refresh();
-    if(user.mfa_required){location.replace(root+'login/');return;}
-    const permitted=user.logged_in||user.setup_required||user.must_change_password;
-    $('memberLoginGate').hidden=Boolean(permitted);$('memberSecurityArea').hidden=!permitted;
-    if(!permitted){clearSecrets();proofUntil=0;say('loginRequired',true);return;}
+    if(user.mfa_required&&setupPage){location.replace(root+'login/');return;}
+    const permitted=!user.mfa_required&&(user.logged_in||user.setup_required||user.must_change_password);
+    if(setupPage){$('memberLoginGate').hidden=Boolean(permitted);$('memberSecurityArea').hidden=!permitted;}
+    else{
+      // Signed in elsewhere: the other parts of the page have to load too. Signed out: what they show is hidden.
+      if(opened===false&&permitted){location.reload();return;}
+      lock('privacy',!permitted);lock('community',!user.logged_in||user.must_change_password);opened=Boolean(permitted);
+    }
+    if(!permitted){clearSecrets();proofUntil=0;if(setupPage)say('loginRequired',true);return;}
     if(user.setup_required&&!setupPage){location.replace(root+'two-factor/');return;}
     if(!setupPage){
       const passwordOnly=Boolean(user.must_change_password);
@@ -102,7 +111,7 @@
     finally{e.currentTarget.reset();}
   },'factorEnabled'));
   $('memberCancelSetup')?.addEventListener('click',run(async()=>{
-    await post('/auth/2fa/cancel');clearSecrets();if(!user.logged_in)await auth.logout();location.assign(root+(user.logged_in?'account/':'login/'));
+    await post('/auth/2fa/cancel');clearSecrets();if(!user.logged_in)await auth.logout();location.assign(root+(user.logged_in?'settings/#privacy':'login/'));
   }));
   // Confirmation dialogs are opened before running the request so their controls remain usable.
   const guarded=(id,title,warning,operation,success)=>{
@@ -146,10 +155,12 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh().catch(()=>{proofUntil=0;renderProof();});});
   (async()=>{
     await auth.ready();await window.RangerbookI18n?.ready;
-    features=await auth.api('/auth/features');await refresh();
+    if(setupPage||auth.getUser().logged_in||auth.getUser().must_change_password)features=await auth.api('/auth/features');
+    await refresh();
     if(location.hash.startsWith('#google=')){
       const linked=location.hash==='#google=ok'&&Boolean(status.google_email);say(linked?'bound':'googleFailed',!linked);
-      notify(message($('memberGoogleStart')),t(linked?'bound':'googleFailed'),linked?'success':'error');history.replaceState(null,'',location.pathname);
+      notify(message($('memberGoogleStart')),t(linked?'bound':'googleFailed'),linked?'success':'error');history.replaceState(null,'',location.pathname+'#privacy');
     }
+    window.dispatchEvent(new Event('rangerbook:settings-loaded'));
   })().catch(error=>notify($('memberState'),error.message,'error'));
 })();

@@ -1,4 +1,4 @@
-/* Comments below the tabs of the Ranger and equipment detail pages.
+/* Comments below the tabs of the Ranger and equipment detail pages, and on member homepages.
    Everything a member wrote is set as text, never as markup. */
 (() => {
   'use strict';
@@ -7,6 +7,8 @@
   const root = location.pathname.startsWith('/rangerbook/') ? '/rangerbook/' : '/';
   const t = key => window.RangerbookI18n?.t('member.' + key, key) || key;
   const format = (key, value) => window.RangerbookI18n?.format('member.' + key, [value]) || String(value);
+  // The homepage of a member. Without an ID (no nickname, or an older server) the name stays text.
+  const homeOf = author => author.id ? root + 'profile/?id=' + encodeURIComponent(author.id) : '';
   const locale = () => window.RangerbookI18n?.locale || 'zh-Hant';
   const dateLocale = () => ({jp: 'ja-JP', th: 'th-TH-u-ca-gregory', en: 'en-GB'})[locale()] || 'zh-TW';
   const when = value => new Date(value).toLocaleString(dateLocale(), {dateStyle: 'medium', timeStyle: 'short'});
@@ -255,12 +257,12 @@
     function renderWriter() {
       writer.replaceChildren();
       if (own.canWrite) {
-        writer.append(editor(t('commentPost'), '', t('commentPlaceholder'), write(null)), element('p', 'comment-note', t('commentRules')));
+        writer.append(editor(t('commentPost'), '', t(kind === 'home' ? 'homePlaceholder' : 'commentPlaceholder'), write(null)), element('p', 'comment-note', t('commentRules')));
         return;
       }
       const notice = element('p', 'comment-notice', own.reason === 'login' ? t('commentNeedLogin')
         : own.reason === 'suspended' && own.until ? format('commentSuspendedUntil', when(own.until)) : t('commentDenied.' + own.reason));
-      const link = {login: ['login/', 'goLogin'], unbound: ['personal-teams/', 'commentGoBind'], nickname: ['account/', 'commentGoNickname']}[own.reason];
+      const link = {login: ['login/', 'goLogin'], unbound: ['personal-teams/', 'commentGoBind'], nickname: ['settings/#community', 'commentGoNickname']}[own.reason];
       if (link) {
         const anchor = element('a', '', t(link[1]));
         anchor.href = root + link[0];
@@ -279,7 +281,12 @@
       }
       const {author, body, createdAt, edited, mentions} = mine || item;
       const head = element('header'), name = element('strong'), time = element('time', '', when(createdAt));
-      badge.show(name, author.nickname || t('nicknameNone'), author);
+      if (homeOf(author)) {
+        const link = element('a', 'comment-author');
+        link.href = homeOf(author);
+        badge.show(link, author.nickname, author);
+        name.append(link);
+      } else badge.show(name, author.nickname || t('nicknameNone'), author);
       time.dateTime = createdAt;
       head.append(name, time);
       if (edited) head.append(element('span', 'comment-tag', t('commentEdited')));
@@ -314,6 +321,13 @@
           await post(`/${item.id}/report`);
           await load(null, true);
           return t('commentReported');
+        });
+      }));
+      if (!mine && own.owner) actions.append(button(t('homeRemove'), '', () => {
+        if (window.confirm(t('homeRemoveConfirm'))) act(async () => {
+          await post(`/${item.id}/delete`);
+          await refresh();
+          return t('commentDeleted');
         });
       }));
       if (actions.children.length) main.append(actions);

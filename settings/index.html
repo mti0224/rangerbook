@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
+  <script>window.RB_PRIVATE_PAGE=true;</script>
   <script src="../assets/js/pwa-head.js"></script>
 
   <script>
@@ -19,28 +20,39 @@
     } catch (_) { document.documentElement.dataset.theme = "light"; }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <title>設定｜LINE Rangers Database</title>
-  <meta name="description" content="設定 LINE Rangers 資料站的顯示模式與語言。">
+  <meta name="description" content="設定 LINE Rangers 資料站的顯示模式、語言、主頁與帳號安全。">
   <link rel="icon" type="image/png" href="../assets/main_icon/icon.png">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/settings-page.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=20261225-button1">
   <link rel="stylesheet" href="../assets/css/header-responsive.css?v=20261225-hover1">
   <link rel="stylesheet" href="../assets/css/mobile-interaction-fix.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=20270101-inbox1">
   <link rel="stylesheet" href="../assets/css/game-tech.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/game-tech-controls.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/sidebar-drawer.css?v=20261225-hover1">
+  <link rel="stylesheet" href="../assets/css/member.css?v=20270102-home1">
+  <link rel="stylesheet" href="../assets/css/modal-frame.css?v=20261225-modal1">
+  <link rel="stylesheet" href="../assets/css/settings-page.css?v=20270102-home1">
   <link rel="stylesheet" href="../assets/css/filter-select.css?v=20261226-select1">
   <link rel="stylesheet" href="../assets/css/page-mobile.css?v=20261231-roles1">
 </head>
-<body class="gt-app">
+<body class="gt-app" data-member-page="settings">
   <div id="site-header"></div>
-  <main class="page rb-settings-page">
+  <main class="page rb-settings-page member-page">
     <header class="rb-settings-header">
       <span class="rb-settings-eyebrow">RANGERBOOK / PREFERENCES</span>
       <h1 data-i18n="settings.title">設定</h1>
-      <p data-i18n="settings.description">自訂本站的顯示模式與語言偏好。</p>
+      <p data-i18n="settings.intro">自訂本站的顯示模式、語言、主頁與帳號安全。</p>
     </header>
+    <nav class="rb-settings-nav" aria-label="設定分類" data-i18n-aria-label="settings.groups">
+      <a href="#general" data-i18n="settings.general">一般設定</a>
+      <a href="#community" data-i18n="settings.community">主頁與交流</a>
+      <a href="#privacy" data-i18n="member.security">隱私權與密碼</a>
+    </nav>
+    <section class="rb-settings-group" id="general" aria-labelledby="generalTitle">
+      <h2 class="rb-settings-group-title" id="generalTitle" data-i18n="settings.general">一般設定</h2>
     <section class="rb-settings-panel" aria-labelledby="appearanceTitle">
       <div class="rb-settings-section-head">
         <span class="rb-settings-section-icon" aria-hidden="true">◐</span>
@@ -99,12 +111,69 @@
       </details>
     </section>
     <p class="rb-settings-feedback" role="status" aria-live="polite" id="settingsFeedback"></p>
+    </section>
+    <section class="rb-settings-group" id="community" aria-labelledby="communityTitle">
+      <h2 class="rb-settings-group-title" id="communityTitle" data-i18n="settings.community">主頁與交流</h2>
+      <p class="rb-settings-login" id="communityLoginGate" hidden><span data-i18n="member.settingsLogin">請先登入，登入後才能更改以下設定。</span> <a href="../login/" data-i18n="member.goLogin">前往登入</a></p>
+      <div class="rb-settings-lock" inert>
+        <section class="admin-card" id="memberProfile"><h2 data-i18n="member.profileTitle">暱稱與頭像</h2><div class="member-profile-head"><span class="member-avatar"><img id="memberAvatarImage" alt="" hidden><span id="memberAvatarEmpty" aria-hidden="true">?</span></span><div><strong id="memberProfileName" data-i18n-ignore></strong><div class="admin-actions"><button type="button" id="memberAvatarChange" data-i18n="member.avatarChange">更換頭像</button></div></div></div><form id="memberNicknameForm" class="admin-form"><label><span data-i18n="member.nickname">暱稱</span><input name="nickname" type="text" autocomplete="off" maxlength="80" aria-describedby="memberNicknameNote" required></label><p id="memberNicknameNote" class="member-note"></p><button type="submit" data-i18n="member.nicknameSave">儲存暱稱</button></form></section>
+        <section class="admin-card" id="memberHome">
+          <h2 data-i18n="member.homeSettings">主頁設定</h2>
+          <p class="member-note" data-i18n="member.homeSettingsNote">所有項目預設不公開。勾選後，任何人都能在你的主頁看到。</p>
+          <form id="memberHomeForm" class="admin-form">
+            <div class="rb-home-field">
+              <label><span data-i18n="member.homeDiscord">Discord ID</span><input name="discord" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="37"></label>
+              <label class="rb-home-check"><input name="shown" type="checkbox" value="discord"><span data-i18n="member.homeShow">公開</span></label>
+            </div>
+            <div class="rb-home-field">
+              <label><span data-i18n="member.homeLine">LINE ID</span><input name="line" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21"></label>
+              <label class="rb-home-check"><input name="shown" type="checkbox" value="line"><span data-i18n="member.homeShow">公開</span></label>
+            </div>
+            <div class="rb-home-field">
+              <label><span data-i18n="member.homeGameId">遊戲 ID（8 碼）</span><input name="gameId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8"></label>
+              <label class="rb-home-check"><input name="shown" type="checkbox" value="gameId"><span data-i18n="member.homeShow">公開</span></label>
+            </div>
+            <fieldset class="rb-home-group"><legend data-i18n="member.homeGameData">遊戲資料</legend>
+              <p id="memberHomeGame" class="member-note" hidden><span data-i18n="member.homeNeedImport">綁定遊戲帳號並匯入隊伍後才會顯示。</span> <a href="../personal-teams/" data-i18n="member.pvpRecord.goImport">前往綁定並匯入</a></p>
+            <label class="rb-home-check"><input type="checkbox" name="shown" value="gameName"><span data-i18n="member.homeShowGameName">公開遊戲暱稱</span></label>
+            <label class="rb-home-check"><input type="checkbox" name="shown" value="league"><span data-i18n="member.homeShowLeague">公開目前段位</span></label>
+            <label class="rb-home-check"><input type="checkbox" name="shown" value="teams"><span data-i18n="member.homeShowTeams">公開隊伍 1～5 與 PvP 防守隊伍（不含公會戰進攻隊伍）</span></label>
+            </fieldset>
+            <fieldset class="rb-home-group"><legend data-i18n="member.comments">留言板</legend>
+            <label class="rb-home-check"><input type="checkbox" name="board"><span data-i18n="member.homeShowBoard">開放其他人在我的主頁留言</span></label>
+            </fieldset>
+            <div class="admin-actions"><button type="submit" data-i18n="member.homeSave">儲存主頁設定</button><a href="../profile/" data-i18n="member.homeView">查看我的主頁</a></div>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="rb-settings-group" id="privacy" aria-labelledby="privacyTitle">
+      <h2 class="rb-settings-group-title" id="privacyTitle" data-i18n="member.security">隱私權與密碼</h2>
+      <p class="rb-settings-login" id="memberLoginGate" hidden><span data-i18n="member.settingsLogin">請先登入，登入後才能更改以下設定。</span> <a href="../login/" data-i18n="member.goLogin">前往登入</a></p>
+      <p id="memberState" class="admin-message" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="rb-settings-lock" id="memberSecurityArea" inert>
+        <section class="admin-card" id="memberProof"><h2 data-i18n="member.reauth">驗證身分</h2><p id="memberProofStatus" class="member-proof-status" role="status"></p><form id="memberReauthForm" class="admin-form"><label><span data-i18n="member.password">密碼</span><input name="password" type="password" autocomplete="current-password" maxlength="128" required></label><button type="submit" data-i18n="member.confirm" >確認</button></form></section>
+        <section class="admin-card"><h2 data-i18n="member.securitySettings">帳號安全設定</h2><fieldset id="memberSettings" disabled><div id="memberGoogle" class="member-setting"><h3 data-i18n="member.google">Google 帳號綁定</h3><div class="admin-actions"><button type="button" id="memberGoogleStart" data-i18n="member.bindGoogle" >綁定 Google 帳號</button><button type="button" id="memberGoogleUnlink" data-i18n="member.unbindGoogle" hidden>解除 Google 綁定</button></div><p id="memberGoogleStatus"></p></div><div class="member-setting"><h3 data-i18n="member.twoFactor">兩步驟驗證（2FA）</h3><div class="admin-actions"><button type="button" id="memberSetup" data-i18n="member.setupTitle" >設定兩步驟驗證（2FA）</button><button type="button" id="memberDisable" data-i18n="member.disable" hidden>解除兩步驟驗證（2FA）</button><button type="button" id="memberCodes" data-i18n="member.regenerate" hidden>重新產生恢復碼</button></div><p id="memberFactorStatus"></p></div></fieldset></section>
+        <section class="admin-card" id="memberDiscord" hidden><h2 data-i18n="member.discordTitle">Discord 帳號連結</h2><p id="memberDiscordIntro"><span data-i18n="member.discordIntroBefore">連結Discord帳號後，可以在</span><a href="https://discord.gg/H8YcgdJtc7" target="_blank" rel="noopener" data-i18n="member.discordServer">蚯蚓貓喵喵的天地</a><span data-i18n="member.discordIntroAfter">透過LINE Rangers 機器人的/team指令來展示隊伍。請到Discord伺服器內，使用/link並貼上連結碼來連結帳號</span></p><p id="memberDiscordStatus"></p><div id="memberDiscordCodePanel" hidden><p data-i18n="member.discordStep">連結碼只能使用一次，請勿提供給他人。</p><code id="memberDiscordCode"></code><p id="memberDiscordExpires"></p></div><div class="admin-actions"><button type="button" id="memberDiscordCreate" data-i18n="member.discordCreate">產生連結碼</button><button type="button" id="memberDiscordCopy" data-i18n="member.discordCopy" hidden>複製連結碼</button><button type="button" id="memberDiscordUnlink" data-i18n="member.discordUnlink" hidden>解除 Discord 連結</button></div></section>
+        <section class="admin-card" id="memberPassword"><h2 data-i18n="member.changePassword">變更密碼</h2><form id="memberPasswordForm" class="admin-form"><label><span data-i18n="member.currentPassword">目前密碼</span><input name="current_password" type="password" autocomplete="current-password" maxlength="128" required></label><label><span data-i18n="member.newPassword">新密碼（10–128 字元）</span><input name="new_password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label><label><span data-i18n="member.confirmPassword">確認新密碼</span><input name="confirm" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label><button type="submit" data-i18n="member.changePassword" >變更密碼</button></form></section>
+        <section class="admin-card" id="memberRecoveryPanel" hidden><h2 data-i18n="member.recoveryCodes">一次性恢復碼</h2><p data-i18n="member.saveCodes">恢復碼僅顯示一次，請離線妥善保存。重新整理後將無法再次查看。</p><pre id="memberRecovery"></pre><div class="admin-actions"><button type="button" id="memberCopyCodes" data-i18n="member.copyCodes" >複製恢復碼</button><button type="button" id="memberDownloadCodes" data-i18n="member.downloadCodes" >下載恢復碼</button><button type="button" id="memberHideCodes" data-i18n="member.saved" >已保存並關閉</button></div></section>
+      </div>
+      <dialog id="memberConfirmDialog" aria-labelledby="memberDialogTitle"><header class="modal-frame-head"><h2 id="memberDialogTitle"></h2><button type="button" id="memberDialogClose" class="modal-frame-close" data-i18n-aria-label="copy.close" aria-label="關閉">×</button></header><form id="memberConfirmForm" class="admin-form modal-frame-body"><p id="memberDialogMessage"></p><div id="memberDialogFactor"><label><span data-i18n="member.totpCode">六位數驗證碼</span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus></label><button type="button" id="memberDialogRecovery" data-i18n="member.useRecovery" >使用恢復碼</button></div><div class="admin-actions"><button type="button" id="memberDialogCancel" data-i18n="member.cancel" >取消</button><button type="submit" data-i18n="member.confirm" >確認</button></div></form></dialog>
+    </section>
     <a href="../" class="rb-settings-back" data-i18n="settings.back">返回首頁</a>
   </main>
   <script src="../assets/js/v2-data.js?v=20270101-reflect1"></script>
   <script src="../assets/js/i18n.js?v=20261226-select1"></script>
   <script src="../assets/js/filter-select.js?v=20261226-select1" defer></script>
-  <script src="../assets/js/site.js?v=20270102-tier1"></script>
-  <script src="../assets/js/settings.js?v=20261230-gear1"></script>
+  <script src="../assets/js/site.js?v=20270102-home1"></script>
+  <script src="../assets/js/settings.js?v=20270102-home1"></script>
+  <script src="../assets/js/admin-auth.js"></script>
+  <script src="../assets/js/member-ui.js?v=20270102-home1"></script>
+  <script src="../assets/js/dialog-dismiss.js?v=20261225-backdrop1"></script>
+  <script src="../assets/js/member-page.js?v=20270102-home1"></script>
+  <script src="../assets/js/member-badge.js?v=20261231-comments1"></script>
+  <script src="../assets/js/member-profile.js?v=20270102-home1"></script>
+  <script src="../assets/js/member-home-settings.js?v=20270102-home1"></script>
+  <script src="../assets/js/member-discord.js?v=20270102-home1"></script>
 </body>
 </html>

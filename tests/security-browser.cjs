@@ -39,8 +39,8 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   const page=await context.newPage();page.setDefaultTimeout(15000);
   page.on('pageerror',error=>errors.push(error.message));
   page.on('dialog',async dialog=>{dialogs.push(dialog.message());await dialog.accept();});
-  await page.goto(base+'/account/',{waitUntil:'domcontentloaded'});
-  await page.locator('#memberPasswordForm').waitFor();
+  await page.goto(base+'/settings/',{waitUntil:'domcontentloaded'});
+  await page.locator('#memberSecurityArea:not([inert])').waitFor();
   assert.equal(await page.locator('#memberProof').isVisible(),false);
   assert.ok(!requests.some(name=>name.startsWith('/admin/')),'Temporary-password sessions do not load privileged data');
   await page.locator('#memberPasswordForm input[name=current_password]').fill('Temporary-test-password!');

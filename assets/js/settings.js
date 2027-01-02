@@ -28,6 +28,12 @@
     if (!input.checked || input.value === locale()) return;
     window.RangerbookI18n?.setLocale(input.value);
   }));
+  // A link to one group still lands on it after the parts above have loaded.
+  let moved = false;
+  for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) window.addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  window.addEventListener("rangerbook:settings-loaded", () => {
+    if (!moved && /^#(?:general|community|privacy)$/.test(location.hash)) document.querySelector(location.hash).scrollIntoView();
+  });
   sync();
   window.addEventListener("rangerbook:locale-ready", sync);
 })();
