@@ -6601,53 +6601,11 @@
     "jp": "このページは現在、管理者のみ利用できます。"
   },
   {
-    "key": "UI:tierList.title",
-    "zh_TW": "標題",
-    "en": "Title",
-    "th": "ชื่อตาราง",
-    "jp": "タイトル"
-  },
-  {
-    "key": "UI:tierList.titleHint",
-    "zh_TW": "例如：2027.1月版",
-    "en": "For example: January 2027",
-    "th": "เช่น มกราคม 2027",
-    "jp": "例：2027年1月版"
-  },
-  {
-    "key": "UI:tierList.titleColor",
-    "zh_TW": "標題顏色",
-    "en": "Title color",
-    "th": "สีชื่อตาราง",
-    "jp": "タイトルの色"
-  },
-  {
     "key": "UI:tierList.columns",
     "zh_TW": "每列角色數",
     "en": "Rangers per row",
     "th": "จำนวนต่อแถว",
     "jp": "1行の人数"
-  },
-  {
-    "key": "UI:tierList.addPicture",
-    "zh_TW": "加入右上角圖片",
-    "en": "Add corner picture",
-    "th": "เพิ่มรูปมุมขวาบน",
-    "jp": "右上に画像を追加"
-  },
-  {
-    "key": "UI:tierList.removePicture",
-    "zh_TW": "移除右上角圖片",
-    "en": "Remove corner picture",
-    "th": "ลบรูปมุมขวาบน",
-    "jp": "右上の画像を削除"
-  },
-  {
-    "key": "UI:tierList.pictureFailed",
-    "zh_TW": "無法讀取這張圖片，請換一張。",
-    "en": "This picture cannot be read. Choose another one.",
-    "th": "อ่านรูปนี้ไม่ได้ โปรดเลือกรูปอื่น",
-    "jp": "この画像を読み込めません。別の画像を選んでください。"
   },
   {
     "key": "UI:tierList.addTier",
@@ -6720,13 +6678,6 @@
     "jp": "ダウンロード"
   },
   {
-    "key": "UI:tierList.hint",
-    "zh_TW": "點等級名稱可改名稱、顏色與順序；點表中的角色可設定小圖示或移除，也可以直接拖曳（手機請長按）。內容只存在這個瀏覽器。",
-    "en": "Select a tier name to change its name, color or order. Select a Ranger in the table to set its badges or remove it, or drag it (hold first on a phone). The list is kept in this browser only.",
-    "th": "กดชื่อระดับเพื่อเปลี่ยนชื่อ สี หรือลำดับ กดเรนเจอร์ในตารางเพื่อตั้งไอคอนหรือลบ หรือลากได้เลย (บนมือถือให้กดค้าง) ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น",
-    "jp": "ランク名を押すと名前・色・順番を変更できます。表のレンジャーを押すとアイコンの設定や削除ができ、ドラッグでも移動できます（スマートフォンは長押し）。内容はこのブラウザーにのみ保存されます。"
-  },
-  {
     "key": "UI:tierList.addTo",
     "zh_TW": "點擊角色時加入",
     "en": "Add selected Rangers to",
@@ -6788,13 +6739,6 @@
     "en": "Filter by type",
     "th": "กรองตามชนิด",
     "jp": "タイプで絞り込み"
-  },
-  {
-    "key": "UI:tierList.saveFailed",
-    "zh_TW": "瀏覽器無法儲存內容，離開頁面後會遺失。",
-    "en": "This browser cannot save the list. It will be lost when you leave the page.",
-    "th": "เบราว์เซอร์บันทึกข้อมูลไม่ได้ ข้อมูลจะหายเมื่อออกจากหน้านี้",
-    "jp": "ブラウザーに保存できません。ページを離れると内容が失われます。"
   },
   {
     "key": "UI:tierList.editTier",
@@ -6893,5 +6837,47 @@
     "en": "Remove",
     "th": "ลบออก",
     "jp": "削除"
+  },
+  {
+    "key": "UI:tierList.hint",
+    "zh_TW": "點等級名稱可改名稱、顏色與順序；點表中的角色可設定小圖示或移除，也可以直接拖曳（手機請長按）。同一個角色可以放多張，各自設定小圖示。內容會自動儲存到你的帳號。",
+    "en": "Select a tier name to change its name, color or order. Select a Ranger in the table to set its badges or remove it, or drag it (hold first on a phone). The same Ranger can be placed several times, each with its own badges. Changes are saved to your account automatically.",
+    "th": "กดชื่อระดับเพื่อเปลี่ยนชื่อ สี หรือลำดับ กดเรนเจอร์ในตารางเพื่อตั้งไอคอนหรือลบ หรือลากได้เลย (บนมือถือให้กดค้าง) เรนเจอร์ตัวเดียวกันวางได้หลายครั้งและตั้งไอคอนแยกกันได้ ระบบจะบันทึกลงในบัญชีของคุณโดยอัตโนมัติ",
+    "jp": "ランク名を押すと名前・色・順番を変更できます。表のレンジャーを押すとアイコンの設定や削除ができ、ドラッグでも移動できます（スマートフォンは長押し）。同じレンジャーを複数置き、それぞれにアイコンを設定できます。内容はアカウントに自動保存されます。"
+  },
+  {
+    "key": "UI:tierList.saving",
+    "zh_TW": "儲存中…",
+    "en": "Saving…",
+    "th": "กำลังบันทึก…",
+    "jp": "保存中…"
+  },
+  {
+    "key": "UI:tierList.saved",
+    "zh_TW": "已自動儲存",
+    "en": "Saved automatically",
+    "th": "บันทึกอัตโนมัติแล้ว",
+    "jp": "自動保存しました"
+  },
+  {
+    "key": "UI:tierList.saveFailed",
+    "zh_TW": "目前無法儲存，稍後會自動再試。請先不要關閉頁面。",
+    "en": "Could not save. It will try again automatically; please keep this page open.",
+    "th": "บันทึกไม่สำเร็จ ระบบจะลองใหม่อัตโนมัติ โปรดอย่าเพิ่งปิดหน้านี้",
+    "jp": "保存できませんでした。自動で再試行しますので、ページを閉じないでください。"
+  },
+  {
+    "key": "UI:tierList.conflict",
+    "zh_TW": "這份強度表已在其他分頁或裝置更新，這裡的變更不會再儲存。請重新整理後繼續編輯。",
+    "en": "This list was changed in another tab or device, so changes here are no longer saved. Reload the page to continue.",
+    "th": "ตารางนี้ถูกแก้ไขจากแท็บหรืออุปกรณ์อื่น การเปลี่ยนแปลงที่นี่จะไม่ถูกบันทึกอีก โปรดรีเฟรชเพื่อแก้ไขต่อ",
+    "jp": "この表は別のタブまたは端末で更新されたため、ここでの変更は保存されません。再読み込みして続けてください。"
+  },
+  {
+    "key": "UI:tierList.tooLarge",
+    "zh_TW": "角色數量太多，無法儲存。請移除一些角色。",
+    "en": "There are too many Rangers to save. Remove some of them.",
+    "th": "มีเรนเจอร์มากเกินไปจึงบันทึกไม่ได้ โปรดลบบางตัวออก",
+    "jp": "レンジャーが多すぎて保存できません。一部を削除してください。"
   }
 ]

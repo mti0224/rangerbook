@@ -44,20 +44,17 @@
   <div id="tierList" class="tier-list" hidden>
     <section class="tl-panel">
       <div class="tl-toolbar">
-        <label class="tl-field tl-title-field"><span data-i18n="tierList.title">標題</span><input type="text" id="tlTitle" maxlength="40" autocomplete="off" data-i18n-placeholder="tierList.titleHint" placeholder="例如：2027.1月版"></label>
-        <label class="tl-field"><span data-i18n="tierList.titleColor">標題顏色</span><input type="color" id="tlTitleColor"></label>
         <label class="tl-field"><span data-i18n="tierList.columns">每列角色數</span><select id="tlColumns"></select></label>
         <div class="tl-actions">
-          <input type="file" id="tlPictureFile" accept="image/*" hidden>
-          <button type="button" id="tlPicture" class="ts-button" data-i18n-ignore></button>
           <button type="button" id="tlAddTier" class="ts-button" data-i18n="tierList.addTier">新增等級</button>
           <button type="button" id="tlClear" class="ts-button" data-i18n-ignore></button>
           <button type="button" id="tlExport" class="ts-button tl-primary" data-i18n="tierList.export">產生圖片</button>
         </div>
       </div>
+      <p id="tlSaved" class="tl-status tl-saved" role="status" data-i18n-ignore></p>
       <p id="tlStatus" class="tl-status" role="status" aria-live="polite"></p>
       <div id="tlBoard" class="tl-board" data-i18n-ignore></div>
-      <p class="tl-note" data-i18n="tierList.hint">點等級名稱可改名稱、顏色與順序；點表中的角色可設定小圖示或移除，也可以直接拖曳（手機請長按）。內容只存在這個瀏覽器。</p>
+      <p class="tl-note" data-i18n="tierList.hint">點等級名稱可改名稱、顏色與順序；點表中的角色可設定小圖示或移除，也可以直接拖曳（手機請長按）。同一個角色可以放多張，各自設定小圖示。內容會自動儲存到你的帳號。</p>
     </section>
     <section class="tl-panel tl-pool-panel">
       <h2 data-i18n="simulator.chooseRanger">選擇角色</h2>

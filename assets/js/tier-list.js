@@ -1,11 +1,11 @@
-/* Tier list maker, for admins. The list is kept in this browser; nothing is sent to the server. */
+/* Tier list maker, for admins. Every change is saved to the account, so it can be continued on any device. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), page = $('tierList');
   if (!page) return;
   const V2 = window.RangerbookV2, auth = window.RangerbookAuth;
   const assets = new URL('../',document.currentScript.src).href;
-  const STORE = 'rangerbook-tier-list', BATCH = 120, MAX_TIERS = 30, DEFAULT_COLUMNS = 11;
+  const API = '/admin/tier-list', SAVE_DELAY = 1500, RETRY_DELAY = 15000, MAX_BYTES = 16000, BATCH = 120, MAX_TIERS = 30, DEFAULT_COLUMNS = 11;
   const TIERS = [['S++','#ff7f7f'],['S+','#ffbf7f'],['S','#ffdf7f'],['S-','#ffff7f'],['A+','#bfff7f'],['A','#7fff7f'],
     ['A-','#7fffff'],['B+','#7fbfff'],['B','#7f7fff'],['B-','#ff7fff'],['C','#bf7fbf']];
   const ELEMENTS = {FIRE:'fire',WATER:'water',TREE:'wood',LIGHT:'light',DARK:'dark'}, ROLES = ['STR','AGI','INT'];
@@ -32,29 +32,65 @@
     $('tlStatus').textContent = text;
     $('tlStatus').classList.toggle('error',error);
   }
+  function setSaved(key,error = false) {
+    $('tlSaved').textContent = key && t(key);
+    $('tlSaved').classList.toggle('error',error);
+  }
 
   /* ---------- saved list ---------- */
-  const fresh = () => ({title:'',titleColor:'#ff0000',picture:'',columns:DEFAULT_COLUMNS,tiers:TIERS.map(([name,color]) => ({name,color,items:[]}))});
-  // Accepts anything that was stored and returns a list that the page can always show.
+  const fresh = () => ({columns:DEFAULT_COLUMNS,tiers:TIERS.map(([name,color]) => ({name,color,items:[]}))});
+  // A Ranger is stored as "code:badges:ability", which keeps a full list within the server's request limit.
+  const pack = item => [item.code,(item.element ? 'e' : '')+(item.nft ? 'n' : ''),item.ability.replace(/\.png$/,'')].join(':').replace(/:+$/,'');
+  const unpack = text => {const [code,badges = '',ability = ''] = String(text).split(':');return {code,element:badges.includes('e'),nft:badges.includes('n'),ability:ability && ability+'.png'};};
+  // Rangers this release does not know stay out of the page, and the page must always be able to show the rest.
   function clean(value) {
     const result = fresh();
-    if (!value || !Array.isArray(value.tiers) || !value.tiers.length) return result;
-    result.title = String(value.title || '').slice(0,40);
-    if (isColor(value.titleColor)) result.titleColor = value.titleColor;
-    if (/^data:image\/(?:png|webp|jpeg);base64,[\w+/=]+$/.test(value.picture)) result.picture = value.picture;
+    if (!Array.isArray(value?.tiers) || !value.tiers.length) return result;
     if (Number.isInteger(value.columns) && value.columns >= 6 && value.columns <= 16) result.columns = value.columns;
     result.tiers = value.tiers.slice(0,MAX_TIERS).map(tier => ({
       name:String(tier?.name || '').slice(0,20),color:isColor(tier?.color) ? tier.color : '#bfbfbf',
-      items:(Array.isArray(tier?.items) ? tier.items : []).filter(item => byCode.has(item?.code)).map(item => ({
-        code:item.code,element:Boolean(item.element) && byCode.get(item.code).elementType in ELEMENTS,nft:Boolean(item.nft),
-        ability:/^[\w-]+\.png$/.test(item.ability) ? item.ability : ''}))
+      items:(Array.isArray(tier?.items) ? tier.items : []).map(unpack).filter(item => byCode.has(item.code)).map(item => ({
+        ...item,element:item.element && byCode.get(item.code).elementType in ELEMENTS,ability:/^[\w-]+\.png$/.test(item.ability) ? item.ability : ''}))
     }));
     return result;
   }
+  let revision = 0, edits = 0, savedEdits = 0, saveTimer, saving = null, stopped = false;
+  const unsaved = () => edits !== savedEdits;
   function save() {
-    try {localStorage.setItem(STORE,JSON.stringify(state));}
-    catch (_) {setStatus(t('saveFailed'),true);}
+    edits++;
+    if (stopped) return;
+    setSaved('saving');
+    clearTimeout(saveTimer);saveTimer = setTimeout(send,SAVE_DELAY);
   }
+  // One request at a time: each one carries the revision that the one before it created.
+  function send(leaving = false) {
+    clearTimeout(saveTimer);
+    if (saving || stopped || !unsaved()) return saving;
+    const sent = edits, body = JSON.stringify({revision,columns:state.columns,tiers:state.tiers.map(tier => ({...tier,items:tier.items.map(pack)}))});
+    if (new Blob([body]).size > MAX_BYTES) {setSaved('tooLarge',true);return null;}
+    saving = auth.api(API,{method:'POST',body,keepalive:leaving === true}).then(answer => {
+      revision = answer.revision;savedEdits = sent;
+      if (!unsaved()) setSaved('saved');
+    },error => {
+      // Another tab or device saved since this page was opened; never overwrite that.
+      if (error.status === 409) {stopped = true;return setSaved('conflict',true);}
+      setSaved('saveFailed',true);
+      saveTimer = setTimeout(send,RETRY_DELAY);
+      return 'failed';
+    }).then(result => {saving = null;if (!result && !stopped && unsaved()) {clearTimeout(saveTimer);saveTimer = setTimeout(send,SAVE_DELAY);}});
+    return saving;
+  }
+  // Coming back to the page shows what another device saved in the meantime.
+  async function refresh() {
+    if (stopped || saving || unsaved() || $('tlDialog').open) return;
+    try {
+      const answer = await auth.api(API);
+      if (answer.revision === revision || saving || unsaved() || $('tlDialog').open) return;
+      revision = answer.revision;state = clean(answer.list);
+      showColumns();renderBoard();renderTargets();markPool();
+    } catch (_) {/* The next save reports the problem. */}
+  }
+  function showColumns() {$('tlColumns').value = state.columns;window.RangerbookFilterSelect?.face($('tlColumns')).sync();}
 
   /* ---------- tiles ---------- */
   function unitHtml(ranger,item) {
@@ -74,11 +110,9 @@
     return nodes.get(item);
   }
   function renderBoard() {
-    const board = $('tlBoard'), head = document.createElement('div');
+    const board = $('tlBoard');
     board.style.setProperty('--tl-columns',state.columns);
-    head.className = 'tl-head';head.hidden = !state.title && !state.picture;
-    head.innerHTML = `<strong style="color:${state.titleColor}">${escape(state.title)}</strong>${state.picture ? `<img src="${state.picture}" alt="">` : ''}`;
-    board.replaceChildren(head,...state.tiers.map((tier,i) => {
+    board.replaceChildren(...state.tiers.map((tier,i) => {
       const row = document.createElement('div'), label = document.createElement('button'), list = document.createElement('div');
       row.className = 'tl-row';row.dataset.tier = i;
       label.type = 'button';label.className = 'tl-label';label.textContent = tier.name;
@@ -88,7 +122,6 @@
       row.append(label,list);
       return row;
     }));
-    $('tlPicture').textContent = t(state.picture ? 'removePicture' : 'addPicture');
     $('tlAddTier').disabled = state.tiers.length >= MAX_TIERS;
   }
   function renderTargets() {
@@ -339,13 +372,12 @@
     }
     const images = new Map(), queue = [...jobs];
     await Promise.all(Array.from({length:12},async () => {for (let job;(job = queue.shift());) images.set(job[0],await picture(...job));}));
-    const corner = list.picture ? await load(list.picture) : null;
     const missing = [...images.values()].filter(image => !image).length;
 
-    const width = LABEL+GAP+columns*(SIZE+GAP), head = list.title || corner ? 170 : 0;
+    const width = LABEL+GAP+columns*(SIZE+GAP);
     const heights = list.tiers.map(({items}) => Math.max(1,Math.ceil(items.length/columns))*(SIZE+GAP)+GAP);
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-    canvas.width = width;canvas.height = head+heights.reduce((a,b) => a+b,0)+2*(heights.length-1);
+    canvas.width = width;canvas.height = heights.reduce((a,b) => a+b,0)+2*(heights.length-1);
     ctx.fillStyle = '#000';ctx.fillRect(0,0,width,canvas.height);
     const put = (image,x,y,w,h) => {if (image) ctx.drawImage(image,x,y,w,h);};
     const fit = (image,x,y,w,h) => {
@@ -353,18 +385,7 @@
       const scale = Math.min(w/image.naturalWidth,h/image.naturalHeight), iw = image.naturalWidth*scale, ih = image.naturalHeight*scale;
       ctx.drawImage(image,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
     };
-    if (head) {
-      ctx.fillStyle = '#1a1a17';ctx.fillRect(0,0,width,head);
-      const side = corner ? head-20 : 0;
-      if (corner) fit(corner,width-side-10,10,side,side);
-      if (list.title) {
-        const room = width-2*(side+30);let size = 100;
-        do ctx.font = `900 ${size}px ${FONT}`; while (ctx.measureText(list.title).width > room && (size -= 4) > 24);
-        ctx.fillStyle = list.titleColor;ctx.textAlign = 'center';ctx.textBaseline = 'middle';
-        ctx.fillText(list.title,width/2,head/2,room);
-      }
-    }
-    let top = head;
+    let top = 0;
     list.tiers.forEach((tier,row) => {
       const height = heights[row];
       ctx.fillStyle = '#1a1a17';ctx.fillRect(0,top,width,height);
@@ -397,27 +418,14 @@
     button.disabled = true;setStatus(t('exporting'));
     try {
       const {blob,missing} = await draw(), url = URL.createObjectURL(blob);
-      const name = (state.title || 'tier-list').replace(/[\\/:*?"<>|\s]+/g,'_')+'.png';
+      const name = `tier-list-${new Date().toLocaleDateString('sv')}.png`;
       setStatus(missing ? f('missing',missing) : '',Boolean(missing));
-      openDialog(t('export'),`<p class="tl-note">${escape(t('saveHint'))}</p><img class="tl-result" src="${url}" alt="${escape(state.title || t('export'))}"><div class="tl-actions"><a class="ts-button tl-primary" href="${url}" download="${escape(name)}">${escape(t('download'))}</a></div>`,() => URL.revokeObjectURL(url));
+      openDialog(t('export'),`<p class="tl-note">${escape(t('saveHint'))}</p><img class="tl-result" src="${url}" alt="${escape(t('export'))}"><div class="tl-actions"><a class="ts-button tl-primary" href="${url}" download="${escape(name)}">${escape(t('download'))}</a></div>`,() => URL.revokeObjectURL(url));
     } catch (error) {
       console.error('Tier list picture failed',error);
       setStatus(t('exportFailed'),true);
     } finally {button.disabled = false;}
   }
-  async function readPicture(file) {
-    const url = URL.createObjectURL(file);
-    try {
-      const image = await load(url);
-      if (!image?.naturalWidth) return setStatus(t('pictureFailed'),true);
-      const scale = Math.min(1,300/Math.max(image.naturalWidth,image.naturalHeight)), canvas = document.createElement('canvas');
-      canvas.width = Math.max(1,Math.round(image.naturalWidth*scale));canvas.height = Math.max(1,Math.round(image.naturalHeight*scale));
-      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-      state.picture = canvas.toDataURL('image/png');
-      setStatus();save();renderBoard();
-    } finally {URL.revokeObjectURL(url);}
-  }
-
   /* ---------- start ---------- */
   function fill(select,rows) {select.innerHTML = rows.map(([value,label]) => `<option value="${escape(value)}">${escape(label)}</option>`).join('');}
   function bind() {
@@ -427,18 +435,10 @@
     fill($('tlRole'),[['',ui('copy.all.types')],...ROLES.map(key => [key,ui('tag.'+key.toLowerCase())])]);
     for (const [id,key] of [['tlStar','starFilter'],['tlElement','elementFilter'],['tlRole','roleFilter']]) $(id).setAttribute('aria-label',t(key));
     $('tlDialogClose').setAttribute('aria-label',ui('copy.close'));
-    const show = () => {$('tlTitle').value = state.title;$('tlTitleColor').value = state.titleColor;$('tlColumns').value = state.columns;window.RangerbookFilterSelect?.face($('tlColumns')).sync();};
-    show();
-    $('tlTitle').addEventListener('input',event => {state.title = event.target.value;save();renderBoard();});
-    $('tlTitleColor').addEventListener('input',event => {if (isColor(event.target.value)) {state.titleColor = event.target.value;save();renderBoard();}});
+    showColumns();
     $('tlColumns').addEventListener('change',event => {state.columns = Number(event.target.value);save();renderBoard();});
-    $('tlPicture').addEventListener('click',() => {
-      if (!state.picture) return $('tlPictureFile').click();
-      state.picture = '';save();renderBoard();
-    });
-    $('tlPictureFile').addEventListener('change',event => {const [file] = event.target.files;event.target.value = '';if (file) readPicture(file);});
     $('tlAddTier').addEventListener('click',() => {state.tiers.push({name:t('newTier'),color:'#bfbfbf',items:[]});changed();editTier(state.tiers.length-1);});
-    confirmPress($('tlClear'),'clear',() => {state = fresh();target = 0;setStatus();show();changed();});
+    confirmPress($('tlClear'),'clear',() => {state = fresh();target = 0;setStatus();showColumns();changed();});
     $('tlExport').addEventListener('click',exportPicture);
     $('tlBoard').addEventListener('click',event => {
       const label = event.target.closest('.tl-label'), tile = event.target.closest('.tl-tile');
@@ -484,11 +484,13 @@
     }
     try {
       await loadRangers();
-      let stored = null;
-      try {stored = JSON.parse(localStorage.getItem(STORE));} catch (_) {/* Start with an empty list. */}
-      state = clean(stored);
+      const answer = await auth.api(API);
+      revision = answer.revision;state = clean(answer.list);
       bind();renderBoard();renderTargets();renderPool();
       $('tlGate').hidden = true;page.hidden = false;
+      addEventListener('pagehide',() => send(true));
+      document.addEventListener('visibilitychange',() => {if (document.hidden) send(true);else refresh();});
+      addEventListener('beforeunload',event => {if (unsaved() && !stopped && $('tlSaved').classList.contains('error')) event.preventDefault();});
       window.addEventListener('rangerbook:auth-changed',() => {if (!auth.isAdmin()) location.reload();});
     } catch (error) {
       console.error('Tier list unavailable',error);

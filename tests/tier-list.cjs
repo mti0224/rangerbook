@@ -1,4 +1,4 @@
-/* Tier list maker: access, placing, badges, dragging, saving and the exported PNG. Real Ranger data, synthetic accounts.
+/* Tier list maker: access, placing, badges, dragging, saving and the exported PNG. Real Ranger data, synthetic accounts and API.
    QA_SHOTS=<dir> saves screenshots; QA_RES=<rangerbook_res checkout> shows the real portraits in them. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
@@ -7,13 +7,10 @@ const labels=new Map(JSON.parse(fs.readFileSync(path.join(root,'assets/locales/s
 const copy=(key,locale='zh-Hant')=>labels.get('UI:'+key)[locale==='zh-Hant'?'zh_TW':locale];
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
 const icon=fs.readFileSync(path.join(root,'assets/main_icon/icon.png'));
-async function open(browser,{locale='zh-Hant',role='admin',signedIn=true,width=1280,theme='light',touch=false,stored,broken=false,extra={}}={}){
+async function open(browser,{locale='zh-Hant',role='admin',signedIn=true,width=1280,theme='light',touch=false,stored,store={revision:stored?1:0,list:stored||null},broken=false,extra={}}={}){
  const context=await browser.newContext({viewport:{width,height:900},hasTouch:touch,isMobile:touch,serviceWorkers:'block',deviceScaleFactor:shots?2:1}),errors=[];
- await context.addInitScript(([l,v,s])=>{
-  localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme',v);
-  if(s&&!localStorage.getItem('rangerbook-tier-list'))localStorage.setItem('rangerbook-tier-list',s);
- },[locale,theme,stored&&(typeof stored==='string'?stored:JSON.stringify(stored))]);
- const cors={'access-control-allow-origin':base,'access-control-allow-credentials':'true'};
+ await context.addInitScript(([l,v])=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme',v);},[locale,theme]);
+ const cors={'access-control-allow-origin':base,'access-control-allow-credentials':'true','access-control-allow-headers':'content-type'};
  await context.route('**/*',route=>{
   const url=new URL(route.request().url());
   if(url.origin===base){
@@ -21,6 +18,17 @@ async function open(browser,{locale='zh-Hant',role='admin',signedIn=true,width=1
    return route.fulfill({status:found?200:404,contentType:types[path.extname(file)]||'application/octet-stream',body:found?fs.readFileSync(file):''});
   }
   if(url.pathname==='/auth/me')return route.fulfill({headers:cors,json:signedIn?{logged_in:true,account:'qa',role,...extra}:{logged_in:false,role:'user'}});
+  if(url.pathname==='/admin/tier-list'){
+   // The same rules as tier_lists.py on the server.
+   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:cors});
+   if(store.down)return route.fulfill({status:503,headers:cors,json:{detail:'x'}});
+   if(route.request().method()==='GET')return route.fulfill({headers:cors,json:{revision:store.revision,list:store.list}});
+   const {revision,...list}=route.request().postDataJSON();
+   if(revision!==store.revision)return route.fulfill({status:409,headers:cors,json:{detail:'tierList.conflict'}});
+   assert.ok(list.tiers.every(tier=>/^#[0-9a-f]{6}$/i.test(tier.color)&&tier.items.every(item=>/^[\w-]{2,64}(:[en]{0,2}(:[\w-]{1,64})?)?$/.test(item))));
+   store.list=list;store.revision++;
+   return route.fulfill({headers:cors,json:{ok:true,revision:store.revision}});
+  }
   if(/^(?:res\.warmycat\.com|raw\.githubusercontent\.com|rangers\.lerico\.net)$/.test(url.hostname)){
    if(broken&&/portrait\.png$/.test(url.pathname))return route.fulfill({status:404,headers:{'access-control-allow-origin':'*'}});
    const file=res&&path.join(res,decodeURIComponent(url.pathname).replace(/^\/mti0224\/rangerbook_res\/main/,''));
@@ -31,10 +39,11 @@ async function open(browser,{locale='zh-Hant',role='admin',signedIn=true,width=1
  const page=await context.newPage();page.setDefaultTimeout(20000);
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/tier-list/',{waitUntil:'domcontentloaded'});
- return {context,page,errors};
+ return {context,page,errors,store};
 }
-const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('rangerbook-tier-list')));
-const codes=async(page,tier)=>(await saved(page)).tiers[tier].items.map(item=>item.code);
+const settled=page=>page.waitForFunction(text=>document.querySelector('#tlSaved').textContent===text,copy('tierList.saved'));
+// Codes on the board; the stored list is compared with it where saving is checked.
+const codes=(page,tier)=>page.evaluate(row=>[...document.querySelectorAll('.tl-row')[row].querySelectorAll('.tl-face')].map(image=>image.src.split('/').at(-2)),tier);
 const shot=(page,name,options={})=>shots&&page.screenshot({path:path.join(shots,name+'.png'),...options});
 const centre=async locator=>{const box=await locator.boundingBox();return [box.x+box.width/2,box.y+box.height/2];};
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
@@ -53,7 +62,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
   const names=new Map(all.locales.map(row=>[row.key,row.zh_TW])),nine=all.rangers.filter(row=>row.starGrade===9);
   const nft=nine.find(row=>names.get(row.nameKey).includes('[T]')&&row.elementType!=='NONE').rangerCode;
   {
-   const {context,page,errors}=await open(browser,{role:'super_admin'});
+   const {context,page,errors,store}=await open(browser,{role:'super_admin'});
    await page.locator('#tierList').waitFor();
    assert.equal(await page.locator('.gt-sidebar a[href="/tier-list/"]').evaluate(a=>!a.hidden&&a.getAttribute('aria-current')==='page'),true);
    assert.deepEqual(await page.locator('.tl-label').allTextContents(),['S++','S+','S','S-','A+','A','A-','B+','B','B-','C']);
@@ -85,7 +94,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
    await page.locator('#tlSearch').fill(nft);
    assert.ok(await pool.count()<5);
    await page.locator(`#tlPool [data-code="${nft}"]`).click();
-   assert.equal((await saved(page)).tiers[2].items[2].nft,true);
+   assert.equal(await items(2).nth(2).locator('.tl-nft').count(),1);
    await page.locator('#tlSearch').fill('zzzz');
    assert.equal(await page.locator('#tlPoolEmpty').isVisible(),true);
    await page.locator('#tlSearch').fill('');
@@ -110,40 +119,53 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
    await page.locator('[data-color]').fill('#102030');
    await page.locator('[data-move="-1"]').click();
    await page.locator('#tlDialogClose').click();
-   assert.deepEqual((await saved(page)).tiers.slice(0,3).map(tier=>tier.name),['S++','<b>神</b>','S+']);
+   assert.deepEqual((await page.locator('.tl-label').allTextContents()).slice(0,3),['S++','<b>神</b>','S+']);
    assert.equal(await page.locator('.tl-label').nth(1).textContent(),'<b>神</b>');
    assert.equal(await page.locator('#tlTargets input').nth(1).isChecked(),true,'the chosen tier moves along');
    await page.locator('#tlAddTier').click();
    await page.locator('[data-delete]').click();
-   assert.equal((await saved(page)).tiers.length,12);
+   assert.equal(await page.locator('.tl-row').count(),12);
    await page.locator('[data-delete]').click();
-   assert.equal((await saved(page)).tiers.length,11);
-   // Title and picture are kept after a reload, like everything else.
-   await page.locator('#tlTitle').fill('2027.1月版');
-   await page.locator('#tlPictureFile').setInputFiles(path.join(root,'assets/main_icon/icon.png'));
-   await page.locator('.tl-head img').waitFor();
-   const before=await saved(page);
+   assert.equal(await page.locator('.tl-row').count(),11);
+   // The same Ranger twice, with different badges, comes back from the account after a reload.
+   await items(3).nth(0).click();await page.locator('[data-copy]').click();
+   await items(3).nth(1).click();await page.locator('[name=tlAbility]').nth(0).check();await page.locator('#tlDialogClose').click();
+   await settled(page);
+   assert.match(store.list.tiers[3].items[0],new RegExp('^'+nft+':en:ab'));
+   assert.equal(store.list.tiers[3].items[1],nft+':en');
+   const board=()=>page.locator('.tl-board').evaluate(node=>node.innerHTML),before=await board();
    await page.reload({waitUntil:'domcontentloaded'});
    await page.locator('#tierList').waitFor();
-   assert.equal(await page.locator('.tl-head strong').textContent(),'2027.1月版');
-   assert.equal(await page.locator('.tl-board .tl-tile').count(),before.tiers.reduce((n,tier)=>n+tier.items.length,0));
+   assert.equal(await board(),before);
    // The exported PNG is complete and has the expected size: eleven columns, one line for each tier.
    await page.locator('#tlExport').click();
    await page.locator('.tl-result').waitFor();
-   assert.deepEqual(await page.locator('.tl-result').evaluate(async image=>{await image.decode();return [image.naturalWidth,image.naturalHeight];}),[166+4+11*124,170+11*128+20]);
+   assert.deepEqual(await page.locator('.tl-result').evaluate(async image=>{await image.decode();return [image.naturalWidth,image.naturalHeight];}),[166+4+11*124,11*128+20]);
    assert.equal(await page.locator('#tlStatus').textContent(),'');
    const [download]=await Promise.all([page.waitForEvent('download'),page.locator('.tl-dialog a[download]').click()]);
    assert.equal(await download.failure(),null);
-   assert.equal(await page.locator('.tl-dialog a[download]').getAttribute('download'),'2027.1月版.png'); // The saved name depends on the system locale.
    await page.locator('#tlDialogClose').click();
    await page.locator('#tlClear').click();await page.locator('#tlClear').click();
-   assert.equal((await saved(page)).tiers.every(tier=>!tier.items.length),true);
+   await settled(page);
+   assert.equal(store.list.tiers.every(tier=>!tier.items.length),true);
+   // Another device saved: an untouched page shows it, an edited one never overwrites it.
+   store.list={columns:8,tiers:[{name:'X',color:'#112233',items:[first]}]};store.revision++;
+   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+   await page.waitForFunction(()=>document.querySelector('.tl-label').textContent==='X');
+   // A failed save is reported, kept and sent again.
+   store.down=true;await pool.nth(3).click();
+   await page.waitForFunction(text=>document.querySelector('#tlSaved').textContent===text,copy('tierList.saveFailed'));
+   store.down=false;await pool.nth(4).click();await settled(page);
+   assert.equal(store.list.tiers[0].items.length,3);
+   store.revision++;await pool.nth(5).click();
+   await page.waitForFunction(text=>document.querySelector('#tlSaved').textContent===text,copy('tierList.conflict'));
+   assert.equal(store.list.tiers[0].items.length,3);
    assert.deepEqual(errors,[]);
    await context.close();
   }
   // Damaged or unknown stored content never stops the page; missing portraits are reported.
   {
-   const {context,page,errors}=await open(browser,{broken:true,stored:{title:5,titleColor:'red;x',picture:'javascript:1',columns:99,tiers:[{name:'A',color:'url(x)',items:[{code:'u0-none'},null,{code:nft,ability:'../x.png"',nft:1}]}]}});
+   const {context,page,errors}=await open(browser,{broken:true,stored:{columns:99,tiers:[{name:'A',color:'url(x)',items:['u0-none',null,nft+':n:../x"']}]}});
    await page.locator('.tl-board .tl-tile').waitFor();
    assert.equal(await page.locator('.tl-board .tl-tile').count(),1);
    await page.locator('#tlExport').click();
@@ -152,7 +174,7 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
    await context.close();
   }
   // Four languages on a desktop and a phone; a long press drags on touch screens.
-  const order=[...nine].reverse(),sample={title:'2027.1月版',titleColor:'#ff0000',columns:11,tiers:[['S++','#ff7f7f',14],['S+','#ffbf7f',9],['S','#ffdf7f',12],['A','#7fff7f',5],['B','#7f7fff',3]].map(([name,color,count],t)=>({name,color,items:Array.from({length:count},(_,i)=>({code:order[t*14+i].rangerCode,element:i%5===0,nft:i===3,ability:i%4===0?'ab223_guts_icon.png':''}))}))};
+  const order=[...nine].reverse(),sample={columns:11,tiers:[['S++','#ff7f7f',14],['S+','#ffbf7f',9],['S','#ffdf7f',12],['A','#7fff7f',5],['B','#7f7fff',3]].map(([name,color,count],t)=>({name,color,items:Array.from({length:count},(_,i)=>`${order[t*14+i].rangerCode}:${i%5?'':'e'}${i===3?'n':''}:${i%4?'':'ab223_guts_icon'}`.replace(/:+$/,''))}))};
   await Promise.all(['zh-Hant','en','th','jp'].flatMap(locale=>[[1280,'light'],[390,'dark']].map(async([width,theme])=>{
    const touch=width<700,{context,page,errors}=await open(browser,{locale,width,theme,touch,stored:sample}),where=locale+' '+width;
    await page.locator('#tierList').waitFor();
