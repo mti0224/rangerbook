@@ -59,7 +59,7 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
       assert.equal(await personal.locator('a[href$="/admin/"]').getAttribute("href"),"/admin/");
       assert.equal(await page.locator(".gt-sidebar-bottom a").count(),0);
       assert.deepEqual(await personal.locator("a").evaluateAll(links=>links.map(link=>link.dataset.i18n)),
-        ["nav.teamAnalysis","nav.teamSimulator","nav.pvpRecord","member.inbox","member.security","nav.admin","member.login"]);
+        ["nav.teamAnalysis","nav.teamSimulator","nav.pvpRecord","nav.tierList","member.inbox","member.security","nav.admin","member.login"]);
       // Sign in and sign out share one place: exactly one of them shows.
       const signIn=personal.locator('a[data-i18n="member.login"]');
       const signOut=personal.locator('button[data-i18n="member.logout"]');
@@ -67,9 +67,11 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
       assert.equal(await signIn.getAttribute("href"),"/login/");
       assert.equal(await signIn.evaluate(link=>link.hidden),role!=="guest",pathname+" "+role);
       assert.equal(await signOut.evaluate(button=>button.hidden),role==="guest",pathname+" "+role);
+      const tierList=personal.locator('a[href="/tier-list/"]');
       if(["admin","super_admin"].includes(role)){
         await admin.waitFor({state:"visible",timeout:10000});
         assert.equal(await admin.isVisible(),true,pathname+" "+role);
+        assert.equal(await tierList.evaluate(link=>link.hidden),false,pathname+" "+role);
         // Revoking the session must hide the shortcut immediately.
         await page.evaluate(()=>window.dispatchEvent(new CustomEvent("rangerbook:auth-changed",{
           detail:{logged_in:false,role:"user"}
@@ -78,6 +80,7 @@ const base = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173";
       }else{
         if(pathname==="/")await page.waitForFunction(()=>document.querySelector(".gt-sidebar-admin-entry")?.hidden);
         assert.equal(await admin.isVisible(),false,pathname+" "+role);
+        assert.equal(await tierList.evaluate(link=>link.hidden),true,pathname+" "+role);
       }
       assert.ok(sessionChecks>=1,pathname+" should use auth/me rather than a local flag");
       console.log("SIDEBAR_ROLE_OK "+JSON.stringify({role,path:pathname,authCalls:sessionChecks}));

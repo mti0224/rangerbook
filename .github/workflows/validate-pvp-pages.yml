@@ -28,6 +28,11 @@ on:
       - "assets/js/team-simulator*.js"
       - "assets/css/team-simulator.css"
       - "tests/team-simulator*.cjs"
+      - "tier-list/**"
+      - "assets/js/tier-list.js"
+      - "assets/css/tier-list.css"
+      - "assets/tier-list/**"
+      - "tests/tier-list.cjs"
       - "assets/js/guildwar-*.js"
       - "assets/css/pvp-player-teams.css"
       - "tests/player-equipment-values.cjs"
@@ -73,6 +78,7 @@ jobs:
           node tests/team-analysis-similarity-model.cjs
           node --check assets/js/team-simulator-model.js
           node --check assets/js/team-simulator.js
+          node --check assets/js/tier-list.js
           node tests/team-simulator-model.cjs
       - name: Build release data for browser checks
         run: node scripts/build-pwa.mjs
@@ -86,6 +92,7 @@ jobs:
           node tests/team-analysis-browser.cjs
           QA_TOUCH=1 QA_LOCALE=en node tests/team-analysis-browser.cjs
           node tests/team-simulator-browser.cjs
+          node tests/tier-list.cjs
       - name: Validate page references
         run: |
           grep -q 'assets/js/pvp-leaderboard.js' pvp/leaderboard/index.html
