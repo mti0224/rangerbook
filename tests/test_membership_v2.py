@@ -762,6 +762,10 @@ def test_admin_directory_metadata_requires_full_super_admin(env):
     assert items['a']['last_login_at'] is not None  # Recorded before logout.
     assert items['super']['last_login_at'] is not None
     assert items['b']['last_login_at'] is None
+    assert items['a']['last_used_at'] >= items['a']['last_login_at']  # Kept after logout.
+    assert items['b']['last_used_at'] is None
+    with h.db() as con:
+        assert con.execute("SELECT COUNT(*) FROM member_audit WHERE user_id='a' AND event='last_used'").fetchone()[0] == 1
     assert items['b']['google_linked'] is False
     assert all(not ({'google_sub','recovery_email','totp_secret','password_hash'} & set(row)) for row in items.values())
 

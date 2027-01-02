@@ -107,6 +107,7 @@ class Reset(Token):
 class Membership:
     def __init__(self, host):
         self.h = host
+        self.used_at = {}
         self.app = host.app
         # Fail closed at startup: never silently run mandatory 2FA without encryption.
         self.cipher = Fernet(os.environ['RANGERBOOK_MEMBER_KEY'].encode())
@@ -150,7 +151,18 @@ class Membership:
             raise HTTPException(403, 'member.setupRequired')
         if user['must_change_password'] and request.url.path != '/auth/change-password':
             raise HTTPException(403, 'member.passwordRequired')
+        self.used(user['id'])
         return user
+
+    def used(self, uid):
+        """Keep one audit row per member: sessions.last_seen_at is lost when the session ends."""
+        now = time.time()
+        if now - self.used_at.get(uid, 0) < 300:
+            return
+        self.used_at[uid] = now
+        with self.h.db() as con:
+            if not con.execute("UPDATE member_audit SET created=? WHERE user_id=? AND event='last_used'", (now, uid)).rowcount:
+                self.audit(con, uid, 'last_used')
 
     def state(self, request):
         try:
