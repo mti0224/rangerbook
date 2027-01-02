@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="../assets/css/modal-frame.css?v=20261225-modal1">
   <link rel="stylesheet" href="../assets/css/filter-select.css?v=20261226-select1">
   <link rel="stylesheet" href="../assets/css/page-mobile.css?v=20261231-roles1">
-  <link rel="stylesheet" href="../assets/css/tier-list.css?v=20270102-tier1">
+  <link rel="stylesheet" href="../assets/css/tier-list.css?v=20270102-tier2">
 </head>
 <body class="gt-app"><div id="site-header"></div>
 <main class="page">
@@ -45,7 +45,9 @@
     <section class="tl-panel">
       <div class="tl-toolbar">
         <label class="tl-field"><span data-i18n="tierList.columns">每列角色數</span><select id="tlColumns"></select></label>
+        <label class="tl-check"><input type="checkbox" id="tlElements"><span data-i18n="tierList.showElements">全部顯示屬性圖示</span></label>
         <div class="tl-actions">
+          <button type="button" id="tlSort" class="ts-button" data-i18n="tierList.sort">自動排序</button>
           <button type="button" id="tlAddTier" class="ts-button" data-i18n="tierList.addTier">新增等級</button>
           <button type="button" id="tlClear" class="ts-button" data-i18n-ignore></button>
           <button type="button" id="tlExport" class="ts-button tl-primary" data-i18n="tierList.export">產生圖片</button>
@@ -79,5 +81,5 @@
 <script src="../assets/js/site.js?v=20270102-tier1"></script>
 <script src="../assets/js/admin-auth.js"></script>
 <script src="../assets/js/dialog-dismiss.js?v=20261225-backdrop1"></script>
-<script src="../assets/js/tier-list.js?v=20270102-tier1"></script>
+<script src="../assets/js/tier-list.js?v=20270102-tier2"></script>
 </body></html>

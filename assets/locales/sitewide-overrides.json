@@ -6608,6 +6608,27 @@
     "jp": "1行の人数"
   },
   {
+    "key": "UI:tierList.showElements",
+    "zh_TW": "全部顯示屬性圖示",
+    "en": "Show all element icons",
+    "th": "แสดงไอคอนธาตุทั้งหมด",
+    "jp": "属性アイコンをすべて表示"
+  },
+  {
+    "key": "UI:tierList.sort",
+    "zh_TW": "自動排序",
+    "en": "Auto sort",
+    "th": "เรียงอัตโนมัติ",
+    "jp": "自動並べ替え"
+  },
+  {
+    "key": "UI:tierList.sorted",
+    "zh_TW": "各等級已依覺醒能力、屬性（光、暗、火、水、木）、角色 ID（由大到小）排序。",
+    "en": "Each tier is sorted by awakened ability, element (Light, Dark, Fire, Water, Wood), then Ranger ID from high to low.",
+    "th": "เรียงแต่ละระดับตามความสามารถปลุกพลัง ธาตุ (แสง มืด ไฟ น้ำ ไม้) และ ID เรนเจอร์จากมากไปน้อยแล้ว",
+    "jp": "各ランクを覚醒能力、属性（光・闇・火・水・木）、レンジャーID（大きい順）で並べ替えました。"
+  },
+  {
     "key": "UI:tierList.addTier",
     "zh_TW": "新增等級",
     "en": "Add tier",

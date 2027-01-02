@@ -8,7 +8,7 @@
   const API = '/admin/tier-list', SAVE_DELAY = 1500, RETRY_DELAY = 15000, MAX_BYTES = 16000, BATCH = 120, MAX_TIERS = 30, DEFAULT_COLUMNS = 11;
   const TIERS = [['S++','#ff7f7f'],['S+','#ffbf7f'],['S','#ffdf7f'],['S-','#ffff7f'],['A+','#bfff7f'],['A','#7fff7f'],
     ['A-','#7fffff'],['B+','#7fbfff'],['B','#7f7fff'],['B-','#ff7fff'],['C','#bf7fbf']];
-  const ELEMENTS = {FIRE:'fire',WATER:'water',TREE:'wood',LIGHT:'light',DARK:'dark'}, ROLES = ['STR','AGI','INT'];
+  const ELEMENTS = {FIRE:'fire',WATER:'water',TREE:'wood',LIGHT:'light',DARK:'dark'}, ELEMENT_ORDER = ['LIGHT','DARK','FIRE','WATER','TREE'], ROLES = ['STR','AGI','INT'];
   const RES = 'https://res.warmycat.com/', RES_BACKUP = 'https://raw.githubusercontent.com/mti0224/rangerbook_res/main/';
   const portraitPath = code => `${encodeURIComponent(code)}/${encodeURIComponent(code)}-portrait.png`;
   const abilityPath = icon => 'ability_icon/'+encodeURIComponent(icon);
@@ -123,6 +123,26 @@
       return row;
     }));
     $('tlAddTier').disabled = state.tiers.length >= MAX_TIERS;
+    syncElements();
+  }
+  /* ---------- whole list ---------- */
+  const hasElement = item => byCode.get(item.code).elementType in ELEMENTS;
+  const elementItems = () => state.tiers.flatMap(tier => tier.items).filter(hasElement);
+  // The checkbox follows the Rangers; an empty list keeps the choice for the ones added next.
+  function syncElements() {
+    const items = elementItems(), count = items.filter(item => item.element).length, box = $('tlElements');
+    if (items.length) box.checked = count === items.length;
+    box.indeterminate = count > 0 && count < items.length;
+  }
+  function showElements(value) {
+    for (const item of elementItems()) if (item.element !== value) {item.element = value;nodes.delete(item);}
+    changed();
+  }
+  // Within each tier: a chosen awakened ability first, then the Ranger's element, then the newest code.
+  function sortTiers() {
+    const rank = item => {const at = ELEMENT_ORDER.indexOf(byCode.get(item.code).elementType);return at < 0 ? ELEMENT_ORDER.length : at;};
+    for (const tier of state.tiers) tier.items.sort((a,b) => !a.ability-!b.ability || rank(a)-rank(b) || byCode.get(b.code).number-byCode.get(a.code).number);
+    changed();setStatus(t('sorted'));
   }
   function renderTargets() {
     target = Math.min(target,state.tiers.length-1);
@@ -156,7 +176,7 @@
     }
   }
   function changed() {save();renderBoard();renderTargets();markPool();}
-  const newItem = code => ({code,element:false,nft:byCode.get(code).nft,ability:''});
+  const newItem = code => ({code,element:$('tlElements').checked && byCode.get(code).elementType in ELEMENTS,nft:byCode.get(code).nft,ability:''});
   function find(tile) {
     for (const [tier,{items}] of state.tiers.entries()) {const index = items.findIndex(item => nodes.get(item) === tile);if (index >= 0) return {tier,index,item:items[index]};}
     return null;
@@ -437,6 +457,8 @@
     $('tlDialogClose').setAttribute('aria-label',ui('copy.close'));
     showColumns();
     $('tlColumns').addEventListener('change',event => {state.columns = Number(event.target.value);save();renderBoard();});
+    $('tlElements').addEventListener('change',event => showElements(event.target.checked));
+    $('tlSort').addEventListener('click',sortTiers);
     $('tlAddTier').addEventListener('click',() => {state.tiers.push({name:t('newTier'),color:'#bfbfbf',items:[]});changed();editTier(state.tiers.length-1);});
     confirmPress($('tlClear'),'clear',() => {state = fresh();target = 0;setStatus();showColumns();changed();});
     $('tlExport').addEventListener('click',exportPicture);

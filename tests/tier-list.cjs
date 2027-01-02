@@ -163,6 +163,33 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
    assert.deepEqual(errors,[]);
    await context.close();
   }
+  // Sorting, and the switch for every element icon.
+  {
+   const of=type=>nine.filter(row=>row.elementType===type&&!/_test_|-(?:tuto|tst)\b/.test(row.rangerCode)).map(row=>row.rangerCode).sort((a,b)=>parseInt(b.slice(1))-parseInt(a.slice(1)));
+   const [light,dark,fire,water,tree]=['LIGHT','DARK','FIRE','WATER','TREE'].map(of),guts='::ab223_guts_icon';
+   const {context,page,errors,store}=await open(browser,{stored:{columns:11,tiers:[{name:'A',color:'#112233',items:[tree[0],light[1],water[0],light[0],fire[0]+':e',dark[0],tree[0]+guts,dark[0]+guts]},{name:'B',color:'#112233',items:[tree[1],light[1]]}]}});
+   const box=page.locator('#tlElements'),state=()=>box.evaluate(node=>[node.checked,node.indeterminate]);
+   await page.locator('#tierList').waitFor();
+   assert.deepEqual(await state(),[false,true]);
+   await page.locator('#tlSort').click();
+   assert.equal(await page.locator('#tlStatus').textContent(),copy('tierList.sorted'));
+   await settled(page);
+   assert.deepEqual(store.list.tiers.map(tier=>tier.items),[[dark[0]+guts,tree[0]+guts,light[0],light[1],dark[0],fire[0]+':e',water[0],tree[0]],[light[1],tree[1]]]);
+   await box.check();
+   assert.deepEqual(await state(),[true,false]);
+   assert.equal(await page.locator('.tl-board .tl-element').count(),10);
+   // New Rangers follow the switch; one may still be turned off by itself.
+   await page.locator('#tlSearch').fill(water[1]);await page.locator(`#tlPool [data-code="${water[1]}"]`).click();
+   assert.equal(await page.locator('.tl-board .tl-element').count(),11);
+   await page.locator('.tl-board .tl-tile').nth(0).click();await page.locator('[data-badge=element]').uncheck();await page.locator('#tlDialogClose').click();
+   assert.deepEqual(await state(),[false,true]);
+   await box.check();await box.uncheck();
+   assert.equal(await page.locator('.tl-board .tl-element').count(),0);
+   await settled(page);
+   assert.equal(store.list.tiers[0].items[0],dark[0]+guts);
+   assert.deepEqual(errors,[]);
+   await context.close();
+  }
   // Damaged or unknown stored content never stops the page; missing portraits are reported.
   {
    const {context,page,errors}=await open(browser,{broken:true,stored:{columns:99,tiers:[{name:'A',color:'url(x)',items:['u0-none',null,nft+':n:../x"']}]}});
