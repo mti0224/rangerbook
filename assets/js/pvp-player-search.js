@@ -5,6 +5,8 @@
   const personalMode = new URLSearchParams(window.location.search).get("personal") === "1";
   // A homepage shows the same viewer: "me" for the member's own, otherwise a public profile ID.
   const homeId = personalMode ? new URLSearchParams(window.location.search).get("home") || "" : "";
+  // A homepage shows the teams alone; the comments follow them.
+  const analysis = homeId ? null : window.RangerbookTeamAnalysis;
   const maySeeTeams = () => Boolean(homeId && homeId !== "me") || auth.getUser().logged_in && !auth.getUser().must_change_password;
   const teamsPath = homeId === "me" ? "/member/community/home/teams" : homeId ? `/public/community/homes/${encodeURIComponent(homeId)}/teams` : "/member/personal-teams";
   const pt = (key, fallback) => window.RangerbookI18n?.t("admin.personal.viewer." + key, fallback) || fallback;
@@ -334,7 +336,7 @@
   function renderTeam() {
     const key = teamSelect.value || "pvpteam";
     const units = currentUnits();
-    window.RangerbookTeamAnalysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams,
+    analysis?.setUnits(units,{teamKey:key,teams:playerPayload?.teams,
       league:personalMode ? playerPayload?.pvpLeaguePhase : playerPayload?.pvpLeaguePhase ?? null});
     teamTitle.textContent = localized(TEAM_LABELS[key] || key);
     selectedUnitIndex = -1;
@@ -478,7 +480,7 @@
 
     selectedPlayer = item;
     playerPayload = null;
-    window.RangerbookTeamAnalysis?.clear();
+    analysis?.clear();
     if (!gidMode()) input.value = item.name || "";
     // A search still waiting or running must not open the list again.
     window.clearTimeout(searchTimer);
@@ -531,7 +533,7 @@
       selectedPlayer = null;
       playerQuerySequence++;
       playerPayload = null;
-      window.RangerbookTeamAnalysis?.clear();
+      analysis?.clear();
       selection.hidden = true;
       result.hidden = true;
     }
@@ -553,7 +555,7 @@
     input.placeholder = st(key, gidMode() ? "請輸入 8 碼遊戲 ID" : "請輸入玩家暱稱");
     searchItems = []; selectedPlayer = null; playerPayload = null;
     closeSuggestions(); selection.hidden = true; result.hidden = true;
-    window.RangerbookTeamAnalysis?.clear(); setStatus(); input.focus();
+    analysis?.clear(); setStatus(); input.focus();
   });
 
   input.addEventListener("focus", () => {
@@ -629,7 +631,7 @@
     playerPayload = null;
     result.hidden = false;
     teamGrid.innerHTML = '<div class="pvp-search-loading">' + escapeHtml(pt("loading","正在載入已匯入的隊伍…")) + '</div>';
-    window.RangerbookTeamAnalysis?.clear();
+    analysis?.clear();
     try {
       const [payload] = await Promise.all([
         auth.api(teamsPath),
@@ -651,7 +653,7 @@
     } catch (error) {
       if (sequence !== playerQuerySequence) return;
       playerPayload = null;
-      window.RangerbookTeamAnalysis?.clear();
+      analysis?.clear();
       teamGrid.innerHTML = '<div class="pvp-player-team-empty">' + escapeHtml(pt("failed","無法讀取個人隊伍。")) + '</div>';
       setStatus(error.message, "error");
     }
@@ -713,7 +715,7 @@
     if (event.data?.type === "rangerbook-personal-clear") {
       playerQuerySequence++;
       playerPayload = null;
-      window.RangerbookTeamAnalysis?.clear();
+      analysis?.clear();
       teamGrid.replaceChildren();
       result.hidden = true;
     }
@@ -725,7 +727,7 @@
         playerQuerySequence++;
         playerPayload = null;
         result.hidden = true;
-        window.RangerbookTeamAnalysis?.clear();
+        analysis?.clear();
       }
       return;
     }

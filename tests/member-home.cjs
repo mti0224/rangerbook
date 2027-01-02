@@ -105,6 +105,7 @@ function fakeApi() {
   await own.locator('#homeBoard').waitFor();assert.ok((await own.locator('#homeBoard').innerText()).startsWith(copy('member.homeBoardClosed',locale)));
   const frame=own.frameLocator('#homeViewer');await frame.locator('.pvp-player-unit-button').first().waitFor();
   assert.deepEqual(await frame.locator('#pvpPlayerSearchTeamSelect option').evaluateAll(list=>list.map(o=>o.value)),['pvpteam','team1','team2','team3','team4','team5'],'No Guild War team');
+  assert.equal(await frame.locator('#pvpPlayerTeamAnalysis').evaluate(el=>el.hidden&&!el.childElementCount),true,'Teams only, no analysis');
   await fits(own);
   const mine=await own.evaluate(()=>document.querySelector('#homeCard button')&&fetch('https://rangerbook-auth.warmycat.com/member/community/home').then(r=>r.json()).then(r=>r.id));
   const address=base+'/profile/?id='+mine;
