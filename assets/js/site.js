@@ -705,6 +705,14 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   pvpRecordLink.textContent = "歷史PvP結算";
   if (gtPath.startsWith(rootPrefix + "personal-pvp-history/")) pvpRecordLink.setAttribute("aria-current", "page");
   gtUserGroup.append(pvpRecordLink);
+  const tierListLink = document.createElement("a");
+  tierListLink.href = rootPrefix + "tier-list/";
+  tierListLink.dataset.i18n = "nav.tierList";
+  tierListLink.textContent = "強度表製作";
+  tierListLink.hidden = true;
+  if (gtPath.startsWith(rootPrefix + "tier-list/")) tierListLink.setAttribute("aria-current", "page");
+  gtUserGroup.append(tierListLink);
+  gtProtectedLinks.push({ link: tierListLink, roles: ["admin", "super_admin"] });
   // Always listed, so that visitors learn what an account is for; they lead to the login page until then.
   const gtMemberLinks = [[teamLink, "personal-teams/"], [simulatorLink, "team-simulator/"], [pvpRecordLink, "personal-pvp-history/"]];
   const accountLink = document.createElement("a");
@@ -742,7 +750,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
         window.dispatchEvent(new CustomEvent("rangerbook:auth-changed",{detail:{logged_in:false,role:"user"}}));
       }
       gtLogoutStatus.textContent="";gtLogoutStatus.hidden=true;
-      if(/\/(?:account|personal-teams|team-simulator|personal-pvp-history|inbox|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
+      if(/\/(?:account|personal-teams|team-simulator|personal-pvp-history|tier-list|inbox|admin|two-factor)\//.test(location.pathname))location.assign(rootPrefix);
     }catch {gtLogoutStatus.textContent=window.RangerbookI18n?.t("member.logoutFailed","登出失敗，請檢查網路後重試。");}
     finally{gtLogout.disabled=false;}
   });

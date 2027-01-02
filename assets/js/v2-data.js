@@ -11,7 +11,7 @@
     ? pageUrl.searchParams.get('detail') || pageUrl.pathname.match(/\/ranger\/ranger\/([^/]+)\/?$/)?.[1] : null;
   const listPage=/\/ranger\/(?:ranger|ranking)\/(?:index\.html)?$/.test(pageUrl.pathname) && !detailId;
   const mazeGrid=/\/labyrinth\/stage\/(?:index\.html)?$/.test(pageUrl.pathname) && !pageUrl.searchParams.get('stage') && !pageUrl.hash;
-  const unitPage=/\/(?:pvp\/(?:usage|usage-history|gear-usage)|ranger\/compare|guildwar\/usage|team-simulator)\/(?:index\.html)?$/.test(pageUrl.pathname);
+  const unitPage=/\/(?:pvp\/(?:usage|usage-history|gear-usage)|ranger\/compare|guildwar\/usage|team-simulator|tier-list)\/(?:index\.html)?$/.test(pageUrl.pathname);
   let unitsPromise;
   function unitIndex() {
     return unitsPromise ||= nativeFetch(root+'res/v2/fast/units.json').then(async r=>{

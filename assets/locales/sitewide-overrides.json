@@ -6571,5 +6571,327 @@
     "en": "Inbox｜LINE Rangers Database",
     "th": "กล่องข้อความ｜LINE Rangers Database",
     "jp": "受信箱｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:nav.tierList",
+    "zh_TW": "強度表製作",
+    "en": "Tier list maker",
+    "th": "สร้างตารางจัดอันดับ",
+    "jp": "Tier表作成"
+  },
+  {
+    "key": "UI:tierList.intro",
+    "zh_TW": "把角色排進各個等級，完成後下載成圖片。",
+    "en": "Sort Rangers into tiers, then download the result as a picture.",
+    "th": "จัดเรนเจอร์ลงในแต่ละระดับ แล้วดาวน์โหลดเป็นรูปภาพ",
+    "jp": "レンジャーを各ランクに並べ、画像としてダウンロードできます。"
+  },
+  {
+    "key": "UI:tierList.pageTitle",
+    "zh_TW": "強度表製作｜LINE Rangers Database",
+    "en": "Tier list maker｜LINE Rangers Database",
+    "th": "สร้างตารางจัดอันดับ｜LINE Rangers Database",
+    "jp": "Tier表作成｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:tierList.adminOnly",
+    "zh_TW": "這個頁面目前只開放管理員使用。",
+    "en": "This page is currently for admins only.",
+    "th": "ขณะนี้หน้านี้เปิดให้เฉพาะผู้ดูแลใช้งาน",
+    "jp": "このページは現在、管理者のみ利用できます。"
+  },
+  {
+    "key": "UI:tierList.title",
+    "zh_TW": "標題",
+    "en": "Title",
+    "th": "ชื่อตาราง",
+    "jp": "タイトル"
+  },
+  {
+    "key": "UI:tierList.titleHint",
+    "zh_TW": "例如：2027.1月版",
+    "en": "For example: January 2027",
+    "th": "เช่น มกราคม 2027",
+    "jp": "例：2027年1月版"
+  },
+  {
+    "key": "UI:tierList.titleColor",
+    "zh_TW": "標題顏色",
+    "en": "Title color",
+    "th": "สีชื่อตาราง",
+    "jp": "タイトルの色"
+  },
+  {
+    "key": "UI:tierList.columns",
+    "zh_TW": "每列角色數",
+    "en": "Rangers per row",
+    "th": "จำนวนต่อแถว",
+    "jp": "1行の人数"
+  },
+  {
+    "key": "UI:tierList.addPicture",
+    "zh_TW": "加入右上角圖片",
+    "en": "Add corner picture",
+    "th": "เพิ่มรูปมุมขวาบน",
+    "jp": "右上に画像を追加"
+  },
+  {
+    "key": "UI:tierList.removePicture",
+    "zh_TW": "移除右上角圖片",
+    "en": "Remove corner picture",
+    "th": "ลบรูปมุมขวาบน",
+    "jp": "右上の画像を削除"
+  },
+  {
+    "key": "UI:tierList.pictureFailed",
+    "zh_TW": "無法讀取這張圖片，請換一張。",
+    "en": "This picture cannot be read. Choose another one.",
+    "th": "อ่านรูปนี้ไม่ได้ โปรดเลือกรูปอื่น",
+    "jp": "この画像を読み込めません。別の画像を選んでください。"
+  },
+  {
+    "key": "UI:tierList.addTier",
+    "zh_TW": "新增等級",
+    "en": "Add tier",
+    "th": "เพิ่มระดับ",
+    "jp": "ランクを追加"
+  },
+  {
+    "key": "UI:tierList.newTier",
+    "zh_TW": "新等級",
+    "en": "New",
+    "th": "ใหม่",
+    "jp": "新ランク"
+  },
+  {
+    "key": "UI:tierList.clear",
+    "zh_TW": "全部重設",
+    "en": "Reset all",
+    "th": "รีเซ็ตทั้งหมด",
+    "jp": "すべてリセット"
+  },
+  {
+    "key": "UI:tierList.confirm",
+    "zh_TW": "再按一次確認",
+    "en": "Press again to confirm",
+    "th": "กดอีกครั้งเพื่อยืนยัน",
+    "jp": "もう一度押して確定"
+  },
+  {
+    "key": "UI:tierList.export",
+    "zh_TW": "產生圖片",
+    "en": "Create picture",
+    "th": "สร้างรูปภาพ",
+    "jp": "画像を作成"
+  },
+  {
+    "key": "UI:tierList.exporting",
+    "zh_TW": "產生圖片中…",
+    "en": "Creating the picture…",
+    "th": "กำลังสร้างรูปภาพ…",
+    "jp": "画像を作成中…"
+  },
+  {
+    "key": "UI:tierList.exportFailed",
+    "zh_TW": "無法產生圖片，請重新整理後再試。",
+    "en": "The picture could not be created. Reload the page and try again.",
+    "th": "สร้างรูปภาพไม่สำเร็จ โปรดรีเฟรชแล้วลองอีกครั้ง",
+    "jp": "画像を作成できません。再読み込みしてお試しください。"
+  },
+  {
+    "key": "UI:tierList.missing",
+    "zh_TW": "有 %N1 張圖示無法載入，圖片中會缺少這些圖示。請稍後再產生一次。",
+    "en": "%N1 images could not be loaded and are missing from the picture. Try again later.",
+    "th": "โหลดรูปไม่สำเร็จ %N1 รูป จึงขาดหายไปจากภาพ โปรดลองอีกครั้งภายหลัง",
+    "jp": "%N1 件の画像を読み込めず、作成した画像に表示されていません。後でもう一度お試しください。"
+  },
+  {
+    "key": "UI:tierList.saveHint",
+    "zh_TW": "按下載儲存圖片。手機也可以長按圖片儲存。",
+    "en": "Press Download to save the picture. On a phone you can also hold the picture to save it.",
+    "th": "กดดาวน์โหลดเพื่อบันทึกรูป บนมือถือสามารถกดค้างที่รูปเพื่อบันทึกได้",
+    "jp": "「ダウンロード」で画像を保存します。スマートフォンでは画像の長押しでも保存できます。"
+  },
+  {
+    "key": "UI:tierList.download",
+    "zh_TW": "下載",
+    "en": "Download",
+    "th": "ดาวน์โหลด",
+    "jp": "ダウンロード"
+  },
+  {
+    "key": "UI:tierList.hint",
+    "zh_TW": "點等級名稱可改名稱、顏色與順序；點表中的角色可設定小圖示或移除，也可以直接拖曳（手機請長按）。內容只存在這個瀏覽器。",
+    "en": "Select a tier name to change its name, color or order. Select a Ranger in the table to set its badges or remove it, or drag it (hold first on a phone). The list is kept in this browser only.",
+    "th": "กดชื่อระดับเพื่อเปลี่ยนชื่อ สี หรือลำดับ กดเรนเจอร์ในตารางเพื่อตั้งไอคอนหรือลบ หรือลากได้เลย (บนมือถือให้กดค้าง) ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น",
+    "jp": "ランク名を押すと名前・色・順番を変更できます。表のレンジャーを押すとアイコンの設定や削除ができ、ドラッグでも移動できます（スマートフォンは長押し）。内容はこのブラウザーにのみ保存されます。"
+  },
+  {
+    "key": "UI:tierList.addTo",
+    "zh_TW": "點擊角色時加入",
+    "en": "Add selected Rangers to",
+    "th": "เพิ่มเรนเจอร์ที่กดลงใน",
+    "jp": "押したレンジャーの追加先"
+  },
+  {
+    "key": "UI:tierList.added",
+    "zh_TW": "已將 %N1 加入 %N2。",
+    "en": "Added %N1 to %N2.",
+    "th": "เพิ่ม %N1 ลงใน %N2 แล้ว",
+    "jp": "%N1 を %N2 に追加しました。"
+  },
+  {
+    "key": "UI:tierList.hidePlaced",
+    "zh_TW": "隱藏已排入的角色",
+    "en": "Hide placed Rangers",
+    "th": "ซ่อนเรนเจอร์ที่จัดแล้ว",
+    "jp": "配置済みを隠す"
+  },
+  {
+    "key": "UI:tierList.noMatch",
+    "zh_TW": "沒有符合條件的角色。",
+    "en": "No Rangers match.",
+    "th": "ไม่มีเรนเจอร์ที่ตรงกับเงื่อนไข",
+    "jp": "条件に合うレンジャーはいません。"
+  },
+  {
+    "key": "UI:tierList.otherStars",
+    "zh_TW": "其他星級",
+    "en": "Other stars",
+    "th": "ดาวอื่นๆ",
+    "jp": "その他の星"
+  },
+  {
+    "key": "UI:tierList.allStars",
+    "zh_TW": "全部星級",
+    "en": "All stars",
+    "th": "ทุกระดับดาว",
+    "jp": "すべての星"
+  },
+  {
+    "key": "UI:tierList.starFilter",
+    "zh_TW": "星級篩選",
+    "en": "Filter by stars",
+    "th": "กรองตามดาว",
+    "jp": "星で絞り込み"
+  },
+  {
+    "key": "UI:tierList.elementFilter",
+    "zh_TW": "屬性篩選",
+    "en": "Filter by element",
+    "th": "กรองตามธาตุ",
+    "jp": "属性で絞り込み"
+  },
+  {
+    "key": "UI:tierList.roleFilter",
+    "zh_TW": "類型篩選",
+    "en": "Filter by type",
+    "th": "กรองตามชนิด",
+    "jp": "タイプで絞り込み"
+  },
+  {
+    "key": "UI:tierList.saveFailed",
+    "zh_TW": "瀏覽器無法儲存內容，離開頁面後會遺失。",
+    "en": "This browser cannot save the list. It will be lost when you leave the page.",
+    "th": "เบราว์เซอร์บันทึกข้อมูลไม่ได้ ข้อมูลจะหายเมื่อออกจากหน้านี้",
+    "jp": "ブラウザーに保存できません。ページを離れると内容が失われます。"
+  },
+  {
+    "key": "UI:tierList.editTier",
+    "zh_TW": "等級設定：%N1",
+    "en": "Tier settings: %N1",
+    "th": "ตั้งค่าระดับ: %N1",
+    "jp": "ランク設定：%N1"
+  },
+  {
+    "key": "UI:tierList.tierName",
+    "zh_TW": "名稱",
+    "en": "Name",
+    "th": "ชื่อ",
+    "jp": "名前"
+  },
+  {
+    "key": "UI:tierList.tierColor",
+    "zh_TW": "顏色",
+    "en": "Color",
+    "th": "สี",
+    "jp": "色"
+  },
+  {
+    "key": "UI:tierList.moveUp",
+    "zh_TW": "上移",
+    "en": "Move up",
+    "th": "เลื่อนขึ้น",
+    "jp": "上へ"
+  },
+  {
+    "key": "UI:tierList.moveDown",
+    "zh_TW": "下移",
+    "en": "Move down",
+    "th": "เลื่อนลง",
+    "jp": "下へ"
+  },
+  {
+    "key": "UI:tierList.moveLeft",
+    "zh_TW": "往前移",
+    "en": "Move earlier",
+    "th": "เลื่อนไปก่อนหน้า",
+    "jp": "前へ"
+  },
+  {
+    "key": "UI:tierList.moveRight",
+    "zh_TW": "往後移",
+    "en": "Move later",
+    "th": "เลื่อนไปถัดไป",
+    "jp": "後ろへ"
+  },
+  {
+    "key": "UI:tierList.deleteTier",
+    "zh_TW": "刪除等級",
+    "en": "Delete tier",
+    "th": "ลบระดับ",
+    "jp": "ランクを削除"
+  },
+  {
+    "key": "UI:tierList.tier",
+    "zh_TW": "等級",
+    "en": "Tier",
+    "th": "ระดับ",
+    "jp": "ランク"
+  },
+  {
+    "key": "UI:tierList.badges",
+    "zh_TW": "角落圖示",
+    "en": "Corner badges",
+    "th": "ไอคอนที่มุม",
+    "jp": "隅のアイコン"
+  },
+  {
+    "key": "UI:tierList.nft",
+    "zh_TW": "R 標記",
+    "en": "R badge",
+    "th": "ไอคอน R",
+    "jp": "Rマーク"
+  },
+  {
+    "key": "UI:tierList.none",
+    "zh_TW": "不顯示",
+    "en": "None",
+    "th": "ไม่แสดง",
+    "jp": "表示しない"
+  },
+  {
+    "key": "UI:tierList.duplicate",
+    "zh_TW": "複製一個",
+    "en": "Duplicate",
+    "th": "ทำซ้ำ",
+    "jp": "複製"
+  },
+  {
+    "key": "UI:tierList.remove",
+    "zh_TW": "移除",
+    "en": "Remove",
+    "th": "ลบออก",
+    "jp": "削除"
   }
 ]
