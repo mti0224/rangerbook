@@ -87,13 +87,19 @@
     card.hidden = false;
   }
 
+  // The comments sit below the teams, whose height is only known once they are drawn. Waiting for that
+  // keeps the comments from moving away under the reader, and lets a link to one comment land on it.
+  let settle, quiet;
+  const settled = new Promise(resolve => { settle = resolve; });
+
   function teams(home, own) {
     const box = $('homeTeams');
-    if (!home.teams) return;
+    if (!home.teams) return settle();
     if (own && !home.shown.includes('teams')) box.prepend(element('p', 'member-note', t('homeTeamsPrivate')));
     $('homeViewer').title = t('homeTeams');
     $('homeViewer').src = '../pvp/search/?personal=1&home=' + (own ? 'me' : encodeURIComponent(home.id));
     box.hidden = false;
+    setTimeout(settle, 8000);
   }
 
   function board(home, own) {
@@ -118,22 +124,25 @@
       $('homeLogin').hidden = false;
       return setStatus('member.loginRequired', true);
     }
+    // Signing out in the sidebar must remove the private details at once.
+    if (own) window.addEventListener('rangerbook:auth-changed', event => { if (!event.detail?.logged_in) location.reload(); });
     try {
       const home = await auth.api(own ? '/member/community/home' : '/public/community/homes/' + encodeURIComponent(id));
       setStatus('');
       draw(home, own);
       teams(home, own);
+      await settled;
       board(home, own);
     } catch (error) {
       setStatus(!own && error.status === 404 ? 'member.homeNotFound' : 'member.homeError', true);
     }
-    // Signing out in the sidebar must remove the private details at once.
-    if (own) window.addEventListener('rangerbook:auth-changed', event => { if (!event.detail?.logged_in) location.reload(); });
   }
   window.addEventListener('message', event => {
     const viewer = $('homeViewer'), height = Number(event.data?.height);
     if (event.source !== viewer.contentWindow || event.origin !== location.origin || event.data?.type !== 'rangerbook-personal-viewer-height') return;
     if (Number.isFinite(height) && height >= 300 && height <= 9000) viewer.style.height = Math.ceil(height) + 'px';
+    clearTimeout(quiet);
+    quiet = setTimeout(settle, 500);
   });
   load();
 })();
