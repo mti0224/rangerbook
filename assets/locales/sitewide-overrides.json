@@ -2528,10 +2528,10 @@
   },
   {
     "key": "UI:site.admin.table1",
-    "zh_TW": "上次登入時間",
-    "en": "Last login",
-    "jp": "前回のログイン",
-    "th": "เข้าสู่ระบบล่าสุด"
+    "zh_TW": "最近使用時間",
+    "en": "Last used",
+    "jp": "最終利用日時",
+    "th": "ใช้งานล่าสุด"
   },
   {
     "key": "UI:site.admin.table2",
@@ -2632,18 +2632,18 @@
     "th": "วันที่สร้าง: เก่าไปใหม่"
   },
   {
-    "key": "UI:site.admin.sort.login.desc",
-    "zh_TW": "上次登入：新到舊",
-    "en": "Last login: newest first",
-    "jp": "前回のログイン：新しい順",
-    "th": "เข้าสู่ระบบล่าสุด: ใหม่ไปเก่า"
+    "key": "UI:site.admin.sort.used.desc",
+    "zh_TW": "最近使用：新到舊",
+    "en": "Last used: newest first",
+    "jp": "最終利用日時：新しい順",
+    "th": "ใช้งานล่าสุด: ใหม่ไปเก่า"
   },
   {
-    "key": "UI:site.admin.sort.login.asc",
-    "zh_TW": "上次登入：舊到新",
-    "en": "Last login: oldest first",
-    "jp": "前回のログイン：古い順",
-    "th": "เข้าสู่ระบบล่าสุด: เก่าไปใหม่"
+    "key": "UI:site.admin.sort.used.asc",
+    "zh_TW": "最近使用：舊到新",
+    "en": "Last used: oldest first",
+    "jp": "最終利用日時：古い順",
+    "th": "ใช้งานล่าสุด: เก่าไปใหม่"
   },
   {
     "key": "UI:site.admin.sort.password.desc",

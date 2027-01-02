@@ -61,6 +61,7 @@ def client(monkeypatch):
                 'totp_secret':'enrolled' if state['enrolled'] and state['role']=='super_admin' else None,
                 'must_change_password':state['password']}
     member.h = SimpleNamespace(lookup_session_user=lookup, db=db, session_hash=lambda x:x, SESSION_COOKIE='synthetic')
+    member.used = lambda uid: None
     rate = []
     member.rate = lambda *a, **kw: rate.append(kw)
     reads = []

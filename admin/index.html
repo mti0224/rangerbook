@@ -150,7 +150,7 @@
           <label class="admin-account-search"><span>搜尋帳號</span><input id="adminAccountSearch" type="search" maxlength="64" autocomplete="off" placeholder="輸入帳號名稱或暱稱"></label>
           <label><span>帳號權限</span><select id="adminAccountRole"><option value="all">所有權限</option><option value="user">一般會員</option><option value="tester">測試員</option><option value="admin">管理員</option><option value="super_admin">最大管理者</option><option value="youtuber">YouTuber</option></select></label>
           <label><span>密碼狀態</span><select id="adminAccountPassword"><option value="all">所有狀態</option><option value="required">須更改密碼</option><option value="normal">無須更改</option></select></label>
-          <label><span>排序方式</span><select id="adminAccountSort"><option value="role-desc">權限：高到低</option><option value="role-asc">權限：低到高</option><option value="name-asc">帳號名稱：A 到 Z</option><option value="name-desc">帳號名稱：Z 到 A</option><option value="nickname-asc">暱稱：A 到 Z</option><option value="nickname-desc">暱稱：Z 到 A</option><option value="created-desc">建立時間：新到舊</option><option value="created-asc">建立時間：舊到新</option><option value="login-desc">上次登入：新到舊</option><option value="login-asc">上次登入：舊到新</option><option value="password-desc">密碼狀態：須更改優先</option><option value="password-asc">密碼狀態：無須更改優先</option><option value="google-desc">Google 綁定：已綁定優先</option><option value="google-asc">Google 綁定：未綁定優先</option></select></label>
+          <label><span>排序方式</span><select id="adminAccountSort"><option value="role-desc">權限：高到低</option><option value="role-asc">權限：低到高</option><option value="name-asc">帳號名稱：A 到 Z</option><option value="name-desc">帳號名稱：Z 到 A</option><option value="nickname-asc">暱稱：A 到 Z</option><option value="nickname-desc">暱稱：Z 到 A</option><option value="created-desc">建立時間：新到舊</option><option value="created-asc">建立時間：舊到新</option><option value="used-desc">最近使用：新到舊</option><option value="used-asc">最近使用：舊到新</option><option value="password-desc">密碼狀態：須更改優先</option><option value="password-asc">密碼狀態：無須更改優先</option><option value="google-desc">Google 綁定：已綁定優先</option><option value="google-asc">Google 綁定：未綁定優先</option></select></label>
         </div>
         <div class="admin-account-list-heading"><h3>帳號清單</h3><button id="adminAccountClear" class="admin-text-button" type="button">清除篩選</button></div>
         <p id="adminAccountResults" class="admin-muted" role="status" aria-live="polite"></p>
@@ -230,7 +230,7 @@
   <script src="../assets/js/admin-comments.js?v=20261231-comments1"></script>
   <script src="../assets/js/admin-api-keys.js?v=20270101-apikeys1"></script>
   <script src="../assets/js/admin-announcements.js?v=20270101-inbox1"></script>
-  <script src="../assets/js/admin-page.js?v=20270101-home1"></script>
+  <script src="../assets/js/admin-page.js?v=20270102-used1"></script>
 <script src="../assets/js/member-registration.js"></script>
 </body>
 </html>
