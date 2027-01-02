@@ -63,6 +63,10 @@ const unreadOf=(page,selector)=>page.locator(selector).getAttribute('data-unread
    await page.waitForFunction(()=>!document.querySelector('.site-inbox').dataset.unread);
    assert.equal(await unreadOf(page,link),null,where+': reading clears the number');
    assert.deepEqual(view.calls.find(call=>call[1]==='/member/inbox/read')[2],{announcement:9,notification:4});
+   // The date and a one-line title stay between the top and bottom of the icon.
+   const edges=await cards.evaluateAll(list=>list.map(x=>{const box=s=>x.querySelector(s).getBoundingClientRect(),icon=box('.inbox-icon'),head=box('header'),title=box('h2');return {oneLine:head.height<20&&title.height<30,top:head.top-icon.top,bottom:icon.bottom-title.bottom};}));
+   assert.ok(edges[3].oneLine,where+': '+JSON.stringify(edges));
+   assert.ok(edges.every(x=>x.top>=-.5&&(!x.oneLine||x.bottom>=-.5)),where+': '+JSON.stringify(edges));
    assert.equal(await page.evaluate(()=>window.hacked),undefined);
    assert.ok(!/member\.|inbox[A-Z]|%N|undefined/.test(await page.locator('main').innerText()),where+': all text is translated');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),where+': no sideways scrolling');
