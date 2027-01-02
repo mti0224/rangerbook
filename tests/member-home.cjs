@@ -102,7 +102,7 @@ function fakeApi() {
   const nav=own.locator('.gt-user-navigation').first().locator('a');
   assert.deepEqual([await nav.first().getAttribute('href'),await nav.first().evaluate(el=>el.textContent),await nav.first().getAttribute('aria-current')],['/profile/',copy('nav.profile',locale),'page']);
   assert.equal(await own.locator('.home-private').count(),2,'Game name and league');
-  assert.ok((await own.locator('#homeBoard').innerText()).startsWith(copy('member.homeBoardClosed',locale)));
+  await own.locator('#homeBoard').waitFor();assert.ok((await own.locator('#homeBoard').innerText()).startsWith(copy('member.homeBoardClosed',locale)));
   const frame=own.frameLocator('#homeViewer');await frame.locator('.pvp-player-unit-button').first().waitFor();
   assert.deepEqual(await frame.locator('#pvpPlayerSearchTeamSelect option').evaluateAll(list=>list.map(o=>o.value)),['pvpteam','team1','team2','team3','team4','team5'],'No Guild War team');
   await fits(own);
