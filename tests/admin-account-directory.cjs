@@ -14,7 +14,7 @@ const credentials=hosted?JSON.parse(fs.readFileSync(process.env.RB_STAGE_CREDENT
   const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block',...(credentials?{httpCredentials:{origin:base,username:credentials.entrance_user,password:credentials.entrance_password}}:{})});
   await context.addInitScript(({locale,theme})=>{localStorage.setItem('rangerbook-language',locale);localStorage.setItem('rangerbook-theme',theme);},{locale,theme});
   let role='super_admin',fail=false,hold=false,release,gate,gets=0; const writes=[],calls=[],errors=[];
-  let users=[{id:'boss',account:'owner',role:'super_admin'},...Array.from({length:25},(_,i)=>({id:'usr_'+i,account:i===24?'evil<img src=x onerror=alert(1)>':'member_'+String(i).padStart(2,'0'),role:i<5?'admin':i===6?'tester':'user',youtuber:i===4||i===7,must_change_password:i===5,google_linked:i%2===0,last_login_at:i===2?null:i===3?'2026-10-01T00:00:00Z':i===4?'2026-11-01T00:00:00Z':'2026-10-25T00:01:02Z',created_at:new Date(Date.UTC(2026,0,i+1)).toISOString()}))];
+  let users=[{id:'boss',account:'owner',role:'super_admin'},...Array.from({length:25},(_,i)=>({id:'usr_'+i,account:i===24?'evil<img src=x onerror=alert(1)>':'member_'+String(i).padStart(2,'0'),role:i<5?'admin':i===6?'tester':'user',youtuber:i===4||i===7,must_change_password:i===5,google_linked:i%2===0,last_used_at:i===2?null:i===3?'2026-10-01T00:00:00Z':i===4?'2026-11-01T00:00:00Z':'2026-10-25T00:01:02Z',created_at:new Date(Date.UTC(2026,0,i+1)).toISOString()}))];
   await context.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url());
    const api=url.hostname==='rangerbook-auth.warmycat.com'||(url.origin===base&&/^\/(auth|admin)\//.test(url.pathname)&&url.pathname!=='/admin/');
@@ -138,7 +138,7 @@ const credentials=hosted?JSON.parse(fs.readFileSync(process.env.RB_STAGE_CREDENT
   const ids=()=>page.locator('#adminUsersList tbody .admin-user-row').evaluateAll(rows=>rows.map(x=>x.dataset.userId));
   const heading=key=>page.locator(`[data-sort=${key}]`);
   assert.equal((await ids())[0],'boss');assert.equal(await page.locator('th[aria-sort=descending]').count(),1);
-  for(const [key,first,second] of [['name','evil|usr_24','boss'],['nickname','usr_2|usr_1','usr_7'],['created','usr_24','usr_0'],['login','usr_4','usr_3'],['role','boss','usr_24'],['password',null,null],['google','usr_24','usr_1']]){
+  for(const [key,first,second] of [['name','evil|usr_24','boss'],['nickname','usr_2|usr_1','usr_7'],['created','usr_24','usr_0'],['used','usr_4','usr_3'],['role','boss','usr_24'],['password',null,null],['google','usr_24','usr_1']]){
    await heading(key).click();const a=await ids(),order=await page.locator('#adminAccountSort').inputValue();
    assert.equal(order,key+(['name','nickname'].includes(key)?'-asc':'-desc'));
    assert.equal(await page.evaluate(()=>document.activeElement.dataset.sort),key,'focus stays on the heading');
@@ -147,7 +147,7 @@ const credentials=hosted?JSON.parse(fs.readFileSync(process.env.RB_STAGE_CREDENT
    assert.equal(await heading(key).locator('xpath=..').getAttribute('aria-sort'),order.endsWith('asc')?'descending':'ascending');
    if(first){assert.ok(first.split('|').includes(a[0]),key+' first '+a[0]);assert.ok(second.split('|').includes(b[0]),key+' second '+b[0]);}
    if(key==='nickname'){assert.deepEqual([a[0],a[1],a[2]],[b[2],b[1],b[0]]);assert.equal(a[3],b[3]);}
-   if(key==='login')assert.ok(!a.includes('usr_2')&&!b.includes('usr_2'),'no login stays last');
+   if(key==='used')assert.ok(!a.includes('usr_2')&&!b.includes('usr_2'),'no use stays last');
   }
   assert.equal(await page.locator('#adminAccountSort option').count(),14);
   await page.locator('#adminAccountSearch').fill('ALICE');assert.deepEqual(await ids(),['usr_1']);

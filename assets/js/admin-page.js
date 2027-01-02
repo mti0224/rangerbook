@@ -381,7 +381,7 @@
     nickname: item => item.nickname || null,
     role: item => (({user:0,tester:1,admin:2,super_admin:3})[item.role] ?? -1)+(item.youtuber ? .5 : 0),
     created: item => Date.parse(item.created_at) || null,
-    login: item => Date.parse(item.last_login_at) || null,
+    used: item => Date.parse(item.last_used_at) || null,
     password: item => Number(Boolean(item.must_change_password)),
     google: item => typeof item.google_linked === "boolean" ? Number(item.google_linked) : null
   };
@@ -417,7 +417,7 @@
     $("adminAccountPage").textContent = formatUi("site.admin.accountPage",[accountPage,pages],`第 ${accountPage} / ${pages} 頁`);
     $("adminAccountPrevious").disabled = accountsBusy || accountPage === 1;
     $("adminAccountNext").disabled = accountsBusy || accountPage === pages;
-    const headers = [["name","名稱"], ["nickname","暱稱"], ["role","帳號權限"], ["created","建立時間"], ["login","上次登入時間"], ["password","密碼狀態"], ["google","Google 綁定"]].map(([key,title]) => {
+    const headers = [["name","名稱"], ["nickname","暱稱"], ["role","帳號權限"], ["created","建立時間"], ["used","最近使用時間"], ["password","密碼狀態"], ["google","Google 綁定"]].map(([key,title]) => {
       const active = key === sortKey, state = active ? sortOrder === "desc" ? "descending" : "ascending" : "none";
       return `<th scope="col" aria-sort="${state}"><button type="button" class="admin-sort" data-sort="${key}">${escapeHtml(ui(title))}<span aria-hidden="true">${active ? sortOrder === "desc" ? "▼" : "▲" : "↕"}</span></button></th>`;
     }).join("") + `<th scope="col">${escapeHtml(ui("操作"))}</th>`;
@@ -446,7 +446,7 @@
         <td data-i18n-ignore><bdi>${(item.nickname && window.RangerbookMemberBadge.icon(item)?.outerHTML) || ""}${escapeHtml(item.nickname || (nicknamesKnown ? "—" : ui("無紀錄")))}</bdi></td>
         <td><span class="admin-role-badge ${ROLE_CLASSES[item.role] || ""}">${escapeHtml(ui(ROLE_LABELS[item.role] || item.role))}</span>${item.youtuber ? ` <span class="admin-role-badge youtuber" translate="no">YouTuber</span>` : ""}</td>
         <td class="admin-account-date" data-i18n-ignore>${escapeHtml(formatAccountDate(item.created_at))}</td>
-        <td class="admin-account-date" data-i18n-ignore>${escapeHtml(formatAccountDate(item.last_login_at))}</td>
+        <td class="admin-account-date" data-i18n-ignore>${escapeHtml(formatAccountDate(item.last_used_at))}</td>
         <td><span class="${item.must_change_password ? "admin-password-notice" : "admin-muted"}">${escapeHtml(ui(item.must_change_password ? "須更改密碼" : "無須更改"))}</span></td>
         <td>${escapeHtml(ui(item.google_linked === true ? "已綁定" : item.google_linked === false ? "未綁定" : "無紀錄"))}</td>
         <td class="admin-account-actions">${controls}</td>
