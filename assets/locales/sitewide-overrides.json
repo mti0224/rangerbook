@@ -6573,6 +6573,13 @@
     "jp": "受信箱｜LINE Rangers Database"
   },
   {
+    "key": "UI:member.homePageTitle",
+    "zh_TW": "主頁｜LINE Rangers Database",
+    "en": "Profile｜LINE Rangers Database",
+    "th": "โปรไฟล์｜LINE Rangers Database",
+    "jp": "マイページ｜LINE Rangers Database"
+  },
+  {
     "key": "UI:nav.tierList",
     "zh_TW": "強度表製作",
     "en": "Tier list maker",
